@@ -14,3 +14,7 @@ Thumbs.db
 __pycache__/
 *.pyc
 apps/gallery/public/
+# Copied into each package by the build
+packages/*/LICENSE
+packages/bezelcraft/ASSET-LICENSES.md
+packages/bezelcraft/THIRD-PARTY-NOTICES.md

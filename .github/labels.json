@@ -1,0 +1,11 @@
+[
+  { "name": "device", "color": "2b3a9b", "description": "A new or changed device" },
+  { "name": "preset", "color": "5a67c0", "description": "A new or changed scene" },
+  { "name": "renderer", "color": "0e6b5c", "description": "Flat, studio or 3D output" },
+  { "name": "agents", "color": "7a4bb0", "description": "Skill, MCP server or JSON output" },
+  { "name": "gallery", "color": "2f7d8a", "description": "The website" },
+  { "name": "docs", "color": "6b7280", "description": "Documentation" },
+  { "name": "bug", "color": "b42318", "description": "Something does not work as described" },
+  { "name": "licensing", "color": "b45309", "description": "Rights, credit or a takedown request" },
+  { "name": "good first issue", "color": "4d7c0f", "description": "Small, clear and self-contained" }
+]

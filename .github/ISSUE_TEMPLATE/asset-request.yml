@@ -1,0 +1,29 @@
+name: Request a device or scene
+description: Ask for a type of device, a finish or a preset.
+labels: [device]
+body:
+  - type: input
+    id: what
+    attributes: { label: What is missing?, placeholder: A 32-inch monitor on a thin stand }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: What would you use it for? }
+    validations: { required: true }
+  - type: textarea
+    id: size
+    attributes:
+      label: Measurements, if you have them
+      description: Overall size, screen size and corner radius, and where the numbers come from. Please do not attach a manufacturer's artwork or CAD files.
+  - type: checkboxes
+    id: generic
+    attributes:
+      label: Generic devices
+      options:
+        - label: I understand that devices here are generic and unbranded.
+          required: true
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to make it?
+      options: ["No", "Yes", "Yes, with some help"]

@@ -1,0 +1,16 @@
+name: Report a bug
+description: Something does not work as the documentation says.
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes: { label: What happened?, description: Include the full message. For a wrong picture, attach it if it is not private. }
+    validations: { required: true }
+  - type: textarea
+    id: command
+    attributes: { label: The command or recipe, render: shell }
+    validations: { required: true }
+  - type: textarea
+    id: doctor
+    attributes: { label: Output of `bezelcraft doctor`, description: Remove your user name from paths., render: text }
+    validations: { required: true }

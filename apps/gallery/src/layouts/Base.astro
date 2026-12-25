@@ -5,7 +5,7 @@ import Logo from '../components/Logo.astro';
 import { REPO, url } from '../lib/data.ts';
 
 interface Props { title: string; description: string; image?: string }
-const { title, description, image = 'media/site/social.png' } = Astro.props;
+const { title, description, image = 'media/site/social.jpg' } = Astro.props;
 const here = Astro.url.pathname;
 const nav = [['Devices', 'devices/'], ['Scenes', 'scenes/'], ['Docs', 'docs/'], ['Agents', 'docs/agents/']] as const;
 const at = (p: string) => (p === 'docs/' ? here.startsWith(url(p)) && !here.startsWith(url('docs/agents/')) : here.startsWith(url(p)));

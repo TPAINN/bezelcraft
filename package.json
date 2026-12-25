@@ -20,7 +20,11 @@
     "test": "node --conditions=bezelcraft-source --test --test-concurrency=4 \"packages/*/test/*.test.ts\" \"tests/*.test.ts\"",
     "docs": "node scripts/docs.mjs",
     "docs:check": "node scripts/docs.mjs --check",
-    "media": "node --conditions=bezelcraft-source --no-warnings scripts/media.mjs"
+    "media": "node --conditions=bezelcraft-source --no-warnings scripts/media.mjs",
+    "media:readme": "node --conditions=bezelcraft-source --no-warnings scripts/readme-media.mjs",
+    "gallery": "npm run dev -w apps/gallery",
+    "test:gallery": "npm run build -w apps/gallery && node --conditions=bezelcraft-source --no-warnings --test apps/gallery/test/gallery.test.ts",
+    "test:pack": "node scripts/pack-test.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",
