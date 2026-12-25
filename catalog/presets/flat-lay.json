@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "flat-lay",
+  "name": "Flat lay",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "Tablet and phone seen from directly above at an angle, lit from one side.",
+  "tags": [
+    "group",
+    "overhead",
+    "rotated"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "linear",
+    "from": "#d3d9cf",
+    "to": "#aeb8ab",
+    "angle": 155
+  },
+  "shadow": {
+    "opacity": 0.42,
+    "softness": 0.1,
+    "offsetX": 0.055,
+    "offsetY": 0.09,
+    "color": "#1b2117"
+  },
+  "slots": [
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "categories": [
+        "tablet",
+        "ereader",
+        "foldable"
+      ],
+      "device": "tablet-11"
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone",
+        "foldable",
+        "watch"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 1600,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "tablet",
+          "x": 600,
+          "y": 626,
+          "w": 740,
+          "h": 940,
+          "rotate": -16
+        },
+        {
+          "slot": "phone",
+          "x": 1190,
+          "y": 560,
+          "w": 400,
+          "h": 700,
+          "rotate": -16
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1080,
+        "h": 1350
+      },
+      "place": [
+        {
+          "slot": "tablet",
+          "x": 440,
+          "y": 760,
+          "w": 700,
+          "h": 940,
+          "rotate": -16
+        },
+        {
+          "slot": "phone",
+          "x": 860,
+          "y": 470,
+          "w": 340,
+          "h": 600,
+          "rotate": -16
+        }
+      ]
+    }
+  ],
+  "text": {
+    "x": 0.95,
+    "y": 0.94,
+    "align": "right",
+    "color": "#1d2419"
+  }
+}

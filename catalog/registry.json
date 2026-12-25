@@ -1,0 +1,2471 @@
+{
+ "registryVersion": 1,
+ "release": "0.1.0",
+ "devices": [
+  {
+   "id": "phone-classic",
+   "name": "Classic phone",
+   "category": "phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "5.5-inch 16:9 phone with a full forehead and chin and a square-cornered screen. For older layouts and entry-level devices.",
+   "tags": [
+    "classic",
+    "16-9",
+    "round-edge",
+    "wide-bezel"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.5625,
+     "aspectLabel": "9:16"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-classic/1.0.0/mask.svg",
+     "bytes": 179,
+     "sha256": "7daf51a9f7103f25a6cad5dcb966682f7d323a5568d1ff4a7d607575c599ce1d"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-classic/1.0.0/frame-graphite.svg",
+     "bytes": 3501,
+     "sha256": "7db25a8933b1cf3345042cc468c3b9f27ec015be2d2bb44216710328576155a5"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-classic/1.0.0/frame-silver.svg",
+     "bytes": 3471,
+     "sha256": "99db2c89c342823c134ef6ad69d0b9d814d92f050fa6be87bad3608996eb4748"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 9636,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/phone-classic/1.0.0/lod0.glb",
+     "bytes": 215420,
+     "sha256": "d20c8b3db290b68e8c309d3cc8c64e28e2cb952b558a5d0279b6f959322a17b0"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1344,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/phone-classic/1.0.0/lod1.glb",
+     "bytes": 42404,
+     "sha256": "b1195984be2b9b1c7628a9b9150060aa9e50ea8cf5ee4d008f16e280048a12aa"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 9636,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/phone-classic/1.0.0/lod0.web.glb",
+     "bytes": 60096,
+     "sha256": "3d98c9798f09828d51cae97061180f2b7efdd6fdd51097b3165830124d31f363"
+    }
+   ]
+  },
+  {
+   "id": "phone-compact",
+   "name": "Compact phone",
+   "category": "phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Small 5.6-inch phone with rounded sides and an offset camera. Shows that an interface works on a narrow screen.",
+   "tags": [
+    "small",
+    "round-edge",
+    "punch-hole"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver",
+    "sage"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.4737,
+     "aspectLabel": "1:2.11"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-compact/1.0.0/mask.svg",
+     "bytes": 178,
+     "sha256": "0558fb94404106e289a71ba579338f4f01da87e53d4e9f1528828c0f1d3a21b1"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-compact/1.0.0/frame-graphite.svg",
+     "bytes": 3272,
+     "sha256": "ef6f5ee63e2115623390f11f2642f8ab40a0aab601f9de8dc135d5ce66e6a4d2"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-compact/1.0.0/frame-silver.svg",
+     "bytes": 3244,
+     "sha256": "973d675b7b7fbc4e419c23b3933f13c6f4e4c3084f6e7e963d30810d911c1084"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "sage",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-compact/1.0.0/frame-sage.svg",
+     "bytes": 3216,
+     "sha256": "2211b682fc62c1060db0463300a18eb1bf8f35bb9c30ba04bfeb8c090cca7720"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 9144,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/phone-compact/1.0.0/lod0.glb",
+     "bytes": 203828,
+     "sha256": "7b0a5044d928b6f136a2469267fd37978e0e02fa16238ad68d99d57680713bd9"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1266,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/phone-compact/1.0.0/lod1.glb",
+     "bytes": 40204,
+     "sha256": "07793266fc1ce2c7026914839f5c4c891dfbf5a178fce1119890c6ca1024f90f"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 9144,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/phone-compact/1.0.0/lod0.web.glb",
+     "bytes": 57480,
+     "sha256": "bab0bcc61559b1a5aff66bb05c6cd0ddcb0142ebe7a8ce69b9aad384de100487"
+    }
+   ]
+  },
+  {
+   "id": "phone-max",
+   "name": "Large phone",
+   "category": "phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Tall 6.9-inch 20:9 phone with squared corners and flat sides. Fits long screens and large text.",
+   "tags": [
+    "large",
+    "flat-edge",
+    "square-corner",
+    "punch-hole",
+    "20-9"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver",
+    "ink"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.45,
+     "aspectLabel": "9:20"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-max/1.0.0/mask.svg",
+     "bytes": 178,
+     "sha256": "d863f397c40982dcebe26e731e3f35c58e001f723151dbfebef79ba6fdae744d"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-max/1.0.0/frame-graphite.svg",
+     "bytes": 3579,
+     "sha256": "5a58c4a66d9b4ea6b744a762306adcbc0bfacb8f0fcebfb4ea8c25c6994525a4"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-max/1.0.0/frame-silver.svg",
+     "bytes": 3551,
+     "sha256": "388c2b0e2f1d7f5e9bd074991de64299f8a88390d6c60a6b9d9d2ccb3102d5b8"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "ink",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-max/1.0.0/frame-ink.svg",
+     "bytes": 3509,
+     "sha256": "f5b3d98f2a37814bdeb84e7405dc89e7ff3156f2e34175173b7ea6e7644b0f97"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 8946,
+     "materials": 9,
+     "textures": 0,
+     "path": "assets/devices/phone-max/1.0.0/lod0.glb",
+     "bytes": 218372,
+     "sha256": "ae05709fc84f87d8b0afebf8cb9b6da5a83a1fc662f7bae88710c430d6574a30"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1392,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/phone-max/1.0.0/lod1.glb",
+     "bytes": 46284,
+     "sha256": "5104aca147a57d9e3be0b897b4a10fa27b6739b5618cef7271a8cb1fd3fb296e"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 8946,
+     "materials": 9,
+     "textures": 0,
+     "path": "assets/devices/phone-max/1.0.0/lod0.web.glb",
+     "bytes": 64876,
+     "sha256": "627034c2e47df257dfab0c893b925fdfd238c5c8eed50d32f1ae6567ad3cf0fa"
+    }
+   ]
+  },
+  {
+   "id": "phone-slim",
+   "name": "Slim phone",
+   "category": "phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Flat-sided 6.3-inch slab with even narrow bezels and a centred camera. The default choice for app screenshots.",
+   "tags": [
+    "modern",
+    "flat-edge",
+    "punch-hole",
+    "narrow-bezel"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver",
+    "sand"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.4615,
+     "aspectLabel": "9:19.5"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-slim/1.0.0/mask.svg",
+     "bytes": 180,
+     "sha256": "091189854582402d577a174c070c21a3815b86a5c39898474183441003d6570b"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-slim/1.0.0/frame-graphite.svg",
+     "bytes": 3705,
+     "sha256": "6d9d81160491038f90d9c2f05d8a7642e2ec50ef8687954a40c20c66600dc189"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-slim/1.0.0/frame-silver.svg",
+     "bytes": 3675,
+     "sha256": "d09711bd8dbc6505cb8434a1a31837ff9b4a70ae5fbcc9b4b7c789e61827a89e"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "sand",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-slim/1.0.0/frame-sand.svg",
+     "bytes": 3645,
+     "sha256": "bc89f7afed96f6d8db04d2fd7c54e3cd3b109cb672d76d00ca7b07c497dd4f32"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 9412,
+     "materials": 9,
+     "textures": 0,
+     "path": "assets/devices/phone-slim/1.0.0/lod0.glb",
+     "bytes": 229916,
+     "sha256": "1daea68416c6b206b4df9a3188fe82ecd6b85c2ff6b939806ab8aab128e5a831"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1470,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/phone-slim/1.0.0/lod1.glb",
+     "bytes": 48684,
+     "sha256": "5ce4d6cd3213d239fd26f68c8da02abf79a62b2f5071698a20486a912c0d6468"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 9412,
+     "materials": 9,
+     "textures": 0,
+     "path": "assets/devices/phone-slim/1.0.0/lod0.web.glb",
+     "bytes": 68436,
+     "sha256": "e35142e33990ac305d450ab14dfb2a9bc0a46b48715b3d7140275a8a4c642947"
+    }
+   ]
+  },
+  {
+   "id": "phone-flip",
+   "name": "Clamshell foldable",
+   "category": "foldable",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Tall 22:9 phone that folds in half, with a square cover screen beside two cameras when closed.",
+   "tags": [
+    "foldable",
+    "clamshell",
+    "crease",
+    "two-poses",
+    "22-9"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait"
+   ],
+   "poses": [
+    "open",
+    "closed"
+   ],
+   "finishes": [
+    "graphite",
+    "silver",
+    "sand"
+   ],
+   "screens": [
+    {
+     "pose": "open",
+     "id": "inner",
+     "aspect": 0.4091,
+     "aspectLabel": "9:22"
+    },
+    {
+     "pose": "closed",
+     "id": "cover",
+     "aspect": 1,
+     "aspectLabel": "1:1"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "open",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/mask-open.svg",
+     "bytes": 178,
+     "sha256": "b9ba3d59e0d8afdb82307b10b580c5b01dce47086838f0e0859465d646e5849d"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/frame-open-graphite.svg",
+     "bytes": 3930,
+     "sha256": "1a81cbbbc9db586d73755f11e395cddd53ee142b934fffc602276fa03ef6ffa8"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/frame-open-silver.svg",
+     "bytes": 3898,
+     "sha256": "39eee0a4c9efb6c983ef4f8ca48c16361e110334e149d938d6dc2f9f5c4cb173"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "sand",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/frame-open-sand.svg",
+     "bytes": 3866,
+     "sha256": "b312921e3ca8ac1f027a6bcf519b68bb1fd50598e42d7216cf56677331f6c969"
+    },
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "closed",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/mask-closed.svg",
+     "bytes": 166,
+     "sha256": "f366dd56c53a8463a290e328374187b468dc2ad736120a7a33827147fd0df880"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "closed",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/frame-closed-graphite.svg",
+     "bytes": 3432,
+     "sha256": "036a876b40ae7944725edc529db47b07f394f66446d909e6327450a38886fc1e"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "closed",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/frame-closed-silver.svg",
+     "bytes": 3406,
+     "sha256": "4c01af5791887e5276865e44a4dea3db84c15f197707bf5db490dfead3eed3d5"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "closed",
+     "finish": "sand",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-flip/1.0.0/frame-closed-sand.svg",
+     "bytes": 3380,
+     "sha256": "a2d8702dc8e77f06bc2363db0dd180f17e85234889cf7373778c9de42b8cbaaf"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 5838,
+     "materials": 8,
+     "textures": 0,
+     "pose": "open",
+     "path": "assets/devices/phone-flip/1.0.0/open.lod0.glb",
+     "bytes": 139672,
+     "sha256": "0265b36d9221c229fd858d4a07499bf07663b27cf2ec2f59be936f49740c8dd9"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 780,
+     "materials": 7,
+     "textures": 0,
+     "pose": "open",
+     "path": "assets/devices/phone-flip/1.0.0/open.lod1.glb",
+     "bytes": 28172,
+     "sha256": "50fc345df33e19a37189634980e598dc0c8521740b2e562d8fc81bb69b6af33a"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 5838,
+     "materials": 8,
+     "textures": 0,
+     "pose": "open",
+     "path": "assets/devices/phone-flip/1.0.0/open.lod0.web.glb",
+     "bytes": 44516,
+     "sha256": "216ab6a68bc6eed66f82c707b49bb461ed90698d2c0191e2d94f2109f526be3b"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 5426,
+     "materials": 8,
+     "textures": 0,
+     "pose": "closed",
+     "path": "assets/devices/phone-flip/1.0.0/closed.lod0.glb",
+     "bytes": 129632,
+     "sha256": "e18e4684b68d5a87c75a2c507bb139d85aba3025b993fc5618a175cfb97c62e5"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 864,
+     "materials": 6,
+     "textures": 0,
+     "pose": "closed",
+     "path": "assets/devices/phone-flip/1.0.0/closed.lod1.glb",
+     "bytes": 29044,
+     "sha256": "999d395a09b55f5feb81b845e455d1218b6d32b4ce064798f05bcfd0ae63b75b"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 5426,
+     "materials": 8,
+     "textures": 0,
+     "pose": "closed",
+     "path": "assets/devices/phone-flip/1.0.0/closed.lod0.web.glb",
+     "bytes": 42820,
+     "sha256": "0399bbfb49232df44ddcbee4faff6ab786a923be58864abe4c3a294483a5a825"
+    }
+   ]
+  },
+  {
+   "id": "phone-fold",
+   "name": "Book foldable",
+   "category": "foldable",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a tall cover screen when closed.",
+   "tags": [
+    "foldable",
+    "book",
+    "crease",
+    "two-poses"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "open",
+    "closed"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "open",
+     "id": "inner",
+     "aspect": 0.9259,
+     "aspectLabel": "1:1.08"
+    },
+    {
+     "pose": "closed",
+     "id": "cover",
+     "aspect": 0.45,
+     "aspectLabel": "9:20"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "open",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-fold/1.0.0/mask-open.svg",
+     "bytes": 179,
+     "sha256": "b41bf29b6120a02e2b2fe84fbdb73842c4fd21e39269bd85229fcf6a618d7bcf"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-fold/1.0.0/frame-open-graphite.svg",
+     "bytes": 3943,
+     "sha256": "5debc2ec25b9c69e505ae6e56f6aa867b2a12a27fff3b54023afd510688a57e9"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-fold/1.0.0/frame-open-silver.svg",
+     "bytes": 3911,
+     "sha256": "2d4d8b14fcf0ec9f740c04cbc3bc43bf9e917e2dc255001a01715d2dfb7d21b0"
+    },
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "closed",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-fold/1.0.0/mask-closed.svg",
+     "bytes": 174,
+     "sha256": "0aab356a94d13187876f7c1f1954fdaa1b210272a2ddfb677cdfdb3d2ec4fd38"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "closed",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-fold/1.0.0/frame-closed-graphite.svg",
+     "bytes": 3470,
+     "sha256": "895bcec9407081b5c8a7fa42e51ea8b08b6be5873dac8d262cf2e7123a85d902"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "closed",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-fold/1.0.0/frame-closed-silver.svg",
+     "bytes": 3442,
+     "sha256": "0fd3e08b72d4b32858af285c69195fa45fab89c113c8da32728e47deb6bfdac7"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 5718,
+     "materials": 8,
+     "textures": 0,
+     "pose": "open",
+     "path": "assets/devices/phone-fold/1.0.0/open.lod0.glb",
+     "bytes": 135596,
+     "sha256": "12e9c15d591af725512d3c8cdf8aff55549ab0e03c3b58e57a11f96dfdd7ddea"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 780,
+     "materials": 7,
+     "textures": 0,
+     "pose": "open",
+     "path": "assets/devices/phone-fold/1.0.0/open.lod1.glb",
+     "bytes": 28172,
+     "sha256": "db65323cd29e0886c306338975fb50dc90994113f7b2e280b4aa0707df425235"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 5718,
+     "materials": 8,
+     "textures": 0,
+     "pose": "open",
+     "path": "assets/devices/phone-fold/1.0.0/open.lod0.web.glb",
+     "bytes": 43864,
+     "sha256": "8d7e1eff587629c40684a2ea041992e5b35a2dd8ea62cc8af9c2995f3577890d"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 9056,
+     "materials": 9,
+     "textures": 0,
+     "pose": "closed",
+     "path": "assets/devices/phone-fold/1.0.0/closed.lod0.glb",
+     "bytes": 221636,
+     "sha256": "8cbdbc9eb68dafeee6af9f6902a3fc47e024a47aa0fa1f9753d23c557e29dee2"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1528,
+     "materials": 8,
+     "textures": 0,
+     "pose": "closed",
+     "path": "assets/devices/phone-fold/1.0.0/closed.lod1.glb",
+     "bytes": 50380,
+     "sha256": "9f87d382ff155245c179b8493fc294c0c9a4465e17a8d36f609b698ec0e64cdd"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 9056,
+     "materials": 9,
+     "textures": 0,
+     "pose": "closed",
+     "path": "assets/devices/phone-fold/1.0.0/closed.lod0.web.glb",
+     "bytes": 65772,
+     "sha256": "468c92ced0d1e2e6f9cb82e0386478163131d9d0c09cd257087d6445edfc6532"
+    }
+   ]
+  },
+  {
+   "id": "tablet-11",
+   "name": "11-inch tablet",
+   "category": "tablet",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Thin 3:2 tablet with an even bezel and the camera on its long edge. Works upright or on its side.",
+   "tags": [
+    "modern",
+    "flat-edge",
+    "3-2",
+    "even-bezel"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.6667,
+     "aspectLabel": "2:3"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-11/1.0.0/mask.svg",
+     "bytes": 179,
+     "sha256": "2ea6079a310cec3ffaf9a5b78dd4aa10b169023ef75122af789886bc56ed5a82"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-11/1.0.0/frame-graphite.svg",
+     "bytes": 3362,
+     "sha256": "8a03a92f2824582c6232020800fe6c8d73499f601e5f59a53e1cc39d9b864cb8"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-11/1.0.0/frame-silver.svg",
+     "bytes": 3334,
+     "sha256": "41363ccc9321c5581646392c83a21e85b0eed103b6231d7fc924590f1359a0c5"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 8012,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/tablet-11/1.0.0/lod0.glb",
+     "bytes": 191208,
+     "sha256": "e631362277373b10180c5f1b5520488c8149fffa99e8911a1d387bcfb72a0d9a"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1106,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/tablet-11/1.0.0/lod1.glb",
+     "bytes": 38268,
+     "sha256": "95a46db8bc3b702894ceeef503d8aba63e34a639dc7d2a702f8901f3387015b3"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 8012,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/tablet-11/1.0.0/lod0.web.glb",
+     "bytes": 57728,
+     "sha256": "c3e7243871a15635b9dc5a633cd89d556e9def75b0471f9f197815bbced4eb75"
+    }
+   ]
+  },
+  {
+   "id": "tablet-13",
+   "name": "13-inch tablet",
+   "category": "tablet",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by-side layouts.",
+   "tags": [
+    "large",
+    "flat-edge",
+    "4-3",
+    "even-bezel"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.75,
+     "aspectLabel": "3:4"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-13/1.0.0/mask.svg",
+     "bytes": 181,
+     "sha256": "a60971beef3a9aa50b6a714477d767219610245575ffc041202807c6e4618b87"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-13/1.0.0/frame-graphite.svg",
+     "bytes": 3369,
+     "sha256": "5312bc0974f535596f2efb49e8be2e69fec2076e2bed0b4bfcba4c5553bf029a"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-13/1.0.0/frame-silver.svg",
+     "bytes": 3341,
+     "sha256": "5852d390be20be1bad6540471b780b146b19dd0619f0ede63517884c4452486f"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 8012,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/tablet-13/1.0.0/lod0.glb",
+     "bytes": 191200,
+     "sha256": "fb54e892aab6740cb996d8ebf42268e3c3e21ee59d86961ef32b2aff6b50601a"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1106,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/tablet-13/1.0.0/lod1.glb",
+     "bytes": 38268,
+     "sha256": "a295af54ac5390843b4d2b5f708ef19428c470f7e810896f05775ae53ea10cb7"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 8012,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/tablet-13/1.0.0/lod0.web.glb",
+     "bytes": 57000,
+     "sha256": "aece04614f79b336254c69958cf9021feec67bbeaf579dc7348460a43a5db97f"
+    }
+   ]
+  },
+  {
+   "id": "tablet-mini",
+   "name": "Small tablet",
+   "category": "tablet",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "8.4-inch 16:10 tablet for reading, field work and one-handed use. Works upright or on its side.",
+   "tags": [
+    "small",
+    "16-10",
+    "round-edge"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.625,
+     "aspectLabel": "10:16"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-mini/1.0.0/mask.svg",
+     "bytes": 181,
+     "sha256": "3d3a27f2c3f63ea5d8ba615134c7d97b4e10f0ec4f6d09827cd356333740ade0"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-mini/1.0.0/frame-graphite.svg",
+     "bytes": 3256,
+     "sha256": "2368c5a85e6e07090d680b8cb983635ced3b3e88cb00dad9617bdcd8fff23d83"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/tablet-mini/1.0.0/frame-silver.svg",
+     "bytes": 3228,
+     "sha256": "0ae3db25b6f07c6ed9b56b52194ff9a3da5e68c3392adefffd6754d1e0a6f605"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 9024,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/tablet-mini/1.0.0/lod0.glb",
+     "bytes": 198980,
+     "sha256": "2c2e217e31d2a71bd92ef715b609a81a96093d9e48958621feae6ce853f33826"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1266,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/tablet-mini/1.0.0/lod1.glb",
+     "bytes": 40008,
+     "sha256": "1a38f5a1c1d24f72ac2b4c74dc6eba1de87024972d1f76a0e263fed4484bfe43"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 9024,
+     "materials": 7,
+     "textures": 0,
+     "path": "assets/devices/tablet-mini/1.0.0/lod0.web.glb",
+     "bytes": 56456,
+     "sha256": "dbec5461e426cee5c341a4ef6851cf2cc1a6f7ed5b0eba3eb370b55d64911f85"
+    }
+   ]
+  },
+  {
+   "id": "laptop-studio",
+   "name": "16-inch laptop",
+   "category": "laptop",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Large 16-inch 16:10 laptop with a deeper base. For editors, analytics and other dense interfaces.",
+   "tags": [
+    "large",
+    "aluminium",
+    "16-10",
+    "16-inch"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "landscape"
+   ],
+   "poses": [
+    "open"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "open",
+     "id": "main",
+     "aspect": 1.6,
+     "aspectLabel": "16:10"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "open",
+     "orientation": "landscape",
+     "path": "assets/devices/laptop-studio/1.0.0/mask.svg",
+     "bytes": 190,
+     "sha256": "8df1fa137d2eed095407668b8a56789b3b51ece1e31690f19c74bb8c55567093"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "graphite",
+     "orientation": "landscape",
+     "path": "assets/devices/laptop-studio/1.0.0/frame-graphite.svg",
+     "bytes": 3408,
+     "sha256": "cd51986cf0470ba92e1b3b90383430473dacc38822c6cb68469531fc9c6b6f04"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "silver",
+     "orientation": "landscape",
+     "path": "assets/devices/laptop-studio/1.0.0/frame-silver.svg",
+     "bytes": 3380,
+     "sha256": "e26ee62a67d4881c16894250af2888aaa3ac75e908f6ed89665657d0501d2fe3"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 16576,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/laptop-studio/1.0.0/lod0.glb",
+     "bytes": 421544,
+     "sha256": "77d6024c537c08c540e3c2c3692e85fe93f153b861bee6815fdf509147d75092"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 2758,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/laptop-studio/1.0.0/lod1.glb",
+     "bytes": 119676,
+     "sha256": "31502549ddfb95d846b062353544d00931e2bfe86635acf50eba496314d152b6"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 16576,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/laptop-studio/1.0.0/lod0.web.glb",
+     "bytes": 120932,
+     "sha256": "637f1b5895a392011933ee2592da73d346ca71cda50e5ffb9ee400a52690f743"
+    }
+   ]
+  },
+  {
+   "id": "laptop-thin",
+   "name": "Thin laptop",
+   "category": "laptop",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web apps and dashboards.",
+   "tags": [
+    "modern",
+    "aluminium",
+    "16-10",
+    "14-inch"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "landscape"
+   ],
+   "poses": [
+    "open"
+   ],
+   "finishes": [
+    "silver",
+    "graphite"
+   ],
+   "screens": [
+    {
+     "pose": "open",
+     "id": "main",
+     "aspect": 1.6,
+     "aspectLabel": "16:10"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "open",
+     "orientation": "landscape",
+     "path": "assets/devices/laptop-thin/1.0.0/mask.svg",
+     "bytes": 189,
+     "sha256": "dcb702fba6a5771b02f4da2947331145249e0658fd5f81338cb9d989e0badd64"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "silver",
+     "orientation": "landscape",
+     "path": "assets/devices/laptop-thin/1.0.0/frame-silver.svg",
+     "bytes": 3315,
+     "sha256": "0807ddde6005241ff629aac51c026b37309f739372700f8d32056a350c714c1d"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "open",
+     "finish": "graphite",
+     "orientation": "landscape",
+     "path": "assets/devices/laptop-thin/1.0.0/frame-graphite.svg",
+     "bytes": 3343,
+     "sha256": "985ebab133a342fe714028f5867e6d308d91fd0c5afe6c4bbdb6149c896ec823"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 16576,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/laptop-thin/1.0.0/lod0.glb",
+     "bytes": 421512,
+     "sha256": "f533a32ff527f23b246c5d2d1b7bd5e30cdd74f7fb9254e5b1f3831f6ed10e48"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 2758,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/laptop-thin/1.0.0/lod1.glb",
+     "bytes": 119644,
+     "sha256": "2534d5328ebc65f4f4de1ce3f07506d841228ef7dacded0a30dfe14c27ccfae2"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 16576,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/laptop-thin/1.0.0/lod0.web.glb",
+     "bytes": 120784,
+     "sha256": "6e3bbc16efaea2b6198d36ef84c5c37193a53a8fb8f94592e10ac2f3730d7d90"
+    }
+   ]
+  },
+  {
+   "id": "monitor-27",
+   "name": "27-inch monitor",
+   "category": "desktop",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "16:9 desktop monitor with thin even bezels on a single blade stand. For full-size desktop apps and sites.",
+   "tags": [
+    "16-9",
+    "27-inch",
+    "blade-stand"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "silver",
+    "graphite"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 1.778,
+     "aspectLabel": "16:9"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "landscape",
+     "path": "assets/devices/monitor-27/1.0.0/mask.svg",
+     "bytes": 173,
+     "sha256": "b53ad0e2f4f3ce4af2111d16cbab134cecc064db71329bd9b7dfa8fe8429259d"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "landscape",
+     "path": "assets/devices/monitor-27/1.0.0/frame-silver.svg",
+     "bytes": 2485,
+     "sha256": "74acf650ef97f3a5c687c085a1f8e4e627c9ca6f82feac9788da01b15bb3b7a4"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "landscape",
+     "path": "assets/devices/monitor-27/1.0.0/frame-graphite.svg",
+     "bytes": 2509,
+     "sha256": "41d169c334b71122d27f206b2beb64b9e819e041035f834b59df3ed3d4d3f983"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 6404,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/monitor-27/1.0.0/lod0.glb",
+     "bytes": 137120,
+     "sha256": "6025511e77c5af5efacdb350f65cc88c15e04f285e322f287b2f9c7ed32b6e10"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 948,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/monitor-27/1.0.0/lod1.glb",
+     "bytes": 29808,
+     "sha256": "a8cc3ba4253476ec0693ab052857ba8a85f1a909b9b7c44e1afacfc020fe9ea2"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 6404,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/monitor-27/1.0.0/lod0.web.glb",
+     "bytes": 38028,
+     "sha256": "3c4ab9e4ced55646e61b9dc538462d08e3a8541316fb39bb502a98d15998da2f"
+    }
+   ]
+  },
+  {
+   "id": "monitor-ultrawide",
+   "name": "Ultrawide monitor",
+   "category": "desktop",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "34-inch 21.5:9 monitor for timelines, dashboards and side-by-side windows.",
+   "tags": [
+    "ultrawide",
+    "34-inch",
+    "blade-stand"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "silver",
+    "graphite"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 2.389,
+     "aspectLabel": "21.5:9"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "landscape",
+     "path": "assets/devices/monitor-ultrawide/1.0.0/mask.svg",
+     "bytes": 165,
+     "sha256": "49642233d42a01bf2188b57f2eeccfdae6f2b4e700085e3c99c44eb620226c7a"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "landscape",
+     "path": "assets/devices/monitor-ultrawide/1.0.0/frame-silver.svg",
+     "bytes": 2548,
+     "sha256": "0ce2114c85dbc587010a565a06ceb7e67e89f8e47eed3bd4f7da9aadc8f5d65f"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "landscape",
+     "path": "assets/devices/monitor-ultrawide/1.0.0/frame-graphite.svg",
+     "bytes": 2572,
+     "sha256": "42e7fb980f65214a2dbdf2a70a78f3972a123cff61f2b3c5b85c0b67cb4bbd5f"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 6404,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/monitor-ultrawide/1.0.0/lod0.glb",
+     "bytes": 137136,
+     "sha256": "757e9c8a45a9747345b26957c8b4eea7ce27672da2c056794381f70a9caafd18"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 948,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/monitor-ultrawide/1.0.0/lod1.glb",
+     "bytes": 29824,
+     "sha256": "6ae642f1f3ccba009538cfc90dbc8ae06b40e3ad2c277c6912a6b8067199c8c1"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 6404,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/monitor-ultrawide/1.0.0/lod0.web.glb",
+     "bytes": 37692,
+     "sha256": "883098dfb451c4b403a755801cc02345fe87d25706bd6d1089cea62ff15e771e"
+    }
+   ]
+  },
+  {
+   "id": "browser-window",
+   "name": "Browser window",
+   "category": "browser",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Plain browser window with neutral controls and an empty address field. Light and dark. Vector only, no 3D model.",
+   "tags": [
+    "window",
+    "light",
+    "dark",
+    "16-10"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "landscape"
+   ],
+   "poses": [
+    "window"
+   ],
+   "finishes": [
+    "light",
+    "dark"
+   ],
+   "screens": [
+    {
+     "pose": "window",
+     "id": "main",
+     "aspect": 1.6,
+     "aspectLabel": "16:10"
+    }
+   ],
+   "renderers": [
+    "flat"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "window",
+     "orientation": "landscape",
+     "path": "assets/devices/browser-window/1.0.0/mask.svg",
+     "bytes": 196,
+     "sha256": "1bb226f4fc36a66841c2026ad847a8a6b825f398df81cf9e9e8b76a9005f629a"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "window",
+     "finish": "light",
+     "orientation": "landscape",
+     "path": "assets/devices/browser-window/1.0.0/frame-light.svg",
+     "bytes": 1652,
+     "sha256": "35638537a26b14040c3aa1fbfae66b474dd03d7acfaa4264d71883d8e3ba121e"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "window",
+     "finish": "dark",
+     "orientation": "landscape",
+     "path": "assets/devices/browser-window/1.0.0/frame-dark.svg",
+     "bytes": 1646,
+     "sha256": "9a0e9c48c9a3c55725e059817639b88c7082d4727ab3dda103f5734addfb16b0"
+    }
+   ]
+  },
+  {
+   "id": "watch-round",
+   "name": "Round watch",
+   "category": "watch",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "44 mm round smartwatch with a crown and a plain strap. Content must stay inside the circle.",
+   "tags": [
+    "round",
+    "wearable",
+    "crown"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 1,
+     "aspectLabel": "1:1"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/watch-round/1.0.0/mask.svg",
+     "bytes": 170,
+     "sha256": "12c37e41f149e4f14f854c45390d02595cc46e9600e630762f70a6aeea62bd39"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/watch-round/1.0.0/frame-graphite.svg",
+     "bytes": 3763,
+     "sha256": "17e9eeca37d88b1b4a391d432de0daa50d65be4dedb3fa8d44f87e9effd269f4"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/watch-round/1.0.0/frame-silver.svg",
+     "bytes": 3731,
+     "sha256": "b4d0a90d1f350aec08dc3a06015cb15a098cc53e87af626acd1928745fd2d24a"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 11516,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/watch-round/1.0.0/lod0.glb",
+     "bytes": 241332,
+     "sha256": "ef08e92b9838d5b7b44d3f004262003f120e59be559dfd0636d2942f1a8d529a"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1820,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/watch-round/1.0.0/lod1.glb",
+     "bytes": 49760,
+     "sha256": "25e1a893b5be2cdb69f4ce324eb375f91e09f16f216b8e20e1b8a1d976fb84c5"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 11516,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/watch-round/1.0.0/lod0.web.glb",
+     "bytes": 65976,
+     "sha256": "0c7054a50c51d992310d580ebcf83bca5f1f470d3745d00c17a89d8b4899b7d1"
+    }
+   ]
+  },
+  {
+   "id": "watch-square",
+   "name": "Square watch",
+   "category": "watch",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Rounded-square smartwatch with a crown and a plain strap. Shows more text than a round face.",
+   "tags": [
+    "square",
+    "wearable",
+    "crown"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite",
+    "silver"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.8187,
+     "aspectLabel": "1:1.22"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/watch-square/1.0.0/mask.svg",
+     "bytes": 169,
+     "sha256": "bd1d791b57972379a5c606b9d112e267a390c6344f1d4f66b47cc8ba18afc679"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/watch-square/1.0.0/frame-graphite.svg",
+     "bytes": 3782,
+     "sha256": "884c6b92f0e358824d316ca3f3fe8513b7c1ccd8f5b75ef6cb40e88d9e90f6ef"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/watch-square/1.0.0/frame-silver.svg",
+     "bytes": 3750,
+     "sha256": "ef63bf4ea96b90f8317faae8c6313400bc685fe51bc6f63f5f6d46fa4fced2a3"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 11516,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/watch-square/1.0.0/lod0.glb",
+     "bytes": 239996,
+     "sha256": "3f6a3709e4a13a321274a9f9349d422f2298de3534b5befeaa9cb21240c49083"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 1820,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/watch-square/1.0.0/lod1.glb",
+     "bytes": 49764,
+     "sha256": "eb6a9558d891826a07ff6ef3fcd4f7efe6797358379580f5d5d6e865d1389475"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 11516,
+     "materials": 6,
+     "textures": 0,
+     "path": "assets/devices/watch-square/1.0.0/lod0.web.glb",
+     "bytes": 64692,
+     "sha256": "28ed043455e2594074400aa21348ab406dae6cc561fee32d90984a1e79a0bbc1"
+    }
+   ]
+  },
+  {
+   "id": "ereader",
+   "name": "E-reader",
+   "category": "ereader",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "6.8-inch 4:3 reader with a matte frame and a deeper chin. Best with high-contrast, mostly white screens.",
+   "tags": [
+    "e-paper",
+    "matte",
+    "4-3",
+    "reading"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "charcoal",
+    "chalk"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.75,
+     "aspectLabel": "3:4"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/ereader/1.0.0/mask.svg",
+     "bytes": 181,
+     "sha256": "1a76fe38506e2d78e7b242d1fac3a81e0b0382e30aee7fe0cd260def89ef2c68"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "charcoal",
+     "orientation": "portrait",
+     "path": "assets/devices/ereader/1.0.0/frame-charcoal.svg",
+     "bytes": 2900,
+     "sha256": "a57105467bf39b381d16fdc9d5349298e6f75d56e2aa9fabb58b03249e1e5951"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "chalk",
+     "orientation": "portrait",
+     "path": "assets/devices/ereader/1.0.0/frame-chalk.svg",
+     "bytes": 2864,
+     "sha256": "fc84cb1bf51106db11cf2c7d29f14439a44f596bfa81b5cdd9ead14802375c7d"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 5944,
+     "materials": 5,
+     "textures": 0,
+     "path": "assets/devices/ereader/1.0.0/lod0.glb",
+     "bytes": 123476,
+     "sha256": "5d3ba6234ae23016462db2700fdd863cfb82d43b92c9dce35f24bf10e14e4a33"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 714,
+     "materials": 4,
+     "textures": 0,
+     "path": "assets/devices/ereader/1.0.0/lod1.glb",
+     "bytes": 22252,
+     "sha256": "fb0cf53c1bbc40fea8cd565ee3dbcc8a854d0494e331f1a07bd6f6f65b3484f5"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 5944,
+     "materials": 5,
+     "textures": 0,
+     "path": "assets/devices/ereader/1.0.0/lod0.web.glb",
+     "bytes": 35184,
+     "sha256": "202cd3901e0787762423a15b860751c78d7e7831ace9a30a90c2626af6ffd685"
+    }
+   ]
+  },
+  {
+   "id": "tv-55",
+   "name": "55-inch television",
+   "category": "tv",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "generic",
+   "summary": "Large 16:9 television on two feet, with a very thin bezel. For streaming apps, signage and presentations.",
+   "tags": [
+    "16-9",
+    "55-inch",
+    "feet"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "finishes": [
+    "graphite"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 1.7778,
+     "aspectLabel": "16:9"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "landscape",
+     "path": "assets/devices/tv-55/1.0.0/mask.svg",
+     "bytes": 176,
+     "sha256": "258af30b4dcbeeb54e89cdd00205ca14e2208b61d8eceaf4eace69b6d8ecf39d"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "landscape",
+     "path": "assets/devices/tv-55/1.0.0/frame-graphite.svg",
+     "bytes": 2316,
+     "sha256": "21b01d9646a5e393f2e24431d65fb75497c2aeef57083f7037de1c3dbccd4611"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 4534,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/tv-55/1.0.0/lod0.glb",
+     "bytes": 96476,
+     "sha256": "ca2b6c44cea4cbbb1599d919bba52258cab45c1af60418ad630f8550ccf88d74"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 706,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/tv-55/1.0.0/lod1.glb",
+     "bytes": 23896,
+     "sha256": "8e850d3c75232dba85df4d791979eb3d2cafc357b68f52b74db49b74dc07f90c"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 4534,
+     "materials": 3,
+     "textures": 0,
+     "path": "assets/devices/tv-55/1.0.0/lod0.web.glb",
+     "bytes": 26872,
+     "sha256": "ef2f126ea877e48477ba2a222649281a92d38f6e8f3be0f7cccfd7db6c5c59ca"
+    }
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "browser-hero",
+   "name": "Browser hero",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "A browser window rising from the bottom edge, with room for a headline above it.",
+   "tags": [
+    "single",
+    "web",
+    "headline",
+    "bleed"
+   ],
+   "slots": [
+    {
+     "id": "window",
+     "label": "Browser",
+     "device": "browser-window",
+     "categories": [
+      "browser"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1920,
+    "height": 1080
+   },
+   "bytes": 1407
+  },
+  {
+   "id": "dashboard-wide",
+   "name": "Wide dashboard",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "A desktop monitor on a stand with generous side margins, for dense web apps.",
+   "tags": [
+    "single",
+    "web",
+    "wide",
+    "dashboard"
+   ],
+   "slots": [
+    {
+     "id": "monitor",
+     "label": "Monitor",
+     "device": "monitor-27",
+     "categories": [
+      "desktop",
+      "tv",
+      "laptop"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 2400,
+    "height": 1350
+   },
+   "bytes": 1524
+  },
+  {
+   "id": "diagonal-pair",
+   "name": "Diagonal pair",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "Two tilted phones crossing the frame, cropped at the edges. A bold banner for app launches.",
+   "tags": [
+    "group",
+    "rotated",
+    "bleed",
+    "app"
+   ],
+   "slots": [
+    {
+     "id": "back",
+     "label": "Back phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    },
+    {
+     "id": "front",
+     "label": "Front phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1920,
+    "height": 1080
+   },
+   "bytes": 1905
+  },
+  {
+   "id": "flat-lay",
+   "name": "Flat lay",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "Tablet and phone seen from directly above at an angle, lit from one side.",
+   "tags": [
+    "group",
+    "overhead",
+    "rotated"
+   ],
+   "slots": [
+    {
+     "id": "tablet",
+     "label": "Tablet",
+     "device": "tablet-11",
+     "categories": [
+      "tablet",
+      "ereader",
+      "foldable"
+     ],
+     "optional": false
+    },
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable",
+      "watch"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 1905
+  },
+  {
+   "id": "front",
+   "name": "Studio front",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "One device, straight on, against a warm pearl backdrop. Takes any device.",
+   "tags": [
+    "single",
+    "light",
+    "any-device"
+   ],
+   "slots": [
+    {
+     "id": "device",
+     "label": "Device",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable",
+      "tablet",
+      "laptop",
+      "desktop",
+      "browser",
+      "watch",
+      "ereader",
+      "tv"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 1210
+  },
+  {
+   "id": "graphite",
+   "name": "Graphite studio",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "One device under low light on a dark graphite backdrop. Suits dark interfaces.",
+   "tags": [
+    "single",
+    "dark",
+    "any-device"
+   ],
+   "slots": [
+    {
+     "id": "device",
+     "label": "Device",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable",
+      "tablet",
+      "laptop",
+      "desktop",
+      "browser",
+      "watch",
+      "ereader",
+      "tv"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 1782
+  },
+  {
+   "id": "isolated",
+   "name": "Transparent cut-out",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "One device on a transparent background with a soft shadow. Drop it into any page or slide.",
+   "tags": [
+    "single",
+    "transparent",
+    "any-device"
+   ],
+   "slots": [
+    {
+     "id": "device",
+     "label": "Device",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable",
+      "tablet",
+      "laptop",
+      "desktop",
+      "browser",
+      "watch",
+      "ereader",
+      "tv"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1600
+   },
+   "bytes": 1371
+  },
+  {
+   "id": "phone-row",
+   "name": "Three phones",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "Three phones side by side with the middle one larger, for walking through a flow.",
+   "tags": [
+    "group",
+    "light",
+    "app"
+   ],
+   "slots": [
+    {
+     "id": "left",
+     "label": "Left",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    },
+    {
+     "id": "right",
+     "label": "Right",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    },
+    {
+     "id": "center",
+     "label": "Middle",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1920,
+    "height": 1200
+   },
+   "bytes": 2208
+  },
+  {
+   "id": "responsive",
+   "name": "Responsive set",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "Laptop, tablet and phone in one line-up, for showing the same product at three sizes.",
+   "tags": [
+    "group",
+    "light",
+    "web"
+   ],
+   "slots": [
+    {
+     "id": "laptop",
+     "label": "Large screen",
+     "device": "laptop-thin",
+     "categories": [
+      "laptop",
+      "desktop",
+      "browser"
+     ],
+     "optional": false
+    },
+    {
+     "id": "tablet",
+     "label": "Tablet",
+     "device": "tablet-11",
+     "categories": [
+      "tablet",
+      "foldable",
+      "ereader"
+     ],
+     "optional": false
+    },
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1920,
+    "height": 1200
+   },
+   "bytes": 2272
+  },
+  {
+   "id": "social-card",
+   "name": "Vertical social card",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "Portrait card with a headline at the top and a large phone running off the bottom edge.",
+   "tags": [
+    "single",
+    "headline",
+    "portrait",
+    "bleed"
+   ],
+   "slots": [
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1080,
+    "height": 1350
+   },
+   "bytes": 1629
+  }
+ ]
+}

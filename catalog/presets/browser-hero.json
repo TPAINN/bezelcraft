@@ -1,0 +1,83 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "browser-hero",
+  "name": "Browser hero",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "A browser window rising from the bottom edge, with room for a headline above it.",
+  "tags": [
+    "single",
+    "web",
+    "headline",
+    "bleed"
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "background": {
+    "type": "studio",
+    "center": "#dfe6ec",
+    "edge": "#a9b8c6",
+    "x": 0.5,
+    "y": 0.2,
+    "spread": 0.95
+  },
+  "shadow": {
+    "opacity": 0.34,
+    "softness": 0.12,
+    "offsetX": 0,
+    "offsetY": 0.05,
+    "color": "#142130"
+  },
+  "slots": [
+    {
+      "id": "window",
+      "label": "Browser",
+      "categories": [
+        "browser"
+      ],
+      "device": "browser-window"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 1920,
+        "h": 1080
+      },
+      "place": [
+        {
+          "slot": "window",
+          "x": 960,
+          "y": 750,
+          "w": 1560,
+          "h": 1040
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1200,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "window",
+          "x": 600,
+          "y": 790,
+          "w": 1060,
+          "h": 700
+        }
+      ]
+    }
+  ],
+  "text": {
+    "x": 0.5,
+    "y": 0.135,
+    "align": "center",
+    "color": "#111a24"
+  }
+}

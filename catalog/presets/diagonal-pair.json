@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "diagonal-pair",
+  "name": "Diagonal pair",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "Two tilted phones crossing the frame, cropped at the edges. A bold banner for app launches.",
+  "tags": [
+    "group",
+    "rotated",
+    "bleed",
+    "app"
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "background": {
+    "type": "linear",
+    "from": "#e6e3dd",
+    "to": "#c3beb4",
+    "angle": 120
+  },
+  "shadow": {
+    "opacity": 0.4,
+    "softness": 0.2,
+    "offsetX": 0.05,
+    "offsetY": 0.1,
+    "color": "#1f1b14"
+  },
+  "slots": [
+    {
+      "id": "back",
+      "label": "Back phone",
+      "categories": [
+        "phone",
+        "foldable"
+      ],
+      "device": "phone-slim"
+    },
+    {
+      "id": "front",
+      "label": "Front phone",
+      "categories": [
+        "phone",
+        "foldable"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 1920,
+        "h": 1080
+      },
+      "place": [
+        {
+          "slot": "back",
+          "x": 1510,
+          "y": 360,
+          "w": 560,
+          "h": 1160,
+          "rotate": 18
+        },
+        {
+          "slot": "front",
+          "x": 1050,
+          "y": 700,
+          "w": 560,
+          "h": 1160,
+          "rotate": 18
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1200,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "back",
+          "x": 860,
+          "y": 430,
+          "w": 520,
+          "h": 1080,
+          "rotate": 18
+        },
+        {
+          "slot": "front",
+          "x": 430,
+          "y": 760,
+          "w": 520,
+          "h": 1080,
+          "rotate": 18
+        }
+      ]
+    }
+  ],
+  "text": {
+    "x": 0.06,
+    "y": 0.5,
+    "align": "left",
+    "color": "#1c1a16"
+  }
+}

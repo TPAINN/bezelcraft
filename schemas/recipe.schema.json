@@ -1,0 +1,428 @@
+{
+  "title": "Bezelcraft recipe",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "recipeVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "generator": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "preset": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(@\\d+(\\.\\d+\\.\\d+)?)?$"
+    },
+    "renderer": {
+      "type": "string",
+      "enum": [
+        "flat",
+        "studio",
+        "live"
+      ]
+    },
+    "devices": {
+      "default": [],
+      "maxItems": 6,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "slot": {
+            "type": "string",
+            "maxLength": 48,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "device": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*(@\\d+(\\.\\d+\\.\\d+)?)?$"
+          },
+          "pose": {
+            "type": "string",
+            "maxLength": 48,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "finish": {
+            "type": "string",
+            "maxLength": 48,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "orientation": {
+            "type": "string",
+            "enum": [
+              "portrait",
+              "landscape"
+            ]
+          },
+          "screen": {
+            "type": "object",
+            "properties": {
+              "src": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 512
+              },
+              "fit": {
+                "default": "cover",
+                "type": "string",
+                "enum": [
+                  "cover",
+                  "contain",
+                  "exact"
+                ]
+              },
+              "focus": {
+                "default": "top",
+                "type": "string",
+                "enum": [
+                  "top",
+                  "center",
+                  "bottom",
+                  "left",
+                  "right"
+                ]
+              },
+              "background": {
+                "default": "#000000",
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              }
+            },
+            "required": [
+              "src"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "slot"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "background": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "transparent"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "solid"
+            },
+            "color": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "type",
+            "color"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "linear"
+            },
+            "from": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "angle": {
+              "default": 180,
+              "type": "number",
+              "minimum": -3600,
+              "maximum": 3600
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "studio"
+            },
+            "center": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "edge": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "x": {
+              "default": 0.5,
+              "type": "number",
+              "minimum": -1,
+              "maximum": 2
+            },
+            "y": {
+              "default": 0.4,
+              "type": "number",
+              "minimum": -1,
+              "maximum": 2
+            },
+            "spread": {
+              "default": 0.9,
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 4
+            },
+            "floor": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "softness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "color",
+                "y",
+                "softness"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "type",
+            "center",
+            "edge"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "shadow": {
+      "type": "object",
+      "properties": {
+        "opacity": {
+          "default": 0.32,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "softness": {
+          "default": 0.18,
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "offsetX": {
+          "default": 0,
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "offsetY": {
+          "default": 0.1,
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "color": {
+          "default": "#0b0b0d",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "glare": {
+      "default": 1,
+      "type": "number",
+      "minimum": 0,
+      "maximum": 2
+    },
+    "text": {
+      "default": [],
+      "maxItems": 4,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 280
+          },
+          "x": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 2
+          },
+          "y": {
+            "type": "number",
+            "minimum": -1,
+            "maximum": 2
+          },
+          "size": {
+            "default": 0.06,
+            "type": "number",
+            "minimum": 0.005,
+            "maximum": 0.5
+          },
+          "weight": {
+            "default": "semibold",
+            "type": "string",
+            "enum": [
+              "regular",
+              "semibold"
+            ]
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "left",
+              "center",
+              "right"
+            ]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "tracking": {
+            "default": -0.02,
+            "type": "number",
+            "minimum": -0.1,
+            "maximum": 0.5
+          },
+          "lineHeight": {
+            "default": 1.08,
+            "type": "number",
+            "minimum": 0.8,
+            "maximum": 2
+          },
+          "maxWidth": {
+            "default": 0.8,
+            "type": "number",
+            "minimum": 0.05,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "camera": {
+      "type": "object",
+      "properties": {
+        "yaw": {
+          "default": -28,
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360
+        },
+        "pitch": {
+          "default": 12,
+          "type": "number",
+          "minimum": -89,
+          "maximum": 89
+        },
+        "roll": {
+          "default": 0,
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "focalLength": {
+          "default": 85,
+          "type": "number",
+          "minimum": 18,
+          "maximum": 300
+        },
+        "fill": {
+          "default": 0.8,
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 1.5
+        }
+      },
+      "additionalProperties": false
+    },
+    "output": {
+      "default": {
+        "quality": 90
+      },
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 8192
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 8192
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "png",
+            "webp",
+            "jpeg",
+            "svg"
+          ]
+        },
+        "quality": {
+          "default": 90,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "recipeVersion",
+    "preset"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": 1,
+  "id": "ereader",
+  "name": "E-reader",
+  "category": "ereader",
+  "version": "1.0.0",
+  "status": "stable",
+  "fidelity": "generic",
+  "summary": "6.8-inch 4:3 reader with a matte frame and a deeper chin. Best with high-contrast, mostly white screens.",
+  "tags": [
+    "e-paper",
+    "matte",
+    "4-3",
+    "reading"
+  ],
+  "orientations": [
+    "portrait",
+    "landscape"
+  ],
+  "poses": [
+    {
+      "id": "front",
+      "label": "Front",
+      "body": {
+        "kind": "slab",
+        "width": 122.8,
+        "height": 165.23,
+        "depth": 8,
+        "radius": 8.5,
+        "rim": 1.1,
+        "edge": "round",
+        "buttons": [
+          {
+            "side": "bottom",
+            "at": 74,
+            "length": 9
+          }
+        ],
+        "rearCamera": "none",
+        "front": "matte"
+      },
+      "screens": [
+        {
+          "id": "main",
+          "label": "Display",
+          "rect": {
+            "x": 9.6,
+            "y": 9.6,
+            "w": 103.6,
+            "h": 138.13
+          },
+          "radius": 0.6,
+          "cutouts": [],
+          "safeArea": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 618,
+              "height": 824
+            },
+            "deviceScaleFactor": 2,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "mesh": {
+            "node": "screen_main",
+            "material": "BZ_Screen_main",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "charcoal",
+      "name": "Charcoal",
+      "body": "#37373a",
+      "shade": "#18181a",
+      "light": "#6b6b70",
+      "bezel": "#2c2c2f",
+      "metallic": 0,
+      "roughness": 0.62
+    },
+    {
+      "id": "chalk",
+      "name": "Chalk",
+      "body": "#e6e4de",
+      "shade": "#b4b1a8",
+      "light": "#fbfaf7",
+      "bezel": "#dedbd3",
+      "metallic": 0,
+      "roughness": 0.62
+    }
+  ],
+  "warnings": [],
+  "provenance": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Bezelcraft contributors",
+    "sourceUrl": "scripts/asset-pipeline",
+    "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
+    "created": "2026-12-25",
+    "modifications": [],
+    "upstream": [],
+    "attributionRequired": false,
+    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+  }
+}

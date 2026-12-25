@@ -1,0 +1,129 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "phone-row",
+  "name": "Three phones",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "Three phones side by side with the middle one larger, for walking through a flow.",
+  "tags": [
+    "group",
+    "light",
+    "app"
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#f7f6f4",
+    "edge": "#d6d4d0",
+    "x": 0.5,
+    "y": 0.4,
+    "spread": 0.85
+  },
+  "shadow": {
+    "opacity": 0.3,
+    "softness": 0.2,
+    "offsetX": 0,
+    "offsetY": 0.1,
+    "color": "#14161a"
+  },
+  "slots": [
+    {
+      "id": "left",
+      "label": "Left",
+      "categories": [
+        "phone",
+        "foldable"
+      ],
+      "device": "phone-slim"
+    },
+    {
+      "id": "right",
+      "label": "Right",
+      "categories": [
+        "phone",
+        "foldable"
+      ],
+      "device": "phone-slim"
+    },
+    {
+      "id": "center",
+      "label": "Middle",
+      "categories": [
+        "phone",
+        "foldable"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 1920,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "left",
+          "x": 500,
+          "y": 620,
+          "w": 560,
+          "h": 880
+        },
+        {
+          "slot": "right",
+          "x": 1420,
+          "y": 620,
+          "w": 560,
+          "h": 880
+        },
+        {
+          "slot": "center",
+          "x": 960,
+          "y": 600,
+          "w": 640,
+          "h": 1040
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1200,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "left",
+          "x": 252,
+          "y": 620,
+          "w": 320,
+          "h": 660
+        },
+        {
+          "slot": "right",
+          "x": 948,
+          "y": 620,
+          "w": 320,
+          "h": 660
+        },
+        {
+          "slot": "center",
+          "x": 600,
+          "y": 600,
+          "w": 460,
+          "h": 900
+        }
+      ]
+    }
+  ],
+  "text": {
+    "x": 0.5,
+    "y": 0.08,
+    "align": "center",
+    "color": "#1b1a18"
+  }
+}

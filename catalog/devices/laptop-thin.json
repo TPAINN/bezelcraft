@@ -1,0 +1,107 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": 1,
+  "id": "laptop-thin",
+  "name": "Thin laptop",
+  "category": "laptop",
+  "version": "1.0.0",
+  "status": "stable",
+  "fidelity": "generic",
+  "summary": "Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web apps and dashboards.",
+  "tags": [
+    "modern",
+    "aluminium",
+    "16-10",
+    "14-inch"
+  ],
+  "orientations": [
+    "landscape"
+  ],
+  "poses": [
+    {
+      "id": "open",
+      "label": "Open",
+      "body": {
+        "kind": "laptop",
+        "width": 312,
+        "height": 206.1,
+        "lidDepth": 4.4,
+        "radius": 9.5,
+        "rim": 0.85,
+        "deck": 218,
+        "baseDepth": 11.4,
+        "hinge": 108,
+        "camera": true
+      },
+      "screens": [
+        {
+          "id": "main",
+          "label": "Display",
+          "rect": {
+            "x": 5.2,
+            "y": 8.2,
+            "w": 301.6,
+            "h": 188.5
+          },
+          "radius": 2.6,
+          "cutouts": [],
+          "safeArea": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "deviceScaleFactor": 2,
+            "isMobile": false,
+            "hasTouch": false
+          },
+          "mesh": {
+            "node": "screen_main",
+            "material": "BZ_Screen_main",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "silver",
+      "name": "Silver",
+      "body": "#c6c7ca",
+      "shade": "#85868b",
+      "light": "#f8f8f9",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.3
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "body": "#4b4b4f",
+      "shade": "#1a1a1c",
+      "light": "#97979d",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.34
+    }
+  ],
+  "warnings": [],
+  "provenance": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Bezelcraft contributors",
+    "sourceUrl": "scripts/asset-pipeline",
+    "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
+    "created": "2026-12-25",
+    "modifications": [],
+    "upstream": [],
+    "attributionRequired": false,
+    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "isolated",
+  "name": "Transparent cut-out",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "One device on a transparent background with a soft shadow. Drop it into any page or slide.",
+  "tags": [
+    "single",
+    "transparent",
+    "any-device"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1600
+  },
+  "background": {
+    "type": "transparent"
+  },
+  "shadow": {
+    "opacity": 0.34,
+    "softness": 0.16,
+    "offsetX": 0,
+    "offsetY": 0.09,
+    "color": "#14161a"
+  },
+  "slots": [
+    {
+      "id": "device",
+      "label": "Device",
+      "categories": [
+        "phone",
+        "foldable",
+        "tablet",
+        "laptop",
+        "desktop",
+        "browser",
+        "watch",
+        "ereader",
+        "tv"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 1600,
+        "h": 1600
+      },
+      "place": [
+        {
+          "slot": "device",
+          "x": 800,
+          "y": 780,
+          "w": 1380,
+          "h": 1380
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1600,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "device",
+          "x": 800,
+          "y": 585,
+          "w": 1400,
+          "h": 1010
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": 1,
+  "id": "watch-round",
+  "name": "Round watch",
+  "category": "watch",
+  "version": "1.0.0",
+  "status": "stable",
+  "fidelity": "generic",
+  "summary": "44 mm round smartwatch with a crown and a plain strap. Content must stay inside the circle.",
+  "tags": [
+    "round",
+    "wearable",
+    "crown"
+  ],
+  "orientations": [
+    "portrait"
+  ],
+  "poses": [
+    {
+      "id": "front",
+      "label": "Front",
+      "body": {
+        "kind": "watch",
+        "width": 44,
+        "height": 44,
+        "depth": 11,
+        "radius": 22,
+        "rim": 1.7,
+        "strapWidth": 22,
+        "strapLength": 34,
+        "crown": true
+      },
+      "screens": [
+        {
+          "id": "main",
+          "label": "Display",
+          "rect": {
+            "x": 4.1,
+            "y": 4.1,
+            "w": 35.8,
+            "h": 35.8
+          },
+          "radius": 17.9,
+          "cutouts": [],
+          "safeArea": {
+            "top": 5.2,
+            "right": 5.2,
+            "bottom": 5.2,
+            "left": 5.2
+          },
+          "capture": {
+            "viewport": {
+              "width": 225,
+              "height": 225
+            },
+            "deviceScaleFactor": 3,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "mesh": {
+            "node": "screen_main",
+            "material": "BZ_Screen_main",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "body": "#4b4b4f",
+      "shade": "#1a1a1c",
+      "light": "#97979d",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.34,
+      "accent": "#1c1c1f"
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "body": "#c6c7ca",
+      "shade": "#85868b",
+      "light": "#f8f8f9",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.3,
+      "accent": "#d9d7d1"
+    }
+  ],
+  "warnings": [
+    "The screen is a circle, so the corners of a square screenshot are not visible."
+  ],
+  "provenance": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Bezelcraft contributors",
+    "sourceUrl": "scripts/asset-pipeline",
+    "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
+    "created": "2026-12-25",
+    "modifications": [],
+    "upstream": [],
+    "attributionRequired": false,
+    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+  }
+}

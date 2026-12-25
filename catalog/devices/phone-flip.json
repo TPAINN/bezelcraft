@@ -1,0 +1,204 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": 1,
+  "id": "phone-flip",
+  "name": "Clamshell foldable",
+  "category": "foldable",
+  "version": "1.0.0",
+  "status": "stable",
+  "fidelity": "generic",
+  "summary": "Tall 22:9 phone that folds in half, with a square cover screen beside two cameras when closed.",
+  "tags": [
+    "foldable",
+    "clamshell",
+    "crease",
+    "two-poses",
+    "22-9"
+  ],
+  "orientations": [
+    "portrait"
+  ],
+  "poses": [
+    {
+      "id": "open",
+      "label": "Open, main screen",
+      "body": {
+        "kind": "slab",
+        "width": 70.6,
+        "height": 163.62,
+        "depth": 6.9,
+        "radius": 10.4,
+        "rim": 1,
+        "edge": "flat",
+        "buttons": [
+          {
+            "side": "right",
+            "at": 44,
+            "length": 13
+          },
+          {
+            "side": "right",
+            "at": 63,
+            "length": 9
+          }
+        ],
+        "rearCamera": "none",
+        "front": "glass",
+        "crease": {
+          "axis": "horizontal",
+          "at": 81.81
+        }
+      },
+      "screens": [
+        {
+          "id": "inner",
+          "label": "Main display",
+          "rect": {
+            "x": 3.1,
+            "y": 3.1,
+            "w": 64.4,
+            "h": 157.42
+          },
+          "radius": 7.3,
+          "cutouts": [
+            {
+              "type": "circle",
+              "cx": 35.3,
+              "cy": 7.9,
+              "r": 1.6
+            }
+          ],
+          "safeArea": {
+            "top": 9,
+            "right": 0,
+            "bottom": 5,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 360,
+              "height": 880
+            },
+            "deviceScaleFactor": 3,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "mesh": {
+            "node": "screen_inner",
+            "material": "BZ_Screen_inner",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
+    },
+    {
+      "id": "closed",
+      "label": "Closed, cover screen",
+      "body": {
+        "kind": "slab",
+        "width": 70.6,
+        "height": 82.61,
+        "depth": 14.6,
+        "radius": 10.4,
+        "rim": 1,
+        "edge": "flat",
+        "buttons": [],
+        "rearCamera": "none",
+        "front": "glass",
+        "seam": true
+      },
+      "screens": [
+        {
+          "id": "cover",
+          "label": "Cover display",
+          "rect": {
+            "x": 5.3,
+            "y": 5.3,
+            "w": 60,
+            "h": 60
+          },
+          "radius": 6.2,
+          "cutouts": [
+            {
+              "type": "circle",
+              "cx": 14.6,
+              "cy": 73.2,
+              "r": 4.5
+            },
+            {
+              "type": "circle",
+              "cx": 26.4,
+              "cy": 73.2,
+              "r": 4.5
+            }
+          ],
+          "safeArea": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 360,
+              "height": 360
+            },
+            "deviceScaleFactor": 3,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "mesh": {
+            "node": "screen_cover",
+            "material": "BZ_Screen_cover",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "body": "#4b4b4f",
+      "shade": "#1a1a1c",
+      "light": "#97979d",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.34
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "body": "#c6c7ca",
+      "shade": "#85868b",
+      "light": "#f8f8f9",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.3
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "body": "#c9b8a0",
+      "shade": "#8a7a64",
+      "light": "#f1e6d6",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.34
+    }
+  ],
+  "warnings": [],
+  "provenance": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Bezelcraft contributors",
+    "sourceUrl": "scripts/asset-pipeline",
+    "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
+    "created": "2026-12-25",
+    "modifications": [],
+    "upstream": [],
+    "attributionRequired": false,
+    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+  }
+}

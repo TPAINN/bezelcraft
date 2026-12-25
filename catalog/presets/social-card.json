@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "social-card",
+  "name": "Vertical social card",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "Portrait card with a headline at the top and a large phone running off the bottom edge.",
+  "tags": [
+    "single",
+    "headline",
+    "portrait",
+    "bleed"
+  ],
+  "size": {
+    "width": 1080,
+    "height": 1350
+  },
+  "background": {
+    "type": "linear",
+    "from": "#d9e6e8",
+    "to": "#a7c3c8",
+    "angle": 180
+  },
+  "shadow": {
+    "opacity": 0.36,
+    "softness": 0.2,
+    "offsetX": 0,
+    "offsetY": 0.06,
+    "color": "#0e2a30"
+  },
+  "slots": [
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone",
+        "foldable"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 1080,
+        "h": 1350
+      },
+      "place": [
+        {
+          "slot": "phone",
+          "x": 540,
+          "y": 1040,
+          "w": 660,
+          "h": 1380
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1080,
+        "h": 1920
+      },
+      "place": [
+        {
+          "slot": "phone",
+          "x": 540,
+          "y": 1300,
+          "w": 760,
+          "h": 1590
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1200,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "phone",
+          "x": 600,
+          "y": 960,
+          "w": 600,
+          "h": 1254
+        }
+      ]
+    }
+  ],
+  "text": {
+    "x": 0.5,
+    "y": 0.125,
+    "align": "center",
+    "color": "#0b2a32"
+  }
+}

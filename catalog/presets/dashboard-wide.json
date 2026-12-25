@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "dashboard-wide",
+  "name": "Wide dashboard",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "flat",
+  "summary": "A desktop monitor on a stand with generous side margins, for dense web apps.",
+  "tags": [
+    "single",
+    "web",
+    "wide",
+    "dashboard"
+  ],
+  "size": {
+    "width": 2400,
+    "height": 1350
+  },
+  "background": {
+    "type": "studio",
+    "center": "#f1f1ef",
+    "edge": "#c9cac7",
+    "x": 0.5,
+    "y": 0.34,
+    "spread": 0.8,
+    "floor": {
+      "color": "#bfc0bc",
+      "y": 0.86,
+      "softness": 0.1
+    }
+  },
+  "shadow": {
+    "opacity": 0.34,
+    "softness": 0.2,
+    "offsetX": 0,
+    "offsetY": 0.06,
+    "color": "#14161a"
+  },
+  "slots": [
+    {
+      "id": "monitor",
+      "label": "Monitor",
+      "categories": [
+        "desktop",
+        "tv",
+        "laptop"
+      ],
+      "device": "monitor-27"
+    }
+  ],
+  "layouts": [
+    {
+      "stage": {
+        "w": 2400,
+        "h": 1350
+      },
+      "place": [
+        {
+          "slot": "monitor",
+          "x": 1200,
+          "y": 682,
+          "w": 1960,
+          "h": 1110
+        }
+      ]
+    },
+    {
+      "stage": {
+        "w": 1200,
+        "h": 1200
+      },
+      "place": [
+        {
+          "slot": "monitor",
+          "x": 600,
+          "y": 620,
+          "w": 1080,
+          "h": 820
+        }
+      ]
+    }
+  ],
+  "text": {
+    "x": 0.5,
+    "y": 0.07,
+    "align": "center",
+    "color": "#1a1b1d"
+  }
+}

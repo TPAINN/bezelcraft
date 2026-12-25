@@ -1,0 +1,415 @@
+import type { Body, Device, Finish, Orientation, Pose, Screen } from './schema.ts';
+import { BezelError } from './errors.ts';
+
+/**
+ * Draws a device from its physical spec. Pure string building: no DOM, no Node.
+ * Everything is in millimetres; callers scale by setting a viewBox.
+ *
+ * A drawing has two parts so a real screenshot can sit between them:
+ *   under  the body, bezel and an unlit panel
+ *   over   hardware that covers the panel, such as a camera
+ */
+export interface Box {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  r: number;
+  /** Bottom corner radius when it differs from the top. */
+  rb?: number | undefined;
+}
+export interface FrameScreen extends Box {
+  id: string;
+}
+export interface FrameDrawing {
+  /** Tight bounds of the drawing, including buttons and stands. */
+  bounds: { x: number; y: number; w: number; h: number };
+  defs: string;
+  under: string;
+  over: string;
+  screens: FrameScreen[];
+  /** Simplified outline used to cast shadows. */
+  silhouette: Box[];
+  /** Shorter side of the main body; shadows scale from it. */
+  unit: number;
+}
+
+const n = (value: number) => String(Math.round(value * 1000) / 1000);
+
+/** Rounded rectangle markup shared by frames, masks and clip paths. */
+export function rr(b: Box, attrs: string): string {
+  const r = Math.max(0, Math.min(b.r, b.w / 2, b.h / 2));
+  if (b.rb !== undefined && b.rb !== b.r) {
+    const q = Math.max(0, Math.min(b.rb, b.w / 2, b.h / 2));
+    const arc = (k: number, dx: number, dy: number) => (k > 0 ? `a${n(k)} ${n(k)} 0 0 1 ${n(dx * k)} ${n(dy * k)}` : '');
+    return `<path d="M${n(b.x + r)} ${n(b.y)}H${n(b.x + b.w - r)}${arc(r, 1, 1)}V${n(b.y + b.h - q)}${arc(q, -1, 1)}H${n(b.x + q)}${arc(q, -1, -1)}V${n(b.y + r)}${arc(r, 1, -1)}Z" ${attrs}/>`;
+  }
+  return `<rect x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="${n(r)}" ${attrs}/>`;
+}
+const inset = (b: Box, d: number): Box => ({ x: b.x + d, y: b.y + d, w: b.w - 2 * d, h: b.h - 2 * d, r: Math.max(0, b.r - d), ...(b.rb === undefined ? {} : { rb: Math.max(0, b.rb - d) }) });
+const stops = (list: [number, string, number?][]) =>
+  list.map(([o, c, a]) => `<stop offset="${n(o)}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${n(a)}"`}/>`).join('');
+
+export function mix(a: string, b: string, t: number): string {
+  const p = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return `#${[0, 1, 2].map((i) => Math.round(p(a, i) + (p(b, i) - p(a, i)) * t).toString(16).padStart(2, '0')).join('')}`;
+}
+
+function camera(cx: number, cy: number, r: number, uid: string): string {
+  return (
+    `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r)}" fill="#040405"/>` +
+    `<circle cx="${n(cx)}" cy="${n(cy)}" r="${n(r * 0.62)}" fill="url(#${uid}-lens)"/>` +
+    `<circle cx="${n(cx - r * 0.2)}" cy="${n(cy - r * 0.22)}" r="${n(r * 0.11)}" fill="#fff" fill-opacity=".5"/>`
+  );
+}
+const lensDef = (uid: string) =>
+  `<radialGradient id="${uid}-lens" cx=".4" cy=".36" r=".75">${stops([[0, '#27324a'], [0.45, '#10141f'], [1, '#050507']])}</radialGradient>`;
+
+function cutouts(screen: Screen, uid: string): string {
+  return screen.cutouts
+    .map((c) =>
+      c.type === 'circle'
+        ? camera(c.cx, c.cy, c.r, uid)
+        : rr({ x: c.cx - c.w / 2, y: c.cy - c.h / 2, w: c.w, h: c.h, r: c.h / 2 }, 'fill="#040405"') + camera(c.cx + c.w / 2 - c.h / 2, c.cy, c.h * 0.36, uid),
+    )
+    .join('');
+}
+
+const asScreen = (s: Screen): FrameScreen => ({ id: s.id, x: s.rect.x, y: s.rect.y, w: s.rect.w, h: s.rect.h, r: s.radius, ...(s.radiusBottom === undefined ? {} : { rb: s.radiusBottom }) });
+
+/** The unlit panel, one hair larger than the screenshot so no body colour shows through antialiasing. */
+const panel = (s: Screen, colour = '#050506') => rr(inset(asScreen(s), -0.06), `fill="${colour}"`);
+
+/* ------------------------------------------------------------------ slab */
+
+function slab(body: Extract<Body, { kind: 'slab' }>, screens: Screen[], f: Finish, uid: string): FrameDrawing {
+  const outer: Box = { x: 0, y: 0, w: body.width, h: body.height, r: body.radius };
+  const glass = inset(outer, body.rim);
+  const out = 0.55;
+  const btn = body.buttons
+    .map((b) => {
+      const vertical = b.side === 'left' || b.side === 'right';
+      const box: Box = vertical
+        ? { x: b.side === 'left' ? -out : body.width - 1, y: b.at, w: 1 + out, h: b.length, r: 0.42 }
+        : { x: b.at, y: b.side === 'top' ? -out : body.height - 1, w: b.length, h: 1 + out, r: 0.42 };
+      return rr(box, `fill="url(#${uid}-btn${vertical ? 'v' : 'h'})"`);
+    })
+    .join('');
+
+  const rimStops: [number, string][] =
+    body.edge === 'flat'
+      ? [[0, mix(f.body, f.shade, 0.5)], [0.003, f.light], [0.012, mix(f.body, f.light, 0.35)], [0.5, mix(f.body, f.light, 0.3)], [0.988, mix(f.body, f.light, 0.2)], [0.997, f.light], [1, mix(f.body, f.shade, 0.5)]]
+      : [[0, mix(f.shade, '#000000', 0.25)], [0.007, f.body], [0.016, f.light], [0.03, f.body], [0.97, f.body], [0.984, f.light], [0.993, f.body], [1, mix(f.shade, '#000000', 0.25)]];
+  const defs =
+    `<linearGradient id="${uid}-rim">${stops(rimStops)}</linearGradient>` +
+    `<linearGradient id="${uid}-rimv" x2="0" y2="1">${stops([[0, '#ffffff', 0.34], [0.05, '#ffffff', 0], [0.95, '#000000', 0], [1, '#000000', 0.3]])}</linearGradient>` +
+    `<linearGradient id="${uid}-btnv" x2="0" y2="1">${stops([[0, f.shade], [0.06, f.light], [0.16, f.body], [0.86, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-btnh">${stops([[0, f.shade], [0.06, f.light], [0.16, f.body], [0.86, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.3], [0.3, '#ffffff', 0.06], [0.7, '#ffffff', 0.04], [1, '#ffffff', 0.18]])}</linearGradient>` +
+    lensDef(uid);
+
+  let under = btn + rr(outer, `fill="url(#${uid}-rim)"`) + rr(outer, `fill="url(#${uid}-rimv)"`);
+  // Antenna breaks: hairlines across the metal, near the corners.
+  if (f.metallic > 0.5 && body.rim > 0.6 && body.edge === 'flat') {
+    const line = `fill="${mix(f.body, f.shade, 0.4)}"`;
+    const y1 = body.radius + body.height * 0.035;
+    const y2 = body.height - y1;
+    for (const y of [y1, y2]) for (const x of [0.05, body.width - body.rim - 0.02]) under += `<rect x="${n(x)}" y="${n(y)}" width="${n(body.rim)}" height=".75" ${line}/>`;
+  }
+  under += rr(inset(outer, body.rim - 0.16), `fill="${mix(f.shade, '#000000', 0.55)}"`);
+  under += rr(glass, `fill="${f.bezel}"`);
+  under += rr(inset(glass, 0.07), `fill="none" stroke="url(#${uid}-edge)" stroke-width=".14"`);
+  if (body.speaker) {
+    under += rr({ x: (body.width - body.speaker.w) / 2, y: body.rim + 0.28, w: body.speaker.w, h: body.speaker.h, r: body.speaker.h / 2 }, 'fill="#000" stroke="#fff" stroke-opacity=".09" stroke-width=".07"');
+  }
+  under += screens.map((s) => panel(s, body.front === 'matte' ? '#d9d7cf' : undefined)).join('');
+
+  let over = screens.map((s) => cutouts(s, uid)).join('');
+  if (body.crease) {
+    const { x, y, w, h } = screens[0]!.rect;
+    const vertical = body.crease.axis === 'vertical';
+    const shade = stops([[0, '#000000', 0], [0.38, '#000000', 0.16], [0.5, '#ffffff', 0.1], [0.62, '#000000', 0.12], [1, '#000000', 0]]);
+    const band = vertical ? { x: body.crease.at - 3.2, y, w: 6.4, h } : { x, y: body.crease.at - 3.2, w, h: 6.4 };
+    over = `<defs><linearGradient id="${uid}-crease"${vertical ? '' : ' x2="0" y2="1"'}>${shade}</linearGradient></defs>${rr({ ...band, r: 0 }, `fill="url(#${uid}-crease)"`)}` + over;
+  }
+  const ox = body.buttons.some((b) => b.side === 'left' || b.side === 'right') ? out : 0;
+  const oy = body.buttons.some((b) => b.side === 'top' || b.side === 'bottom') ? out : 0;
+  return {
+    bounds: { x: -ox, y: -oy, w: body.width + 2 * ox, h: body.height + 2 * oy },
+    defs,
+    under,
+    over,
+    screens: screens.map(asScreen),
+    silhouette: [outer],
+    unit: Math.min(body.width, body.height),
+  };
+}
+
+/* ---------------------------------------------------------------- laptop */
+
+function laptop(body: Extract<Body, { kind: 'laptop' }>, screens: Screen[], f: Finish, uid: string): FrameDrawing {
+  const lid: Box = { x: 0, y: 0, w: body.width, h: body.height, r: body.radius };
+  const over = body.width * 0.066;
+  const lip = body.baseDepth * 1.02;
+  const top = body.height - 0.8;
+  const bx = -over;
+  const bw = body.width + 2 * over;
+  const scoop = body.width * 0.15;
+  const defs =
+    `<linearGradient id="${uid}-lid" x2="0" y2="1">${stops([[0, f.light], [0.02, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-deck">${stops([[0, f.shade], [0.018, f.light], [0.05, f.body], [0.5, mix(f.body, f.light, 0.4)], [0.95, f.body], [0.982, f.light], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-deckv" x2="0" y2="1">${stops([[0, '#ffffff', 0.3], [0.1, '#ffffff', 0.05], [0.5, '#000000', 0.02], [0.8, '#000000', 0.26], [1, '#000000', 0.55]])}</linearGradient>` +
+    `<linearGradient id="${uid}-scoop">${stops([[0, '#000000', 0.42], [0.09, '#000000', 0.12], [0.91, '#000000', 0.12], [1, '#000000', 0.42]])}</linearGradient>` +
+    `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.24], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.12]])}</linearGradient>` +
+    lensDef(uid);
+  const glass = inset(lid, body.rim);
+  const deckPath =
+    `M${n(bx)} ${n(top)}H${n(bx + bw)}V${n(top + lip * 0.34)}` +
+    `C${n(bx + bw)} ${n(top + lip * 0.78)} ${n(bx + bw - over * 0.5)} ${n(top + lip)} ${n(bx + bw - over * 1.5)} ${n(top + lip)}` +
+    `H${n(bx + over * 1.5)}C${n(bx + over * 0.5)} ${n(top + lip)} ${n(bx)} ${n(top + lip * 0.78)} ${n(bx)} ${n(top + lip * 0.34)}Z`;
+  const cx = body.width / 2;
+  const sh = lip * 0.3;
+  const under =
+    rr(lid, `fill="url(#${uid}-lid)"`) +
+    rr(glass, `fill="${f.bezel}"`) +
+    rr(inset(glass, 0.12), `fill="none" stroke="url(#${uid}-edge)" stroke-width=".22"`) +
+    (body.camera ? `<circle cx="${n(cx)}" cy="${n((body.rim + screens[0]!.rect.y) / 2)}" r=".85" fill="#0c0e14"/><circle cx="${n(cx)}" cy="${n((body.rim + screens[0]!.rect.y) / 2)}" r=".45" fill="url(#${uid}-lens)"/>` : '') +
+    screens.map((s) => panel(s)).join('') +
+    `<path d="${deckPath}" fill="url(#${uid}-deck)"/><path d="${deckPath}" fill="url(#${uid}-deckv)"/>` +
+    `<path d="M${n(cx - scoop / 2)} ${n(top)}H${n(cx + scoop / 2)}C${n(cx + scoop / 2 - 0.6)} ${n(top + sh)} ${n(cx + scoop / 2 - 2)} ${n(top + sh)} ${n(cx + scoop / 2 - 3.4)} ${n(top + sh)}H${n(cx - scoop / 2 + 3.4)}C${n(cx - scoop / 2 + 2)} ${n(top + sh)} ${n(cx - scoop / 2 + 0.6)} ${n(top + sh)} ${n(cx - scoop / 2)} ${n(top)}Z" fill="url(#${uid}-scoop)"/>` +
+    `<rect x="${n(bx)}" y="${n(top)}" width="${n(bw)}" height=".28" fill="#fff" fill-opacity=".38"/>`;
+  return {
+    bounds: { x: bx, y: 0, w: bw, h: top + lip },
+    defs,
+    under,
+    over: screens.map((s) => cutouts(s, uid)).join(''),
+    screens: screens.map(asScreen),
+    silhouette: [lid, { x: bx, y: top, w: bw, h: lip, r: lip * 0.5 }],
+    unit: body.height,
+  };
+}
+
+/* --------------------------------------------------------------- display */
+
+function display(body: Extract<Body, { kind: 'display' }>, screens: Screen[], f: Finish, uid: string): FrameDrawing {
+  const shell: Box = { x: 0, y: 0, w: body.width, h: body.height, r: body.radius };
+  const { stand } = body;
+  const cx = body.width / 2;
+  const floor = body.height + stand.drop;
+  const footH = Math.max(4, body.width * 0.0085);
+  const defs =
+    `<linearGradient id="${uid}-shell" x2="0" y2="1">${stops([[0, f.light], [0.012, f.body], [0.97, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-neck">${stops([[0, f.shade], [0.05, f.light], [0.14, f.body], [0.5, mix(f.body, f.light, 0.55)], [0.86, f.body], [0.95, f.light], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-neckv" x2="0" y2="1">${stops([[0, '#000000', 0.62], [0.32, '#000000', 0.16], [0.82, '#000000', 0], [1, '#000000', 0.3]])}</linearGradient>` +
+    `<linearGradient id="${uid}-foot" x2="0" y2="1">${stops([[0, f.light], [0.22, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.22], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.1]])}</linearGradient>`;
+  let base = '';
+  const silhouette: Box[] = [shell];
+  if (stand.type === 'blade') {
+    const nx = cx - stand.neck / 2;
+    base =
+      `<rect x="${n(nx)}" y="${n(body.height - 4)}" width="${n(stand.neck)}" height="${n(stand.drop + 4 - footH * 0.5)}" fill="url(#${uid}-neck)"/>` +
+      `<rect x="${n(nx)}" y="${n(body.height - 4)}" width="${n(stand.neck)}" height="${n(stand.drop + 4 - footH * 0.5)}" fill="url(#${uid}-neckv)"/>` +
+      rr({ x: cx - stand.footWidth / 2, y: floor - footH, w: stand.footWidth, h: footH, r: footH * 0.42 }, `fill="url(#${uid}-foot)"`);
+    silhouette.push({ x: cx - stand.footWidth / 2, y: floor - footH, w: stand.footWidth, h: footH, r: footH * 0.4 });
+  } else {
+    const spread = stand.footWidth / 2;
+    for (const s of [-1, 1]) {
+      const x = cx + s * spread;
+      base +=
+        `<path d="M${n(x - stand.neck / 2)} ${n(body.height - 2)}h${n(stand.neck)}l${n(s * stand.drop * 0.42)} ${n(stand.drop + 2)}h${n(-stand.neck)}z" fill="url(#${uid}-foot)"/>`;
+    }
+  }
+  const glass = inset(shell, body.rim);
+  return {
+    bounds: { x: 0, y: 0, w: body.width, h: floor },
+    defs,
+    under:
+      base +
+      rr(shell, `fill="url(#${uid}-shell)"`) +
+      rr(glass, `fill="${f.bezel}"`) +
+      rr(inset(glass, 0.2), `fill="none" stroke="url(#${uid}-edge)" stroke-width=".4"`) +
+      screens.map((s) => panel(s)).join(''),
+    over: '',
+    screens: screens.map(asScreen),
+    silhouette,
+    unit: body.height,
+  };
+}
+
+/* ----------------------------------------------------------------- watch */
+
+function watch(body: Extract<Body, { kind: 'watch' }>, screens: Screen[], f: Finish, uid: string): FrameDrawing {
+  const shell: Box = { x: 0, y: 0, w: body.width, h: body.height, r: body.radius };
+  const strap = f.accent ?? '#1b1b1d';
+  const sw = body.strapWidth;
+  const cx = body.width / 2;
+  const tuck = body.height * 0.2;
+  const L = body.strapLength;
+  const taper = sw * 0.09;
+  const defs =
+    `<linearGradient id="${uid}-shell" x2="1" y2="1">${stops([[0, f.light], [0.22, f.body], [0.55, mix(f.body, f.shade, 0.5)], [0.8, f.body], [1, f.light]])}</linearGradient>` +
+    `<linearGradient id="${uid}-strap">${stops([[0, mix(strap, '#000000', 0.45)], [0.07, strap], [0.3, mix(strap, '#ffffff', 0.08)], [0.7, mix(strap, '#ffffff', 0.05)], [0.93, strap], [1, mix(strap, '#000000', 0.45)]])}</linearGradient>` +
+    `<linearGradient id="${uid}-fadeT" x2="0" y2="1">${stops([[0, '#000000', 0.1], [0.6, '#000000', 0], [1, '#000000', 0.55]])}</linearGradient>` +
+    `<linearGradient id="${uid}-fadeB" x2="0" y2="1">${stops([[0, '#000000', 0.55], [0.4, '#000000', 0], [1, '#000000', 0.16]])}</linearGradient>` +
+    `<linearGradient id="${uid}-crown" x2="0" y2="1">${stops([[0, f.shade], [0.2, f.light], [0.5, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.34], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.16]])}</linearGradient>`;
+  const strapPath = (up: boolean) => {
+    const y0 = up ? tuck : body.height - tuck;
+    const y1 = up ? -L : body.height + L;
+    const r = 2.2 * (up ? 1 : -1);
+    return `M${n(cx - sw / 2)} ${n(y0)}L${n(cx - sw / 2 + taper)} ${n(y1 + r)}Q${n(cx - sw / 2 + taper)} ${n(y1)} ${n(cx - sw / 2 + taper + 2.2)} ${n(y1)}H${n(cx + sw / 2 - taper - 2.2)}Q${n(cx + sw / 2 - taper)} ${n(y1)} ${n(cx + sw / 2 - taper)} ${n(y1 + r)}L${n(cx + sw / 2)} ${n(y0)}Z`;
+  };
+  const crownBox: Box = { x: body.width - 0.8, y: body.height * 0.3, w: 2.4, h: body.height * 0.17, r: 0.9 };
+  const sideBtn: Box = { x: body.width - 0.8, y: body.height * 0.56, w: 1.3, h: body.height * 0.2, r: 0.6 };
+  const ridges = Array.from({ length: 6 }, (_, i) => `<rect x="${n(body.width + 0.25)}" y="${n(crownBox.y + 0.7 + (i * (crownBox.h - 1.4)) / 5.5)}" width="1.3" height=".28" fill="#000" fill-opacity=".34"/>`).join('');
+  return {
+    bounds: { x: Math.min(0, cx - sw / 2), y: -L, w: Math.max(body.width, sw) + 1.6, h: body.height + 2 * L },
+    defs,
+    under:
+      `<path d="${strapPath(true)}" fill="url(#${uid}-strap)"/><path d="${strapPath(true)}" fill="url(#${uid}-fadeT)"/>` +
+      `<path d="${strapPath(false)}" fill="url(#${uid}-strap)"/><path d="${strapPath(false)}" fill="url(#${uid}-fadeB)"/>` +
+      (body.crown ? rr(crownBox, `fill="url(#${uid}-crown)"`) + ridges + rr(sideBtn, `fill="url(#${uid}-crown)"`) : '') +
+      rr(shell, `fill="url(#${uid}-shell)"`) +
+      rr(inset(shell, body.rim * 0.42), `fill="${mix(f.body, f.shade, 0.35)}"`) +
+      rr(inset(shell, body.rim), `fill="${f.bezel}"`) +
+      rr(inset(shell, body.rim + 0.08), `fill="none" stroke="url(#${uid}-edge)" stroke-width=".18"`) +
+      screens.map((s) => panel(s)).join(''),
+    over: '',
+    screens: screens.map(asScreen),
+    silhouette: [shell, { x: cx - sw / 2 + taper / 2, y: -L, w: sw - taper, h: body.height + 2 * L, r: 2 }],
+    unit: body.width,
+  };
+}
+
+/* --------------------------------------------------------------- browser */
+
+function browser(body: Extract<Body, { kind: 'browser' }>, screens: Screen[], f: Finish, uid: string): FrameDrawing {
+  const win: Box = { x: 0, y: 0, w: body.width, h: body.height, r: body.radius };
+  const t = body.toolbar;
+  const ink = f.accent ?? '#8a8a8e';
+  const dark = parseInt(f.bezel.slice(1, 3), 16) < 128;
+  const cy = t / 2;
+  const line = dark ? '#ffffff' : '#000000';
+  let controls = '';
+  if (body.controls === 'left') {
+    for (let i = 0; i < 3; i++) controls += `<circle cx="${n(t * 0.62 + i * t * 0.44)}" cy="${n(cy)}" r="${n(t * 0.125)}" fill="${ink}" fill-opacity="${n(0.62 - i * 0.12)}"/>`;
+  } else if (body.controls === 'right') {
+    const s = t * 0.13;
+    const at = (i: number) => body.width - t * 0.62 - i * t * 0.78;
+    controls =
+      `<g fill="none" stroke="${ink}" stroke-width="${n(t * 0.032)}" stroke-linecap="round">` +
+      `<path d="M${n(at(0) - s)} ${n(cy - s)}l${n(2 * s)} ${n(2 * s)}m0 ${n(-2 * s)}l${n(-2 * s)} ${n(2 * s)}"/>` +
+      `<rect x="${n(at(1) - s)}" y="${n(cy - s)}" width="${n(2 * s)}" height="${n(2 * s)}" rx="${n(s * 0.25)}"/>` +
+      `<path d="M${n(at(2) - s)} ${n(cy)}h${n(2 * s)}"/></g>`;
+  }
+  const arrows = (x: number) => {
+    const s = t * 0.1;
+    return `<g fill="none" stroke="${ink}" stroke-width="${n(t * 0.038)}" stroke-linecap="round" stroke-linejoin="round"><path d="M${n(x + s)} ${n(cy - s * 1.3)}l${n(-s * 1.3)} ${n(s * 1.3)}l${n(s * 1.3)} ${n(s * 1.3)}"/><path stroke-opacity=".45" d="M${n(x + t * 0.5)} ${n(cy - s * 1.3)}l${n(s * 1.3)} ${n(s * 1.3)}l${n(-s * 1.3)} ${n(s * 1.3)}"/></g>`;
+  };
+  const ax = body.controls === 'left' ? t * 2.15 : t * 0.62;
+  const pillW = body.width * 0.4;
+  const pill = rr({ x: (body.width - pillW) / 2, y: t * 0.21, w: pillW, h: t * 0.58, r: t * 0.29 }, `fill="${line}" fill-opacity="${dark ? '.085' : '.055'}"`);
+  const defs =
+    `<clipPath id="${uid}-win">${rr(win, '')}</clipPath>` +
+    `<linearGradient id="${uid}-bar" x2="0" y2="1">${stops([[0, mix(f.bezel, '#ffffff', dark ? 0.05 : 0.5)], [1, f.bezel]])}</linearGradient>`;
+  return {
+    bounds: { x: 0, y: 0, w: body.width, h: body.height },
+    defs,
+    under:
+      `<g clip-path="url(#${uid}-win)"><rect width="${n(body.width)}" height="${n(body.height)}" fill="${f.body}"/>` +
+      `<rect width="${n(body.width)}" height="${n(t)}" fill="url(#${uid}-bar)"/></g>` +
+      pill + controls + arrows(ax) +
+      `<rect y="${n(t - 0.09)}" width="${n(body.width)}" height=".18" fill="${line}" fill-opacity=".1"/>`,
+    over: rr(inset(win, 0.07), `fill="none" stroke="${line}" stroke-opacity="${dark ? '.17' : '.13'}" stroke-width=".14"`),
+    screens: screens.map(asScreen),
+    silhouette: [win],
+    unit: Math.min(body.width, body.height),
+  };
+}
+
+/* ------------------------------------------------------------------- api */
+
+export function resolvePose(device: Device, poseId?: string): Pose {
+  if (!poseId) return device.poses[0]!;
+  const pose = device.poses.find((p) => p.id === poseId);
+  if (!pose) throw new BezelError('E_NOT_FOUND', `${device.id} has no pose "${poseId}"`, { hint: `Available: ${device.poses.map((p) => p.id).join(', ')}` });
+  return pose;
+}
+
+export function resolveFinish(device: Device, finishId?: string): Finish {
+  if (!finishId) return device.finishes[0]!;
+  const finish = device.finishes.find((x) => x.id === finishId);
+  if (!finish) throw new BezelError('E_NOT_FOUND', `${device.id} has no finish "${finishId}"`, { hint: `Available: ${device.finishes.map((x) => x.id).join(', ')}` });
+  return finish;
+}
+
+export interface FrameOptions {
+  pose?: string | undefined;
+  finish?: string | undefined;
+  orientation?: Orientation | undefined;
+  /** Prefix for gradient ids, so several frames can share one document. */
+  uid?: string | undefined;
+}
+
+export function naturalOrientation(pose: Pose): Orientation {
+  const r = pose.screens[0]!.rect;
+  return r.w > r.h ? 'landscape' : 'portrait';
+}
+
+export function drawFrame(device: Device, options: FrameOptions = {}): FrameDrawing {
+  const pose = resolvePose(device, options.pose);
+  const finish = resolveFinish(device, options.finish);
+  const uid = options.uid ?? 'bz';
+  const { body, screens } = pose;
+  const drawing =
+    body.kind === 'slab' ? slab(body, screens, finish, uid)
+    : body.kind === 'laptop' ? laptop(body, screens, finish, uid)
+    : body.kind === 'display' ? display(body, screens, finish, uid)
+    : body.kind === 'watch' ? watch(body, screens, finish, uid)
+    : browser(body, screens, finish, uid);
+
+  const natural = naturalOrientation(pose);
+  const wanted = options.orientation ?? natural;
+  if (wanted === natural || (device.category === 'watch' && wanted === 'portrait')) return drawing;
+  if (!device.orientations.includes(wanted) || body.kind !== 'slab') {
+    throw new BezelError('E_UNSUPPORTED', `${device.id} cannot be shown in ${wanted}`, { hint: `Supported: ${device.orientations.join(', ')}` });
+  }
+  return rotateQuarter(drawing);
+}
+
+/** Turn the device a quarter anticlockwise: its top edge ends up on the left. */
+function rotateQuarter(d: FrameDrawing): FrameDrawing {
+  const turn = (b: Box): Box => ({ x: b.y, y: -(b.x + b.w), w: b.h, h: b.w, r: b.r });
+  const g = (s: string) => (s ? `<g transform="matrix(0 -1 1 0 0 0)">${s}</g>` : '');
+  const b = turn({ ...d.bounds, r: 0 });
+  return {
+    bounds: { x: b.x, y: b.y, w: b.w, h: b.h },
+    defs: d.defs,
+    under: g(d.under),
+    over: g(d.over),
+    screens: d.screens.map((s) => ({ ...turn(s), id: s.id })),
+    silhouette: d.silhouette.map(turn),
+    unit: d.unit,
+  };
+}
+
+/** A standalone frame with a real hole where the screen is, for direct use on a web page. */
+export function frameSvg(device: Device, options: FrameOptions = {}): string {
+  const d = drawFrame(device, options);
+  const { x, y, w, h } = d.bounds;
+  const uid = options.uid ?? 'bz';
+  const holes = d.screens.map((s) => rr(s, 'fill="#000"')).join('');
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(x)} ${n(y)} ${n(w)} ${n(h)}" width="${n(w * 10)}" height="${n(h * 10)}">` +
+    `<defs>${d.defs}<mask id="${uid}-hole" maskUnits="userSpaceOnUse" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"><rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="#fff"/>${holes}</mask></defs>` +
+    `<g mask="url(#${uid}-hole)">${d.under}</g>${d.over}</svg>\n`
+  );
+}
+
+/** White where the screenshot shows, transparent elsewhere. */
+export function maskSvg(device: Device, options: FrameOptions = {}): string {
+  const d = drawFrame(device, options);
+  const { x, y, w, h } = d.bounds;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(x)} ${n(y)} ${n(w)} ${n(h)}" width="${n(w * 10)}" height="${n(h * 10)}">${d.screens.map((s) => rr(s, 'fill="#fff"')).join('')}</svg>\n`;
+}

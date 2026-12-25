@@ -1,0 +1,56 @@
+{
+  "name": "bezelcraft",
+  "version": "0.1.0",
+  "description": "Beautiful device mockups for humans and AI agents. Open assets, local rendering, one command.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "bezelcraft": "dist/cli/main.js"
+  },
+  "exports": {
+    ".": {
+      "bezelcraft-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./core": {
+      "bezelcraft-source": "./src/core/index.ts",
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "data",
+    "fonts",
+    "README.md",
+    "LICENSE",
+    "ASSET-LICENSES.md",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "keywords": [
+    "device-mockup",
+    "mockup-generator",
+    "device-frame",
+    "screenshot",
+    "gltf",
+    "3d-assets",
+    "agent-skills",
+    "mcp",
+    "cli",
+    "app-showcase"
+  ],
+  "dependencies": {
+    "gltf-validator": "2.0.0-dev.3.10",
+    "opentype.js": "2.0.2",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "bezelcraft": {
+    "registryBase": null
+  }
+}

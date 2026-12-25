@@ -1,0 +1,37 @@
+{
+  "name": "bezelcraft-live",
+  "version": "0.1.0",
+  "description": "Free-camera 3D device mockups and local page capture for Bezelcraft, using the Chrome or Edge you already have.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "exports": {
+    ".": {
+      "bezelcraft-source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./stage": {
+      "bezelcraft-source": "./src/stage.ts",
+      "types": "./dist/stage.d.ts",
+      "default": "./dist/stage.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "bezelcraft": "0.1.0",
+    "playwright-core": "1.66.1",
+    "three": "0.188.0",
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/three": "0.188.0"
+  }
+}

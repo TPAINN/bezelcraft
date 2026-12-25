@@ -1,0 +1,380 @@
+{
+  "title": "Bezelcraft registry",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "registryVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "release": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 48,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "phone",
+              "foldable",
+              "tablet",
+              "laptop",
+              "desktop",
+              "browser",
+              "watch",
+              "ereader",
+              "tv"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "beta",
+              "deprecated"
+            ]
+          },
+          "fidelity": {
+            "type": "string",
+            "enum": [
+              "generic",
+              "approximate",
+              "licensed-exact"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "license": {
+            "type": "string"
+          },
+          "attributionRequired": {
+            "type": "boolean"
+          },
+          "orientations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "poses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "finishes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "screens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pose": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "id": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "aspect": {
+                  "type": "number"
+                },
+                "aspectLabel": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "pose",
+                "id",
+                "aspect",
+                "aspectLabel"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "renderers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "flat",
+                "studio",
+                "live"
+              ]
+            }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "role": {
+                  "type": "string",
+                  "enum": [
+                    "frame",
+                    "mask",
+                    "model",
+                    "thumbnail",
+                    "credits"
+                  ]
+                },
+                "path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 512
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "svg",
+                    "glb",
+                    "webp",
+                    "png",
+                    "txt"
+                  ]
+                },
+                "bytes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "pose": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "finish": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "orientation": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
+                },
+                "lod": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 4
+                },
+                "compression": {
+                  "type": "string",
+                  "enum": [
+                    "none",
+                    "meshopt"
+                  ]
+                },
+                "triangles": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "materials": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "textures": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "role",
+                "path",
+                "format",
+                "bytes",
+                "sha256"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "category",
+          "version",
+          "status",
+          "fidelity",
+          "summary",
+          "tags",
+          "license",
+          "attributionRequired",
+          "orientations",
+          "poses",
+          "finishes",
+          "screens",
+          "renderers",
+          "files"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "maxLength": 48,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "stable",
+              "beta",
+              "deprecated"
+            ]
+          },
+          "renderer": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "studio"
+            ]
+          },
+          "summary": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "slots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "device": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "categories": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "optional": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "device",
+                "categories",
+                "optional"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "size": {
+            "type": "object",
+            "properties": {
+              "width": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "height": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "width",
+              "height"
+            ],
+            "additionalProperties": false
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version",
+          "status",
+          "renderer",
+          "summary",
+          "tags",
+          "slots",
+          "size",
+          "bytes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "registryVersion",
+    "release",
+    "devices",
+    "presets"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,101 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": 1,
+  "id": "browser-window",
+  "name": "Browser window",
+  "category": "browser",
+  "version": "1.0.0",
+  "status": "stable",
+  "fidelity": "generic",
+  "summary": "Plain browser window with neutral controls and an empty address field. Light and dark. Vector only, no 3D model.",
+  "tags": [
+    "window",
+    "light",
+    "dark",
+    "16-10"
+  ],
+  "orientations": [
+    "landscape"
+  ],
+  "poses": [
+    {
+      "id": "window",
+      "label": "Window",
+      "body": {
+        "kind": "browser",
+        "width": 288,
+        "height": 190.2,
+        "radius": 2.9,
+        "toolbar": 10.2,
+        "controls": "left"
+      },
+      "screens": [
+        {
+          "id": "main",
+          "label": "Page",
+          "rect": {
+            "x": 0,
+            "y": 10.2,
+            "w": 288,
+            "h": 180
+          },
+          "radius": 0,
+          "radiusBottom": 2.9,
+          "cutouts": [],
+          "safeArea": {
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 1440,
+              "height": 900
+            },
+            "deviceScaleFactor": 2,
+            "isMobile": false,
+            "hasTouch": false
+          }
+        }
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "light",
+      "name": "Light",
+      "body": "#ffffff",
+      "shade": "#d6d5d2",
+      "light": "#ffffff",
+      "bezel": "#f0efec",
+      "metallic": 0,
+      "roughness": 0.6,
+      "accent": "#86868b"
+    },
+    {
+      "id": "dark",
+      "name": "Dark",
+      "body": "#1b1b1d",
+      "shade": "#0e0e10",
+      "light": "#3a3a3e",
+      "bezel": "#29292c",
+      "metallic": 0,
+      "roughness": 0.6,
+      "accent": "#b4b4ba"
+    }
+  ],
+  "warnings": [],
+  "provenance": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Bezelcraft contributors",
+    "sourceUrl": "scripts/asset-pipeline",
+    "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
+    "created": "2026-12-25",
+    "modifications": [],
+    "upstream": [],
+    "attributionRequired": false,
+    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+  }
+}
