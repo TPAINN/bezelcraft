@@ -17,7 +17,7 @@ function lexical(root: string, p: string, what: string): string {
   if (p.includes('\0')) throw new BezelError('E_PATH_SCOPE', `${what} contains a null byte`);
   const target = path.resolve(root, p);
   if (!inside(path.resolve(root), target)) {
-    throw new BezelError('E_PATH_SCOPE', `${what} "${p}" is outside the project folder ${root}`, { hint: 'Run from the project folder, or pass --root <folder> to widen the scope.' });
+    throw new BezelError('E_PATH_SCOPE', `${what} "${path.relative(root, target)}" is outside the project folder "${path.basename(path.resolve(root))}"`, { hint: 'Run from the project folder, or pass --root <folder> to widen the scope.' });
   }
   return target;
 }

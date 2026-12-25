@@ -196,3 +196,18 @@ test('the machine-readable files agree with each other', async () => {
   const llms = await readFile(path.join(dist, 'llms.txt'), 'utf8');
   for (const id of ids) assert.ok(llms.includes(`[${id}]`), id);
 });
+
+test('nothing moves by itself, and hover effects stop when reduced motion is on', async () => {
+  for (const [reducedMotion, moves] of [['no-preference', true], ['reduce', false]] as const) {
+    await visit('', { reducedMotion }, undefined, async (page) => {
+      assert.equal(await page.evaluate(() => document.getAnimations().length), 0, 'an animation starts on its own');
+      const link = page.locator('a:has(img)').filter({ hasText: '27-inch monitor' }).first();
+      await link.scrollIntoViewIfNeeded();
+      await link.hover();
+      await page.waitForTimeout(350);
+      const transform = await link.locator('img').evaluate((e) => getComputedStyle(e).transform);
+      assert.equal(transform !== 'none', moves, `${reducedMotion}: ${transform}`);
+      assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).scrollBehavior), moves ? 'smooth' : 'auto');
+    });
+  }
+});

@@ -1,6 +1,6 @@
 # Launch drafts
 
-Not posted anywhere. Post only after the packages and gallery are online, and correct anything that has changed. One post per community, and answer the comments.
+Not posted anywhere. The launch picture is `media/brand/launch.jpg`, 2400 by 1350 pixels; everything in it stands at one scale on a ruler in centimetres. Post only after the packages and gallery are online, and correct anything that has changed. One post per community, and answer the comments.
 
 ## Show HN
 
@@ -30,4 +30,4 @@ Each GLB has a separate screen mesh with upright 0 to 1 texture coordinates, and
 
 ## Short post
 
-18 open device mockups. Your screenshot in, a studio picture out, one command, nothing uploaded. Code MIT, devices CC0. (Attach `media/readme/demo.gif` or `media/readme/banner.webp`.)
+18 open device mockups. Your screenshot in, a studio picture out, one command, nothing uploaded. Code MIT, devices CC0. (Attach `media/readme/demo.gif` or `media/brand/launch.jpg`.)

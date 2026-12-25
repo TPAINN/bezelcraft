@@ -6,7 +6,8 @@ Nothing here has been done. Each step needs the owner.
 
 1. Decide the owner and the final name. Check npm, GitHub and trademarks again on the day.
 2. Read the history with `git log -p` for anything private.
-3. Add `repository`, `homepage` and `bugs` to the three `package.json` files.
+3. Run `npm audit`. On 25 December 2026 it reported five issues, all in the SVG optimiser that Astro uses while building the site (`svgo`, `css-select`, `css-what`, `domutils`). They concern hostile SVG or HTML input, and the site build reads only files from this repository. No Astro release had a fix. The three packages for npm had none.
+4. Add `repository`, `homepage` and `bugs` to the three `package.json` files.
 
 ## On GitHub
 

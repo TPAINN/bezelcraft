@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, readdir, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, readdir, symlink, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { describe, test } from 'node:test';
@@ -201,4 +201,19 @@ describe('downloads', () => {
     await assert.rejects(fetchAsset(r.catalog, 'phone-slim', { root: r.root, out: 'assets', format: 'glb' }), code('E_NETWORK'));
     assert.equal(r.hits(), 0);
   });
+});
+
+test('a damaged file in the installed catalogue stops the render', async () => {
+  await using p = await project();
+  await Promise.all(['catalog', 'assets/plates/hero-phone'].map((d) => cp(path.join(repo, d), path.join(p.dir, 'data', d), { recursive: true })));
+  await quadrants(path.join(p.dir, 'shot.png'), 393, 852);
+  const copy = await Catalog.open(path.join(p.dir, 'data'));
+  const job = { recipe: { recipeVersion: 1 as const, preset: 'hero-phone', devices: [{ slot: 'phone', screen: { src: 'shot.png' } }], output: { width: 320 } }, root: p.dir, catalog: copy };
+  await render({ ...job, out: 'before.png' });
+  const plate = path.join(p.dir, 'data/assets/plates/hero-phone/graphite.webp');
+  const bytes = await readFile(plate);
+  bytes[bytes.length >> 1]! ^= 1;
+  await writeFile(plate, bytes);
+  await assert.rejects(render({ ...job, out: 'after.png' }), code('E_INTEGRITY'));
+  assert.ok(!(await readdir(p.dir)).includes('after.png'));
 });

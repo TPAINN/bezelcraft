@@ -30,7 +30,7 @@ npm install
 npm run bezelcraft -- render --preset hero-phone --screen examples/screens/phone-slim.png --out mockup.png
 ```
 
-`mockup.png` is ready in about two seconds. No account, no browser and no upload.
+`mockup.png` is ready in about three seconds. No account, no browser and no upload. See the [measurements](docs/benchmarks.md).
 
 | Screenshot | Mockup |
 |:---:|:---:|
@@ -131,6 +131,16 @@ bezelcraft fetch phone-slim --format glb --out assets
 </table>
 
 All 15 scenes, with a recipe for each, are in [`examples/recipes`](examples/recipes).
+
+## Look around first
+
+The gallery shows every device from three sides, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. It is not online yet. To open it on your computer:
+
+```sh
+npm run gallery
+```
+
+![The gallery's page for the slim phone, with buttons for the view, the finish, 3D and your own screenshot](media/readme/gallery-device.webp)
 
 ## With a coding agent
 

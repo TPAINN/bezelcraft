@@ -1,14 +1,15 @@
 /**
- * Makes the README pictures, the demo GIF and the social preview.
+ * Makes the README pictures, the demo GIF, the social preview and the launch picture.
+ * `gallery` needs a built site.
  * Every device in them is a file the toolkit rendered; Chrome only sets the type around it.
- *   npm run media:readme -- [banner] [demo] [tiles] [social] [gif]
+ *   npm run media:readme -- [banner] [demo] [tiles] [social] [launch] [gallery] [gif]
  */
 import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { Catalog, recipeFromFlags, render } from 'bezelcraft';
+import { Catalog, drawFrame, recipeFromFlags, render } from 'bezelcraft';
 import sharp from 'sharp';
 import { launch } from '../packages/live/src/browser.ts';
 
@@ -67,6 +68,64 @@ if (want('social')) {
   await copyFile(at('media/brand/social-preview.jpg'), at('media/site/social.jpg'));
   await report('media/brand/social-preview.jpg');
   await browser.close();
+}
+if (want('launch')) {
+  // Every device in front of a television and a monitor, all at one scale. Sizes come from the device files.
+  const MM = 0.8;
+  const back = [['tv-55', 48], ['monitor-27', 1064]];
+  const front = ['laptop-studio', 'watch-round', 'tablet-13', 'phone-slim', 'phone-fold', 'tablet-11', 'watch-square', 'ereader', 'phone-max', 'laptop-thin', 'phone-flip'];
+  const cut = async (id) => {
+    const device = await catalog.device(id);
+    const file = `.cache/media/launch-${id}.png`;
+    const box = drawFrame(device).bounds;
+    const side = Math.max(1000, Math.ceil(Math.max(box.w, box.h) * MM * 2 * 1.35));
+    const recipe = await recipeFromFlags(catalog, { preset: 'isolated', device: id, screens: [`examples/screens/${device.poses.length > 1 ? `${id}-${device.poses[0].id}` : id}.png`], size: `${side}x${side}` });
+    await render({ recipe, out: file, root, catalog, overwrite: true });
+    // The cut-out has a soft shadow. Keep only the device, or it would be too small for the ruler.
+    const { data: px, info } = await sharp(at(file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let [l, t, r, b] = [info.width, info.height, 0, 0];
+    for (let y = 0, i = 3; y < info.height; y++) for (let x = 0; x < info.width; x++, i += 4) if (px[i] > 200) [l, t, r, b] = [Math.min(l, x), Math.min(t, y), Math.max(r, x), Math.max(b, y)];
+    const [w, h] = [r - l + 1, b - t + 1];
+    if (Math.abs(w / h / (box.w / box.h) - 1) > 0.01) throw new Error(`${id}: cut-out is ${w}x${h}, the device is ${box.w}x${box.h} mm`);
+    for (let i = 3; i < px.length; i += 4) if (px[i] < 120) px[i] = 0;
+    const png = await sharp(px, { raw: info }).extract({ left: l, top: t, width: w, height: h }).resize(Math.round(box.w * MM * 2)).png().toBuffer();
+    return { w: box.w * MM, h: box.h * MM, src: `data:image/png;base64,${png.toString('base64')}` };
+  };
+  const img = (c, x) => `<img src="${c.src}" style="left:${x}px;bottom:0;width:${c.w}px">`;
+  const [behind, row] = [[], []];
+  for (const [id, x] of back) behind.push(img(await cut(id), x));
+  const cuts = [];
+  for (const id of front) cuts.push(await cut(id));
+  const gap = (1600 - 2 * 56 - cuts.reduce((sum, c) => sum + c.w, 0)) / (cuts.length - 1);
+  let x = 56;
+  for (const c of cuts) {
+    row.push(img(c, x));
+    x += c.w + gap;
+  }
+  const browser = await launch();
+  const p = await page(browser, 1600, 900, `<style>${await styles()}
+    main { position: relative; width: 1600px; height: 900px; }
+    h1 { position: absolute; left: 54px; top: 44px; font: 650 54px/1 A; font-stretch: 112%; letter-spacing: -0.035em; }
+    .mark { position: absolute; right: 56px; top: 48px; height: 40px; }
+    .stage { position: absolute; inset: 0 0 74px; } .stage img { position: absolute; }
+    .front img { filter: drop-shadow(0 0 5px rgb(20 24 28 / .35)); }
+    .rule { position: absolute; inset: auto 0 0; height: 74px; background-color: #2b3a9b; background-image: repeating-linear-gradient(90deg, #fff 0 2px, transparent 2px ${100 * MM}px), repeating-linear-gradient(90deg, rgb(255 255 255 / .55) 0 1px, transparent 1px ${10 * MM}px); background-size: 100% 26px, 100% 13px; background-repeat: no-repeat; }
+  </style><main><h1>Open devices, one true scale</h1><img class="mark" src="${await data('media/brand/wordmark-light.svg', 'image/svg+xml')}"><div class="stage behind">${behind.join('')}</div><div class="stage front">${row.join('')}</div><div class="rule"></div></main>`, 1.5);
+  await sharp(await p.screenshot()).jpeg({ quality: 88, mozjpeg: true }).toFile(at('media/brand/launch.jpg'));
+  await report('media/brand/launch.jpg');
+  await browser.close();
+}
+if (want('gallery')) {
+  const { serve } = await import('../tests/static-server.ts');
+  const [browser, site] = [await launch(), await serve(at('apps/gallery/dist'))];
+  for (const [name, address] of [['gallery', ''], ['gallery-device', 'devices/phone-slim/']]) {
+    const p = await (await browser.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();
+    await p.goto(`${site.url}/${address}`, { waitUntil: 'networkidle' });
+    await sharp(await p.screenshot()).webp({ quality: 86, effort: 6 }).toFile(at(`media/readme/${name}.webp`));
+    await report(`media/readme/${name}.webp`);
+  }
+  await browser.close();
+  await site.close();
 }
 if (want('gif')) {
   // The command really runs here; its printed line is what the GIF shows.
