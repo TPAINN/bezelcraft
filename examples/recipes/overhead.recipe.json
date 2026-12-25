@@ -1,0 +1,41 @@
+{
+  "generator": "bezelcraft 0.1.0",
+  "recipeVersion": 1,
+  "preset": "overhead@1.0.0",
+  "devices": [
+    {
+      "slot": "tablet",
+      "device": "tablet-11@1.0.0",
+      "pose": "front",
+      "finish": "graphite",
+      "orientation": "portrait",
+      "screen": {
+        "src": "../screens/tablet-11.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    },
+    {
+      "slot": "phone",
+      "device": "phone-slim@1.0.0",
+      "pose": "front",
+      "finish": "graphite",
+      "orientation": "portrait",
+      "screen": {
+        "src": "../screens/phone-slim.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    }
+  ],
+  "glare": 1,
+  "text": [],
+  "output": {
+    "quality": 90,
+    "width": 1600,
+    "height": 1200
+  },
+  "renderer": "studio"
+}

@@ -1,0 +1,6 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "customConditions": ["bezelcraft-source"], "allowImportingTsExtensions": true },
+  "include": [".astro/types.d.ts", "src/**/*"],
+  "exclude": ["dist", "public"]
+}

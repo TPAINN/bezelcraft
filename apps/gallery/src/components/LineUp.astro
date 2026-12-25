@@ -1,0 +1,58 @@
+---
+/** Every device at one scale, standing on a ruler. Widths come from the millimetres in each device file. */
+import { bounds, catalog, categoryName, devices, inches, thumb, url } from '../lib/data.ts';
+const sized = (await Promise.all(devices.map(async (d) => ({ d, box: bounds(await catalog.device(d.id)) })))).sort((a, b) => a.box.w - b.box.w);
+// Small devices stand between large ones: the contrast is what makes the shared scale visible.
+const small = sized.filter((i) => i.box.w < 290);
+const large = sized.filter((i) => i.box.w >= 290).reverse();
+// A desktop monitor first: next to it, the watches and phones fit on a narrow window too.
+large.unshift(...large.splice(Math.max(0, large.findIndex((i) => i.d.category === 'desktop' && i.box.w < 700)), 1));
+const share = Math.ceil(small.length / large.length);
+const items = large.flatMap((big, i) => [big, ...small.slice(i * share, (i + 1) * share)]);
+---
+<section class="lineup" aria-labelledby="lineup-title">
+  <div class="wrap head">
+    <h2 id="lineup-title">Every device, at the same scale</h2>
+    <p class="soft">Each one is drawn from real millimetres, so a watch next to a television looks right. Scroll sideways and pick one.</p>
+  </div>
+  <div class="track" tabindex="0" role="region" aria-label="Every device at one scale, scrolls sideways">
+    <ul role="list">
+      {items.map(({ d, box }) => (
+        <li style={`--w:${box.w.toFixed(1)};--h:${box.h.toFixed(1)}`}>
+          <a href={url(`devices/${d.id}/`)}>
+            <img src={thumb(d)} alt="" width={Math.round(box.w)} height={Math.round(box.h)} loading="lazy" decoding="async" />
+            <span class="name">{d.name}<span class="mono">{Math.round(box.w)} × {Math.round(box.h)} mm</span></span>
+            <span class="vh">, {categoryName(d.category)}, {inches(box.w)} inches wide</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .lineup { margin-top: var(--section); }
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1rem 3rem; align-items: end; }
+  .track { margin-top: 2.5rem; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: var(--blue) transparent; }
+  .track:focus-visible { outline-offset: -3px; }
+  ul { position: relative; display: flex; align-items: flex-end; gap: 1.75rem; width: max-content; min-width: 100%; padding: 0 var(--gutter); }
+  /* The ruler: a tick every centimetre, a long one every ten. */
+  ul::after {
+    content: ''; position: absolute; inset-inline: 0; bottom: 5.75rem; height: 1.6rem; background-color: var(--blue);
+    background-image:
+      repeating-linear-gradient(90deg, #fff 0 1.5px, transparent 1.5px calc(100 * var(--mm))),
+      repeating-linear-gradient(90deg, rgb(255 255 255 / 0.55) 0 1px, transparent 1px calc(10 * var(--mm)));
+    background-size: 100% 1rem, 100% 0.5rem; background-repeat: no-repeat;
+  }
+  li { flex: none; }
+  a { display: grid; justify-items: center; min-width: 6.5rem; color: var(--ink); text-decoration: none; }
+  img { width: calc(var(--w) * var(--mm)); height: calc(var(--h) * var(--mm)); max-width: none; transform-origin: 50% 100%; }
+  .name { display: grid; align-content: start; justify-items: center; gap: 0.2rem; height: 5.75rem; margin-top: 1.6rem; padding-top: 0.8rem; font-size: 0.95rem; font-weight: 600; line-height: 1.25; text-align: center; }
+  .mono { color: var(--soft); font-weight: 400; font-size: 0.72rem; white-space: nowrap; }
+  a:hover .name, a:focus-visible .name { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
+  a:focus-visible { outline-offset: -2px; }
+  @media (prefers-reduced-motion: no-preference) {
+    img { transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    a:hover img { transform: translateY(-6px); }
+  }
+  @media (max-width: 56rem) { .head { grid-template-columns: 1fr; } }
+</style>

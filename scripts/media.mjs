@@ -1,7 +1,7 @@
 /**
  * Renders every picture used by the README and the gallery with the toolkit
  * itself, from the fictional demo app in examples/screens.
- *   node --conditions=bezelcraft-source scripts/media.mjs thumbs|views|scenes [device or preset ...]
+ *   node --conditions=bezelcraft-source scripts/media.mjs thumbs|views|scenes|site [device or preset ...]
  */
 import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -73,7 +73,15 @@ if (task === 'thumbs') {
     await render({ recipe, out: tmp, root, catalog, overwrite: true, saveRecipe: `examples/recipes/${entry.id}.recipe.json` });
     await save(`media/scenes/${entry.id}.webp`, sharp(path.join(root, tmp)).resize(1600, 1600, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 84, alphaQuality: 92, effort: 6 }));
   });
+} else if (task === 'site') {
+  // The home page hero stands on the page itself, so it is rendered without a background.
+  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin.png', 'tablet=examples/screens/tablet-11.png', 'phone=examples/screens/phone-slim.png'], background: 'transparent', size: '3200x1800' });
+  await render({ recipe, out: '.cache/media/hero.png', root, catalog, overwrite: true });
+  const hero = sharp(path.join(scratch, 'hero.png')).extract({ left: 320, top: 240, width: 2720, height: 1420 });
+  const cut = await hero.png().toBuffer();
+  for (const w of [2000, 1200, 720]) await save(`media/site/hero-${w}.webp`, sharp(cut).resize(w).webp({ quality: 84, alphaQuality: 92, effort: 6 }));
+  for (const [name, w] of [['phone-slim', 420], ['laptop-thin', 960], ['tablet-11', 640]]) await save(`media/site/shot-${name}.webp`, sharp(path.join(root, `examples/screens/${name}.png`)).resize(w).webp({ quality: 84, effort: 6 }));
 } else {
-  console.error('Usage: media.mjs thumbs|views|scenes [id ...]');
+  console.error('Usage: media.mjs thumbs|views|scenes|site [id ...]');
   process.exitCode = 2;
 }

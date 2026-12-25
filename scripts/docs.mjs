@@ -41,11 +41,15 @@ ${names.map((n, i) => `## ${n}\n\n${fence}text\n${pages[i]}\n${fence}`).join('\n
 | 13 | Validation failed (\`E_VALIDATION\`) |
 | 130 | Cancelled (\`E_CANCELLED\`) |
 `;
-const target = path.join(root, 'skills/bezelcraft/references/commands.md');
-if (process.argv.includes('--check')) {
-  if ((await readFile(target, 'utf8').catch(() => '')) !== body) {
-    console.error('skills/bezelcraft/references/commands.md is stale. Run: npm run docs');
-    process.exit(1);
+const front = '---\ntitle: Commands\ndescription: Every command, option and exit status.\norder: 4\n---\n\n';
+const targets = { 'skills/bezelcraft/references/commands.md': body, 'docs/commands.md': front + body };
+const check = process.argv.includes('--check');
+for (const [rel, text] of Object.entries(targets)) {
+  const file = path.join(root, rel);
+  if (!check) await writeFile(file, text);
+  else if ((await readFile(file, 'utf8').catch(() => '')) !== text) {
+    console.error(`${rel} is stale. Run: npm run docs`);
+    process.exitCode = 1;
   }
-} else await writeFile(target, body);
+}
 console.log(`${names.length} commands documented`);

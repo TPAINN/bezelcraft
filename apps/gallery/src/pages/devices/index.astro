@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import DeviceCard from '../../components/DeviceCard.astro';
+import { CATEGORY, catalog, devices, modelBytes } from '../../lib/data.ts';
+import { naturalOrientation } from 'bezelcraft';
+
+const items = await Promise.all(devices.map(async (d) => {
+  const full = await catalog.device(d.id);
+  return { d, shape: [...new Set(full.poses.map(naturalOrientation))], size: modelBytes(d) };
+}));
+const uniq = (list: string[]) => [...new Set(list)];
+const categories = uniq(devices.map((d) => d.category));
+const licenses = uniq(devices.map((d) => d.license));
+const fidelities = uniq(devices.map((d) => d.fidelity));
+---
+<Base title="Devices | Bezelcraft" description={`${devices.length} open, unbranded device frames and 3D models: phones, foldables, tablets, laptops, monitors, watches and more.`}>
+  <div class="wrap top">
+    <h1>Devices</h1>
+    <p>All {devices.length} are original, unbranded designs{licenses.length === 1 && <>, released under {licenses[0]}</>}. Use them anywhere, no credit needed.</p>
+  </div>
+  <div class="wrap layout" data-gallery>
+    <form class="filters" role="search" aria-label="Filter devices">
+      <label class="field"><span>Search</span><input type="search" name="q" autocomplete="off" placeholder="foldable, 16:9, narrow" /></label>
+      <details open><summary>Filters</summary><div>
+      <label class="field"><span>Category</span><select name="category"><option value="">All categories</option>{categories.map((c) => <option value={c}>{CATEGORY[c]}</option>)}</select></label>
+      <label class="field"><span>Shape</span><select name="shape"><option value="">Any shape</option><option value="portrait">Taller than wide</option><option value="landscape">Wider than tall</option></select></label>
+      <label class="field"><span>File type</span><select name="format"><option value="">Any file type</option><option value="svg">SVG frame</option><option value="glb">GLB model</option></select></label>
+      <label class="field"><span>Screens</span><select name="screens"><option value="">One or more</option><option value="1">One screen</option><option value="2">Two screens (folds)</option></select></label>
+      <label class="field"><span>Largest 3D file</span><select name="max"><option value="">Any size</option><option value="50">50 KB</option><option value="100">100 KB</option></select></label>
+      {licenses.length > 1 && <label class="field"><span>Licence</span><select name="license"><option value="">Any licence</option>{licenses.map((l) => <option>{l}</option>)}</select></label>}
+      {fidelities.length > 1 && <label class="field"><span>Accuracy</span><select name="fidelity"><option value="">Any</option>{fidelities.map((l) => <option>{l}</option>)}</select></label>}
+      <button type="reset" class="btn">Clear filters</button>
+      </div></details>
+    </form>
+    <script is:inline>if (matchMedia('(max-width: 56rem)').matches && !/[?&](?!q=)\w+=/.test(location.search)) document.querySelector('.filters details').open = false;</script>
+    <div>
+      <p class="count" role="status" data-count>{devices.length} devices</p>
+      <ul role="list" class="grid">
+        {items.map(({ d, shape, size }) => (
+          <li data-category={d.category} data-shape={shape.join(' ')} data-format={size ? 'svg glb' : 'svg'} data-screens={d.screens.length} data-size={size ?? ''} data-license={d.license} data-fidelity={d.fidelity} data-text={[d.id, d.name, d.category, CATEGORY[d.category], d.summary, ...d.tags, ...d.screens.map((s) => s.aspectLabel), ...d.finishes].join(' ').toLowerCase()}>
+            <DeviceCard d={d} />
+          </li>
+        ))}
+      </ul>
+      <div class="empty" data-empty hidden>
+        <h2>No device matches all of these</h2>
+        <p>Remove a filter, or try a broader word such as “phone”. If the device is missing, you can add it.</p>
+        <button type="button" class="btn" data-clear>Clear filters</button>
+      </div>
+    </div>
+  </div>
+</Base>
+<style>
+  .top { display: grid; gap: 1.25rem; padding-block: clamp(1.5rem, 4vw, 3.5rem) 2.5rem; }
+  .top p { font-size: 1.15rem; }
+  .layout { display: grid; grid-template-columns: 14.5rem minmax(0, 1fr); gap: 2rem clamp(2rem, 4vw, 4rem); align-items: start; }
+  .filters { display: none; }
+  :global(.js) .filters, .filters details > div { display: grid; gap: 1.1rem; }
+  :global(html:not(.js)) .layout { grid-template-columns: 1fr; }
+  summary { display: none; }
+  .count { margin-bottom: 1rem; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: 2.25rem 1.25rem; }
+  .empty { display: grid; justify-items: start; gap: 1rem; padding-block: 3rem; }
+  .empty[hidden] { display: none; }
+  .empty h2 { font-size: 1.6rem; }
+  @media (max-width: 56rem) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    summary { display: list-item; min-height: 2.75rem; padding-block: 0.6rem; font-weight: 600; cursor: pointer; }
+    .filters details > div { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0.5rem; }
+    .filters .btn { grid-column: 1 / -1; }
+  }
+</style>
+<script>
+  import '../../scripts/filter.ts';
+</script>

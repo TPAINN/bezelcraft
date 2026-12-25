@@ -1,0 +1,50 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "overhead",
+  "name": "Overhead",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "Tablet and phone lying flat under low light, photographed from directly above.",
+  "tags": [
+    "group",
+    "3d",
+    "overhead"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "linear",
+    "from": "#dcd6cb",
+    "to": "#bfb6a6",
+    "angle": 140
+  },
+  "slots": [
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "categories": [
+        "tablet"
+      ],
+      "device": "tablet-11"
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "plate": "overhead",
+  "text": {
+    "x": 0.95,
+    "y": 0.94,
+    "align": "right",
+    "color": "#211c13"
+  }
+}

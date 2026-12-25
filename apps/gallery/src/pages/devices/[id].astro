@@ -1,0 +1,210 @@
+---
+import Base from '../../layouts/Base.astro';
+import Command from '../../components/Command.astro';
+import DeviceCard from '../../components/DeviceCard.astro';
+import Drawing from '../../components/Drawing.astro';
+import { drawFrame } from 'bezelcraft';
+import { CATEGORY, catalog, categoryName, detail, devices, inches, kb, presets, screenName, url, viewName, REPO } from '../../lib/data.ts';
+
+export const getStaticPaths = () => devices.map((d) => ({ params: { id: d.id }, props: { d } }));
+const { d } = Astro.props;
+const device = await catalog.device(d.id);
+const info = await detail(d.id);
+const has3d = d.renderers.includes('live');
+const many = device.poses.length > 1;
+const poseName = (id: string) => device.poses.find((p) => p.id === id)!.label ?? id;
+
+const file = (role: string, pose: string, finish?: string) =>
+  d.files.find((f) => f.role === role && (f.pose ?? pose) === pose && (finish === undefined || f.finish === finish) && (f.orientation === undefined || f.orientation === (device.poses.find((p) => p.id === pose)!.screens[0]!.rect.w > device.poses.find((p) => p.id === pose)!.screens[0]!.rect.h ? 'landscape' : 'portrait')));
+const web = (pose: string) => d.files.find((f) => f.role === 'model' && (f.pose ?? pose) === pose && f.compression === 'meshopt') ?? d.files.find((f) => f.role === 'model' && (f.pose ?? pose) === pose);
+const config = {
+  id: d.id,
+  poses: Object.fromEntries(device.poses.map((p) => [p.id, {
+    label: p.label ?? p.id,
+    screen: { id: p.screens[0]!.id, aspect: p.screens[0]!.rect.w / p.screens[0]!.rect.h, viewport: p.screens[0]!.capture?.viewport ?? null },
+    demo: url(screenName(d, p.id)),
+    mask: url(file('mask', p.id)!.path),
+    frames: Object.fromEntries(device.finishes.map((f) => [f.id, url(file('frame', p.id, f.id)!.path)])),
+    model: has3d ? url(web(p.id)!.path) : null,
+    views: has3d ? Object.fromEntries(['angle', 'front', 'back'].map((v) => [v, url(viewName(d, p.id, v))])) : { front: url(d.files.find((f) => f.role === 'thumbnail')!.path) },
+  }])),
+  finishes: Object.fromEntries(device.finishes.map((f) => [f.id, f])),
+};
+const first = device.poses[0]!;
+const still = config.poses[first.id]!.views as Record<string, string>;
+const scenes = presets.filter((p) => info.presets.includes(p.id));
+const related = devices.filter((o) => o.id !== d.id && o.category === d.category).concat(devices.filter((o) => o.id !== d.id && o.category !== d.category && ({ phone: 'foldable', foldable: 'phone', tablet: 'ereader', ereader: 'tablet', laptop: 'desktop', desktop: 'laptop', tv: 'desktop', browser: 'laptop', watch: 'phone' } as Record<string, string>)[d.category] === o.category)).slice(0, 3);
+const what = (f: (typeof d.files)[number]) =>
+  f.role === 'frame' ? `Frame, ${f.finish}` : f.role === 'mask' ? 'Screen mask' : f.role === 'thumbnail' ? 'Thumbnail' : f.compression === 'meshopt' ? '3D model for the web, compressed' : f.lod === 0 ? '3D model, full detail' : '3D model, light';
+const files = d.files.filter((f) => f.role !== 'thumbnail');
+const frameSrc = file('frame', first.id, device.finishes[0]!.id)!;
+const s0 = first.screens[0]!;
+/** Width of a drawing with its dimension lines, so every pose is shown at the same scale. */
+const drawn = (pose: string) => {
+  const { w, h } = drawFrame(device, { pose, uid: 'size' }).bounds;
+  return (w + 0.22 * Math.max(w, h)).toFixed(1);
+};
+---
+<Base title={`${d.name} mockup: SVG frame${has3d ? ' and 3D model' : ''} | Bezelcraft`} description={`${d.summary} Free under ${d.license}.`} image={has3d ? viewName(d, first.id, 'angle') : undefined}>
+  <div class="wrap top">
+    <nav aria-label="Breadcrumb"><ol role="list"><li><a href={url('devices/')}>Devices</a></li><li><a href={url(`devices/?category=${d.category}`)}>{CATEGORY[d.category]}</a></li><li aria-current="page">{d.name}</li></ol></nav>
+    <h1>{d.name}</h1>
+    <p>{d.summary}</p>
+  </div>
+
+  <section class="wrap studio" data-studio data-config={JSON.stringify(config)} aria-label="Preview">
+    <div class:list={["stage", { wide: first.body.width > first.body.height }]} data-stage>
+      <img data-still src={still.angle ?? still.front} width={has3d ? 1200 : 560} height={has3d ? 900 : 420} alt={`${d.name}${has3d ? ', seen at an angle' : ''}`} fetchpriority="high" class:list={{ small: !has3d }} />
+      <canvas data-flat hidden role="img" aria-label="Front view with the screenshot in place"></canvas>
+      <canvas data-gl hidden tabindex="0" role="application" aria-label="Device in 3D. Arrow keys turn it, plus and minus zoom, 0 resets."></canvas>
+      <p class="drop" data-drop hidden>Drop the image to put it on the screen</p>
+    </div>
+    <p class="status soft" role="status" data-status></p>
+    <div class="panel">
+      {has3d && (
+        <fieldset class="choice" data-views>
+          <legend>View</legend>
+          {[['angle', 'Angle'], ['front', 'Front'], ['back', 'Back']].map(([v, l], i) => <label><input type="radio" name="view" value={v} checked={i === 0} />{l}</label>)}
+        </fieldset>
+      )}
+      {many && (
+        <fieldset class="choice" data-poses>
+          <legend>Pose</legend>
+          {device.poses.map((p, i) => <label><input type="radio" name="pose" value={p.id} checked={i === 0} />{p.label ?? p.id}</label>)}
+        </fieldset>
+      )}
+      <div data-js hidden>
+        <fieldset class="choice" data-finishes>
+          <legend>Finish</legend>
+          {device.finishes.map((f, i) => <label><input type="radio" name="finish" value={f.id} checked={i === 0} /><span class="swatch" style={`background:${f.body}`}></span>{f.name}</label>)}
+        </fieldset>
+        {has3d && <div class="tools"><button type="button" class="btn" data-turn>Turn it in 3D</button><span class="soft">Loads {kb(web(first.id)!.bytes)} plus the viewer</span></div>}
+        <div class="tools zoom" data-zoom hidden><button type="button" class="btn" data-act="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-act="out" aria-label="Zoom out">−</button><button type="button" class="btn" data-act="reset">Reset view</button></div>
+        <div class="own">
+          <label class="btn primary file"><input type="file" accept="image/png,image/jpeg,image/webp,image/avif" data-file />Try your screenshot</label>
+          <button type="button" class="btn" data-save hidden>Save as PNG</button>
+          <p class="soft">It stays in this browser tab.{s0.capture && <> Best size: <span class="nowrap">{s0.capture.viewport.width} × {s0.capture.viewport.height}</span>, or a multiple.</>}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap use" aria-labelledby="use-title">
+    <h2 id="use-title">Render it yourself</h2>
+    <div>
+      <Command id="cli" code={`bezelcraft render --device ${d.id} --screen shot.png --out mockup.png`} label="Render command" />
+      <p>The size and finish are up to you, for example <code class="nowrap">--finish {device.finishes.at(-1)!.id}</code>. <a href={url('docs/getting-started/')}>Install Bezelcraft first</a></p>
+      <details><summary>From JavaScript</summary><Command label="JavaScript example" code={`import { Catalog, recipeFromFlags, render } from 'bezelcraft';\n\nconst catalog = await Catalog.open();\nconst recipe = await recipeFromFlags(catalog, {\n  device: '${d.id}',\n  screens: ['shot.png'],\n});\nawait render({ recipe, catalog, out: 'mockup.png' });`} /></details>
+      <details><summary>As a plain frame on a web page</summary><p>The SVG has a real hole where the screen is, so your image or video sits behind it.</p><Command label="HTML example" code={`<div style="position:relative; width:300px">\n  <img src="shot.png" alt="" style="position:absolute;\n    left:${((s0.rect.x - 0) / first.body.width * 100).toFixed(2)}%; top:${(s0.rect.y / first.body.height * 100).toFixed(2)}%;\n    width:${(s0.rect.w / first.body.width * 100).toFixed(2)}%; border-radius:${(s0.radius / first.body.width * 300).toFixed(1)}px">\n  <img src="${frameSrc.path.split('/').at(-1)}" alt="" style="position:relative; width:100%">\n</div>`} /></details>
+    </div>
+  </section>
+
+  <section class="wrap spec" aria-labelledby="spec-title">
+    <h2 id="spec-title">Measurements</h2>
+    <div class="drawings">{device.poses.map((p) => <figure style={`flex-grow:${drawn(p.id)}`}><Drawing device={device} pose={p.id} />{many && <figcaption>{p.label ?? p.id}</figcaption>}</figure>)}</div>
+    <dl>
+      {device.poses.map((p) => p.screens.map((s) => (
+        <>
+          <div><dt>{many ? `${poseName(p.id)}, screen` : 'Screen'}</dt><dd>{inches(Math.hypot(s.rect.w, s.rect.h))} inches across, {s.rect.w} × {s.rect.h} mm</dd></div>
+          {s.capture && <div><dt>{many ? `${poseName(p.id)}, screenshot size` : 'Screenshot size'}</dt><dd>{s.capture.viewport.width} × {s.capture.viewport.height} at {s.capture.deviceScaleFactor}×, so {Math.round(s.capture.viewport.width * s.capture.deviceScaleFactor)} × {Math.round(s.capture.viewport.height * s.capture.deviceScaleFactor)} pixels</dd></div>}
+        </>
+      )))}
+      <div><dt>Accuracy</dt><dd>{d.fidelity === 'generic' ? 'Generic. It follows common proportions and copies no product.' : d.fidelity}</dd></div>
+      <div><dt>Licence</dt><dd>{device.provenance.licenseUrl ? <a href={device.provenance.licenseUrl}>{d.license}</a> : d.license}, {d.attributionRequired ? `credit required: ${device.provenance.credit}` : 'no credit needed'}</dd></div>
+      <div><dt>Version</dt><dd>{d.version}. Files at a version never change.</dd></div>
+      <div><dt>Source</dt><dd><a href={url(`catalog/devices/${d.id}.json`)}>Device file (JSON)</a>{REPO && has3d && <>, <a href={`${REPO}/blob/main/assets/sources`}>Blender source</a></>}</dd></div>
+    </dl>
+  </section>
+
+  <section class="wrap files" aria-labelledby="files-title">
+    <h2 id="files-title">Files</h2>
+    <p>Choose a file to download it. The command does the same and checks the file against its SHA-256.</p>
+    <Command code={`bezelcraft fetch ${d.id} --format ${has3d ? 'glb' : 'svg'} --out assets`} label="Fetch command" />
+    <div class="scroll" tabindex="0" role="region" aria-label="File list">
+      <table>
+        <thead><tr><th scope="col">File</th>{many && <th scope="col">Pose</th>}<th scope="col">Size</th><th scope="col">SHA-256</th></tr></thead>
+        <tbody>
+          {files.map((f) => {
+            const name = f.path.split('/').at(-1)!;
+            return (
+              <tr>
+                <th scope="row"><a href={url(f.path)} download={`${d.id}-${name}`}>{what(f)}</a><span class="soft">{name}{f.triangles ? `, ${f.triangles.toLocaleString('en')} triangles` : ''}</span></th>
+                {many && <td>{f.pose ? poseName(f.pose) : ''}</td>}
+                <td>{kb(f.bytes)}</td>
+                <td><button type="button" class="hash mono" data-copy={f.sha256} title={f.sha256} aria-label={`${f.sha256.slice(0, 10)}…, copy the SHA-256 of ${name}`}>{f.sha256.slice(0, 10)}…</button></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {scenes.length > 0 && (
+    <section class="wrap in" aria-labelledby="in-title">
+      <h2 id="in-title">Scenes for this device</h2>
+      <ul role="list">{scenes.map((p) => <li><a href={url(`scenes/#${p.id}`)}>{p.name}</a></li>)}</ul>
+    </section>
+  )}
+  <section class="wrap more" aria-labelledby="more-title">
+    <h2 id="more-title">Similar devices</h2>
+    <ul role="list">{related.map((o) => <li><DeviceCard d={o} level="h3" /></li>)}</ul>
+  </section>
+</Base>
+<style>
+  .top { display: grid; gap: 0.75rem; padding-block: 0 1.75rem; }
+  .top > p { font-size: 1.15rem; }
+  h1 { font-size: clamp(2.3rem, 1.6rem + 2.6vw, 3.75rem); }
+  nav ol { display: flex; flex-wrap: wrap; }
+  nav li { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  nav li + li::before { content: '/'; margin-inline: 0.6rem; color: var(--soft); }
+  .studio { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: 0.75rem clamp(1.5rem, 3vw, 3rem); align-items: start; }
+  .stage { position: relative; display: grid; place-items: center; width: 100%; height: clamp(20rem, 66vh, 44rem); background: var(--surface); }
+  .stage > img, .stage > canvas { grid-area: 1 / 1; min-height: 0; width: 100%; height: 100%; object-fit: contain; }
+  .stage > img.small { width: 72%; }
+  .stage > canvas[data-gl] { cursor: grab; touch-action: pan-y; }
+  .stage > canvas[data-gl]:active { cursor: grabbing; }
+  .stage [hidden] { display: none; }
+  .drop { position: absolute; inset: 0; display: grid; place-items: center; max-width: none; background: rgb(43 58 155 / 0.92); color: #fff; font-size: 1.3rem; font-weight: 600; pointer-events: none; }
+  .status { grid-column: 1; min-height: 1.6rem; font-size: 0.95rem; }
+  .panel { grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 1.6rem; }
+  .panel > [data-js]:not([hidden]) { display: grid; gap: 1.6rem; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; font-size: 0.9rem; }
+  .tools[hidden] { display: none; }
+  .own { display: grid; gap: 0.7rem; justify-items: start; padding-top: 1.6rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .own [hidden] { display: none; }
+  .file { position: relative; overflow: hidden; }
+  .file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 5rem; }
+  .file:has(:focus-visible) { outline: 3px solid var(--blue); outline-offset: 3px; }
+  section:not(.studio) { margin-top: clamp(4rem, 7vw, 6.5rem); }
+  section h2 { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem); }
+  .use { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.25rem 3rem; }
+  .use > div { display: grid; gap: 1.1rem; }
+  summary { min-height: 2.75rem; padding-block: 0.6rem; font-weight: 600; cursor: pointer; }
+  details p { margin-bottom: 0.9rem; }
+  .spec { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem 3.5rem; align-items: start; }
+  .spec h2 { grid-column: 1 / -1; }
+  .drawings { display: flex; gap: 1.5rem; }
+  .drawings figure { flex: 1 1 0; min-width: 0; }
+  figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.95rem; }
+  dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  .files { display: grid; gap: 1.5rem; }
+  .files table { min-width: 32rem; }
+  tbody th span { display: block; font-weight: 400; font-size: 0.875rem; }
+  .hash { min-height: 1.75rem; padding: 0; border: 0; background: none; color: var(--soft); cursor: pointer; }
+  .hash:hover { color: var(--ink); text-decoration: underline; }
+  .in ul { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin-top: 0.75rem; }
+  .in a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .more ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.25rem; margin-top: 1.5rem; }
+  @media (max-width: 64rem) {
+    .studio, .use, .spec { grid-template-columns: 1fr; }
+    .panel { grid-column: 1; grid-row: auto; }
+    .stage { height: min(66vh, 125vw); }
+    .stage.wide { height: min(66vh, 82vw); }
+    dl > div { grid-template-columns: minmax(0, 9rem) 1fr; }
+  }
+</style>
+<script>
+  import '../../scripts/studio.ts';
+</script>

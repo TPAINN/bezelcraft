@@ -2270,6 +2270,36 @@
    "bytes": 1524
   },
   {
+   "id": "desk",
+   "name": "Laptop on a plinth",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "A laptop turned three-quarters on a low round plinth, for a quiet product shot.",
+   "tags": [
+    "single",
+    "3d",
+    "plinth",
+    "web"
+   ],
+   "slots": [
+    {
+     "id": "laptop",
+     "label": "Laptop",
+     "device": "laptop-thin",
+     "categories": [
+      "laptop"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 519691
+  },
+  {
    "id": "diagonal-pair",
    "name": "Diagonal pair",
    "version": "1.0.0",
@@ -2309,6 +2339,44 @@
     "height": 1080
    },
    "bytes": 1905
+  },
+  {
+   "id": "duo",
+   "name": "Tablet and phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "A phone standing in front of a tablet, both turned the same way.",
+   "tags": [
+    "group",
+    "3d",
+    "app"
+   ],
+   "slots": [
+    {
+     "id": "tablet",
+     "label": "Tablet",
+     "device": "tablet-11",
+     "categories": [
+      "tablet"
+     ],
+     "optional": false
+    },
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 449980
   },
   {
    "id": "flat-lay",
@@ -2492,6 +2560,44 @@
     "height": 1600
    },
    "bytes": 1371
+  },
+  {
+   "id": "overhead",
+   "name": "Overhead",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "Tablet and phone lying flat under low light, photographed from directly above.",
+   "tags": [
+    "group",
+    "3d",
+    "overhead"
+   ],
+   "slots": [
+    {
+     "id": "tablet",
+     "label": "Tablet",
+     "device": "tablet-11",
+     "categories": [
+      "tablet"
+     ],
+     "optional": false
+    },
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 838103
   },
   {
    "id": "phone-row",

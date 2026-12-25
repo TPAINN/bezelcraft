@@ -15,7 +15,7 @@
     "build": "node scripts/build.mjs",
     "catalog": "node scripts/catalog.mjs",
     "catalog:check": "node scripts/catalog.mjs --check",
-    "bezelcraft": "node --conditions=bezelcraft-source packages/bezelcraft/src/cli/main.ts",
+    "bezelcraft": "node --conditions=bezelcraft-source --no-warnings packages/bezelcraft/src/cli/main.ts",
     "typecheck": "tsc -p packages/bezelcraft --noEmit && tsc -p packages/live --noEmit && tsc -p packages/mcp --noEmit",
     "test": "node --conditions=bezelcraft-source --test --test-concurrency=4 \"packages/*/test/*.test.ts\" \"tests/*.test.ts\"",
     "docs": "node scripts/docs.mjs",
@@ -27,6 +27,7 @@
     "@gltf-transform/extensions": "4.5.1",
     "@gltf-transform/functions": "4.5.1",
     "@types/node": "22.20.8",
+    "axe-core": "4.14.1",
     "meshoptimizer": "1.3.0",
     "typescript": "7.1.2"
   }

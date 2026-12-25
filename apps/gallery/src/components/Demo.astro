@@ -1,0 +1,59 @@
+---
+import Command from './Command.astro';
+import { url } from '../lib/data.ts';
+const cases = [
+  { id: 'phone', label: 'Phone', shot: 'phone-slim', w: 420, h: 910, out: 'hero-phone', alt: 'The tide app on a phone floating at an angle above a pale surface', code: 'bezelcraft render --preset hero-phone --screen shots/phone.png --out mockups/phone.png' },
+  { id: 'laptop', label: 'Laptop', shot: 'laptop-thin', w: 960, h: 600, out: 'desk', alt: 'The tide website on a laptop that stands on a round plinth', code: 'bezelcraft render --preset desk --screen shots/desktop.png --out mockups/desktop.png' },
+  { id: 'tablet', label: 'Tablet and phone', shot: 'tablet-11', w: 640, h: 922, out: 'flat-lay', alt: 'The tide app on a tablet and a phone, side by side', code: 'bezelcraft render --preset flat-lay --screen tablet=shots/tablet.png --screen phone=shots/phone.png --out mockups/app.png' },
+];
+---
+<section class="wrap demo" aria-labelledby="demo-title" data-demo>
+  <div class="intro">
+    <h2 id="demo-title">Your screenshot goes in, a finished picture comes out</h2>
+    <fieldset class="choice" hidden data-tabs>
+      <legend>Example</legend>
+      {cases.map((c, i) => <label><input type="radio" name="demo" value={c.id} checked={i === 0} />{c.label}</label>)}
+    </fieldset>
+  </div>
+  {cases.map((c, i) => (
+    <div class="case" data-case={c.id} hidden={i > 0}>
+      <figure class="before">
+        <img src={url(`media/site/shot-${c.shot}.webp`)} width={c.w} height={c.h} alt={`Plain screenshot used for the ${c.label.toLowerCase()} example`} loading="lazy" decoding="async" class:list={{ wide: c.w > c.h }} />
+        <figcaption class="soft">The screenshot</figcaption>
+      </figure>
+      <figure class="after">
+        <img src={url(`media/scenes/${c.out}.webp`)} width="1600" height="1200" alt={c.alt} loading="lazy" decoding="async" />
+        <figcaption class="soft">The file Bezelcraft wrote. Nothing was retouched.</figcaption>
+      </figure>
+      <div class="how"><Command code={c.code} label={`Command for the ${c.label.toLowerCase()} example`} /></div>
+    </div>
+  ))}
+</section>
+<style>
+  .demo { margin-top: var(--section); }
+  .intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem 3rem; align-items: end; margin-bottom: 2rem; }
+  h2 { max-width: 17ch; }
+  .case { display: grid; grid-template-columns: minmax(0, 3.4fr) minmax(0, 8.6fr); gap: 1.25rem clamp(1.25rem, 3vw, 3rem); align-items: end; }
+  .case[hidden] { display: none; }
+  .before img { max-height: 30rem; width: auto; border: 1px solid var(--line); }
+  .before img.wide { width: 100%; }
+  .after img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  figcaption { margin-top: 0.7rem; font-size: 0.92rem; }
+  .how { grid-column: 2; }
+  @media (max-width: 56rem) {
+    .intro, .case { grid-template-columns: 1fr; }
+    .how { grid-column: 1; }
+    .before img { max-height: 16rem; }
+    .before img.wide { width: auto; }
+  }
+</style>
+<script>
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const tabs = demo.querySelector<HTMLElement>('[data-tabs]')!;
+    tabs.hidden = false;
+    tabs.addEventListener('change', (e) => {
+      const value = (e.target as HTMLInputElement).value;
+      for (const c of demo.querySelectorAll<HTMLElement>('[data-case]')) c.hidden = c.dataset.case !== value;
+    });
+  }
+</script>

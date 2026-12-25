@@ -13,3 +13,4 @@ Thumbs.db
 /out/
 __pycache__/
 *.pyc
+apps/gallery/public/

@@ -1,0 +1,50 @@
+{
+  "generator": "bezelcraft 0.1.0",
+  "recipeVersion": 1,
+  "preset": "diagonal-pair@1.0.0",
+  "devices": [
+    {
+      "slot": "back",
+      "device": "phone-slim@1.0.0",
+      "pose": "front",
+      "finish": "graphite",
+      "orientation": "portrait",
+      "screen": {
+        "src": "../screens/phone-slim-dark.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    },
+    {
+      "slot": "front",
+      "device": "phone-slim@1.0.0",
+      "pose": "front",
+      "finish": "graphite",
+      "orientation": "portrait",
+      "screen": {
+        "src": "../screens/phone-slim.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    }
+  ],
+  "glare": 1,
+  "text": [
+    {
+      "text": "Tides,\nplainly.",
+      "size": 0.06,
+      "weight": "semibold",
+      "tracking": -0.02,
+      "lineHeight": 1.08,
+      "maxWidth": 0.8
+    }
+  ],
+  "output": {
+    "quality": 90,
+    "width": 1920,
+    "height": 1080
+  },
+  "renderer": "flat"
+}

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, test } from 'node:test';
-import { cli, project, quadrants } from '../../../tests/helpers.ts';
+import { cli, project, quadrants, repo } from '../../../tests/helpers.ts';
 
 const exists = (p: string) => access(p).then(() => true, () => false);
 
@@ -21,6 +21,29 @@ describe('command line', { concurrency: 3 }, () => {
     assert.equal(JSON.parse(again.stdout).output.sha256, json.output.sha256);
     const credits = await cli(['credits', '--recipe', 'out/m.recipe.json', '--json'], p.dir);
     assert.equal(JSON.parse(credits.stdout).items[0].license, 'CC0-1.0');
+  });
+
+  test('validate checks device, preset and recipe files and names the wrong field', async () => {
+    await using p = await project();
+    const device = JSON.parse(await readFile(path.join(repo, 'catalog/devices/phone-slim.json'), 'utf8'));
+    const write = (name: string, value: unknown) => writeFile(path.join(p.dir, name), JSON.stringify(value));
+    device.id = 'my-phone';
+    await write('good.json', device);
+    device.poses[0].screens[0].capture.viewport.height = 600;
+    await write('ratio.json', device);
+    device.poses[0].body.width = 'wide';
+    await write('bad.json', device);
+    await write('other.json', { hello: 1 });
+    await write('preset.json', JSON.parse(await readFile(path.join(repo, 'catalog/presets/trio.json'), 'utf8')));
+    const run = async (name: string) => cli(['validate', name, '--json'], p.dir);
+    const good = JSON.parse((await run('good.json')).stdout);
+    assert.deepEqual([good.kind, good.id, good.warnings.length], ['device', 'my-phone', 0]);
+    assert.equal(JSON.parse((await run('ratio.json')).stdout).warnings.length, 1);
+    assert.equal(JSON.parse((await run('preset.json')).stdout).kind, 'preset');
+    const bad = await run('bad.json');
+    assert.equal(bad.code, 3);
+    assert.match(JSON.parse(bad.stdout).error.message, /width/);
+    assert.equal(JSON.parse((await run('other.json')).stdout).error.code, 'E_SCHEMA');
   });
 
   test('failures have a stable code, an exit status and a next step', async () => {

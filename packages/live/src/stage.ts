@@ -79,6 +79,9 @@ export class Stage {
   #points: Vector3[] = [];
   #center = new Vector3();
   #radius = 0.1;
+  #distance = 1;
+  /** Aspect ratio the orbit distance was measured for; 0 after a new model loads. */
+  #fitted = 0;
   #screens = new Map<string, MeshStandardMaterial>();
   #textures = new Set<Texture>();
   #shadow: ContactShadow | undefined;
@@ -100,6 +103,7 @@ export class Stage {
   async load(glb: ArrayBuffer): Promise<string[]> {
     const gltf = await this.#loader.parseAsync(glb, '');
     this.unload();
+    this.#fitted = 0;
     this.#model = gltf.scene;
     this.root.add(gltf.scene);
     this.#points = [];
@@ -218,16 +222,36 @@ export class Stage {
       target.addScaledVector(right, ((x0 + x1) / 2) * half * aspect).addScaledVector(up, ((y0 + y1) / 2) * half);
       distance *= used / view.fill;
     }
-    const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
-    const up = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    this.#light(dir);
+  }
+
+  /** Turn around the device at a constant distance, for interactive viewers. `zoom` 1 fits the device. */
+  orbit(yaw: number, pitch: number, zoom: number, aspect: number): void {
+    const { camera } = this;
+    if (this.#fitted !== aspect) {
+      this.frame({ yaw: -32, pitch: 14, roll: 0, focalLength: 85, fill: 0.84 }, aspect);
+      this.#fitted = aspect;
+      this.#distance = camera.position.distanceTo(this.#center);
+    }
+    const [a, b] = [(yaw * Math.PI) / 180, (pitch * Math.PI) / 180];
+    const dir = new Vector3(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b));
+    const distance = this.#distance / zoom;
+    camera.position.copy(this.#center).addScaledVector(dir, distance);
+    camera.up.set(0, 1, 0);
+    camera.lookAt(this.#center);
+    camera.near = Math.max(0.005, distance - this.#radius * 3);
+    camera.far = distance + this.#radius * 6;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    this.#light(dir);
+  }
+
+  #light(dir: Vector3): void {
+    const right = new Vector3().setFromMatrixColumn(this.camera.matrixWorld, 0);
+    const up = new Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1);
     const r = this.#radius;
     this.#sheen.position.copy(this.#center).addScaledVector(dir, 1.25 * r).addScaledVector(up, 0.95 * r).addScaledVector(right, 0.35 * r);
     this.#sheen.intensity = 7 * r * r * Math.min(1, Math.max(0, -dir.z * 1.6));
-  }
-
-  /** Orbit distance that suits this model, for interactive viewers. */
-  get bounds(): { center: Vector3; radius: number } {
-    return { center: this.#center.clone(), radius: this.#radius };
   }
 
   render(width: number, height: number, shadow = 0.5): void {

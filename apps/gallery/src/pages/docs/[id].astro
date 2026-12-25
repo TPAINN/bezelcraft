@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/data.ts';
+import { pages, siteLinks } from '../../lib/docs.ts';
+
+export const getStaticPaths = () => pages.map((page) => ({ params: { id: page.id }, props: { page } }));
+const { page } = Astro.props;
+const html = siteLinks(page.rendered!.html);
+const i = pages.findIndex((p) => p.id === page.id);
+const next = pages[i + 1];
+---
+<Base title={`${page.data.title} | Bezelcraft docs`} description={page.data.description}>
+  <div class="wrap docs">
+    <nav aria-label="Documentation"><ul role="list">{pages.map((p) => <li><a href={url(`docs/${p.id}/`)} aria-current={p.id === page.id ? 'page' : undefined}>{p.data.title}</a></li>)}</ul></nav>
+    <article>
+      <Fragment set:html={html} />
+      {next && <p class="next">Next: <a href={url(`docs/${next.id}/`)}>{next.data.title}</a></p>}
+    </article>
+  </div>
+</Base>
+<style>
+  .docs { display: grid; grid-template-columns: 14rem minmax(0, 46rem); gap: 2rem clamp(2rem, 6vw, 6rem); padding-top: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+  nav a { display: flex; align-items: center; min-height: 2.75rem; padding-left: 0.9rem; border-left: 2px solid var(--line); color: var(--ink); text-decoration: none; }
+  nav a:hover { color: var(--blue); }
+  nav a[aria-current] { border-color: var(--blue); color: var(--blue); font-weight: 600; }
+  article :global(h1) { font-size: clamp(2.3rem, 1.7rem + 2.6vw, 3.6rem); margin-bottom: 1.75rem; }
+  article :global(h2) { font-size: 1.75rem; margin: 3rem 0 1rem; }
+  article :global(h2 + h2) { margin-top: 1rem; }
+  article :global(:is(p, ul, ol, pre, .scroll)) { margin-bottom: 1.15rem; }
+  article :global(:is(ul, ol)) { padding-left: 1.3rem; }
+  article :global(li) { margin-bottom: 0.5rem; max-width: 62ch; }
+  article :global(pre) { padding: 1rem 1.15rem; border-radius: 0.5rem; overflow-x: auto; background: var(--ink) !important; color: #f3f3ef; font-size: 0.8rem; }
+  article :global(:not(pre) > code) { padding: 0.12em 0.35em; border-radius: 0.25rem; background: #e2e2dc; overflow-wrap: anywhere; }
+  article :global(td code) { white-space: nowrap; }
+  .next { margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  @media (max-width: 60rem) {
+    .docs { grid-template-columns: minmax(0, 1fr); }
+    nav ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    nav a, nav a[aria-current] { padding-left: 0; border-left: 0; }
+    nav a[aria-current] { text-decoration: underline; text-underline-offset: 0.4em; }
+  }
+</style>

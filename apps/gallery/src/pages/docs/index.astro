@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/data.ts';
+import { pages } from '../../lib/docs.ts';
+---
+<Base title="Docs | Bezelcraft" description="How to install Bezelcraft, render mockups, use it with agents and add devices.">
+  <div class="wrap">
+    <h1>Docs</h1>
+    <ul role="list">{pages.map((p) => <li><h2><a href={url(`docs/${p.id}/`)}>{p.data.title}</a></h2><p class="soft">{p.data.description}</p></li>)}</ul>
+  </div>
+</Base>
+<style>
+  h1 { padding-block: clamp(1.5rem, 4vw, 3.5rem) 2.5rem; }
+  ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2.25rem 3rem; }
+  h2 { font-size: 1.35rem; letter-spacing: -0.015em; margin-bottom: 0.4rem; }
+</style>

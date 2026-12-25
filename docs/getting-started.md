@@ -1,0 +1,75 @@
+---
+title: Get started
+description: Install Bezelcraft and make your first mockup.
+order: 1
+---
+
+# Get started
+
+You need [Node.js](https://nodejs.org) 22.18 or newer. Nothing else is required for flat and studio scenes. The free 3D camera and page capture also need Chrome or Edge.
+
+## Install
+
+Bezelcraft is not on npm yet. Run it from a clone of the repository:
+
+```powershell
+npm install
+```
+
+```powershell
+npm run bezelcraft -- --version
+```
+
+The rest of the documentation writes `bezelcraft` for the command. In a clone, type `npm run bezelcraft --` instead.
+
+## Make a mockup
+
+Save a screenshot in your project, for example `shots/home.png`, then run:
+
+```powershell
+bezelcraft render --device phone-slim --screen shots/home.png --out mockups/home.png
+```
+
+The result has a soft studio background and a shadow. For a transparent picture, add `--preset isolated`.
+
+If the screenshot does not have the shape of the screen, Bezelcraft crops it from the top and tells you how much was lost. It never stretches. To get the right size, ask for the device's measurements:
+
+```powershell
+bezelcraft inspect phone-slim
+```
+
+or let Bezelcraft take the screenshot from a page on your computer:
+
+```powershell
+bezelcraft capture --url http://localhost:3000 --device phone-slim --out shots/home.png
+```
+
+## Choose a scene
+
+```powershell
+bezelcraft presets
+```
+
+A scene with several devices names a screen for each one:
+
+```powershell
+bezelcraft render --preset trio --screen laptop=shots/desktop.png --screen tablet=shots/tablet.png --screen phone=shots/phone.png --out mockups/hero.png
+```
+
+## Make it again later
+
+Add `--save-recipe mockups/hero.recipe.json` to save everything about the picture in a small file. When your design changes, replace the screenshots and run:
+
+```powershell
+bezelcraft render --recipe mockups/hero.recipe.json --out mockups/hero.png --overwrite
+```
+
+[Recipes](recipes.md) explains the file.
+
+## Turn the camera
+
+```powershell
+bezelcraft live --device laptop-thin --screen shots/desktop.png --yaw -35 --pitch 15 --out mockups/angle.png
+```
+
+This uses the 3D model and your graphics driver, so two computers can produce slightly different pixels.

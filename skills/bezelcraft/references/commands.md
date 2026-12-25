@@ -80,9 +80,9 @@ Usage: bezelcraft fetch <device> --out <folder> [--format svg|glb] [--lod 1]
 ## validate
 
 ```text
-Check a GLB model or a recipe
+Check a 3D model, recipe, device or preset file
 
-Usage: bezelcraft validate <file.glb | recipe.json>
+Usage: bezelcraft validate <file.glb | file.json>
 ```
 
 ## credits

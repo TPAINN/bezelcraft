@@ -5,6 +5,7 @@ import { BezelError, CATEGORIES, EXIT } from '../core/index.ts';
 import { Catalog, packageInfo, page } from '../node/catalog.ts';
 import { doctor } from '../node/doctor.ts';
 import { fetchAsset } from '../node/fetch.ts';
+import { checkJson } from '../node/check.ts';
 import { validateModel } from '../node/model.ts';
 import { resolveInput } from '../node/paths.ts';
 import { readRecipe, render } from '../node/render.ts';
@@ -227,19 +228,16 @@ const commands: Record<string, Command> = {
     },
   },
   validate: {
-    summary: 'Check a GLB model or a recipe',
-    usage: 'bezelcraft validate <file.glb | recipe.json>',
+    summary: 'Check a 3D model, recipe, device or preset file',
+    usage: 'bezelcraft validate <file.glb | file.json>',
     options: {},
     positionals: 1,
     help: [],
     async run(_v, [file], io) {
-      if (!file) throw new BezelError('E_USAGE', 'Name a .glb or recipe .json file');
+      if (!file) throw new BezelError('E_USAGE', 'Name a .glb or .json file');
       if (file.toLowerCase().endsWith('.json')) {
-        const { recipe } = await readRecipe(io.root, file);
-        const catalog = await Catalog.open();
-        await catalog.preset(recipe.preset);
-        for (const d of recipe.devices) if (d.device) catalog.entry(d.device);
-        return { json: { ok: true, kind: 'recipe', preset: recipe.preset, slots: recipe.devices.map((d) => d.slot) }, text: `Valid recipe for preset ${recipe.preset}` };
+        const { text, ...json } = await checkJson(await Catalog.open(), io.root, file);
+        return { json, text: [text, ...json.warnings.map((w) => `warning: ${w}`)].join('\n') };
       }
       const report = await validateModel(await resolveInput(io.root, file, 'Model'));
       const text = [

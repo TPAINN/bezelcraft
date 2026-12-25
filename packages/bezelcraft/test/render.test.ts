@@ -86,6 +86,14 @@ describe('output', () => {
   });
 });
 
+test('a headline the bundled font cannot draw is an error, not empty boxes', async () => {
+  await using p = await project();
+  await quadrants(path.join(p.dir, 'a.png'), 390, 844);
+  const draw = (text: string) => render({ recipe: { recipeVersion: 1, preset: 'front', devices: [{ slot: 'device', screen: { src: 'a.png' } }], text: [{ text }], output: { width: 320 } }, out: 'o.png', root: p.dir, catalog, overwrite: true });
+  await assert.rejects(draw('潮汐 Tides'), (e: unknown) => e instanceof BezelError && e.code === 'E_INPUT' && /潮/.test(e.message));
+  await draw('Zażółć, “señor”\nÀ demain');
+});
+
 /**
  * Small reference images catch visual changes. They are compared by average
  * difference, not by hash, because image libraries round differently per CPU.

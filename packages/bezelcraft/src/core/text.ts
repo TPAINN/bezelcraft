@@ -1,3 +1,4 @@
+import { BezelError } from './errors.ts';
 import type { TextLayer } from './schema.ts';
 
 /** The subset of opentype.js that text layout needs; injected so core stays dependency-free. */
@@ -5,6 +6,8 @@ export interface FontLike {
   unitsPerEm: number;
   getPath(text: string, x: number, y: number, size: number, options?: object): { toPathData(options?: object): string };
   getAdvanceWidth(text: string, size: number, options?: object): number;
+  /** 0 means the font has no such character. */
+  charToGlyphIndex(char: string): number | null;
 }
 
 export interface TextDefaults {
@@ -16,6 +19,12 @@ export interface TextDefaults {
 
 /** Text becomes outlines from a bundled font, so output never depends on installed fonts. */
 export function textToSvg(layer: TextLayer, font: FontLike, W: number, H: number, defaults: TextDefaults): string {
+  const missing = [...new Set(layer.text)].filter((c) => !/\s/.test(c) && !font.charToGlyphIndex(c));
+  if (missing.length) {
+    throw new BezelError('E_INPUT', `The bundled font has no ${missing.length > 1 ? 'characters' : 'character'} ${missing.slice(0, 8).map((c) => `"${c}"`).join(', ')}`, {
+      hint: 'It covers Latin letters. Leave the headline out and add it in your design tool.',
+    });
+  }
   const size = layer.size * H;
   const options = { letterSpacing: layer.tracking, kerning: true };
   const limit = layer.maxWidth * W;

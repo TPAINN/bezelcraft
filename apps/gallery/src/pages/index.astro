@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
+import Demo from '../components/Demo.astro';
+import LineUp from '../components/LineUp.astro';
+import { devices, presets, url } from '../lib/data.ts';
+
+const wall = ['browser-hero', 'phone-row', 'diagonal-pair', 'duo', 'social-card', 'overhead', 'graphite', 'dashboard-wide'].flatMap((id) => presets.filter((p) => p.id === id));
+const with3d = devices.filter((d) => d.renderers.includes('live')).length;
+const rows = [
+  ['Devices', `Any of ${devices.length}`, 'Fixed for each scene', `Any of ${with3d}, all except the browser window`],
+  ['Camera', 'Front or tilted flat', 'Fixed for each scene', 'Any angle and focal length'],
+  ['PNG, WebP and JPEG', 'Yes', 'Yes', 'Yes'],
+  ['SVG', 'Yes', 'No', 'No'],
+  ['Transparent background', 'Yes', 'Yes', 'Yes'],
+  ['Same file every time', 'Yes, byte for byte', 'Yes, byte for byte', 'Depends on the graphics driver'],
+  ['Needs', 'Node.js 22.18 or newer', 'Node.js 22.18 or newer', 'Node.js, and Chrome or Edge'],
+  ['Works offline', 'Yes', 'Yes', 'Yes'],
+];
+---
+<Base title="Bezelcraft: device mockups from one command" description="Open, unbranded device frames and 3D models, with a command-line tool that puts your screenshots into them on your own computer.">
+  <section class="hero">
+    <div class="wrap lead">
+      <h1>Device mockups from one command</h1>
+      <div class="pitch">
+        <p>Open, unbranded devices and a tool that puts your screenshots into them. It runs on your computer and uploads nothing, whether you type the command or your agent does.</p>
+        <p class="actions"><a class="btn primary" href={url('devices/')}>Browse devices</a><a class="btn" href={url('docs/agents/')}>Use with your agent</a></p>
+      </div>
+    </div>
+    <img
+      class="trio"
+      src={url('media/site/hero-1200.webp')}
+      srcset={[720, 1200, 2000].map((w) => `${url(`media/site/hero-${w}.webp`)} ${w}w`).join(', ')}
+      sizes="(max-width: 90rem) 100vw, 88rem"
+      width="2720" height="1420" fetchpriority="high" decoding="async"
+      alt="A laptop, a tablet and a phone standing side by side, all showing the same tide forecast app"
+    />
+  </section>
+
+  <Demo />
+  <LineUp />
+
+  <section class="wrap scenes" aria-labelledby="scenes-title">
+    <div class="head"><h2 id="scenes-title">Scenes you can render today</h2><p><a href={url('scenes/')}>See all {presets.length} scenes and their recipes</a></p></div>
+    <ul role="list">
+      {wall.map((p) => (
+        <li>
+          <a href={url(`scenes/#${p.id}`)}>
+            <img src={url(`media/scenes/${p.id}.webp`)} width={p.size.width} height={p.size.height} alt={p.summary} loading="lazy" decoding="async" />
+            <span>{p.name}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="wrap ways" aria-labelledby="ways-title">
+    <h2 id="ways-title">Three ways to use it</h2>
+    <div>
+      <h3>Download a file</h3>
+      <p>Take an SVG frame, a screen mask or a GLB model into your own page or 3D scene. Every device is CC0, so no credit is needed.</p>
+      <p><a href={url('devices/')}>Choose a device</a></p>
+    </div>
+    <div>
+      <h3>Render it here</h3>
+      <p>Run the tool on your screenshots. Save a recipe with the picture and you can make it again after your design changes.</p>
+      <p><a href={url('docs/getting-started/')}>Get started</a></p>
+    </div>
+    <div>
+      <h3>Hand it to an agent</h3>
+      <p>The agent skill and the MCP server give Claude Code, Codex and similar tools the same commands, with clear errors and no prompts.</p>
+      <p><a href={url('docs/agents/')}>Set up your agent</a></p>
+    </div>
+  </section>
+
+  <section class="wrap compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">What each renderer can do</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Renderer comparison">
+      <table>
+        <thead><tr><td></td><th scope="col">Flat scenes</th><th scope="col">Studio scenes</th><th scope="col">Free 3D camera</th></tr></thead>
+        <tbody>{rows.map(([name, ...cells]) => <tr><th scope="row">{name}</th>{cells.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+    <p class="soft">Tested on Windows. The project's checks are set up for Windows, macOS and Linux and have not run on the last two yet. <a href={url('docs/limitations/')}>Known limits</a></p>
+  </section>
+
+  <section class="wrap join" aria-labelledby="join-title">
+    <h2 id="join-title">Missing a device?</h2>
+    <div>
+      <p>A device is one JSON file with its measurements. The frame, the screen mask and the 3D model are all generated from that file, as long as the device fits one of the five body types: slab, laptop, monitor, watch or browser window.</p>
+      <Command code="bezelcraft validate catalog/devices/my-device.json" label="Check a device file" />
+      <p><a href={url('docs/add-a-device/')}>How to add a device</a></p>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { overflow: hidden; }
+  .lead { display: grid; grid-template-columns: minmax(0, 7.6fr) minmax(0, 4.4fr); gap: 1.5rem clamp(2rem, 4vw, 4rem); align-items: start; padding-top: clamp(1.5rem, 3.4vw, 3rem); }
+  h1 { font-size: clamp(2.7rem, 1.2rem + 4.7vw, 5.6rem); }
+  .pitch { display: grid; gap: 1.5rem; padding-top: 0.4rem; }
+  .pitch p { font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .trio { width: min(100%, 88rem); margin: clamp(1rem, 2vw, 2rem) auto 0; mask-image: linear-gradient(#000 82%, transparent 99%), linear-gradient(90deg, transparent, #000 4% 96%, transparent); mask-composite: intersect; }
+  section + section, .scenes, .ways, .compare, .join { margin-top: var(--section); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; margin-bottom: 2.25rem; }
+  .scenes ul { columns: 3 17rem; column-gap: 1.25rem; }
+  .scenes li { break-inside: avoid; margin-bottom: 1.5rem; }
+  .scenes a { display: grid; gap: 0.6rem; color: var(--ink); text-decoration: none; font-weight: 600; }
+  .scenes a:hover span { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
+  .scenes img { width: 100%; background: var(--surface); }
+  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem clamp(1.5rem, 4vw, 4rem); }
+  .ways h2 { grid-column: 1 / -1; }
+  .ways div { display: grid; gap: 0.75rem; align-content: start; padding-top: 1.1rem; border-top: 2px solid var(--ink); }
+  .compare { display: grid; gap: 1.75rem; }
+  .compare table { min-width: 36rem; }
+  .compare tbody th { width: 11rem; }
+  @media (max-width: 48rem) { .compare tbody th { width: 7rem; } }
+  .join { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; }
+  .join div { display: grid; gap: 1.25rem; }
+  @media (max-width: 56rem) { .lead, .join { grid-template-columns: 1fr; } .ways { grid-template-columns: 1fr; } .trio { margin-top: 1rem; width: 118%; max-width: none; margin-left: -9%; } }
+</style>

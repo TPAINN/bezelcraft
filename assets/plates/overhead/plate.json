@@ -1,0 +1,89 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "overhead",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 2400,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "graphite": {
+      "file": "graphite.webp",
+      "bytes": 436354,
+      "sha256": "5432f9fe1ec7934944ecc55e2a7b3d9e0f0f75efa3991a33d370e52205de9ecb"
+    },
+    "silver": {
+      "file": "silver.webp",
+      "bytes": 379302,
+      "sha256": "3add18118c8bc84d9d28a2bf9ba52f958623231980111b9c79bcdf14435e1f8a"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 21550,
+    "sha256": "8c3190b2f355bbd352263c24018ec954f2c7073cf0cf4273f8a50b5261cc9c4c"
+  },
+  "screens": [
+    {
+      "slot": "tablet",
+      "device": "tablet-11",
+      "deviceVersion": "1.0.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "portrait",
+      "channel": "r",
+      "quad": [
+        [
+          887.623,
+          242.848
+        ],
+        [
+          1875.389,
+          489.126
+        ],
+        [
+          1505.961,
+          1970.866
+        ],
+        [
+          518.079,
+          1724.559
+        ]
+      ],
+      "aspect": 0.66667
+    },
+    {
+      "slot": "phone",
+      "device": "phone-slim",
+      "deviceVersion": "1.0.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "portrait",
+      "channel": "g",
+      "quad": [
+        [
+          2256.292,
+          840.674
+        ],
+        [
+          2682.61,
+          946.967
+        ],
+        [
+          2452.377,
+          1870.684
+        ],
+        [
+          2026.028,
+          1764.383
+        ]
+      ],
+      "aspect": 0.46155
+    }
+  ],
+  "camera": {
+    "focalLength": 100,
+    "sensorWidth": 36,
+    "note": "Tablet and phone lying flat, seen from directly above in low side light."
+  }
+}

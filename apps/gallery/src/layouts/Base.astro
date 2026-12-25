@@ -1,0 +1,70 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { REPO, url } from '../lib/data.ts';
+
+interface Props { title: string; description: string; image?: string }
+const { title, description, image = 'media/site/social.png' } = Astro.props;
+const here = Astro.url.pathname;
+const nav = [['Devices', 'devices/'], ['Scenes', 'scenes/'], ['Docs', 'docs/'], ['Agents', 'docs/agents/']] as const;
+const at = (p: string) => (p === 'docs/' ? here.startsWith(url(p)) && !here.startsWith(url('docs/agents/')) : here.startsWith(url(p)));
+const absolute = (p: string) => (Astro.site ? new URL(url(p), Astro.site).href : undefined);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f0f0ec" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    {Astro.site && <link rel="canonical" href={new URL(here, Astro.site).href} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    {absolute(image) && <meta property="og:image" content={absolute(image)} />}
+    {absolute(image) && <meta name="twitter:card" content="summary_large_image" />}
+    <link rel="alternate" type="text/plain" href={url('llms.txt')} title="Catalogue for language models" />
+    <Font cssVariable="--font-text" preload />
+    <Font cssVariable="--font-mono" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap">
+      <a class="brand" href={url('')} aria-label="Bezelcraft home"><Logo /><span>Bezelcraft</span></a>
+      <nav aria-label="Main">
+        {nav.map(([label, p]) => <a href={url(p)} aria-current={at(p) ? 'page' : undefined}>{label}</a>)}
+        {REPO && <a href={REPO}>GitHub</a>}
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="wrap">
+      <p>Code is MIT. Original devices are CC0. Device names and brands belong to their owners; Bezelcraft is not affiliated with any manufacturer.</p>
+      <nav aria-label="Footer">
+        <a href={url('docs/licensing/')}>Licences</a>
+        <a href={url('docs/add-a-device/')}>Add a device</a>
+        <a href={url('catalog/registry.json')}>Registry JSON</a>
+        <a href={url('llms.txt')}>llms.txt</a>
+      </nav>
+    </footer>
+  </body>
+</html>
+<style>
+  .skip { position: absolute; left: 1rem; top: -5rem; z-index: 5; padding: 0.7rem 1.1rem; background: var(--blue); color: #fff; border-radius: 0 0 0.4rem 0.4rem; }
+  .skip:focus { top: 0; }
+  main:focus { outline: none; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.1rem; }
+  .brand { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; color: var(--ink); font-stretch: 112%; font-weight: 660; font-size: 1.2rem; letter-spacing: -0.02em; text-decoration: none; }
+  .brand :global(svg) { color: var(--blue); }
+  header nav { display: flex; gap: 0.25rem; margin-inline: -0.7rem; }
+  header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 0.7rem; color: var(--ink); font-weight: 520; text-decoration: none; }
+  header nav a:hover, header nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 2px; text-underline-offset: 0.45em; }
+  footer { display: grid; gap: 1.5rem 4rem; grid-template-columns: minmax(0, 1fr) auto; margin-top: var(--section); padding-block: 2.5rem 3rem; font-size: 0.95rem; color: var(--soft); }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  footer a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); }
+  footer p { padding-top: 0.6rem; }
+  @media (max-width: 60rem) { footer { grid-template-columns: 1fr; } }
+</style>

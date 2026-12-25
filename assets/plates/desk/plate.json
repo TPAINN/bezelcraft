@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "desk",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 2400,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "silver": {
+      "file": "silver.webp",
+      "bytes": 222188,
+      "sha256": "e3e3662c106412888f1bc17e49ce3e9e9d6988755f3df1790bb3e8a9380cc066"
+    },
+    "graphite": {
+      "file": "graphite.webp",
+      "bytes": 283316,
+      "sha256": "3cb76316bee0e6b3ccdd1e04f61bf32895ca98f84256acf99e123e8e3d5b36b3"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 13376,
+    "sha256": "460b77eefac28b9b575ba9155cf7a669c049ae9e2dfe8f4289aa8b5db59cce5b"
+  },
+  "screens": [
+    {
+      "slot": "laptop",
+      "device": "laptop-thin",
+      "deviceVersion": "1.0.0",
+      "pose": "open",
+      "screen": "main",
+      "orientation": "landscape",
+      "channel": "r",
+      "quad": [
+        [
+          511.286,
+          478.62
+        ],
+        [
+          1886.618,
+          350.361
+        ],
+        [
+          2012.598,
+          1242.703
+        ],
+        [
+          650.363,
+          1451.47
+        ]
+      ],
+      "aspect": 1.6
+    }
+  ],
+  "camera": {
+    "focalLength": 85,
+    "sensorWidth": 36,
+    "note": "Laptop on a low round plinth, three-quarter view."
+  }
+}

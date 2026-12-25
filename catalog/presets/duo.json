@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "duo",
+  "name": "Tablet and phone",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A phone standing in front of a tablet, both turned the same way.",
+  "tags": [
+    "group",
+    "3d",
+    "app"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#e8ece4",
+    "edge": "#b7c0b0",
+    "x": 0.45,
+    "y": 0.35,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "categories": [
+        "tablet"
+      ],
+      "device": "tablet-11"
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "plate": "duo",
+  "text": {
+    "x": 0.06,
+    "y": 0.14,
+    "align": "left",
+    "color": "#1b2016"
+  }
+}

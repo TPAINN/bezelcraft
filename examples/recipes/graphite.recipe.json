@@ -1,0 +1,28 @@
+{
+  "generator": "bezelcraft 0.1.0",
+  "recipeVersion": 1,
+  "preset": "graphite@1.0.0",
+  "devices": [
+    {
+      "slot": "device",
+      "device": "phone-slim@1.0.0",
+      "pose": "front",
+      "finish": "silver",
+      "orientation": "portrait",
+      "screen": {
+        "src": "../screens/phone-slim-dark.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    }
+  ],
+  "glare": 1,
+  "text": [],
+  "output": {
+    "quality": 90,
+    "width": 1600,
+    "height": 1200
+  },
+  "renderer": "flat"
+}

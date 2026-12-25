@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/data.ts';
+---
+<Base title="Page not found | Bezelcraft" description="This page does not exist.">
+  <div class="wrap" style="display:grid;gap:1.5rem;padding-block:5rem;justify-items:start">
+    <h1>There is no page here</h1>
+    <p>The address may be mistyped, or the device was renamed. The catalogue lists everything that exists.</p>
+    <a class="btn primary" href={url('devices/')}>Browse devices</a>
+  </div>
+</Base>

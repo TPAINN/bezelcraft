@@ -1,0 +1,37 @@
+{
+  "generator": "bezelcraft 0.1.0",
+  "recipeVersion": 1,
+  "preset": "social-card@1.0.0",
+  "devices": [
+    {
+      "slot": "phone",
+      "device": "phone-slim@1.0.0",
+      "pose": "front",
+      "finish": "graphite",
+      "orientation": "portrait",
+      "screen": {
+        "src": "../screens/phone-slim.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    }
+  ],
+  "glare": 1,
+  "text": [
+    {
+      "text": "Swim on the\nright tide",
+      "size": 0.06,
+      "weight": "semibold",
+      "tracking": -0.02,
+      "lineHeight": 1.08,
+      "maxWidth": 0.8
+    }
+  ],
+  "output": {
+    "quality": 90,
+    "width": 1080,
+    "height": 1350
+  },
+  "renderer": "flat"
+}

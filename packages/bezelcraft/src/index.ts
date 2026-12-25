@@ -9,3 +9,4 @@ export { LIMITS, encodeImage, loadShot, cutShot } from './node/image.ts';
 export { doctor, type DoctorReport } from './node/doctor.ts';
 export { parseBackground, parseSize, recipeFromFlags, type SimpleRender } from './node/simple.ts';
 export { deviceCredits, deviceDetail, deviceSummary, presetSummary, recipeCredits } from './node/views.ts';
+export { checkJson, type JsonReport } from './node/check.ts';

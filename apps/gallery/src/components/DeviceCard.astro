@@ -1,0 +1,21 @@
+---
+import { categoryName, kb, modelBytes, thumb, url } from '../lib/data.ts';
+const { d, level = 'h2' } = Astro.props;
+const H = level;
+const size = modelBytes(d);
+---
+<a class="card" href={url(`devices/${d.id}/`)}>
+  <span class="stage"><img src={thumb(d)} alt="" loading="lazy" decoding="async" width="560" height="560" /></span>
+  <H>{d.name}</H>
+  <span class="facts soft">{categoryName(d.category)}, {d.screens.map((s) => s.aspectLabel).join(' and ')}</span>
+  <span class="mono soft">{d.license} <span>SVG</span> {size !== undefined && <span>GLB {kb(size)}</span>}</span>
+</a>
+<style>
+  .card { display: grid; gap: 0.2rem; color: var(--ink); text-decoration: none; }
+  .stage { display: grid; place-items: center; height: 15rem; margin-bottom: 0.7rem; padding: 1.25rem; background: var(--surface); }
+  .stage img { width: auto; height: auto; max-width: 100%; max-height: 12.5rem; object-fit: contain; }
+  h2, h3 { font-size: 1.15rem; letter-spacing: -0.01em; line-height: 1.25; }
+  .card:hover :is(h2, h3) { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; }
+  .facts { font-size: 0.95rem; }
+  .mono { display: flex; flex-wrap: wrap; gap: 0 0.9rem; font-size: 0.72rem; }
+</style>

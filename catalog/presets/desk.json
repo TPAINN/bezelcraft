@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "desk",
+  "name": "Laptop on a plinth",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A laptop turned three-quarters on a low round plinth, for a quiet product shot.",
+  "tags": [
+    "single",
+    "3d",
+    "plinth",
+    "web"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#e9ecee",
+    "edge": "#b9c0c5",
+    "x": 0.5,
+    "y": 0.35,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "categories": [
+        "laptop"
+      ],
+      "device": "laptop-thin"
+    }
+  ],
+  "plate": "desk",
+  "text": {
+    "x": 0.5,
+    "y": 0.1,
+    "align": "center",
+    "color": "#17191b"
+  }
+}

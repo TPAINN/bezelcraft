@@ -2,7 +2,7 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { McpServer } from '@modelcontextprotocol/server';
-import { BezelError, CATEGORIES, Catalog, deviceCredits, deviceDetail, deviceSummary, fetchAsset, presetSummary, readRecipe, recipeCredits, recipeFromFlags, render, resolveInput, validateModel, type RenderResult } from 'bezelcraft';
+import { BezelError, CATEGORIES, Catalog, checkJson, deviceCredits, deviceDetail, deviceSummary, fetchAsset, presetSummary, readRecipe, recipeCredits, recipeFromFlags, render, resolveInput, validateModel, type RenderResult } from 'bezelcraft';
 import sharp from 'sharp';
 import { z } from 'zod';
 
@@ -179,19 +179,15 @@ export function createServer(options: ServerOptions): McpServer {
   server.registerTool(
     'validate_asset',
     {
-      title: 'Check a model or recipe',
-      description: 'Check a GLB with the Khronos validator plus screen mesh, UV and size rules, or check a recipe against the schema and registry.',
+      title: 'Check a model, recipe, device or preset',
+      description: 'Check a GLB with the Khronos validator plus screen mesh, UV and size rules, or check a recipe, device or preset JSON file against its schema and the registry.',
       annotations: READ,
-      inputSchema: z.object({ path: file('A .glb model or a recipe .json') }),
+      inputSchema: z.object({ path: file('A .glb model or a .json recipe, device or preset') }),
     },
     ({ path: name }) =>
       answer(async () => {
         if (!name.toLowerCase().endsWith('.json')) return { data: { kind: 'model', ...(await validateModel(await resolveInput(project(), name, 'Model'))) } };
-        const { recipe } = await readRecipe(project(), name);
-        const c = await catalog();
-        await c.preset(recipe.preset);
-        for (const d of recipe.devices) if (d.device) c.entry(d.device);
-        return { data: { ok: true, kind: 'recipe', preset: recipe.preset, slots: recipe.devices.map((d) => d.slot) } };
+        return { data: await checkJson(await catalog(), project(), name) };
       }),
   );
 

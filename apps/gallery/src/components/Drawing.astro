@@ -1,0 +1,34 @@
+---
+/** Front view with its measurements and the area a screenshot fills. */
+import { drawFrame, type Device } from 'bezelcraft';
+interface Props { device: Device; pose: string }
+const { device, pose } = Astro.props;
+const uid = `dw-${device.id}-${pose}`;
+const f = drawFrame(device, { pose, uid });
+const { x, y, w, h } = f.bounds;
+const u = Math.max(w, h) / 100;
+const s = f.screens[0]!;
+const body = device.poses.find((p) => p.id === pose)!;
+const label = (v: number) => `${Math.round(v * 10) / 10}`;
+const pad = { l: 5 * u, t: 12 * u, r: 17 * u, b: 5 * u };
+---
+<svg viewBox={`${x - pad.l} ${y - pad.t} ${w + pad.l + pad.r} ${h + pad.t + pad.b}`} role="img" aria-label={`${device.name}, front view. ${label(w)} by ${label(h)} millimetres overall. The screen is ${label(s.w)} by ${label(s.h)} millimetres with ${label(s.r)} millimetre corners.`}>
+  <defs set:html={f.defs} />
+  <g set:html={f.under} />
+  <rect x={s.x} y={s.y} width={s.w} height={s.h} rx={s.r} fill="var(--blue)" />
+  <path d={`M${s.x} ${s.y + s.h}L${s.x + s.w} ${s.y}M${s.x} ${s.y}L${s.x + s.w} ${s.y + s.h}`} stroke="#fff" stroke-opacity=".3" stroke-width={u * 0.25} />
+  <g set:html={f.over} />
+  <g fill="#fff" font-size={u * 4.2} text-anchor="middle" font-family="var(--font-mono)">
+    <text x={s.x + s.w / 2} y={s.y + s.h / 2 - u * 1.2}>{label(s.w)} × {label(s.h)}</text>
+    <text x={s.x + s.w / 2} y={s.y + s.h / 2 + u * 5}>r {label(s.r)}</text>
+  </g>
+  <g stroke="var(--ink)" stroke-width={u * 0.25} fill="none">
+    <path d={`M${x} ${y - 2 * u}V${y - 7 * u}M${x + w} ${y - 2 * u}V${y - 7 * u}M${x} ${y - 5 * u}H${x + w}`} />
+    <path d={`M${x + w + 2 * u} ${y}H${x + w + 7 * u}M${x + w + 2 * u} ${y + h}H${x + w + 7 * u}M${x + w + 5 * u} ${y}V${y + h}`} />
+  </g>
+  <g fill="var(--ink)" font-size={u * 4.2} text-anchor="middle" font-family="var(--font-mono)">
+    <text x={x + w / 2} y={y - 7.5 * u}>{label(w)} mm</text>
+    <text transform={`translate(${x + w + 11 * u} ${y + h / 2}) rotate(-90)`}>{label(h)} mm</text>
+  </g>
+</svg>
+<style>svg { width: 100%; max-height: 34rem; }</style>

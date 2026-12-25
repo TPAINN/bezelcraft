@@ -1,0 +1,38 @@
+---
+const { code, label = 'Command', id } = Astro.props;
+// Lines may break between words, never inside a flag or a path.
+const parts: string[] = code.split(/([ \n]+)/);
+---
+<div class="command">
+  <pre tabindex="0" role="region" aria-label={label}><code id={id}>{parts.map((p) => (/\S/.test(p) ? <span>{p}</span> : p))}</code></pre>
+  <button type="button" class="copy" data-copy aria-label={`Copy: ${label}`}>Copy</button>
+</div>
+<style>
+  .command { position: relative; background: var(--ink); color: #f3f3ef; border-radius: 0.5rem; }
+  pre { padding: 1rem 5rem 1rem 1.1rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; border-radius: inherit; }
+  pre :global(span) { display: inline-block; max-width: 100%; }
+  .copy { position: absolute; top: 0.45rem; right: 0.45rem; min-height: 2.25rem; padding: 0 0.8rem; border: 0; border-radius: 0.35rem; background: #3a3e42; color: #fff; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+  .copy:hover { background: #4b5055; }
+  .copy:focus-visible, pre:focus-visible { outline-color: #aab6f5; outline-offset: 2px; }
+</style>
+<script>
+  const live = Object.assign(document.createElement('p'), { className: 'vh' });
+  live.setAttribute('role', 'status');
+  document.body.append(live);
+  document.addEventListener('click', async (e) => {
+    const button = (e.target as Element).closest<HTMLButtonElement>('[data-copy]');
+    if (!button) return;
+    const text = button.dataset.copy || button.parentElement!.querySelector('code')!.textContent!;
+    const before = button.textContent;
+    try {
+      await navigator.clipboard.writeText(text.trim());
+      button.textContent = 'Copied';
+      live.textContent = 'Copied';
+    } catch {
+      button.textContent = 'Press Ctrl+C';
+      const code = button.parentElement!.querySelector('code');
+      if (code) getSelection()?.selectAllChildren(code);
+    }
+    setTimeout(() => ((button.textContent = before), (live.textContent = '')), 1800);
+  });
+</script>
