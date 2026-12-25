@@ -17,7 +17,10 @@
     "catalog:check": "node scripts/catalog.mjs --check",
     "bezelcraft": "node --conditions=bezelcraft-source packages/bezelcraft/src/cli/main.ts",
     "typecheck": "tsc -p packages/bezelcraft --noEmit && tsc -p packages/live --noEmit && tsc -p packages/mcp --noEmit",
-    "test": "node --conditions=bezelcraft-source --test --test-concurrency=4 \"packages/*/test/*.test.ts\" \"tests/*.test.ts\""
+    "test": "node --conditions=bezelcraft-source --test --test-concurrency=4 \"packages/*/test/*.test.ts\" \"tests/*.test.ts\"",
+    "docs": "node scripts/docs.mjs",
+    "docs:check": "node scripts/docs.mjs --check",
+    "media": "node --conditions=bezelcraft-source --no-warnings scripts/media.mjs"
   },
   "devDependencies": {
     "@gltf-transform/core": "4.5.1",

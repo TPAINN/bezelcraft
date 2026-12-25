@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "hero-phone",
+  "name": "Hero phone",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A phone floating at an angle above a pale surface, with a long soft shadow.",
+  "tags": [
+    "single",
+    "3d",
+    "angled",
+    "light"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#f1f0ec",
+    "edge": "#cfcdc6",
+    "x": 0.42,
+    "y": 0.35,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "plate": "hero-phone",
+  "text": {
+    "x": 0.06,
+    "y": 0.12,
+    "align": "left",
+    "color": "#1d1e20"
+  }
+}

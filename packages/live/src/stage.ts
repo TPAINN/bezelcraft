@@ -4,8 +4,8 @@
  * colours and the glass only adds reflections on top.
  */
 import {
-  AmbientLight, BackSide, Box3, BoxGeometry, Color, DirectionalLight, DoubleSide, Group, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial,
-  MeshDepthMaterial, MeshStandardMaterial, NoToneMapping, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, Scene, ShaderMaterial, SRGBColorSpace,
+  AmbientLight, BackSide, Box3, BoxGeometry, BufferAttribute, Color, DirectionalLight, DoubleSide, Group, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial,
+  MeshDepthMaterial, MeshStandardMaterial, NoToneMapping, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, ShaderMaterial, SRGBColorSpace,
   Texture, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -39,7 +39,13 @@ const DARK = (hex: string) => [1, 3, 5].reduce((n, i) => n + parseInt(hex.slice(
 /** A small light studio: broad overhead softbox, two strips and a dim room. */
 function studioEnvironment(renderer: WebGLRenderer): Texture {
   const room = new Scene();
-  const walls = new Mesh(new BoxGeometry(20, 12, 20), new MeshBasicMaterial({ color: new Color(0.2, 0.2, 0.205), side: BackSide }));
+  // Darker towards the floor, so flat metal such as a laptop lid shows a falloff.
+  const box = new BoxGeometry(20, 12, 20, 1, 6, 1);
+  const y = box.getAttribute('position');
+  const shades = new Float32Array(y.count * 3);
+  for (let i = 0; i < y.count; i++) shades.fill(0.3 + 0.3 * ((y.getY(i) + 6) / 12), i * 3, i * 3 + 3);
+  box.setAttribute('color', new BufferAttribute(shades, 3));
+  const walls = new Mesh(box, new MeshBasicMaterial({ vertexColors: true, side: BackSide }));
   room.add(walls);
   const panel = (w: number, h: number, x: number, y: number, z: number, level: number) => {
     const m = new Mesh(new PlaneGeometry(w, h), new MeshBasicMaterial({ color: new Color(level, level, level), side: DoubleSide }));
@@ -76,6 +82,8 @@ export class Stage {
   #screens = new Map<string, MeshStandardMaterial>();
   #textures = new Set<Texture>();
   #shadow: ContactShadow | undefined;
+  /** Follows the camera and gives flat back panels a satin falloff. Off from the front, where it would glint in the screen. */
+  #sheen = new PointLight(0xffffff, 0, 0, 2);
   #loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
   constructor(options: StageOptions) {
@@ -86,7 +94,7 @@ export class Stage {
     this.scene.add(this.root, new AmbientLight(0xffffff, 0.1));
     const key = new DirectionalLight(0xffffff, 0.9);
     key.position.set(-1.2, 2, 2);
-    this.scene.add(key);
+    this.scene.add(key, this.#sheen);
   }
 
   async load(glb: ArrayBuffer): Promise<string[]> {
@@ -150,6 +158,8 @@ export class Stage {
     m.color.set(0x000000);
     m.metalness = 0;
     m.roughness = 0.09;
+    // Assigned here because three.js ignores envMapIntensity for a scene-wide environment.
+    m.envMap = this.scene.environment;
     m.envMapIntensity = 0.42 * glare;
     m.toneMapped = false;
     if (image) {
@@ -208,6 +218,11 @@ export class Stage {
       target.addScaledVector(right, ((x0 + x1) / 2) * half * aspect).addScaledVector(up, ((y0 + y1) / 2) * half);
       distance *= used / view.fill;
     }
+    const right = new Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const up = new Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const r = this.#radius;
+    this.#sheen.position.copy(this.#center).addScaledVector(dir, 1.25 * r).addScaledVector(up, 0.95 * r).addScaledVector(right, 0.35 * r);
+    this.#sheen.intensity = 7 * r * r * Math.min(1, Math.max(0, -dir.z * 1.6));
   }
 
   /** Orbit distance that suits this model, for interactive viewers. */

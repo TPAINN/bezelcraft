@@ -1,0 +1,40 @@
+{
+  "name": "bezelcraft-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server for Bezelcraft device mockups: search, fetch, render and credit, without a cloud service.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "bezelcraft-mcp": "dist/main.js"
+  },
+  "exports": {
+    ".": {
+      "bezelcraft-source": "./src/server.ts",
+      "types": "./dist/server.d.ts",
+      "default": "./dist/server.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "device-mockup",
+    "screenshot"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "bezelcraft": "0.1.0",
+    "sharp": "0.35.6",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}

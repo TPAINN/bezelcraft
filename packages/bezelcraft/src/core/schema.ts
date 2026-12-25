@@ -20,9 +20,20 @@ export const relativePath = z
   .string()
   .min(1)
   .max(512)
-  .refine((p) => !/^([a-zA-Z]:|[\\/])/.test(p) && !p.includes('\0') && !p.split(/[\\/]/).includes('..'), {
+  // The colon rule covers drive letters, URLs of any scheme and NTFS streams.
+  .refine((p) => !/^([\\/]|[^\\/]*:)/.test(p) && !p.includes('\0') && !p.split(/[\\/]/).includes('..'), {
     message: 'must be a relative path that stays inside its folder',
   });
+
+/**
+ * Screenshot path in a recipe, relative to the recipe file. It may step up with
+ * `..`, because the project folder boundary is enforced on the resolved path.
+ */
+export const projectPath = z
+  .string()
+  .min(1)
+  .max(512)
+  .refine((p) => !/^([\\/]|[^\\/]*:)/.test(p) && !p.includes('\0'), { message: 'must be a relative path to a file in the project' });
 
 export const CATEGORIES = ['phone', 'foldable', 'tablet', 'laptop', 'desktop', 'browser', 'watch', 'ereader', 'tv'] as const;
 export const FIDELITY = ['generic', 'approximate', 'licensed-exact'] as const;
@@ -354,7 +365,7 @@ export const FORMATS = ['png', 'webp', 'jpeg', 'svg'] as const;
 const pin = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*(@\d+(\.\d+\.\d+)?)?$/, 'use an id, id@1 or id@1.0.0');
 
 export const recipeScreenSchema = z.strictObject({
-  src: relativePath,
+  src: projectPath,
   fit: z.enum(FITS).default('cover'),
   focus: z.enum(FOCUS).default('top'),
   /** Fills the area around a contained screenshot. */

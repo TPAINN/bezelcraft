@@ -106,6 +106,13 @@
      "path": "assets/devices/phone-classic/1.0.0/lod0.web.glb",
      "bytes": 60096,
      "sha256": "3d98c9798f09828d51cae97061180f2b7efdd6fdd51097b3165830124d31f363"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-classic/1.0.0/thumb.webp",
+     "bytes": 11530,
+     "sha256": "d9b3336cf3d62a7fe6ebce08b4a232362fa1c27703a082b1c44ffa8c375b8a33"
     }
    ]
   },
@@ -223,6 +230,13 @@
      "path": "assets/devices/phone-compact/1.0.0/lod0.web.glb",
      "bytes": 57480,
      "sha256": "bab0bcc61559b1a5aff66bb05c6cd0ddcb0142ebe7a8ce69b9aad384de100487"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-compact/1.0.0/thumb.webp",
+     "bytes": 12394,
+     "sha256": "47a1952f924bb9886497b668800ce355e03387bbb5eeede8366b35a631406d0c"
     }
    ]
   },
@@ -342,6 +356,13 @@
      "path": "assets/devices/phone-max/1.0.0/lod0.web.glb",
      "bytes": 64876,
      "sha256": "627034c2e47df257dfab0c893b925fdfd238c5c8eed50d32f1ae6567ad3cf0fa"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-max/1.0.0/thumb.webp",
+     "bytes": 10486,
+     "sha256": "cb7469f306ec9a1fdf5952127b25b805021fb6b32ec2bd3778a3f04de60cf99b"
     }
    ]
   },
@@ -383,6 +404,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -460,6 +482,13 @@
      "path": "assets/devices/phone-slim/1.0.0/lod0.web.glb",
      "bytes": 68436,
      "sha256": "e35142e33990ac305d450ab14dfb2a9bc0a46b48715b3d7140275a8a4c642947"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-slim/1.0.0/thumb.webp",
+     "bytes": 12158,
+     "sha256": "01a68a002d0d9feed087198a18a09df30091ac05e272c8b85961c92d93626c9c"
     }
    ]
   },
@@ -666,6 +695,13 @@
      "path": "assets/devices/phone-flip/1.0.0/closed.lod0.web.glb",
      "bytes": 42820,
      "sha256": "0399bbfb49232df44ddcbee4faff6ab786a923be58864abe4c3a294483a5a825"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-flip/1.0.0/thumb.webp",
+     "bytes": 11768,
+     "sha256": "d016297a6ae3698ced12ba5855516ae5be7cb85c62acdd43fe4f1741a7de83cd"
     }
    ]
   },
@@ -851,6 +887,13 @@
      "path": "assets/devices/phone-fold/1.0.0/closed.lod0.web.glb",
      "bytes": 65772,
      "sha256": "468c92ced0d1e2e6f9cb82e0386478163131d9d0c09cd257087d6445edfc6532"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-fold/1.0.0/thumb.webp",
+     "bytes": 19456,
+     "sha256": "0ddc81adc2c608f581280170ceeba1eebab87343f21350d3031a623880ab2dff"
     }
    ]
   },
@@ -891,6 +934,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -958,6 +1002,13 @@
      "path": "assets/devices/tablet-11/1.0.0/lod0.web.glb",
      "bytes": 57728,
      "sha256": "c3e7243871a15635b9dc5a633cd89d556e9def75b0471f9f197815bbced4eb75"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/tablet-11/1.0.0/thumb.webp",
+     "bytes": 14222,
+     "sha256": "df00a6cd9bfc8304a677a72bf64f49bf99ab3db5d44cdcd9a107d471bae2123c"
     }
    ]
   },
@@ -1065,6 +1116,13 @@
      "path": "assets/devices/tablet-13/1.0.0/lod0.web.glb",
      "bytes": 57000,
      "sha256": "aece04614f79b336254c69958cf9021feec67bbeaf579dc7348460a43a5db97f"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/tablet-13/1.0.0/thumb.webp",
+     "bytes": 13768,
+     "sha256": "3eba1d1b8f847fea3a85aeb2528889ae709e69d207e76fac23035ff8fe9b7b2a"
     }
    ]
   },
@@ -1171,6 +1229,13 @@
      "path": "assets/devices/tablet-mini/1.0.0/lod0.web.glb",
      "bytes": 56456,
      "sha256": "dbec5461e426cee5c341a4ef6851cf2cc1a6f7ed5b0eba3eb370b55d64911f85"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/tablet-mini/1.0.0/thumb.webp",
+     "bytes": 16512,
+     "sha256": "7b24dad49915c672de731f3db113b43a10e42b619b3af23f3bfe89489eba2410"
     }
    ]
   },
@@ -1277,6 +1342,13 @@
      "path": "assets/devices/laptop-studio/1.0.0/lod0.web.glb",
      "bytes": 120932,
      "sha256": "637f1b5895a392011933ee2592da73d346ca71cda50e5ffb9ee400a52690f743"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/laptop-studio/1.0.0/thumb.webp",
+     "bytes": 13174,
+     "sha256": "735d3eb06ee336b29575fced8154b04f69969b73d0d688a46e6e98d6d0631f51"
     }
    ]
   },
@@ -1316,6 +1388,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -1383,6 +1456,13 @@
      "path": "assets/devices/laptop-thin/1.0.0/lod0.web.glb",
      "bytes": 120784,
      "sha256": "6e3bbc16efaea2b6198d36ef84c5c37193a53a8fb8f94592e10ac2f3730d7d90"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/laptop-thin/1.0.0/thumb.webp",
+     "bytes": 14286,
+     "sha256": "5edbf01b23622ee4fd66e4662ebdfe17d4bb162f238706cbcf983d35176d43b2"
     }
    ]
   },
@@ -1488,6 +1568,13 @@
      "path": "assets/devices/monitor-27/1.0.0/lod0.web.glb",
      "bytes": 38028,
      "sha256": "3c4ab9e4ced55646e61b9dc538462d08e3a8541316fb39bb502a98d15998da2f"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/monitor-27/1.0.0/thumb.webp",
+     "bytes": 13320,
+     "sha256": "db4bdb41f05daac948ddb98a3c54000034a7bafe7e7cb2eccf2d15f7b3e4d709"
     }
    ]
   },
@@ -1593,6 +1680,13 @@
      "path": "assets/devices/monitor-ultrawide/1.0.0/lod0.web.glb",
      "bytes": 37692,
      "sha256": "883098dfb451c4b403a755801cc02345fe87d25706bd6d1089cea62ff15e771e"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/monitor-ultrawide/1.0.0/thumb.webp",
+     "bytes": 9684,
+     "sha256": "583f96e7deb0dd7a193e288e20ea8e2d4355634c09c2485fe28b76cdbec6b501"
     }
    ]
   },
@@ -1662,6 +1756,13 @@
      "path": "assets/devices/browser-window/1.0.0/frame-dark.svg",
      "bytes": 1646,
      "sha256": "9a0e9c48c9a3c55725e059817639b88c7082d4727ab3dda103f5734addfb16b0"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/browser-window/1.0.0/thumb.webp",
+     "bytes": 15744,
+     "sha256": "ea0b20f8ea870cccc78baa966e739d90268413695d92311043be461ef1146cba"
     }
    ]
   },
@@ -1767,6 +1868,13 @@
      "path": "assets/devices/watch-round/1.0.0/lod0.web.glb",
      "bytes": 65976,
      "sha256": "0c7054a50c51d992310d580ebcf83bca5f1f470d3745d00c17a89d8b4899b7d1"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/watch-round/1.0.0/thumb.webp",
+     "bytes": 12434,
+     "sha256": "03e3f1e5725195e2fdc61b53a32952d60ef96685c394fb64baaa246912dfe6ac"
     }
    ]
   },
@@ -1872,6 +1980,13 @@
      "path": "assets/devices/watch-square/1.0.0/lod0.web.glb",
      "bytes": 64692,
      "sha256": "28ed043455e2594074400aa21348ab406dae6cc561fee32d90984a1e79a0bbc1"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/watch-square/1.0.0/thumb.webp",
+     "bytes": 9302,
+     "sha256": "b3a836e5089079c7cd5c084d0917d26ce84ece1a13649edb5f8b0f1c3cffa410"
     }
    ]
   },
@@ -1979,6 +2094,13 @@
      "path": "assets/devices/ereader/1.0.0/lod0.web.glb",
      "bytes": 35184,
      "sha256": "202cd3901e0787762423a15b860751c78d7e7831ace9a30a90c2626af6ffd685"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/ereader/1.0.0/thumb.webp",
+     "bytes": 24730,
+     "sha256": "8210e95b75686c4047071cbbb50eeea9aff9a4d0049286b5a2d0fad3797f1128"
     }
    ]
   },
@@ -2073,6 +2195,13 @@
      "path": "assets/devices/tv-55/1.0.0/lod0.web.glb",
      "bytes": 26872,
      "sha256": "ef2f126ea877e48477ba2a222649281a92d38f6e8f3be0f7cccfd7db6c5c59ca"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/tv-55/1.0.0/thumb.webp",
+     "bytes": 9416,
+     "sha256": "154615677ac14a6750346c539a10e17eec5ccb79c1f5467956ee209cdc58c30a"
     }
    ]
   }
@@ -2298,6 +2427,36 @@
    "bytes": 1782
   },
   {
+   "id": "hero-phone",
+   "name": "Hero phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "A phone floating at an angle above a pale surface, with a long soft shadow.",
+   "tags": [
+    "single",
+    "3d",
+    "angled",
+    "light"
+   ],
+   "slots": [
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 824976
+  },
+  {
    "id": "isolated",
    "name": "Transparent cut-out",
    "version": "1.0.0",
@@ -2466,6 +2625,55 @@
     "height": 1350
    },
    "bytes": 1629
+  },
+  {
+   "id": "trio",
+   "name": "Studio trio",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "Laptop, tablet and phone standing together on one surface. Made for README heroes and landing pages.",
+   "tags": [
+    "group",
+    "3d",
+    "light",
+    "web",
+    "app"
+   ],
+   "slots": [
+    {
+     "id": "laptop",
+     "label": "Laptop",
+     "device": "laptop-thin",
+     "categories": [
+      "laptop"
+     ],
+     "optional": false
+    },
+    {
+     "id": "tablet",
+     "label": "Tablet",
+     "device": "tablet-11",
+     "categories": [
+      "tablet"
+     ],
+     "optional": false
+    },
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1920,
+    "height": 1080
+   },
+   "bytes": 330884
   }
  ]
 }

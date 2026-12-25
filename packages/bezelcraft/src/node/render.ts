@@ -175,11 +175,7 @@ export async function render(options: RenderOptions): Promise<RenderResult> {
 /** Spell out every default and pin every version, so the file renders the same later. */
 async function lockRecipe(recipe: Recipe, preset: { id: string; version: string; renderer: 'flat' | 'studio' }, uses: Use[], size: { width: number; height: number }, base: string, to: string): Promise<Recipe> {
   const { version } = await packageInfo();
-  const rel = (src: string) => {
-    const r = path.relative(to, path.resolve(base, src)).split(path.sep).join('/');
-    if (r.startsWith('..')) throw new BezelError('E_PATH_SCOPE', `Screenshot "${src}" is above the recipe's folder`, { hint: 'Save the recipe in a folder that contains the screenshots, such as the project root.' });
-    return r;
-  };
+  const rel = (src: string) => path.relative(to, path.resolve(base, src)).split(path.sep).join('/');
   return {
     generator: `bezelcraft ${version}`,
     ...recipe,

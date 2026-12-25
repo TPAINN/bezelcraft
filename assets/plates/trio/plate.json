@@ -1,0 +1,117 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "trio",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 1800,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "silver": {
+      "file": "silver.webp",
+      "bytes": 146246,
+      "sha256": "e40c3b258061c604350a6b24116c3681964ab681c6d6a6e641076273757ab118"
+    },
+    "graphite": {
+      "file": "graphite.webp",
+      "bytes": 156684,
+      "sha256": "5716323a80e539b76f3837d98fff922fc762314a6cb9fd78344b5f30c78c6f60"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 26850,
+    "sha256": "86054ab73f6af03d8cfac0f954d987d2800cc29dc97d8ceb0ee641d28060e3a6"
+  },
+  "screens": [
+    {
+      "slot": "laptop",
+      "device": "laptop-thin",
+      "deviceVersion": "1.0.0",
+      "pose": "open",
+      "screen": "main",
+      "orientation": "landscape",
+      "channel": "r",
+      "quad": [
+        [
+          830.711,
+          386.382
+        ],
+        [
+          2086.217,
+          386.382
+        ],
+        [
+          2094.921,
+          1164.39
+        ],
+        [
+          816.939,
+          1164.39
+        ]
+      ],
+      "aspect": 1.6
+    },
+    {
+      "slot": "tablet",
+      "device": "tablet-11",
+      "deviceVersion": "1.0.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "portrait",
+      "channel": "g",
+      "quad": [
+        [
+          2085.465,
+          312.7
+        ],
+        [
+          2845.566,
+          324.213
+        ],
+        [
+          2803.993,
+          1479.102
+        ],
+        [
+          2039.894,
+          1441.766
+        ]
+      ],
+      "aspect": 0.66667
+    },
+    {
+      "slot": "phone",
+      "device": "phone-slim",
+      "deviceVersion": "1.0.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "portrait",
+      "channel": "b",
+      "quad": [
+        [
+          442.295,
+          803.795
+        ],
+        [
+          780.798,
+          793.149
+        ],
+        [
+          809.457,
+          1522.118
+        ],
+        [
+          470.422,
+          1540.658
+        ]
+      ],
+      "aspect": 0.46155
+    }
+  ],
+  "camera": {
+    "focalLength": 85,
+    "sensorWidth": 36,
+    "note": "Laptop, tablet and phone standing on one surface, seen slightly from above."
+  }
+}

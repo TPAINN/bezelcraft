@@ -3,13 +3,13 @@ import path from 'node:path';
 import { parseArgs, type ParseArgsConfig } from 'node:util';
 import { BezelError, CATEGORIES, EXIT } from '../core/index.ts';
 import { Catalog, packageInfo, page } from '../node/catalog.ts';
-import { creditsFor, creditsText } from '../node/credits.ts';
 import { doctor } from '../node/doctor.ts';
 import { fetchAsset } from '../node/fetch.ts';
 import { validateModel } from '../node/model.ts';
 import { resolveInput } from '../node/paths.ts';
 import { readRecipe, render } from '../node/render.ts';
 import { recipeFromFlags } from '../node/simple.ts';
+import { deviceCredits, deviceDetail, deviceSummary, presetSummary, recipeCredits } from '../node/views.ts';
 
 type Options = NonNullable<ParseArgsConfig['options']>;
 type Values = Record<string, string | boolean | string[] | undefined>;
@@ -154,19 +154,7 @@ const commands: Record<string, Command> = {
         offset: num(v, 'offset'),
         limit: num(v, 'limit'),
       });
-      const items = result.items.map((d) => ({
-        id: d.id,
-        name: d.name,
-        category: d.category,
-        version: d.version,
-        license: d.license,
-        screens: d.screens.map((x) => x.aspectLabel),
-        finishes: d.finishes,
-        renderers: d.renderers,
-        ...(d.poses.length > 1 ? { poses: d.poses } : {}),
-        modelBytes: Math.min(...d.files.filter((f) => f.role === 'model').map((f) => f.bytes), Infinity),
-      }));
-      for (const i of items) if (i.modelBytes === Infinity) delete (i as { modelBytes?: number }).modelBytes;
+      const items = result.items.map(deviceSummary);
       const text = items.length
         ? table([['ID', 'SCREEN', 'RENDERERS', 'LICENCE', 'NAME'], ...items.map((i) => [i.id, i.screens.join(' + '), i.renderers.join(' '), i.license, i.name])]) + (result.next ? `\n\n${result.total} in total. More: --offset ${result.next}` : '')
         : 'No device matches. Try fewer filters.';
@@ -188,7 +176,7 @@ const commands: Record<string, Command> = {
       const renderer = oneOf(v, 'renderer', ['flat', 'studio']);
       const items = catalog.registry.presets
         .filter((p) => !renderer || p.renderer === renderer)
-        .map((p) => ({ id: p.id, renderer: p.renderer, slots: p.slots.map((x) => ({ id: x.id, device: x.device, ...(x.categories.length < CATEGORIES.length ? { accepts: x.categories } : {}), ...(x.optional ? { optional: true } : {}) })), size: `${p.size.width}x${p.size.height}`, summary: p.summary }));
+        .map(presetSummary);
       return { json: page(items, 0, 100), text: table([['ID', 'RENDERER', 'SLOTS', 'SUMMARY'], ...items.map((p) => [p.id, p.renderer, p.slots.map((x) => x.id).join(', '), p.summary])]) };
     },
   },
@@ -201,37 +189,18 @@ const commands: Record<string, Command> = {
     async run(_v, [id]) {
       if (!id) throw new BezelError('E_USAGE', 'Name a device, for example: bezelcraft inspect phone-slim');
       const catalog = await Catalog.open();
-      const entry = catalog.entry(id);
-      const device = await catalog.device(id);
-      const json = {
-        id: device.id,
-        name: device.name,
-        version: device.version,
-        category: device.category,
-        fidelity: device.fidelity,
-        summary: device.summary,
-        orientations: device.orientations,
-        finishes: device.finishes.map((f) => f.id),
-        poses: device.poses.map((p) => ({ id: p.id, bodyMm: { width: p.body.width, height: p.body.height }, screens: p.screens.map(({ id: sid, label, rect, radius, safeArea, capture, mesh }) => ({ id: sid, label, rectMm: rect, radiusMm: radius, safeAreaMm: safeArea, capture, mesh })) })),
-        renderers: entry.renderers,
-        presets: catalog.registry.presets.filter((p) => (p.renderer === 'flat' ? p.slots.some((x) => x.categories.includes(device.category)) : p.slots.some((x) => x.device === device.id))).map((p) => p.id),
-        files: entry.files,
-        license: device.provenance.license,
-        attributionRequired: device.provenance.attributionRequired,
-        ...(device.provenance.credit ? { credit: device.provenance.credit } : {}),
-        warnings: device.warnings,
-      };
+      const json = await deviceDetail(catalog, id);
       const caps = json.poses.flatMap((p) => p.screens.filter((x) => x.capture).map((x) => `  ${p.id}/${x.id}: ${x.capture!.viewport.width}x${x.capture!.viewport.height} at ${x.capture!.deviceScaleFactor}x`));
       const text = [
-        `${device.name} (${device.id}@${device.version})  ${device.provenance.license}  ${device.fidelity}`,
-        device.summary,
+        `${json.name} (${json.id}@${json.version})  ${json.license}  ${json.fidelity}`,
+        json.summary,
         '',
         `Finishes:  ${json.finishes.join(', ')}`,
         `Renderers: ${json.renderers.join(', ')}`,
         `Presets:   ${json.presets.join(', ')}`,
         ...(caps.length ? ['Capture your page at:', ...caps] : []),
         'Files:',
-        ...entry.files.map((f) => `  ${path.posix.basename(f.path).padEnd(30)} ${kb(f.bytes).padStart(8)}${f.triangles ? `  ${f.triangles} triangles` : ''}`),
+        ...json.files.map((f) => `  ${path.posix.basename(f.path).padEnd(30)} ${kb(f.bytes).padStart(8)}${f.triangles ? `  ${f.triangles} triangles` : ''}`),
       ].join('\n');
       return { json, text };
     },
@@ -290,16 +259,9 @@ const commands: Record<string, Command> = {
     async run(v, ids, io) {
       const catalog = await Catalog.open();
       const file = str(v, 'recipe');
-      let refs = ids;
-      if (file) {
-        const { recipe } = await readRecipe(io.root, file);
-        const preset = await catalog.preset(recipe.preset);
-        refs = preset.slots.filter((x) => !x.optional || recipe.devices.some((d) => d.slot === x.id)).map((x) => recipe.devices.find((d) => d.slot === x.id)?.device ?? x.device);
-      }
-      if (!refs.length) throw new BezelError('E_USAGE', 'Give --recipe <file> or one or more device ids');
-      const items = creditsFor(await Promise.all(refs.map((r) => catalog.device(r))));
-      const text = `${items.map((c) => `${c.asset}  ${c.license}  ${c.author}`).join('\n')}\n\n${creditsText(items).trimEnd()}`;
-      return { json: { required: items.some((c) => c.required), items }, text };
+      if (!file && !ids.length) throw new BezelError('E_USAGE', 'Give --recipe <file> or one or more device ids');
+      const { text, ...json } = file ? await recipeCredits(catalog, (await readRecipe(io.root, file)).recipe) : await deviceCredits(catalog, ids);
+      return { json, text: `${json.items.map((c) => `${c.asset}  ${c.license}  ${c.author}`).join('\n')}\n\n${text.trimEnd()}` };
     },
   },
   capture: {

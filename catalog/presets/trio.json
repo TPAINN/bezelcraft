@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "trio",
+  "name": "Studio trio",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "Laptop, tablet and phone standing together on one surface. Made for README heroes and landing pages.",
+  "tags": [
+    "group",
+    "3d",
+    "light",
+    "web",
+    "app"
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "background": {
+    "type": "studio",
+    "center": "#f4f3ef",
+    "edge": "#d3d1ca",
+    "x": 0.5,
+    "y": 0.35,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "categories": [
+        "laptop"
+      ],
+      "device": "laptop-thin"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "categories": [
+        "tablet"
+      ],
+      "device": "tablet-11"
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "plate": "trio",
+  "text": {
+    "x": 0.5,
+    "y": 0.1,
+    "align": "center",
+    "color": "#1d1e20"
+  }
+}

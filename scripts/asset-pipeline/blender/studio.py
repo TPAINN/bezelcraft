@@ -22,9 +22,11 @@ def setup_cycles(scene, width, height, samples=192, denoise=True):
     c = scene.cycles
     c.samples = samples
     c.use_adaptive_sampling = True
-    c.adaptive_threshold = 0.012
+    c.adaptive_threshold = 0.03
+    c.adaptive_min_samples = 24
     c.use_denoising = denoise
     c.denoiser = "OPENIMAGEDENOISE"
+    c.denoising_use_gpu = scene.cycles.device == "GPU"
     c.max_bounces = 8
     c.glossy_bounces = 5
     c.seed = 7
