@@ -7,6 +7,6 @@ npx bezelcraft capture --url http://localhost:3000 --device laptop-thin --out sh
 npx bezelcraft live --device laptop-thin --screen shots/home.png --yaw -35 --pitch 15 --out mockups/angle.png
 ```
 
-Capture opens only addresses on this computer unless you name another host with `--allow-host`.
+Capture opens only addresses on this computer unless you name another site with `--allow-origin`.
 
 `bezelcraft-live/stage` is the three.js scene on its own, for use in a web page. MIT licence.

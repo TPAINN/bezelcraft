@@ -20,7 +20,25 @@ npm install
 npm run bezelcraft -- --version
 ```
 
-The rest of the documentation writes `bezelcraft` for the command. In a clone, type `npm run bezelcraft --` instead.
+### Use it in your own project
+
+`npm run bezelcraft` works inside the clone, and Bezelcraft only touches files in the folder it runs in. For your own project, build it once in the clone:
+
+```powershell
+npm run build
+```
+
+Then, in your project, install it from the clone's folder. Adjust the paths if the two folders are not next to each other:
+
+```powershell
+npm install --save-dev ../bezelcraft/packages/bezelcraft ../bezelcraft/packages/live
+```
+
+```powershell
+npx bezelcraft presets
+```
+
+The rest of the documentation writes `bezelcraft` for the command. Type `npx bezelcraft` in your project, or `npm run bezelcraft --` in the clone.
 
 ## Make a mockup
 

@@ -15,6 +15,7 @@ A recipe is a JSON file that describes one picture: the scene, the devices, the 
   "preset": "responsive@1.0.0",
   "devices": [
     { "slot": "laptop", "screen": { "src": "../shots/desktop.png" } },
+    { "slot": "tablet", "screen": { "src": "../shots/tablet.png" } },
     { "slot": "phone", "device": "phone-max@1.0.0", "finish": "silver", "screen": { "src": "../shots/phone.png", "fit": "cover", "focus": "top" } }
   ],
   "background": { "type": "linear", "from": "#eef1f0", "to": "#c9d2d0", "angle": 160 },

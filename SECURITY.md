@@ -15,7 +15,7 @@ The newest release gets fixes. Older ones do not.
 | Huge or malformed pictures, models and recipes | Size, pixel and triangle limits are checked before decoding |
 | A damaged or swapped asset | Its SHA-256 is compared with the registry first |
 | Unexpected network use | Rendering makes no connections. There is no telemetry |
-| A captured page reaches other systems | Capture accepts `http` and `https` on this computer only. Other hosts need `--allow-host`. It uses an empty browser profile with none of your cookies |
+| A captured page reaches other systems | Capture accepts `http` and `https` on this computer only. Other sites need `--allow-origin`. It uses an empty browser profile with none of your cookies |
 | An agent is tricked into opening an address | The MCP server has no tool that opens addresses |
 
 ## What it does not protect against

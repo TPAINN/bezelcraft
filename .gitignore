@@ -18,3 +18,8 @@ apps/gallery/public/
 packages/*/LICENSE
 packages/bezelcraft/ASSET-LICENSES.md
 packages/bezelcraft/THIRD-PARTY-NOTICES.md
+
+# What the README examples write
+/mockup.png
+/mockups/
+/shots/
