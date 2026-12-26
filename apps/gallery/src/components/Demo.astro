@@ -3,8 +3,8 @@ import Command from './Command.astro';
 import { url } from '../lib/data.ts';
 const cases = [
   { id: 'phone', label: 'Phone', shot: 'phone-slim', w: 420, h: 910, out: 'hero-phone', alt: 'The tide app on a phone floating at an angle above a pale surface', code: 'bezelcraft render --preset hero-phone --screen shots/phone.png --out mockups/phone.png' },
-  { id: 'laptop', label: 'Laptop', shot: 'laptop-thin', w: 960, h: 600, out: 'desk', alt: 'The tide website on a laptop that stands on a round plinth', code: 'bezelcraft render --preset desk --screen shots/desktop.png --out mockups/desktop.png' },
-  { id: 'tablet', label: 'Tablet and phone', shot: 'tablet-11', w: 640, h: 922, out: 'flat-lay', alt: 'The tide app on a tablet and a phone, side by side', code: 'bezelcraft render --preset flat-lay --screen tablet=shots/tablet.png --screen phone=shots/phone.png --out mockups/app.png' },
+  { id: 'laptop', label: 'Laptop', shot: 'laptop-thin-crate', w: 960, h: 600, out: 'desk', alt: 'A greengrocer’s website on a laptop that stands on a round plinth', code: 'bezelcraft render --preset desk --screen shots/desktop.png --out mockups/desktop.png' },
+  { id: 'tablet', label: 'Tablet and phone', shot: 'tablet-11', w: 640, h: 960, out: 'flat-lay', alt: 'The tide app on a tablet and a phone, side by side', code: 'bezelcraft render --preset flat-lay --screen tablet=shots/tablet.png --screen phone=shots/phone.png --out mockups/app.png' },
 ];
 ---
 <section class="wrap demo" aria-labelledby="demo-title" data-demo>

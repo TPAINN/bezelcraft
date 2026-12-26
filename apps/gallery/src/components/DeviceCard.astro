@@ -7,7 +7,7 @@ const size = modelBytes(d);
 <a class="card" href={url(`devices/${d.id}/`)}>
   <span class="stage"><img src={thumb(d)} alt="" loading="lazy" decoding="async" width="560" height="560" /></span>
   <H>{d.name}</H>
-  <span class="facts soft">{categoryName(d.category)}, {d.screens.map((s) => s.aspectLabel).join(' and ')}</span>
+  <span class="facts soft">{categoryName(d.category)}, {[...new Set(d.screens.map((s) => s.aspectLabel))].join(' and ')}{d.poses.length > 1 && `, ${d.poses.length} poses`}</span>
   <span class="mono soft">{d.license} <span>SVG</span> {size !== undefined && <span>GLB {kb(size)}</span>}</span>
 </a>
 <style>

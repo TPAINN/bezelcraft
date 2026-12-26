@@ -13,6 +13,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--font-text); -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+[hidden] { display: none !important; }
 body { margin: 0; overflow-wrap: break-word; }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }

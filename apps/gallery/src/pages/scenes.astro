@@ -14,13 +14,17 @@ const groups = [
 const names = (s: (typeof presets)[number]['slots'][number], renderer: string) => (renderer === 'studio' ? catalog.entry(s.device).name.toLowerCase() : s.categories.length > 6 ? 'any device' : s.categories.map((c) => CATEGORY[c]!.toLowerCase()).join(', '));
 ---
 <Base title="Scenes | Bezelcraft" description={`${presets.length} ready-made scenes for device mockups. Every picture here was made with the command next to it.`}>
-  <div class="wrap top"><h1>Scenes</h1><p>Every picture on this page came straight out of the tool, using the recipe linked beside it.</p></div>
+  <div class="wrap top"><h1>Scenes</h1><p>Every picture on this page came straight out of the tool, using the recipe linked beside it.</p>
+    <nav aria-label="Scenes on this page">
+      {groups.map((g) => <p><strong>{g.title}</strong>{g.list.map((p) => <a href={`#${p.id}`}>{p.name}</a>)}</p>)}
+    </nav>
+  </div>
   {groups.map((g) => (
     <section class="wrap" aria-labelledby={g.id}>
       <div class="head"><h2 id={g.id}>{g.title}</h2><p class="soft">{g.text}</p></div>
       {g.list.map((p) => (
         <article id={p.id} class:list={{ tall: p.size.height > p.size.width }}>
-          <img src={url(`media/scenes/${p.id}.webp`)} width={p.size.width} height={p.size.height} alt={p.summary} loading="lazy" decoding="async" />
+          <a class="picture" href={url(`media/scenes/${p.id}.webp`)}><img src={url(`media/scenes/${p.id}.webp`)} width={p.size.width} height={p.size.height} alt={`${p.summary} Opens the picture on its own.`} loading="lazy" decoding="async" /></a>
           <div>
             <h3>{p.name}</h3>
             <p>{p.summary}</p>
@@ -38,12 +42,16 @@ const names = (s: (typeof presets)[number]['slots'][number], renderer: string) =
 </Base>
 <style>
   .top { display: grid; gap: 1.25rem; padding-block: clamp(1.5rem, 4vw, 3.5rem) 0; }
-  .top p { font-size: 1.15rem; }
+  .top > p { font-size: 1.15rem; }
+  nav { display: grid; gap: 0.25rem; }
+  nav p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; max-width: none; }
+  nav a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   section { margin-top: clamp(3.5rem, 7vw, 6rem); }
   .head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem 3rem; align-items: end; margin-bottom: 2.5rem; }
   article { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; padding-block: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
-  article > img { width: 100%; background: var(--surface); }
-  .tall > img { width: auto; max-height: 44rem; }
+  .picture img { width: 100%; background: var(--surface); }
+  .tall .picture { justify-self: start; }
+  .tall img { width: auto; max-height: 44rem; }
   article > div { display: grid; gap: 1.1rem; align-content: start; }
   h3 { font-size: 1.6rem; letter-spacing: -0.02em; }
   dl { display: grid; gap: 0.5rem; font-size: 0.975rem; }

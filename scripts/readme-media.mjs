@@ -34,7 +34,7 @@ const styles = async () => `
   * { box-sizing: border-box; margin: 0; } body { background: #f0f0ec; color: #232629; font: 400 20px/1.5 A; overflow: hidden; }`;
 
 if (want('banner')) {
-  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin.png', 'tablet=examples/screens/tablet-11.png', 'phone=examples/screens/phone-slim.png'], size: '2400x1350' });
+  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin-crate.png', 'tablet=examples/screens/tablet-11-crate.png', 'phone=examples/screens/phone-slim-crate.png'], size: '2400x1350' });
   await render({ recipe, out: '.cache/media/banner.png', root, catalog, overwrite: true });
   await sharp(at('.cache/media/banner.png')).resize(2000).webp({ quality: 84, effort: 6 }).toFile(at('media/readme/banner.webp'));
   await report('media/readme/banner.webp');
@@ -70,10 +70,10 @@ if (want('social')) {
   await browser.close();
 }
 if (want('launch')) {
-  // Every device in front of a television and a monitor, all at one scale. Sizes come from the device files.
+  // A cross-section of the devices in front of a television and a desktop computer, all at one scale. Sizes come from the device files.
   const MM = 0.8;
-  const back = [['tv-55', 48], ['monitor-27', 1064]];
-  const front = ['laptop-studio', 'watch-round', 'tablet-13', 'phone-slim', 'phone-fold', 'tablet-11', 'watch-square', 'ereader', 'phone-max', 'laptop-thin', 'phone-flip'];
+  const back = [['tv-55', 48], ['desktop-aio', 1090]];
+  const front = ['laptop-studio', 'watch-round', 'tablet-13', 'phone-slim', 'phone-fold', 'tablet-11', 'watch-square', 'ereader', 'phone-max', 'laptop-convertible', 'phone-flip'];
   const cut = async (id) => {
     const device = await catalog.device(id);
     const file = `.cache/media/launch-${id}.png`;

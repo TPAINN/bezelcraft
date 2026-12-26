@@ -8,8 +8,9 @@ interface PoseConfig {
   label: string;
   screen: { id: string; aspect: number; viewport: { width: number; height: number } | null };
   demo: string;
-  mask: string;
-  frames: Record<string, string>;
+  /** Null for poses that exist only in 3D. */
+  mask: string | null;
+  frames: Record<string, string> | null;
   model: string | null;
   views: Record<string, string>;
 }
@@ -24,11 +25,13 @@ const turn = $<HTMLButtonElement>('[data-turn]');
 const save = $<HTMLButtonElement>('[data-save]')!;
 const zoomTools = $('[data-zoom]')!;
 const cli = document.getElementById('cli')!;
+const copy = $('[data-command]')!;
+const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]')!;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const VIEWS: Record<string, [number, number]> = { angle: [-32, 14], front: [0, 0], back: [158, 8] };
 
-let pose = Object.keys(config.poses)[0]!;
-let finish = Object.keys(config.finishes)[0]!;
+const usual = { pose: Object.keys(config.poses)[0]!, finish: Object.keys(config.finishes)[0]! };
+let { pose, finish } = usual;
 let mode: 'still' | '2d' | '3d' = 'still';
 let shot: ImageBitmap | undefined;
 let stage: Stage | undefined;
@@ -36,9 +39,18 @@ const now = { yaw: -32, pitch: 14, zoom: 1 };
 const goal = { ...now };
 let raf = 0;
 
-/** Keep the command in step with the chosen finish, one unbreakable piece per word. */
+/** Keep the command in step with what is on show, one unbreakable piece per word. */
 function showCommand() {
-  const text = cli.textContent!.replace(/ --finish \S+/, '').replace(' --screen', ` --finish ${finish} --screen`);
+  // Turned in 3D, or a pose no flat drawing can show: that is the live renderer's job.
+  const live = mode === '3d' || !config.poses[pose]!.frames;
+  const words = ['bezelcraft', live ? 'live' : 'render', '--device', config.id];
+  if (pose !== usual.pose) words.push('--pose', pose);
+  if (finish !== usual.finish) words.push('--finish', finish);
+  if (live) words.push('--yaw', String(Math.round(((goal.yaw + 540) % 360) - 180)), '--pitch', String(Math.round(goal.pitch)));
+  words.push('--screen', 'shot.png', '--out', 'mockup.png');
+  const text = words.join(' ');
+  if (copy.dataset.copy === text) return;
+  copy.dataset.copy = text;
   cli.replaceChildren(...text.split(/( +)/).map((part) => (part.trim() ? Object.assign(document.createElement('span'), { textContent: part }) : part)));
 }
 const image = (src: string) => new Promise<HTMLImageElement>((ok, fail) => {
@@ -73,6 +85,7 @@ function note() {
 
 async function drawFlat() {
   const p = config.poses[pose]!;
+  if (!p.frames || !p.mask) return load3d().then(() => aim(view()));
   const [frame, mask] = await Promise.all([image(p.frames[finish]!), image(p.mask)]);
   const source = shot ?? (await image(p.demo));
   const scale = 1800 / Math.max(frame.naturalWidth, frame.naturalHeight);
@@ -117,6 +130,7 @@ function show(next: typeof mode) {
   save.hidden = next === 'still';
   zoomTools.hidden = next !== '3d';
   if (turn) turn.closest('div')!.hidden = next === '3d';
+  showCommand();
 }
 
 function tick() {
@@ -137,6 +151,7 @@ function tick() {
   stage.orbit(now.yaw, now.pitch, now.zoom, w / h);
   stage.render(w, h);
   if (moving) request();
+  else showCommand();
 }
 const request = () => void (raf ||= requestAnimationFrame(tick));
 
@@ -164,7 +179,7 @@ async function load3d() {
     console.error(error);
     stage = undefined;
     turn?.closest('div')?.remove();
-    if (shot) await drawFlat();
+    if (shot && config.poses[pose]!.frames) await drawFlat();
     else show('still');
     status.textContent = '3D is not available in this browser. The views and your own screenshot still work.';
   } finally {
@@ -185,6 +200,7 @@ async function refresh() {
   if (shot || (mode === '2d' && view() === 'front')) return drawFlat();
   const p = config.poses[pose]!;
   still.src = p.views[view()] ?? p.views.front!;
+  still.classList.toggle('whole', pose !== usual.pose);
   show('still');
 }
 async function use(file: File | undefined) {
@@ -203,7 +219,6 @@ async function use(file: File | undefined) {
   status.textContent = note();
 }
 
-host.querySelector<HTMLElement>('[data-js]')!.hidden = false;
 turn?.addEventListener('click', load3d);
 host.addEventListener('change', async (e) => {
   const input = e.target as HTMLInputElement;
@@ -215,7 +230,12 @@ host.addEventListener('change', async (e) => {
   }
   if (input.name === 'pose') {
     pose = input.value;
+    showCommand();
     return refresh().then(() => void (status.textContent = note()));
+  }
+  if (input.name === 'ground') {
+    for (const el of [box, dialog.querySelector<HTMLElement>('.sheet')!]) el.dataset.ground = input.value;
+    return;
   }
   if (input.name === 'finish') {
     finish = input.value;
@@ -231,17 +251,37 @@ host.addEventListener('change', async (e) => {
     input.value = '';
   }
 });
-save.addEventListener('click', () => {
+/** The picture on show as a transparent PNG. 3D is drawn again at a useful size, whatever the window is. */
+async function picture() {
   const source = mode === '3d' ? gl : flat;
-  source.toBlob((blob) => {
-    if (!blob) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `${config.id}-${mode === '3d' ? '3d' : 'front'}.png`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-    status.textContent = `Saved ${a.download}, ${source.width} × ${source.height}, with a transparent background.`;
-  });
+  if (mode === '3d') {
+    const box = gl.parentElement!.getBoundingClientRect();
+    const k = Math.min(4, Math.max(1, 2400 / Math.max(box.width, box.height)));
+    stage!.render(Math.round(box.width * k), Math.round(box.height * k));
+  }
+  const [width, height] = [source.width, source.height];
+  const blob = await new Promise<Blob | null>((done) => source.toBlob(done));
+  if (mode === '3d') request();
+  if (!blob) throw new Error('The browser could not write the picture');
+  return { address: URL.createObjectURL(blob), width, height };
+}
+save.addEventListener('click', async () => {
+  const { address, width, height } = await picture();
+  const a = Object.assign(document.createElement('a'), { href: address, download: `${config.id}-${mode === '3d' ? '3d' : 'front'}.png` });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(address), 10_000);
+  status.textContent = `Saved ${a.download}, ${width} × ${height}, with a transparent background.`;
+});
+$('[data-full]')!.addEventListener('click', async () => {
+  const made = mode === 'still' ? { address: still.src, width: still.naturalWidth, height: still.naturalHeight } : await picture();
+  const picked = dialog.querySelector<HTMLImageElement>('[data-full-image]')!;
+  picked.src = made.address;
+  dialog.querySelector('[data-full-size]')!.textContent = `${made.width} × ${made.height} pixels`;
+  dialog.addEventListener('close', () => {
+    if (made.address.startsWith('blob:')) URL.revokeObjectURL(made.address);
+    picked.removeAttribute('src');
+  }, { once: true });
+  dialog.showModal();
 });
 
 const drop = $('[data-drop]')!;

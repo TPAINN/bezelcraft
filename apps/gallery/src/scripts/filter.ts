@@ -4,30 +4,31 @@ const form = gallery.querySelector('form')!;
 const items = [...gallery.querySelectorAll<HTMLElement>('.grid > li')];
 const count = gallery.querySelector<HTMLElement>('[data-count]')!;
 const empty = gallery.querySelector<HTMLElement>('[data-empty]')!;
-const fields = [...form.elements].filter((e): e is HTMLInputElement | HTMLSelectElement => e instanceof HTMLInputElement || e instanceof HTMLSelectElement);
+type Field = HTMLInputElement | HTMLSelectElement | RadioNodeList;
+const names = [...new Set([...form.elements].map((e) => (e as HTMLInputElement).name).filter(Boolean))];
 
 function read() {
   const query = new URLSearchParams(location.search);
-  for (const f of fields) {
-    const v = query.get(f.name) ?? '';
-    f.value = f instanceof HTMLSelectElement && ![...f.options].some((o) => o.value === v) ? '' : v;
+  for (const name of names) {
+    const field = form.elements.namedItem(name) as Field;
+    field.value = '';
+    field.value = query.get(name) ?? '';
+    // An address with a value that no longer exists falls back to "any".
+    if (field instanceof HTMLSelectElement && field.selectedIndex < 0) field.value = '';
+    if (field instanceof RadioNodeList && field.value === '') field.value = '';
   }
 }
 function apply() {
-  const v = Object.fromEntries(fields.map((f) => [f.name, f.value.trim()]));
+  const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, String(x).trim()]));
   const words = (v.q ?? '').toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
   for (const li of items) {
     const d = li.dataset;
     const ok =
       words.every((w) => d.text!.includes(w)) &&
-      (!v.category || d.category === v.category) &&
-      (!v.shape || d.shape!.split(' ').includes(v.shape)) &&
-      (!v.format || d.format!.split(' ').includes(v.format)) &&
-      (!v.screens || d.screens === v.screens) &&
-      (!v.max || (d.size !== '' && Number(d.size) <= Number(v.max) * 1024)) &&
-      (!v.license || d.license === v.license) &&
-      (!v.fidelity || d.fidelity === v.fidelity);
+      (['category', 'poses', 'license', 'fidelity'] as const).every((k) => !v[k] || d[k] === v[k]) &&
+      (['shape', 'format'] as const).every((k) => !v[k] || d[k]!.split(' ').includes(v[k])) &&
+      (!v.max || (d.size !== '' && Number(d.size) <= Number(v.max) * 1024));
     li.hidden = !ok;
     if (ok) shown++;
   }
@@ -35,12 +36,13 @@ function apply() {
   empty.hidden = shown > 0;
 }
 function write() {
-  const query = new URLSearchParams(fields.filter((f) => f.value.trim()).map((f) => [f.name, f.value.trim()]));
+  const query = new URLSearchParams([...new FormData(form)].map(([k, x]) => [k, String(x).trim()]).filter(([, x]) => x) as [string, string][]);
   history.replaceState(null, '', query.size ? `?${query}` : location.pathname);
   apply();
 }
 form.addEventListener('submit', (e) => e.preventDefault());
-form.addEventListener('input', write);
+// The category buttons sit outside the form element and belong to it by their form attribute.
+gallery.addEventListener('input', write);
 form.addEventListener('reset', () => queueMicrotask(write));
 gallery.querySelector('[data-clear]')!.addEventListener('click', () => {
   form.reset();

@@ -5,10 +5,11 @@ import Demo from '../components/Demo.astro';
 import LineUp from '../components/LineUp.astro';
 import { devices, presets, url } from '../lib/data.ts';
 
-const wall = ['browser-hero', 'phone-row', 'diagonal-pair', 'duo', 'social-card', 'overhead', 'graphite', 'dashboard-wide'].flatMap((id) => presets.filter((p) => p.id === id));
+const wall = ['foldables', 'workspace', 'story-phone', 'overhead', 'watches', 'landscape-phone', 'browser-hero', 'duo', 'tent'].flatMap((id) => presets.filter((p) => p.id === id));
 const with3d = devices.filter((d) => d.renderers.includes('live')).length;
 const rows = [
   ['Devices', `Any of ${devices.length}`, 'Fixed for each scene', `Any of ${with3d}, all except the browser window`],
+  ['Folded and tent poses', 'No', 'Yes', 'Yes'],
   ['Camera', 'Front or tilted flat', 'Fixed for each scene', 'Any angle and focal length'],
   ['PNG, WebP and JPEG', 'Yes', 'Yes', 'Yes'],
   ['SVG', 'Yes', 'No', 'No'],
@@ -33,7 +34,7 @@ const rows = [
       srcset={[720, 1200, 2000].map((w) => `${url(`media/site/hero-${w}.webp`)} ${w}w`).join(', ')}
       sizes="(max-width: 90rem) 100vw, 88rem"
       width="2720" height="1420" fetchpriority="high" decoding="sync"
-      alt="A laptop, a tablet and a phone standing side by side, all showing the same tide forecast app"
+      alt="A laptop, a tablet and a phone standing side by side, all showing the same colourful greengrocer’s website"
     />
   </section>
 
@@ -117,5 +118,5 @@ const rows = [
   @media (max-width: 48rem) { .compare tbody th { width: 7rem; } }
   .join { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; }
   .join div { display: grid; gap: 1.25rem; }
-  @media (max-width: 56rem) { .lead, .join { grid-template-columns: 1fr; } .ways { grid-template-columns: 1fr; } .trio { margin-top: 1rem; width: 118%; max-width: none; margin-left: -9%; } }
+  @media (max-width: 56rem) { .lead, .join { grid-template-columns: 1fr; } .ways { grid-template-columns: 1fr; } .trio { margin-top: 1rem; width: 104%; max-width: none; margin-left: -2%; } }
 </style>

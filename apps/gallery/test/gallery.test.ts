@@ -2,63 +2,12 @@
 import assert from 'node:assert/strict';
 import { readFile, readdir, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { after, before, describe, test } from 'node:test';
-import type { Browser, BrowserContextOptions, Page } from 'playwright-core';
+import { describe, test } from 'node:test';
+import type { Page } from 'playwright-core';
 import sharp from 'sharp';
-import { project, quadrants, QUADRANTS, raster, repo } from '../../../tests/helpers.ts';
-import { serve } from '../../../tests/static-server.ts';
-import { launch } from '../../../packages/live/src/browser.ts';
+import { QUADRANTS, cleaned, project, quadrants, raster, repo } from '../../../tests/helpers.ts';
+import { dist, phone, visit } from './visit.ts';
 
-const dist = path.join(repo, 'apps/gallery/dist');
-const axe = await readFile(path.join(repo, 'node_modules/axe-core/axe.min.js'), 'utf8');
-let site: Awaited<ReturnType<typeof serve>>;
-let browser: Browser;
-before(async () => {
-  [site, browser] = await Promise.all([serve(dist), launch()]);
-});
-after(async () => {
-  await browser?.close();
-  await site?.close();
-});
-
-/** Opens a page and fails the test on script errors, missing files or any request to another host. */
-async function visit(address: string, options: BrowserContextOptions = {}, prepare?: (p: Page) => Promise<void>, run?: (p: Page) => Promise<void>) {
-  const context = await browser.newContext({ viewport: { width: 1280, height: 860 }, ...options });
-  const problems: string[] = [];
-  try {
-    const page = await context.newPage();
-    page.on('pageerror', (e) => problems.push(`script error: ${e.message}`));
-    page.on('response', (r) => void (r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`)));
-    page.on('request', (r) => void (/^https?:/.test(r.url()) && !r.url().startsWith(site.url) && problems.push(`outside request ${r.url()}`)));
-    await prepare?.(page);
-    await page.goto(`${site.url}/${address}`, { waitUntil: 'load' });
-    await run?.(page);
-    assert.deepEqual(problems, []);
-  } finally {
-    await context.close();
-  }
-}
-const phone: BrowserContextOptions = { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true };
-const pages = ['', 'devices/', 'devices/phone-slim/', 'devices/phone-fold/', 'devices/browser-window/', 'scenes/', 'docs/', 'docs/agents/', 'docs/commands/', 'docs/device-schema/'];
-
-describe('every kind of page', { concurrency: 3 }, () => {
-  for (const address of pages) {
-    test(`${address || 'home'} has no accessibility violations and fits a phone`, async () => {
-      for (const options of [{}, phone]) {
-        await visit(address, { ...options, reducedMotion: 'reduce' }, undefined, async (page) => {
-          await page.evaluate(axe);
-          const found = await page.evaluate(async () => {
-            const result = await (globalThis as any).axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] });
-            return result.violations.map((v: any) => `${v.id}: ${v.nodes.slice(0, 3).map((n: any) => n.html.slice(0, 120)).join(' | ')}`);
-          });
-          assert.deepEqual(found, []);
-          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, 'the page scrolls sideways');
-          assert.equal(await page.locator('h1').count(), 1);
-        });
-      }
-    });
-  }
-});
 
 test('every internal link and file in the built pages exists', async () => {
   const files = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith('.html'));
@@ -87,13 +36,13 @@ test('pictures below the fold load when they are scrolled into view', async () =
   });
 });
 
-describe('catalogue', () => {
+describe('catalogue', { concurrency: 3 }, () => {
   test('filters live in the address, survive a reload and can be cleared by keyboard', async () => {
     await visit('devices/', {}, undefined, async (page) => {
       const count = page.locator('[data-count]');
       await page.getByLabel('Search').focus();
       await page.keyboard.type('fold');
-      await page.getByLabel('Screens').selectOption('2');
+      await page.getByLabel('Poses').selectOption('fold');
       const text = await count.textContent();
       assert.match(text!, /^\d+ of \d+ devices$/);
       assert.match(page.url(), /q=fold/);
@@ -109,17 +58,30 @@ describe('catalogue', () => {
       assert.equal(new URL(page.url()).search, '');
     });
   });
+  test('category buttons work with arrow keys, and old or broken addresses still open', async () => {
+    await visit('devices/?category=foldable&max=nonsense', {}, undefined, async (page) => {
+      const names = () => page.locator('.grid > li:visible h2').allTextContents();
+      assert.deepEqual((await names()).sort(), ['Book foldable', 'Clamshell foldable']);
+      assert.equal(await page.getByLabel('Largest 3D file').inputValue(), '');
+      const chosen = page.locator('[name=category]:checked');
+      await chosen.focus();
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await chosen.inputValue(), 'tablet');
+      assert.match(page.url(), /category=tablet/);
+      assert.equal((await names()).length, 3);
+    });
+  });
   test('works without JavaScript', async () => {
     await visit('devices/', { javaScriptEnabled: false }, undefined, async (page) => {
       assert.ok((await page.locator('.grid > li:visible').count()) >= 18);
-      assert.equal(await page.locator('.filters:visible').count(), 0, 'controls that cannot work are not shown');
+      assert.equal(await page.locator('.filters:visible, .kinds:visible').count(), 0, 'controls that cannot work are not shown');
     });
   });
 });
 
-describe('device page', () => {
-  test("a visitor's screenshot goes upright into the screen, without WebGL, and nothing leaves the tab", async () => {
-    await using p = await project();
+describe('device page', { concurrency: 3 }, () => {
+  test("a visitor's screenshot goes upright into the screen, without WebGL, and nothing leaves the tab", async (t) => {
+    const p = await cleaned(t, project());
     const file = await quadrants(path.join(p.dir, 'mine.png'), 780, 1690);
     const noGpu = (page: Page) => page.addInitScript(() => {
       const real = HTMLCanvasElement.prototype.getContext as any;
@@ -169,8 +131,45 @@ describe('device page', () => {
       await page.locator('[name=finish]').nth(1).check({ force: true });
       await page.waitForTimeout(200);
       assert.ok(changed(first, await look()) > 60, 'the finish changes');
-      assert.match((await page.locator('#cli').textContent())!, /--finish \S+ --screen/);
+      assert.match((await page.locator('#cli').textContent())!, /^bezelcraft live .*--finish \S+ --yaw -32 --pitch 14 --screen/);
     });
+  });
+  test('the command to copy makes the view on show, including poses that exist only in 3D', async () => {
+    await visit('devices/phone-flip/', { reducedMotion: 'reduce', permissions: ['clipboard-read', 'clipboard-write'] }, undefined, async (page) => {
+      const command = () => page.locator('[data-command]').getAttribute('data-copy');
+      assert.equal(await command(), 'bezelcraft render --device phone-flip --screen shot.png --out mockup.png');
+      await page.locator('[name=pose][value=closed]').check({ force: true });
+      assert.equal(await command(), 'bezelcraft render --device phone-flip --pose closed --screen shot.png --out mockup.png');
+      await page.locator('[name=pose][value=half]').check({ force: true });
+      assert.equal(await command(), 'bezelcraft live --device phone-flip --pose half --yaw -32 --pitch 14 --screen shot.png --out mockup.png');
+      await page.locator('[data-turn]').click();
+      const gl = page.locator('[data-gl]');
+      await gl.waitFor({ state: 'visible', timeout: 20_000 });
+      await gl.focus();
+      await page.keyboard.press('ArrowRight');
+      await page.waitForFunction(() => /--yaw -24 /.test(document.querySelector<HTMLElement>('[data-command]')!.dataset.copy!));
+      await page.locator('[data-command]').click();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), await command());
+      assert.equal(await page.locator('#cli').textContent(), await command());
+    });
+  });
+  test('full size shows every pixel, closes with Escape and gives focus back', async () => {
+    for (const options of [{}, phone]) {
+      await visit('devices/tablet-11/', options, undefined, async (page) => {
+        await page.locator('[name=ground][value=none]').check({ force: true });
+        const open = page.locator('[data-full]');
+        await open.focus();
+        await page.keyboard.press('Enter');
+        const picture = page.locator('[data-full-image]');
+        await picture.waitFor({ state: 'visible' });
+        const size = await picture.evaluate((i: HTMLImageElement) => [i.naturalWidth, i.getBoundingClientRect().width]);
+        assert.ok(size[0]! >= 1200 && size[0] === size[1], String(size));
+        assert.match((await page.locator('[data-full-size]').textContent())!, /^\d+ × \d+ pixels$/);
+        await page.keyboard.press('Escape');
+        assert.equal(await picture.isVisible(), false);
+        assert.ok(await open.evaluate((b) => b === document.activeElement), 'focus returns to the button');
+      });
+    }
   });
   test('a wrong file gets a useful message', async () => {
     await visit('devices/phone-slim/', {}, undefined, async (page) => {
@@ -193,6 +192,10 @@ test('the machine-readable files agree with each other', async () => {
     assert.equal(page.next === null, n === pages);
   }
   assert.deepEqual(ids, registry.devices.map((d: { id: string }) => d.id));
+  for (const id of ids) {
+    const card = await sharp(path.join(dist, `share/${id}.jpg`)).metadata();
+    assert.deepEqual([card.width, card.height], [1200, 630], `share card for ${id}`);
+  }
   const llms = await readFile(path.join(dist, 'llms.txt'), 'utf8');
   for (const id of ids) assert.ok(llms.includes(`[${id}]`), id);
 });
