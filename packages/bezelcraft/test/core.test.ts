@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { BezelError, deviceSchema, fitScreenshot, parseWith, plateSchema, presetSchema, recipeSchema } from '../src/core/index.ts';
 import { parseBackground, parseSize } from '../src/index.ts';
+import { supportsNode } from '../src/node/doctor.ts';
 
 const code = (c: string) => (e: unknown) => e instanceof BezelError && e.code === c;
 
@@ -55,4 +56,8 @@ test('schema errors name the field', () => {
     () => parseWith(recipeSchema, { recipeVersion: 1, preset: 'front', devices: [{ slot: 'device', screen: { src: 'a.png', fit: 'stretch' } }] }, 'my.json'),
     (e: unknown) => e instanceof BezelError && /my\.json/.test(e.message) && /devices\.0\.screen\.fit/.test(e.message),
   );
+});
+
+test('doctor turns down a Node.js older than the oldest one we test with', () => {
+  assert.deepEqual(['20.19.0', '22.17.1', '22.18.0', '24.0.0', '26.15.0'].map(supportsNode), [false, false, true, true, true]);
 });

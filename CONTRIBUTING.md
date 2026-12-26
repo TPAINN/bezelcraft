@@ -4,7 +4,7 @@ New devices, presets, fixes and clearer words are all welcome. For anything larg
 
 ## Set up
 
-You need Node.js 22.18 or newer.
+You need Node.js 22.18 or newer, and 22.23.4 or newer for the site, because Astro asks for it.
 
 ```sh
 npm install

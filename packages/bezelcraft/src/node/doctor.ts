@@ -13,6 +13,12 @@ export interface DoctorReport {
   checks: { name: string; ok: boolean; detail: string; optional?: boolean }[];
 }
 
+/** 22.18 is the oldest Node.js the packages are tested with. */
+export function supportsNode(version: string): boolean {
+  const [major = 0, minor = 0] = version.split('.').map(Number);
+  return major > 22 || (major === 22 && minor >= 18);
+}
+
 /** Proves the install by rendering, rather than by looking for files. Uses no network. */
 export async function doctor(): Promise<DoctorReport> {
   const checks: DoctorReport['checks'] = [];
@@ -23,9 +29,8 @@ export async function doctor(): Promise<DoctorReport> {
       checks.push({ name, ok: false, detail: error instanceof Error ? error.message : String(error), ...(optional ? { optional } : {}) });
     }
   };
-  const major = Number(process.versions.node.split('.')[0]);
   await run('Node.js', async () => {
-    if (major < 22) throw new Error(`Node 22.18 or later is needed, found ${process.version}`);
+    if (!supportsNode(process.versions.node)) throw new Error(`Node 22.18 or later is needed, found ${process.version}`);
     return process.version;
   });
   let catalog: Catalog | undefined;

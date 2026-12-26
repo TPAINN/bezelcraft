@@ -29,7 +29,7 @@ These need someone other than the author, or something outside this computer.
 | Lost work | `--save-recipe` replaced an existing recipe without asking, and a mockup could overwrite its own screenshot | Both refused |
 | Many files | One screenshot per command | `batch` |
 | Finding the command | The size to capture and the slots of a scene were in separate places | `describe` prints both, with a command to copy |
-| Oldest Node.js | The tests could not start on 22.18, the oldest version we name, because they used newer syntax. The packages did not. The first CI run would have failed | The tests run on 22.18, 24 and 26 |
+| Oldest Node.js | The tests could not start on 22.18, the oldest version we name, because they used newer syntax. The packages did not. The first CI run would have failed | The tests run on 22.18, 24 and 26. The gallery is the exception: Astro needs 22.23.4, which the README now says |
 | Frame on a web page | The HTML example in the gallery placed the screenshot by the size of the body, but a frame file can be wider than the body. On a laptop the screenshot missed the screen | Placed by the size of the file. A test compares the example of every device with its mask |
 | Reference pictures | The test compared the average of the whole picture. Two redrawn scenes passed it | It also compares small blocks, and catches both |
 | Length of answers | Every `--json` render and MCP result repeated the whole screenshot as numbers: 420 KB for one phone, 2.5 MB for three screens | 0.8 KB and 1.8 KB. Tested in the command line and the MCP server |

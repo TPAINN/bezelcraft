@@ -155,7 +155,7 @@ All 22 scenes, with a recipe for each, are in [`examples/recipes`](examples/reci
 
 ## Look around first
 
-The gallery filters the devices by kind and features, shows each one from several sides on light, dark or no background, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. The command it copies makes the view you see. It is not online yet. To open it on your computer:
+The gallery filters the devices by kind and features, shows each one from several sides on light, dark or no background, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. The command it copies makes the view you see. It is not online yet. To open it on your computer, with Node.js 22.23.4 or newer:
 
 ```sh
 npm run gallery

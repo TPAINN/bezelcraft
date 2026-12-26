@@ -51,11 +51,11 @@ Lighthouse 13.9.1 in Chrome 159, served from the same computer. The phone figure
 
 | Page | Speed score, phone | Largest content visible | Layout shift | Blocked time | Downloaded | Speed score, desktop |
 |---|---|---|---|---|---|---|
-| Home | 99 | 2.0 s | 0 | 0 ms | 422 KB | 100 |
-| Devices | 100 | 0.9 s | 0 | 0 ms | 202 KB | 100 |
-| One device | 99 | 1.7 s | 0 | 58 ms | 151 KB | 100 |
-| Scenes | 100 | 1.1 s | 0 | 1 ms | 287 KB | 100 |
-| Documentation | 100 | 0.8 s | 0 | 0 ms | 70 KB | not run |
+| Home | 99 | 2.0 s | 0 | 0 ms | 431 KB | 100 |
+| Devices | 100 | 0.9 s | 0 | 0 ms | 211 KB | 100 |
+| One device | 100 | 1.6 s | 0 | 0 ms | 139 KB | 100 |
+| Scenes | 100 | 1.1 s | 0 | 0 ms | 290 KB | 100 |
+| Documentation | 100 | 0.9 s | 0 | 0 ms | 73 KB | not run |
 
 Accessibility, best practices and search all scored 100 on every page. An automatic score finds only part of the problems a person would.
 
