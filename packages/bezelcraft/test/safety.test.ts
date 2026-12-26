@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { cp, mkdir, readFile, readdir, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdir, open, readFile, readdir, symlink, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { describe, test } from 'node:test';
 import sharp from 'sharp';
 import { BezelError, Catalog, LIMITS, fetchAsset, render, resolveInput, resolveOutput, validateModel } from '../src/index.ts';
-import { project, quadrants, repo } from '../../../tests/helpers.ts';
+import { cleaned, project, quadrants, repo } from '../../../tests/helpers.ts';
 
 const catalog = await Catalog.open();
 const code = (c: string) => (e: unknown) => {
@@ -16,8 +16,8 @@ const code = (c: string) => (e: unknown) => {
 const recipe = (src: string) => ({ recipeVersion: 1 as const, preset: 'front', devices: [{ slot: 'device', screen: { src } }], output: { width: 320 } });
 
 describe('project folder is a hard boundary', () => {
-  test('traversal, absolute and UNC paths are refused before the disk is touched', async () => {
-    await using p = await project();
+  test('traversal, absolute and UNC paths are refused before the disk is touched', async (t) => {
+    const p = await cleaned(t, project());
     for (const bad of ['../x.png', 'a/../../x.png', path.resolve('/etc/passwd'), '\\\\127.0.0.1\\share\\x.png', '//127.0.0.1/share/x.png', 'a\0.png']) {
       if (process.platform !== 'win32' && bad.startsWith('\\\\')) continue; // a normal file name there
       await assert.rejects(resolveInput(p.dir, bad), code('E_PATH_SCOPE'), bad);
@@ -26,8 +26,8 @@ describe('project folder is a hard boundary', () => {
   });
 
   test('links cannot be used to read or write outside', async (t) => {
-    await using p = await project();
-    await using other = await project();
+    const p = await cleaned(t, project());
+    const other = await cleaned(t, project());
     await quadrants(path.join(other.dir, 'secret.png'), 40, 40);
     // Folder junctions need no special rights on Windows; file links do.
     await symlink(other.dir, path.join(p.dir, 'link'), 'junction');
@@ -44,8 +44,8 @@ describe('project folder is a hard boundary', () => {
     await assert.rejects(resolveOutput(p.dir, 'out.png', true), code('E_PATH_SCOPE'));
   });
 
-  test('a recipe can reach sideways inside the project but not out of it', async () => {
-    await using p = await project();
+  test('a recipe can reach sideways inside the project but not out of it', async (t) => {
+    const p = await cleaned(t, project());
     await mkdir(path.join(p.dir, 'app/recipes'), { recursive: true });
     await mkdir(path.join(p.dir, 'app/shots'));
     await quadrants(path.join(p.dir, 'app/shots/a.png'), 390, 844);
@@ -56,8 +56,8 @@ describe('project folder is a hard boundary', () => {
     await assert.rejects(render({ recipe: recipe('../../outside.png'), base, out: 'p.png', root, catalog }), code('E_PATH_SCOPE'));
   });
 
-  test('nothing is overwritten unless asked', async () => {
-    await using p = await project();
+  test('nothing is overwritten unless asked', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 390, 844);
     await writeFile(path.join(p.dir, 'o.png'), 'keep me');
     await assert.rejects(render({ recipe: recipe('a.png'), out: 'o.png', root: p.dir, catalog }), code('E_EXISTS'));
@@ -66,11 +66,23 @@ describe('project folder is a hard boundary', () => {
     assert.equal((await sharp(path.join(p.dir, 'o.png')).metadata()).format, 'png');
     assert.deepEqual((await readdir(p.dir)).sort(), ['a.png', 'o.png'], 'temporary files are left behind');
   });
+
+  test('a saved recipe is protected like a picture, and a screenshot cannot be replaced by its own mockup', async (t) => {
+    const p = await cleaned(t, project());
+    const shot = await readFile(await quadrants(path.join(p.dir, 'a.png'), 390, 844));
+    await writeFile(path.join(p.dir, 'mine.recipe.json'), 'keep me');
+    const job = { recipe: recipe('a.png'), root: p.dir, catalog };
+    await assert.rejects(render({ ...job, out: 'o.png', saveRecipe: 'mine.recipe.json' }), code('E_EXISTS'));
+    assert.deepEqual((await readdir(p.dir)).sort(), ['a.png', 'mine.recipe.json'], 'refused before anything was written');
+    assert.equal(await readFile(path.join(p.dir, 'mine.recipe.json'), 'utf8'), 'keep me');
+    await assert.rejects(render({ ...job, out: 'a.png', overwrite: true }), code('E_USAGE'));
+    assert.deepEqual(await readFile(path.join(p.dir, 'a.png')), shot);
+  });
 });
 
 describe('hostile input', () => {
-  test('files that are not PNG, JPEG or WebP are refused, whatever they are called', async () => {
-    await using p = await project();
+  test('files that are not PNG, JPEG or WebP are refused, whatever they are called', async (t) => {
+    const p = await cleaned(t, project());
     const cases: [string, string | Buffer][] = [
       ['svg.png', '<svg xmlns="http://www.w3.org/2000/svg"><image href="file:///etc/passwd"/></svg>'],
       ['text.png', 'hello'],
@@ -83,8 +95,8 @@ describe('hostile input', () => {
     }
   });
 
-  test('a truncated image is an input error, not a half-rendered result', async () => {
-    await using p = await project();
+  test('a truncated image is an input error, not a half-rendered result', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 1170, 2535);
     const whole = await sharp(path.join(p.dir, 'a.png')).jpeg().toBuffer();
     await writeFile(path.join(p.dir, 'cut.jpg'), whole.subarray(0, whole.length / 2));
@@ -92,8 +104,8 @@ describe('hostile input', () => {
     assert.ok(!(await readdir(p.dir)).includes('o.png'));
   });
 
-  test('a small file that claims enormous dimensions is refused without decoding', async () => {
-    await using p = await project();
+  test('a small file that claims enormous dimensions is refused without decoding', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 10, 10);
     const png = await readFile(path.join(p.dir, 'a.png'));
     const { crc32 } = await import('node:zlib');
@@ -106,8 +118,17 @@ describe('hostile input', () => {
     assert.ok(process.memoryUsage().rss - before < 100e6);
   });
 
-  test('oversized output is refused up front', async () => {
-    await using p = await project();
+  test('a screenshot over the size limit is refused before it is read', async (t) => {
+    const p = await cleaned(t, project());
+    // A sparse file: large on paper, nothing to write.
+    const file = await open(path.join(p.dir, 'huge.png'), 'w');
+    await file.truncate(LIMITS.inputBytes + 1);
+    await file.close();
+    await assert.rejects(render({ recipe: recipe('huge.png'), out: 'o.png', root: p.dir, catalog }), code('E_LIMIT'));
+  });
+
+  test('oversized output is refused up front', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 390, 844);
     for (const output of [{ width: 8000, height: 8000 }, { width: 8192, height: 5000 }]) {
       await assert.rejects(render({ recipe: { ...recipe('a.png'), output }, out: 'o.png', root: p.dir, catalog }), code('E_LIMIT'));
@@ -115,8 +136,8 @@ describe('hostile input', () => {
     assert.ok(LIMITS.outputPixels >= 3840 * 2160, '4K must stay possible');
   });
 
-  test('headlines are drawn as text, never as markup', async () => {
-    await using p = await project();
+  test('headlines are drawn as text, never as markup', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 390, 844);
     await render({ recipe: { ...recipe('a.png'), text: [{ text: '</svg><script>&"' }] }, out: 'o.svg', root: p.dir, catalog });
     const svg = await readFile(path.join(p.dir, 'o.svg'), 'utf8');
@@ -125,9 +146,9 @@ describe('hostile input', () => {
     for (const href of svg.matchAll(/href="([^"]{0,40})/g)) assert.match(href[1]!, /^(data:image\/png;base64|#)/);
   });
 
-  test('damaged or dangerous models are reported', async () => {
-    await using p = await project();
-    const good = await readFile(path.join(repo, 'assets/devices/phone-slim/1.0.0/lod1.glb'));
+  test('damaged or dangerous models are reported', async (t) => {
+    const p = await cleaned(t, project());
+    const good = await readFile(path.join(repo, catalog.file(catalog.entry('phone-slim'), { role: 'model', lod: 1 }).path));
     const write = async (name: string, data: Buffer) => {
       await writeFile(path.join(p.dir, name), data);
       return path.join(p.dir, name);
@@ -174,37 +195,37 @@ describe('downloads', () => {
     };
   }
 
-  test('a matching file is saved', async () => {
-    await using r = await remote((body) => ({ body }));
+  test('a matching file is saved', async (t) => {
+    const r = await cleaned(t, remote((body) => ({ body })));
     const got = await fetchAsset(r.catalog, 'phone-slim', { root: r.root, out: 'assets', format: 'glb', registry: r.url });
     assert.equal(got.source, 'registry');
     assert.equal((await validateModel(path.join(r.root, got.file.path))).ok, true);
   });
 
-  test('a changed, longer or redirected file is never saved', async () => {
+  test('a changed, longer or redirected file is never saved', async (t) => {
     for (const [want, reply] of [
       ['E_INTEGRITY', (b: Buffer) => ({ body: Buffer.concat([b.subarray(0, -1), Buffer.from([b.at(-1)! ^ 1])]) })],
       ['E_INTEGRITY', (b: Buffer) => ({ body: Buffer.concat([b, Buffer.alloc(200_000)]) })],
       ['E_NETWORK', () => ({ status: 302, headers: { location: 'http://127.0.0.1:1/' } })],
       ['E_NETWORK', () => ({ status: 404 })],
     ] as const) {
-      await using r = await remote(reply as never);
+      const r = await cleaned(t, remote(reply as never));
       await assert.rejects(fetchAsset(r.catalog, 'phone-slim', { root: r.root, out: 'assets', format: 'glb', registry: r.url }), code(want));
       assert.deepEqual(await readdir(path.join(r.root, 'assets')).catch(() => []), []);
       assert.equal(r.hits(), 1);
     }
   });
 
-  test('plain http hosts are refused, and nothing is contacted without a host', async () => {
-    await using r = await remote((body) => ({ body }));
+  test('plain http hosts are refused, and nothing is contacted without a host', async (t) => {
+    const r = await cleaned(t, remote((body) => ({ body })));
     await assert.rejects(fetchAsset(r.catalog, 'phone-slim', { root: r.root, out: 'assets', format: 'glb', registry: 'http://example.com' }), code('E_USAGE'));
     await assert.rejects(fetchAsset(r.catalog, 'phone-slim', { root: r.root, out: 'assets', format: 'glb' }), code('E_NETWORK'));
     assert.equal(r.hits(), 0);
   });
 });
 
-test('a damaged file in the installed catalogue stops the render', async () => {
-  await using p = await project();
+test('a damaged file in the installed catalogue stops the render', async (t) => {
+  const p = await cleaned(t, project());
   await Promise.all(['catalog', 'assets/plates/hero-phone'].map((d) => cp(path.join(repo, d), path.join(p.dir, 'data', d), { recursive: true })));
   await quadrants(path.join(p.dir, 'shot.png'), 393, 852);
   const copy = await Catalog.open(path.join(p.dir, 'data'));

@@ -6,7 +6,7 @@ import sharp from 'sharp';
 import { BezelError, Catalog } from 'bezelcraft';
 import { capture, renderLive } from '../src/index.ts';
 import { launch } from '../src/browser.ts';
-import { QUADRANTS, distance, project, quadrants, raster } from '../../../tests/helpers.ts';
+import { QUADRANTS, cleaned, distance, project, quadrants, raster } from '../../../tests/helpers.ts';
 
 const catalog = await Catalog.open();
 const phone = await catalog.device('phone-slim');
@@ -22,16 +22,16 @@ async function serve(handler: (req: IncomingMessage, res: ServerResponse) => voi
 }
 
 describe('capture', { skip, concurrency: 2 }, () => {
-  test('uses the device viewport and pixel ratio', async () => {
-    await using p = await project();
-    await using s = await serve((_q, r) => r.setHeader('content-type', 'text/html').end('<style>body{margin:0;background:rgb(40,80,220)}</style>'));
+  test('uses the device viewport and pixel ratio', async (t) => {
+    const p = await cleaned(t, project());
+    const s = await cleaned(t, serve((_q, r) => r.setHeader('content-type', 'text/html').end('<style>body{margin:0;background:rgb(40,80,220)}</style>')));
     const r = await capture({ url: `http://127.0.0.1:${s.port}/`, out: 'a.png', root: p.dir, device: phone });
     assert.deepEqual([r.width, r.height], [390 * 3, 845 * 3]);
     assert.deepEqual((await raster(path.join(p.dir, 'a.png'))).at(500, 500).slice(0, 3), [40, 80, 220]);
   });
 
-  test('refuses other sites, file pages and credentials before opening a browser', async () => {
-    await using p = await project();
+  test('refuses other sites, file pages and credentials before opening a browser', async (t) => {
+    const p = await cleaned(t, project());
     for (const [url, want] of [
       ['https://example.com/', 'E_NETWORK'],
       ['http://169.254.169.254/latest/meta-data', 'E_NETWORK'],
@@ -46,32 +46,32 @@ describe('capture', { skip, concurrency: 2 }, () => {
     }
   });
 
-  test('a local page cannot reach other hosts by request, redirect, frame or socket', async () => {
-    await using p = await project();
+  test('a local page cannot reach other hosts by request, redirect, frame or socket', async (t) => {
+    const p = await cleaned(t, project());
     // The outside world, played by a second local port reached through a name that must not resolve.
-    await using outside = await serve((_q, r) => r.end('secret'));
+    const outside = await cleaned(t, serve((_q, r) => r.end('secret')));
     const away = `http://outside.example:${outside.port}`;
-    await using s = await serve((q, r) => {
+    const s = await cleaned(t, serve((q, r) => {
       if (q.url === '/go') return void r.writeHead(302, { location: `${away}/redirected` }).end();
       r.setHeader('content-type', 'text/html').end(`<body><img src="${away}/img"><img src="/go"><iframe src="${away}/frame"></iframe><iframe src="file:///C:/Windows/win.ini"></iframe>
         <script>fetch('${away}/fetch').catch(()=>{}); new WebSocket('ws://outside.example:${outside.port}/ws'); navigator.serviceWorker?.register('/sw.js').catch(()=>{});</script>`);
-    });
+    }));
     const r = await capture({ url: `http://127.0.0.1:${s.port}/`, out: 'a.png', root: p.dir, device: phone, wait: 300 });
     assert.deepEqual(outside.hits, []);
     assert.ok(r.blocked.some((h) => h.includes('outside.example')), JSON.stringify(r.blocked));
     assert.ok(!s.hits.includes('/sw.js'), 'service worker was registered');
   });
 
-  test('a page that redirects itself away is not captured', async () => {
-    await using p = await project();
-    await using s = await serve((_q, r) => void r.writeHead(302, { location: 'http://outside.example/' }).end());
+  test('a page that redirects itself away is not captured', async (t) => {
+    const p = await cleaned(t, project());
+    const s = await cleaned(t, serve((_q, r) => void r.writeHead(302, { location: 'http://outside.example/' }).end()));
     await assert.rejects(capture({ url: `http://127.0.0.1:${s.port}/`, out: 'a.png', root: p.dir, device: phone }), BezelError);
   });
 });
 
 describe('live renderer', { skip }, () => {
-  test('maps the screenshot upright onto the real model', async () => {
-    await using p = await project();
+  test('maps the screenshot upright onto the real model', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 1170, 2534);
     const r = await renderLive({ catalog, root: p.dir, out: 'o.png', device: 'phone-slim', screen: 'a.png', camera: { yaw: 0, pitch: 0 }, size: '600x800', lod: 1 });
     assert.deepEqual([r.output.width, r.output.height], [600, 800]);
@@ -82,8 +82,27 @@ describe('live renderer', { skip }, () => {
     }
   });
 
-  test('glare 0 keeps the exact screenshot colours and a higher glare adds reflection', async () => {
-    await using p = await project();
+  test('a phone on its side shows a landscape screenshot upright', async (t) => {
+    const p = await cleaned(t, project());
+    await quadrants(path.join(p.dir, 'a.png'), 2534, 1170);
+    await renderLive({ catalog, root: p.dir, out: 'o.png', device: 'phone-slim', orientation: 'landscape', screen: 'a.png', camera: { yaw: 0, pitch: 0 }, size: '800x600', lod: 1 });
+    const image = await raster(path.join(p.dir, 'o.png'));
+    for (const [name, x, y] of [['tl', 260, 240], ['tr', 560, 240], ['br', 560, 360], ['bl', 260, 360]] as const) assert.ok(distance(image.at(x, y), QUADRANTS[name]) <= 12, `${name} is ${image.at(x, y)}`);
+    await assert.rejects(renderLive({ catalog, root: p.dir, out: 'p.png', device: 'laptop-thin', orientation: 'portrait', screen: 'a.png' }), code('E_UNSUPPORTED'));
+  });
+
+  test('pale metal keeps its shading instead of burning out', async (t) => {
+    const p = await cleaned(t, project());
+    await quadrants(path.join(p.dir, 'a.png'), 400, 860);
+    await renderLive({ catalog, root: p.dir, out: 'o.png', device: 'phone-slim', finish: 'silver', screen: 'a.png', camera: { yaw: 158, pitch: 8 }, background: 'transparent', size: '400x400', lod: 1 });
+    const { data } = await sharp(path.join(p.dir, 'o.png')).raw().toBuffer({ resolveWithObject: true });
+    let [solid, white] = [0, 0];
+    for (let i = 0; i < data.length; i += 4) if (data[i + 3]! > 250) (solid++, Math.min(data[i]!, data[i + 1]!, data[i + 2]!) > 250 && white++);
+    assert.ok(solid > 10_000 && white / solid < 0.02, `${((white / solid) * 100).toFixed(1)}% of the back is pure white`);
+  });
+
+  test('glare 0 keeps the exact screenshot colours and a higher glare adds reflection', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 1170, 2534);
     const at = async (glare: number) => {
       await renderLive({ catalog, root: p.dir, out: `${glare}.png`, device: 'phone-slim', screen: 'a.png', camera: { yaw: 0, pitch: 0 }, size: '300x400', lod: 1, glare });
@@ -94,8 +113,8 @@ describe('live renderer', { skip }, () => {
     assert.ok(distance(strong, QUADRANTS.tl) > distance(none, QUADRANTS.tl) + 5, `glare 2 gives ${strong}`);
   });
 
-  test('turning the camera keeps a transparent background and shows the back without the screenshot', async () => {
-    await using p = await project();
+  test('turning the camera keeps a transparent background and shows the back without the screenshot', async (t) => {
+    const p = await cleaned(t, project());
     await sharp({ create: { width: 390, height: 844, channels: 3, background: '#ff00ff' } }).png().toFile(path.join(p.dir, 'a.png'));
     await renderLive({ catalog, root: p.dir, out: 'o.png', device: 'phone-slim', screen: 'a.png', camera: { yaw: 180 }, background: 'transparent', size: '400x400', lod: 1 });
     const image = await raster(path.join(p.dir, 'o.png'));

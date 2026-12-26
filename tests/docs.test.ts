@@ -5,7 +5,7 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from
 import path from 'node:path';
 import { describe, test } from 'node:test';
 import { launch } from '../packages/live/src/browser.ts';
-import { repo } from './helpers.ts';
+import { cleaned, repo } from './helpers.ts';
 import { serve } from './static-server.ts';
 
 const cli = path.join(repo, 'packages/bezelcraft/src/cli/main.ts');
@@ -47,8 +47,8 @@ for (const [, line] of demo.matchAll(/code: 'bezelcraft ([^']+)'/g)) commands.se
 describe('documented commands', { concurrency: 3 }, () => {
   for (const [line, file] of commands) {
     const needsBrowser = /^(live|capture) /.test(line);
-    test(`${file}: ${line}`, { skip: needsBrowser && !hasBrowser ? 'Chrome or Edge is not installed' : false }, async () => {
-      await using w = await workspace();
+    test(`${file}: ${line}`, { skip: needsBrowser && !hasBrowser ? 'Chrome or Edge is not installed' : false }, async (t) => {
+      const w = await cleaned(t, workspace());
       let typed = line.replaceAll('--device my-device', '--device phone-slim');
       const site = line.includes('localhost:3000') ? await serve(path.join(repo, 'examples/demo-app')) : undefined;
       try {
@@ -67,8 +67,8 @@ describe('documented commands', { concurrency: 3 }, () => {
   }
 });
 
-test('documented recipes and scripts work', async () => {
-  await using w = await workspace();
+test('documented recipes and scripts work', async (t) => {
+  const w = await cleaned(t, workspace());
   let recipes = 0;
   let scripts = 0;
   for (const [file, body] of text) {
@@ -89,6 +89,18 @@ test('documented recipes and scripts work', async () => {
     }
   }
   assert.ok(recipes >= 2 && scripts >= 3, `${recipes} recipes and ${scripts} scripts`);
+});
+
+test('numbers of devices and scenes in the text are the real ones', async () => {
+  const { devices, presets } = JSON.parse(await readFile(path.join(repo, 'catalog/registry.json'), 'utf8')) as { devices: object[]; presets: object[] };
+  const wrong: string[] = [];
+  for (const [file, body] of text) {
+    if (file === 'CHANGELOG.md') continue;
+    for (const [phrase, n, what] of body.matchAll(/\b(\d+) (?:open |generic |CC0 |original, unbranded )?(device mockups|device frames|devices|presets|scenes)\b/g)) {
+      if (Number(n) !== (/^dev/.test(what!) ? devices : presets).length) wrong.push(`${file}: ${phrase}`);
+    }
+  }
+  assert.deepEqual(wrong, []);
 });
 
 test('links between documents lead somewhere', async () => {

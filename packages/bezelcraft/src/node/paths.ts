@@ -23,15 +23,26 @@ function lexical(root: string, p: string, what: string): string {
 }
 
 export async function resolveInput(root: string, p: string, what = 'Input'): Promise<string> {
+  const real = await locate(root, p, what);
+  if (!(await stat(real)).isFile()) throw new BezelError('E_INPUT', `${what} is not a file: ${shown(root, p)}`);
+  return real;
+}
+
+export async function resolveFolder(root: string, p: string, what = 'Folder'): Promise<string> {
+  const real = await locate(root, p, what);
+  if (!(await stat(real)).isDirectory()) throw new BezelError('E_INPUT', `${what} is not a folder: ${shown(root, p)}`);
+  return real;
+}
+
+async function locate(root: string, p: string, what: string): Promise<string> {
   const target = lexical(root, p, what);
   let real: string;
   try {
     real = await realpath(target);
   } catch {
-    throw new BezelError('E_NOT_FOUND', `${what} not found: ${p}`);
+    throw new BezelError('E_NOT_FOUND', `${what} not found: ${shown(root, p)}`);
   }
-  if (!inside(await realpath(root), real)) throw new BezelError('E_PATH_SCOPE', `${what} "${p}" is a link that leaves the project folder`);
-  if (!(await stat(real)).isFile()) throw new BezelError('E_INPUT', `${what} is not a file: ${p}`);
+  if (!inside(await realpath(root), real)) throw new BezelError('E_PATH_SCOPE', `${what} "${shown(root, p)}" is a link that leaves the project folder`);
   return real;
 }
 
@@ -41,19 +52,19 @@ export async function resolveOutput(root: string, p: string, overwrite: boolean)
   let parent = path.dirname(target);
   for (;;) {
     try {
-      if (!inside(await realpath(root), await realpath(parent))) throw new BezelError('E_PATH_SCOPE', `Output "${p}" goes through a link that leaves the project folder`);
+      if (!inside(await realpath(root), await realpath(parent))) throw new BezelError('E_PATH_SCOPE', `Output "${shown(root, p)}" goes through a link that leaves the project folder`);
       break;
     } catch (error) {
       if (error instanceof BezelError) throw error;
       const up = path.dirname(parent);
-      if (up === parent) throw new BezelError('E_PATH_SCOPE', `Output folder cannot be resolved: ${p}`);
+      if (up === parent) throw new BezelError('E_PATH_SCOPE', `Output folder cannot be resolved: ${shown(root, p)}`);
       parent = up;
     }
   }
   const existing = await lstat(target).catch(() => undefined);
-  if (existing?.isSymbolicLink()) throw new BezelError('E_PATH_SCOPE', `Output "${p}" is a symbolic link; refusing to write through it`);
-  if (existing?.isDirectory()) throw new BezelError('E_USAGE', `Output "${p}" is a folder; give a file name`);
-  if (existing && !overwrite) throw new BezelError('E_EXISTS', `${p} already exists`, { hint: 'Pass --overwrite to replace it, or choose another name.' });
+  if (existing?.isSymbolicLink()) throw new BezelError('E_PATH_SCOPE', `Output "${shown(root, p)}" is a symbolic link; refusing to write through it`);
+  if (existing?.isDirectory()) throw new BezelError('E_USAGE', `Output "${shown(root, p)}" is a folder; give a file name`);
+  if (existing && !overwrite) throw new BezelError('E_EXISTS', `${shown(root, p)} already exists`, { hint: 'Pass --overwrite to replace it, or choose another name.' });
   return target;
 }
 
@@ -71,7 +82,7 @@ export async function writeOutput(target: string, data: Uint8Array | string, ove
       }
       return;
     } catch (error) {
-      if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new BezelError('E_EXISTS', `${target} already exists`, { hint: 'Pass --overwrite to replace it.' });
+      if ((error as NodeJS.ErrnoException).code === 'EEXIST') throw new BezelError('E_EXISTS', `${path.basename(target)} already exists`, { hint: 'Pass --overwrite to replace it.' });
       throw error;
     }
   }
@@ -89,6 +100,9 @@ export async function writeOutput(target: string, data: Uint8Array | string, ove
     throw error;
   }
 }
+
+/** For messages: callers may pass absolute paths, but answers never reveal where the project is. */
+const shown = (root: string, p: string) => display(path.resolve(root), path.resolve(root, p));
 
 /** Show paths relative to the project with forward slashes, never as machine paths. */
 export function display(root: string, target: string): string {

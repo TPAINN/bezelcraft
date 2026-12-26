@@ -1,6 +1,6 @@
 import { readFile, stat } from 'node:fs/promises';
 import { BezelError } from '../core/errors.ts';
-import { drawFrame } from '../core/frame.ts';
+import { drawFrame, hasFrame } from '../core/frame.ts';
 import { deviceSchema, parseWith, presetSchema, recipeSchema, type Device, type Preset, type Recipe } from '../core/schema.ts';
 import type { Catalog } from './catalog.ts';
 import { LIMITS } from './image.ts';
@@ -36,7 +36,7 @@ export async function checkJson(catalog: Catalog, root: string, name: string): P
     const device = parseWith(deviceSchema, value, name) as Device;
     // Drawing every variant catches measurements the schema alone cannot judge.
     for (const pose of device.poses) for (const orientation of device.orientations) for (const finish of device.finishes) {
-      if (orientation !== device.orientations[0] && pose.body.kind !== 'slab') continue;
+      if (!hasFrame(pose) || (orientation !== device.orientations[0] && pose.body.kind !== 'slab')) continue;
       drawFrame(device, { pose: pose.id, finish: finish.id, orientation });
     }
     const warnings = device.poses.flatMap((p) =>

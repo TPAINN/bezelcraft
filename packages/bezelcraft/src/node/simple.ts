@@ -61,7 +61,9 @@ export function parseSize(value: string, preset: { width: number; height: number
 export async function recipeFromFlags(catalog: Catalog, o: SimpleRender): Promise<RecipeInput> {
   const preset = await catalog.preset(o.preset ?? 'front');
   const device = o.device ? catalog.entry(o.device) : undefined;
-  const main = device ? preset.slots.find((s) => s.categories.includes(device.category)) : preset.slots[0];
+  // A studio scene has fixed devices, so the slot that holds this one is meant.
+  const own = device && preset.renderer === 'studio' ? preset.slots.find((s) => s.device === device.id) : undefined;
+  const main = own ?? (device ? preset.slots.find((s) => s.categories.includes(device.category)) : preset.slots[0]);
   if (!main) throw new BezelError('E_UNSUPPORTED', `Preset "${preset.id}" has no slot for a ${device!.category}`, { hint: 'Use --preset front, which takes any device.' });
 
   const screens = new Map<string, string>();

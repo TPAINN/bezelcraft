@@ -1,6 +1,6 @@
 # bezelcraft
 
-Puts your screenshots into open, unbranded device frames, on your own computer. 18 devices and 15 scenes are included, and rendering needs no browser, graphics card or network.
+Puts your screenshots into open, unbranded device frames, on your own computer. 20 devices and 21 scenes are included, and rendering needs no browser, graphics card or network.
 
 ```sh
 npx bezelcraft render --preset hero-phone --screen shots/home.png --out mockups/home.png
@@ -14,7 +14,8 @@ const recipe = await recipeFromFlags(catalog, { device: 'phone-slim', screens: [
 await render({ recipe, catalog, out: 'mockups/home.png' });
 ```
 
-- `npx bezelcraft presets` lists the scenes and `npx bezelcraft list` the devices.
+- `npx bezelcraft presets` lists the scenes and `npx bezelcraft list` the devices. `npx bezelcraft describe hero-phone` explains one of them.
+- `npx bezelcraft batch --screens shots --out-dir mockups/all` renders every screenshot in a folder.
 - `--json` prints one object. Error codes are stable and there are no prompts.
 - `--save-recipe` writes a file that recreates the picture.
 

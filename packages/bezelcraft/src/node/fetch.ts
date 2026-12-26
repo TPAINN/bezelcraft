@@ -35,6 +35,7 @@ export async function fetchAsset(catalog: Catalog, ref: string, options: FetchOp
   const device = await catalog.device(ref);
   const format = options.format ?? 'svg';
   const pose = options.pose ?? device.poses[0]!.id;
+  if (format === 'svg' && entry.only3d.includes(pose)) throw new BezelError('E_UNSUPPORTED', `${entry.id} has no flat frame for the pose "${pose}"`, { hint: 'Fetch it with --format glb, or choose another pose.' });
   const want =
     format === 'glb' ? { role: 'model' as const, lod: options.lod ?? 1, ...(entry.files.some((f) => f.role === 'model' && f.pose) ? { pose } : {}) }
     : format === 'webp' ? { role: 'thumbnail' as const }

@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { parseArgs, type ParseArgsConfig } from 'node:util';
 import { BezelError, CATEGORIES, EXIT } from '../core/index.ts';
+import { renderBatch } from '../node/batch.ts';
 import { Catalog, packageInfo, page } from '../node/catalog.ts';
 import { doctor } from '../node/doctor.ts';
 import { fetchAsset } from '../node/fetch.ts';
@@ -47,12 +48,32 @@ const oneOf = <T extends string>(v: Values, k: string, allowed: readonly T[]): T
   if (!allowed.includes(raw as T)) throw new BezelError('E_USAGE', `--${k} must be one of ${allowed.join(', ')}; got "${raw}"`);
   return raw as T;
 };
+/** The options that `render` and `batch` share. */
+const look = (v: Values) => ({
+  preset: str(v, 'preset'),
+  finish: str(v, 'finish'),
+  pose: str(v, 'pose'),
+  orientation: oneOf(v, 'orientation', ['portrait', 'landscape']),
+  fit: oneOf(v, 'fit', ['cover', 'contain', 'exact']),
+  focus: oneOf(v, 'focus', ['top', 'center', 'bottom', 'left', 'right']),
+  background: str(v, 'bg'),
+  shadow: num(v, 'shadow'),
+  glare: num(v, 'glare'),
+  text: str(v, 'text'),
+  size: str(v, 'size'),
+  quality: num(v, 'quality'),
+});
 /** Accept absolute paths on the command line, as long as they are inside the project. */
 const relative = (root: string, p: string) => (path.isAbsolute(p) ? path.relative(root, p) || p : p);
 const kb = (n: number) => (n >= 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 function table(rows: string[][]): string {
   const widths = rows[0]!.map((_, i) => Math.max(...rows.map((r) => (r[i] ?? '').length)));
   return rows.map((r) => r.map((c, i) => (i === r.length - 1 ? c : c.padEnd(widths[i]! + 2))).join('').trimEnd()).join('\n');
+}
+/** What a preset takes and the exact command that fills it. */
+function describePreset(p: ReturnType<typeof presetSummary>): string {
+  const takes = p.slots.map((x) => [`  ${x.id}`, [x.accepts ? `any ${x.accepts.join(', ')}` : p.renderer === 'flat' ? 'any device' : x.device, x.pose, x.orientation, x.optional ? 'optional' : ''].filter(Boolean).join(', ')]);
+  return [`${p.id}  ${p.renderer}  ${p.size}`, p.summary, '', 'Screens:', table(takes), '', `bezelcraft render --preset ${p.id} ${p.slots.filter((x) => !x.optional).map((x) => `--screen ${x.id}=${x.id}.png`).join(' ')} --out mockup.png`].join('\n');
 }
 const s = { type: 'string' } as const;
 const b = { type: 'boolean' } as const;
@@ -76,7 +97,7 @@ const commands: Record<string, Command> = {
       ['--text <headline>', 'Headline drawn with a bundled font; \\n starts a new line'],
       ['--recipe <file>', 'Render a saved recipe exactly'],
       ['--save-recipe <file>', 'Save this render as a recipe with pinned versions'],
-      ['--overwrite', 'Replace the output if it exists'],
+      ['--overwrite', 'Replace the output and the saved recipe if they exist'],
       ['--blank', 'Allow screens without a screenshot'],
     ],
     async run(v, _p, io) {
@@ -90,23 +111,12 @@ const commands: Record<string, Command> = {
       const recipe =
         loaded?.recipe ??
         (await recipeFromFlags(catalog, {
-          preset: str(v, 'preset'),
           device: str(v, 'device'),
           screens: ((v.screen as string[] | undefined) ?? []).map((x) => {
             const eq = /^[a-z0-9-]+=/.exec(x);
             return eq ? eq[0] + relative(io.root, x.slice(eq[0].length)) : relative(io.root, x);
           }),
-          finish: str(v, 'finish'),
-          pose: str(v, 'pose'),
-          orientation: oneOf(v, 'orientation', ['portrait', 'landscape']),
-          fit: oneOf(v, 'fit', ['cover', 'contain', 'exact']),
-          focus: oneOf(v, 'focus', ['top', 'center', 'bottom', 'left', 'right']),
-          background: str(v, 'bg'),
-          shadow: num(v, 'shadow'),
-          glare: num(v, 'glare'),
-          text: str(v, 'text'),
-          size: str(v, 'size'),
-          quality: num(v, 'quality'),
+          ...look(v),
         }));
       const save = str(v, 'save-recipe');
       const result = await render({ recipe, out, root: io.root, ...(loaded ? { base: loaded.base } : {}), overwrite: Boolean(v.overwrite), allowBlank: Boolean(v.blank), ...(save ? { saveRecipe: save } : {}), catalog, signal: io.signal });
@@ -117,6 +127,35 @@ const commands: Record<string, Command> = {
         ...result.warnings.map((w) => `Note: ${w}`),
       ].join('\n');
       return { json: result, text };
+    },
+  },
+  batch: {
+    summary: 'Render a folder of screenshots, one picture each',
+    usage: 'bezelcraft batch --screens <folder> --out-dir <folder> [--device <id>]...',
+    options: { screens: s, 'out-dir': s, device: { type: 'string', multiple: true }, preset: s, finish: s, pose: s, orientation: s, fit: s, focus: s, bg: s, shadow: s, glare: s, text: s, size: s, quality: s, format: s, overwrite: b },
+    help: [
+      ['--screens <folder>', 'Folder with PNG, JPEG or WebP screenshots; subfolders are not read'],
+      ['--out-dir <folder>', 'Where the pictures go. They keep the screenshot’s name'],
+      ['--device <id>', 'Repeat it to render every screenshot on several devices'],
+      ['--format png|webp|jpg|svg', 'File type (default: png)'],
+      ['--preset <id>', 'A scene with one screen (default: front)'],
+      ['--fit, --focus, --bg, --size, …', 'The look options of `render`'],
+      ['--overwrite', 'Replace pictures that exist'],
+    ],
+    async run(v, _p, io) {
+      const screens = str(v, 'screens');
+      const outDir = str(v, 'out-dir');
+      if (!screens || !outDir) throw new BezelError('E_USAGE', 'Give --screens <folder> and --out-dir <folder>');
+      const result = await renderBatch({
+        root: io.root, catalog: await Catalog.open(), screens: relative(io.root, screens), outDir: relative(io.root, outDir), devices: (v.device as string[] | undefined) ?? [],
+        ...look(v), format: oneOf(v, 'format', ['png', 'webp', 'jpg', 'svg']), overwrite: Boolean(v.overwrite), signal: io.signal,
+        onItem: (item, done, total) => void (process.stderr.isTTY && process.stderr.write(`${done}/${total} ${item.path}\n`)),
+      });
+      const text = [
+        ...result.items.map((i) => (i.ok ? `${i.path}  ${i.width}x${i.height}  ${kb(i.bytes)}${i.warnings.map((w) => `\n  Note: ${w}`).join('')}` : `${i.path}  not made, ${i.error.code}: ${i.error.message}`)),
+        `${result.made} made${result.failed ? `, ${result.failed} failed` : ''}`,
+      ].join('\n');
+      return { json: result, text, ok: result.failed === 0 };
     },
   },
   list: {
@@ -172,7 +211,7 @@ const commands: Record<string, Command> = {
       const catalog = await Catalog.open();
       if (id) {
         const preset = await catalog.preset(id);
-        return { json: preset, text: JSON.stringify(preset, null, 2) };
+        return { json: preset, text: describePreset(presetSummary(catalog.registry.presets.find((p) => p.id === preset.id)!)) };
       }
       const renderer = oneOf(v, 'renderer', ['flat', 'studio']);
       const items = catalog.registry.presets
@@ -182,15 +221,19 @@ const commands: Record<string, Command> = {
     },
   },
   inspect: {
-    summary: 'Show one device: screens, capture size, files, licence',
-    usage: 'bezelcraft inspect <device>',
+    summary: 'Show one device or scene: screens, capture size, files, licence',
+    usage: 'bezelcraft inspect <device or preset>\n       bezelcraft describe <device or preset>',
     options: {},
     positionals: 1,
     help: [],
     async run(_v, [id]) {
       if (!id) throw new BezelError('E_USAGE', 'Name a device, for example: bezelcraft inspect phone-slim');
       const catalog = await Catalog.open();
+      const known = catalog.registry.devices.some((d) => d.id === id.split('@')[0]);
+      const scene = known ? undefined : catalog.registry.presets.find((p) => p.id === id.split('@')[0]);
+      if (scene) return { json: await catalog.preset(id), text: describePreset(presetSummary(scene)) };
       const json = await deviceDetail(catalog, id);
+      const turns = json.orientations.length > 1;
       const caps = json.poses.flatMap((p) => p.screens.filter((x) => x.capture).map((x) => `  ${p.id}/${x.id}: ${x.capture!.viewport.width}x${x.capture!.viewport.height} at ${x.capture!.deviceScaleFactor}x`));
       const text = [
         `${json.name} (${json.id}@${json.version})  ${json.license}  ${json.fidelity}`,
@@ -199,7 +242,8 @@ const commands: Record<string, Command> = {
         `Finishes:  ${json.finishes.join(', ')}`,
         `Renderers: ${json.renderers.join(', ')}`,
         `Presets:   ${json.presets.join(', ')}`,
-        ...(caps.length ? ['Capture your page at:', ...caps] : []),
+        ...(json.poses.length > 1 ? [`Poses:     ${json.poses.map((p) => p.id + (p.only3d ? ' (3D scenes and live only)' : '')).join(', ')}`] : []),
+        ...(caps.length ? [`Capture your page at${turns ? ' (width and height swap with --orientation landscape)' : ''}:`, ...caps] : []),
         'Files:',
         ...json.files.map((f) => `  ${path.posix.basename(f.path).padEnd(30)} ${kb(f.bytes).padStart(8)}${f.triangles ? `  ${f.triangles} triangles` : ''}`),
       ].join('\n');
@@ -265,10 +309,11 @@ const commands: Record<string, Command> = {
   capture: {
     summary: 'Screenshot a local page at a device viewport (needs bezelcraft-live)',
     usage: 'bezelcraft capture --url http://localhost:3000 --device phone-slim --out <file.png>',
-    options: { url: s, device: s, pose: s, out: s, wait: s, 'color-scheme': s, 'allow-origin': { type: 'string', multiple: true }, overwrite: b },
+    options: { url: s, device: s, pose: s, orientation: s, out: s, wait: s, 'color-scheme': s, 'allow-origin': { type: 'string', multiple: true }, overwrite: b },
     help: [
       ['--url <url>', 'http(s) page. Only this computer unless --allow-origin names the site'],
       ['--device <id>', 'Use this device’s capture size'],
+      ['--pose, --orientation', 'For foldables, or for a phone or tablet on its side'],
       ['--color-scheme light|dark', 'Ask the page for this theme'],
       ['--wait <ms>', 'Extra time after load, up to 10000'],
       ['--allow-origin <origin>', 'Permit one non-local site, such as https://example.com'],
@@ -280,20 +325,21 @@ const commands: Record<string, Command> = {
       if (!url || !out) throw new BezelError('E_USAGE', 'Give --url and --out');
       const live = await loadLive();
       const catalog = await Catalog.open();
-      const result = await live.capture({ url, out, root: io.root, device: await catalog.device(str(v, 'device') ?? 'phone-slim'), pose: str(v, 'pose'), wait: num(v, 'wait'), colorScheme: oneOf(v, 'color-scheme', ['light', 'dark']), allowOrigins: (v['allow-origin'] as string[] | undefined) ?? [], overwrite: Boolean(v.overwrite), signal: io.signal });
+      const result = await live.capture({ url, out, root: io.root, device: await catalog.device(str(v, 'device') ?? 'phone-slim'), pose: str(v, 'pose'), orientation: oneOf(v, 'orientation', ['portrait', 'landscape']), wait: num(v, 'wait'), colorScheme: oneOf(v, 'color-scheme', ['light', 'dark']), allowOrigins: (v['allow-origin'] as string[] | undefined) ?? [], overwrite: Boolean(v.overwrite), signal: io.signal });
       return { json: result, text: `${result.path}  ${result.width}x${result.height}${result.blocked.length ? `\nNote: refused requests to ${result.blocked.join(', ')}. Allow a site with --allow-origin.` : ''}` };
     },
   },
   live: {
     summary: 'Render a device from any angle with WebGL (needs bezelcraft-live)',
     usage: 'bezelcraft live --device phone-slim --screen <image> --yaw -30 --pitch 12 --out <file.png>',
-    options: { device: s, screen: s, finish: s, pose: s, yaw: s, pitch: s, roll: s, focal: s, fill: s, fit: s, focus: s, bg: s, size: s, lod: s, out: s, overwrite: b },
+    options: { device: s, screen: s, finish: s, pose: s, orientation: s, yaw: s, pitch: s, roll: s, focal: s, fill: s, fit: s, focus: s, bg: s, size: s, lod: s, out: s, overwrite: b },
     help: [
       ['--yaw, --pitch, --roll <degrees>', 'Camera angle around the device'],
       ['--focal <mm>', 'Lens length; higher is flatter (default 85)'],
       ['--fill 0.1..1.5', 'How much of the image the device fills (default 0.8)'],
       ['--lod 0|1', 'Model detail (default 0)'],
-      ['--bg, --size, --finish, --fit, --focus', 'As in `render`'],
+      ['--orientation landscape', 'Turn a phone or tablet on its side'],
+      ['--bg, --size, --finish, --pose, --fit, --focus', 'As in `render`'],
       ['--overwrite', 'Replace an existing file'],
     ],
     async run(v, _p, io) {
@@ -302,7 +348,7 @@ const commands: Record<string, Command> = {
       if (!out || !screen) throw new BezelError('E_USAGE', 'Give --screen and --out');
       const live = await loadLive();
       const result = await live.renderLive({
-        catalog: await Catalog.open(), root: io.root, out, device: str(v, 'device') ?? 'phone-slim', screen: relative(io.root, screen), finish: str(v, 'finish'), pose: str(v, 'pose'),
+        catalog: await Catalog.open(), root: io.root, out, device: str(v, 'device') ?? 'phone-slim', screen: relative(io.root, screen), finish: str(v, 'finish'), pose: str(v, 'pose'), orientation: oneOf(v, 'orientation', ['portrait', 'landscape']),
         camera: Object.fromEntries([['yaw', num(v, 'yaw')], ['pitch', num(v, 'pitch')], ['roll', num(v, 'roll')], ['focalLength', num(v, 'focal')], ['fill', num(v, 'fill')]].filter(([, x]) => x !== undefined)),
         fit: oneOf(v, 'fit', ['cover', 'contain', 'exact']), focus: oneOf(v, 'focus', ['top', 'center', 'bottom', 'left', 'right']), background: str(v, 'bg'), size: str(v, 'size'), lod: num(v, 'lod'), overwrite: Boolean(v.overwrite), signal: io.signal,
       });
@@ -384,7 +430,7 @@ async function main(argv: string[]): Promise<number> {
     process.stdout.write(`${overview()}\n`);
     return name ? 0 : EXIT.E_USAGE;
   }
-  const command = Object.hasOwn(commands, name) ? commands[name] : undefined;
+  const command = Object.hasOwn(commands, name) ? commands[name] : name === 'describe' ? commands.inspect : undefined;
   if (!command) return fail(new BezelError('E_USAGE', `Unknown command "${name}"`, { hint: `Commands: ${Object.keys(commands).join(', ')}` }));
 
   const abort = new AbortController();

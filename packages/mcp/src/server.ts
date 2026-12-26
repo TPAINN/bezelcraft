@@ -11,6 +11,8 @@ export interface ServerOptions {
   root: string;
   version: string;
   catalog?: Catalog;
+  /** A render or download that takes longer is stopped (default 120 seconds). */
+  timeoutMs?: number;
 }
 
 const INSTRUCTIONS = `Bezelcraft puts the user's screenshots into device mockups on this computer. Nothing is uploaded.
@@ -29,6 +31,18 @@ export function createServer(options: ServerOptions): McpServer {
   const project = (): string => {
     if (root === path.parse(root).root || root === path.resolve(homedir())) throw new BezelError('E_PATH_SCOPE', 'No project folder is set, so files cannot be read or written', { hint: 'Start the server with --root <project folder> in the MCP client settings.' });
     return root;
+  };
+
+  /** Stops work when the client cancels, or when it has clearly gone wrong. */
+  const limit = options.timeoutMs ?? 120_000;
+  const timed = async <T>(client: AbortSignal, run: (signal: AbortSignal) => Promise<T>): Promise<T> => {
+    const timer = AbortSignal.timeout(limit);
+    try {
+      return await run(AbortSignal.any([client, timer]));
+    } catch (error) {
+      if (timer.aborted && !client.aborted) throw new BezelError('E_TIMEOUT', `Stopped after ${limit / 1000} seconds; nothing was saved`, { hint: 'Try a smaller size, or start the server with a higher --timeout.', cause: error });
+      throw error;
+    }
   };
 
   const server = new McpServer({ name: 'bezelcraft', version: options.version }, { instructions: INSTRUCTIONS });
@@ -109,12 +123,12 @@ export function createServer(options: ServerOptions): McpServer {
         overwrite: z.boolean().default(false),
       }),
     },
-    ({ id, out_dir, ...rest }, ctx) => answer(async () => ({ data: await fetchAsset(await catalog(), id, { root: project(), out: out_dir, ...rest, signal: ctx.mcpReq.signal }) })),
+    ({ id, out_dir, ...rest }, ctx) => answer(async () => ({ data: await timed(ctx.mcpReq.signal, async (signal) => fetchAsset(await catalog(), id, { root: project(), out: out_dir, ...rest, signal })) })),
   );
 
   const outputs = {
     out: file('Output image: .png, .webp, .jpg, or .svg for flat scenes'),
-    overwrite: z.boolean().default(false).describe('Replace the file if it exists'),
+    overwrite: z.boolean().default(false).describe('Replace the image, and the recipe if one is saved, if they exist'),
     preview: z.boolean().default(false).describe('Also return a small JPEG so you can look at the result'),
   };
   const finish = async (result: RenderResult, preview: boolean): Promise<{ data: object; extra?: Content[] }> => {
@@ -140,7 +154,7 @@ export function createServer(options: ServerOptions): McpServer {
         preset: z.string().max(80).default('front'),
         device: z.string().max(80).optional().describe('Device for the main slot; the preset has a default'),
         finish: z.string().max(40).optional(),
-        pose: z.string().max(40).optional().describe('For foldables: open or closed'),
+        pose: z.string().max(40).optional().describe('For foldables and convertibles; see "poses" in search_assets. A pose listed under "only3d" needs a studio preset that has it'),
         orientation: z.enum(['portrait', 'landscape']).optional(),
         fit: z.enum(['cover', 'contain', 'exact']).optional(),
         focus: z.enum(['top', 'center', 'bottom', 'left', 'right']).optional().describe('Part kept when cropping (default top)'),
@@ -157,7 +171,7 @@ export function createServer(options: ServerOptions): McpServer {
       answer(async () => {
         const c = await catalog();
         const recipe = await recipeFromFlags(c, { ...rest, screens: Object.entries(screens).map(([slot, src]) => (slot === 'main' ? src : `${slot}=${src}`)) });
-        return finish(await render({ recipe, out, root: project(), overwrite, catalog: c, signal: ctx.mcpReq.signal, ...(save_recipe ? { saveRecipe: save_recipe } : {}) }), preview);
+        return finish(await timed(ctx.mcpReq.signal, (signal) => render({ recipe, out, root: project(), overwrite, catalog: c, signal, ...(save_recipe ? { saveRecipe: save_recipe } : {}) })), preview);
       }),
   );
 
@@ -172,7 +186,8 @@ export function createServer(options: ServerOptions): McpServer {
     ({ recipe: name, out, overwrite, preview }, ctx) =>
       answer(async () => {
         const { recipe, base } = await readRecipe(project(), name);
-        return finish(await render({ recipe, base, out, root: project(), overwrite, catalog: await catalog(), signal: ctx.mcpReq.signal }), preview);
+        const c = await catalog();
+        return finish(await timed(ctx.mcpReq.signal, (signal) => render({ recipe, base, out, root: project(), overwrite, catalog: c, signal })), preview);
       }),
   );
 

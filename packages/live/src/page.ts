@@ -4,6 +4,7 @@ import { Stage, type FinishColors, type View } from './stage.ts';
 interface Job {
   width: number;
   height: number;
+  turned: boolean;
   screen: string;
   finish: FinishColors;
   view: View;
@@ -22,7 +23,7 @@ async function render(job: Job): Promise<{ png: string; gpu: string; scale: numb
   // Draw at double size when it fits, on top of multisampling, for clean thin edges.
   const scale = job.width * job.height * 4 <= 17e6 && Math.max(job.width, job.height) * 2 <= max ? 2 : 1;
   const [glb, shot] = await Promise.all([fetch('/model.glb').then((r) => r.arrayBuffer()), fetch('/shot.png').then((r) => r.blob())]);
-  await stage.load(glb);
+  await stage.load(glb, job.turned);
   stage.finish(job.finish);
   stage.setScreen(job.screen, await createImageBitmap(shot, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), job.glare);
   stage.frame(job.view, job.width / job.height);

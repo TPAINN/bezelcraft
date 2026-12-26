@@ -12,6 +12,7 @@ export const LIMITS = {
   modelBytes: 64 * 1024 * 1024,
   modelTriangles: 2_000_000,
   recipeBytes: 256 * 1024,
+  batch: 500,
 } as const;
 
 export interface Shot {

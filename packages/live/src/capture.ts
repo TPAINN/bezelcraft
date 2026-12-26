@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { BezelError, display, resolveOutput, resolvePose, writeOutput, type Device } from 'bezelcraft';
+import { BezelError, checkOrientation, display, resolveOutput, resolvePose, writeOutput, type Device, type Orientation } from 'bezelcraft';
 import { launch } from './browser.ts';
 
 export interface CaptureOptions {
@@ -8,6 +8,8 @@ export interface CaptureOptions {
   root?: string;
   device: Device;
   pose?: string | undefined;
+  /** Hold a phone or tablet the other way round. */
+  orientation?: Orientation | undefined;
   colorScheme?: 'light' | 'dark' | undefined;
   /** Extra settling time in milliseconds after the page has loaded. */
   wait?: number | undefined;
@@ -56,8 +58,10 @@ export async function capture(options: CaptureOptions): Promise<CaptureResult> {
   if (!isLocal(url.hostname) && !allowed.has(url.origin)) throw new BezelError('E_NETWORK', `${url.origin} is not on this computer`, { hint: `To capture it, add --allow-origin ${url.origin}` });
   if (path.extname(options.out).toLowerCase() !== '.png') throw new BezelError('E_USAGE', 'Captures are saved as .png');
   const wait = Math.min(10_000, Math.max(0, options.wait ?? 0));
-  const profile = resolvePose(options.device, options.pose).screens[0]!.capture;
-  if (!profile) throw new BezelError('E_UNSUPPORTED', `${options.device.id} has no capture size`);
+  const pose = resolvePose(options.device, options.pose);
+  const upright = pose.screens[0]!.capture;
+  if (!upright) throw new BezelError('E_UNSUPPORTED', `${options.device.id} has no capture size`);
+  const profile = checkOrientation(options.device, pose, options.orientation) ? { ...upright, viewport: { width: upright.viewport.height, height: upright.viewport.width } } : upright;
   const target = await resolveOutput(root, options.out, options.overwrite ?? false);
 
   const hosts = [...LOCAL, '*.localhost', ...[...allowed].map((o) => new URL(o).hostname)];

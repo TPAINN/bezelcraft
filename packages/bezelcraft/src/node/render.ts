@@ -1,4 +1,4 @@
-import { readFile, stat } from 'node:fs/promises';
+import { readFile, realpath, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import opentype from 'opentype.js';
@@ -80,7 +80,9 @@ export async function render(options: RenderOptions): Promise<RenderResult> {
   const recipe = parseWith(recipeSchema, options.recipe, 'Recipe') as Recipe;
   const format = formatFor(options.out, recipe.output.format);
   const target = await resolveOutput(root, options.out, overwrite);
-  const recipeTarget = options.saveRecipe ? await resolveOutput(root, options.saveRecipe, true) : undefined;
+  const recipeTarget = options.saveRecipe ? await resolveOutput(root, options.saveRecipe, overwrite) : undefined;
+  if (recipeTarget && recipeTarget.toLowerCase() === target.toLowerCase()) throw new BezelError('E_USAGE', 'The picture and the recipe have the same file name');
+  const replaced = overwrite ? await realpath(target).catch(() => undefined) : undefined;
   const preset = await catalog.preset(recipe.preset);
   if (recipe.renderer === 'live') throw new BezelError('E_UNSUPPORTED', 'This recipe asks for the live 3D renderer', { hint: 'Render it with the bezelcraft-live package.' });
   if (recipe.renderer && recipe.renderer !== preset.renderer) throw new BezelError('E_UNSUPPORTED', `Preset "${preset.id}" uses the ${preset.renderer} renderer, not ${recipe.renderer}`);
@@ -103,6 +105,7 @@ export async function render(options: RenderOptions): Promise<RenderResult> {
       continue;
     }
     const file = await resolveInput(root, path.resolve(base, use.screen.src), `Screenshot for "${use.slot}"`);
+    if (file === replaced) throw new BezelError('E_USAGE', `"${options.out}" is the screenshot itself; saving there would replace it`, { hint: 'Choose another output name.' });
     shots.set(use.slot, await loadShot(file, use.screen.src));
     for (const w of use.device.warnings) warnings.push(`${use.device.id}: ${w}`);
   }
@@ -157,7 +160,7 @@ export async function render(options: RenderOptions): Promise<RenderResult> {
     creditFile = `${target}.credits.txt`;
     await writeOutput(creditFile, creditsText(items), true);
   }
-  if (recipeTarget) await writeOutput(recipeTarget, `${JSON.stringify(await lockRecipe(recipe, preset, uses, size, base, path.dirname(recipeTarget)), null, 2)}\n`, true);
+  if (recipeTarget) await writeOutput(recipeTarget, `${JSON.stringify(await lockRecipe(recipe, preset, uses, size, base, path.dirname(recipeTarget)), null, 2)}\n`, overwrite);
 
   return {
     output: { path: display(root, target), ...size, format, bytes: data.length, sha256: sha256(data) },

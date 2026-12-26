@@ -3,8 +3,8 @@ import { stripTypeScriptTypes } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  BezelError, blend, cameraSchema, createCanvas, cutShot, display, encodeImage, fillBackground, fitScreenshot, formatFor, LIMITS, loadShot, parseBackground, parseSize, parseWith,
-  resolveFinish, resolveInput, resolveOutput, resolvePose, sha256, toPixels, writeOutput, type Background, type Camera, type Catalog, type Fit, type Focus, type Format,
+  BezelError, blend, cameraSchema, checkOrientation, createCanvas, cutShot, display, encodeImage, fillBackground, fitScreenshot, formatFor, LIMITS, loadShot, parseBackground, parseSize, parseWith,
+  resolveFinish, resolveInput, resolveOutput, resolvePose, sha256, toPixels, writeOutput, type Background, type Camera, type Catalog, type Fit, type Focus, type Format, type Orientation,
 } from 'bezelcraft';
 import sharp from 'sharp';
 import { launch } from './browser.ts';
@@ -16,6 +16,8 @@ export interface LiveOptions {
   device: string;
   screen: string;
   pose?: string | undefined;
+  /** Turn a phone or tablet on its side. */
+  orientation?: Orientation | undefined;
   finish?: string | undefined;
   camera?: Partial<Camera>;
   fit?: Fit | undefined;
@@ -70,6 +72,7 @@ export async function renderLive(options: LiveOptions): Promise<LiveResult> {
   const device = await catalog.device(options.device);
   const pose = resolvePose(device, options.pose);
   const finish = resolveFinish(device, options.finish);
+  const turned = checkOrientation(device, pose, options.orientation);
   const entry = catalog.entry(options.device);
   if (!entry.renderers.includes('live')) throw new BezelError('E_UNSUPPORTED', `${device.id} has no 3D model`, { hint: 'Use `bezelcraft render`, or pick a device from `bezelcraft list --renderer live`.' });
   const format = formatFor(options.out);
@@ -90,13 +93,14 @@ export async function renderLive(options: LiveOptions): Promise<LiveResult> {
 
   const screen = pose.screens[0]!;
   const shot = await loadShot(await resolveInput(root, options.screen, 'Screenshot'), options.screen);
-  const aspect = screen.rect.w / screen.rect.h;
+  const aspect = turned ? screen.rect.h / screen.rect.w : screen.rect.w / screen.rect.h;
   const fit = fitScreenshot(shot.width, shot.height, aspect, options.fit ?? 'cover', options.focus ?? 'top');
   // Shrink large screenshots with a good filter first; the GPU only does the last step.
   const long = Math.min(4096, Math.max(fit.crop.w, fit.crop.h), Math.max(width, height) * 2);
   const [tw, th] = aspect >= 1 ? [long, long / aspect] : [long * aspect, long];
   const cut = await cutShot(shot, options.screen, fit, Math.round(tw), Math.round(th), '#000000');
-  const shotPng = await sharp(cut.data, { raw: { width: cut.width, height: cut.height, channels: 4 } }).removeAlpha().png({ compressionLevel: 1 }).toBuffer();
+  // The model's screen is upright, so a sideways screenshot turns with the device.
+  const shotPng = await sharp(cut.data, { raw: { width: cut.width, height: cut.height, channels: 4 } }).rotate(turned ? 90 : 0).removeAlpha().png({ compressionLevel: 1 }).toBuffer();
 
   // Nothing resolves, so even a bug in this page could not reach the network.
   const browser = await launch(['--host-resolver-rules=MAP * ~NOTFOUND']);
@@ -120,7 +124,7 @@ export async function renderLive(options: LiveOptions): Promise<LiveResult> {
     await page.waitForFunction('window.bezelcraft', undefined, { timeout: 30_000 }).catch(() => {
       throw new BezelError('E_INTERNAL', `The 3D page did not start: ${problems[0] ?? 'timed out'}`);
     });
-    const job = { width, height, screen: screen.id, finish, view: camera, glare: options.glare ?? 1, shadow: options.shadow ?? 0.55 };
+    const job = { width, height, turned, screen: screen.id, finish, view: camera, glare: options.glare ?? 1, shadow: options.shadow ?? 0.55 };
     const result = await page
       .evaluate((j) => (window as unknown as { bezelcraft: { render(j: unknown): Promise<{ png: string; gpu: string; scale: number }> } }).bezelcraft.render(j), job)
       .catch((cause: Error) => {

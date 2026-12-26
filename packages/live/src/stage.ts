@@ -1,11 +1,12 @@
 /**
  * The WebGL stage, shared by the headless renderer and the gallery's 3D preview.
+ * Highlights on the hardware are tone mapped so pale metal keeps its shape.
  * Screens are emissive with tone mapping off, so a screenshot keeps its own
  * colours and the glass only adds reflections on top.
  */
 import {
   AmbientLight, BackSide, Box3, BoxGeometry, BufferAttribute, Color, DirectionalLight, DoubleSide, Group, HalfFloatType, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshBasicMaterial,
-  MeshDepthMaterial, MeshStandardMaterial, NoToneMapping, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, ShaderMaterial, SRGBColorSpace,
+  MeshDepthMaterial, MeshStandardMaterial, NeutralToneMapping, OrthographicCamera, PerspectiveCamera, PlaneGeometry, PMREMGenerator, PointLight, Scene, ShaderMaterial, SRGBColorSpace,
   Texture, Vector3, WebGLRenderer, WebGLRenderTarget, type Object3D,
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -91,7 +92,8 @@ export class Stage {
 
   constructor(options: StageOptions) {
     this.renderer = new WebGLRenderer({ canvas: options.canvas, alpha: true, antialias: options.antialias ?? true, preserveDrawingBuffer: options.preserve ?? false, powerPreference: 'high-performance' });
-    this.renderer.toneMapping = NoToneMapping;
+    this.renderer.toneMapping = NeutralToneMapping;
+    this.renderer.toneMappingExposure = 0.82;
     this.renderer.setClearColor(0x000000, 0);
     this.scene.environment = studioEnvironment(this.renderer);
     this.scene.add(this.root, new AmbientLight(0xffffff, 0.1));
@@ -100,11 +102,13 @@ export class Stage {
     this.scene.add(key, this.#sheen);
   }
 
-  async load(glb: ArrayBuffer): Promise<string[]> {
+  /** `turned` lays the device on its side with its top edge on the left. */
+  async load(glb: ArrayBuffer, turned = false): Promise<string[]> {
     const gltf = await this.#loader.parseAsync(glb, '');
     this.unload();
     this.#fitted = 0;
     this.#model = gltf.scene;
+    if (turned) gltf.scene.rotation.z = Math.PI / 2;
     this.root.add(gltf.scene);
     this.#points = [];
     gltf.scene.updateMatrixWorld(true);
@@ -145,7 +149,13 @@ export class Stage {
         m.metalness = f.metallic;
       } else if (m.name === 'BZ_Back') m.color.copy(mix(f.body, f.shade, 0.28));
       else if (m.name === 'BZ_Band') m.color.copy(mix(f.body, f.shade, 0.55));
-      else if (m.name === 'BZ_Glass') m.color.set(f.bezel);
+      else if (m.name === 'BZ_Glass') {
+        m.color.set(f.bezel);
+        // As dark as the screen beside it: the full room would turn a black bezel grey.
+        m.envMap = this.scene.environment;
+        m.envMapIntensity = 0.42;
+        m.needsUpdate = true;
+      }
       else if (m.name === 'BZ_Strap' && f.accent) m.color.set(f.accent);
       else if (m.name.startsWith('BZ_Trackpad')) m.color.set(f.body);
     });

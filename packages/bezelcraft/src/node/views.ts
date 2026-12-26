@@ -17,6 +17,7 @@ export function deviceSummary(d: RegistryDevice) {
     finishes: d.finishes,
     renderers: d.renderers,
     ...(d.poses.length > 1 ? { poses: d.poses } : {}),
+    ...(d.only3d.length ? { only3d: d.only3d } : {}),
     ...(models.length ? { modelBytes: Math.min(...models) } : {}),
   };
 }
@@ -35,6 +36,7 @@ export async function deviceDetail(catalog: Catalog, id: string) {
     finishes: d.finishes.map((f) => f.id),
     poses: d.poses.map((p) => ({
       id: p.id,
+      ...(entry.only3d.includes(p.id) ? { only3d: true } : {}),
       bodyMm: { width: p.body.width, height: p.body.height },
       screens: p.screens.map(({ id: sid, label, rect, radius, safeArea, capture, mesh }) => ({ id: sid, label, rectMm: rect, radiusMm: radius, safeAreaMm: safeArea, capture, mesh })),
     })),
@@ -52,7 +54,7 @@ export function presetSummary(p: Registry['presets'][number]) {
   return {
     id: p.id,
     renderer: p.renderer,
-    slots: p.slots.map((s) => ({ id: s.id, device: s.device, ...(p.renderer === 'flat' && s.categories.length < CATEGORIES.length ? { accepts: s.categories } : {}), ...(s.optional ? { optional: true } : {}) })),
+    slots: p.slots.map((s) => ({ id: s.id, device: s.device, ...(s.pose ? { pose: s.pose } : {}), ...(s.orientation ? { orientation: s.orientation } : {}), ...(p.renderer === 'flat' && s.categories.length < CATEGORIES.length ? { accepts: s.categories } : {}), ...(s.optional ? { optional: true } : {}) })),
     size: `${p.size.width}x${p.size.height}`,
     summary: p.summary,
   };

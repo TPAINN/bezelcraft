@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { access } from 'node:fs/promises';
+import { access, readdir } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
@@ -7,9 +7,9 @@ import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
 import { project, quadrants, repo } from '../../../tests/helpers.ts';
 
-const connect = async (root: string) => {
+const connect = async (root: string, ...more: string[]) => {
   const client = new Client({ name: 'bezelcraft-tests', version: '0.0.0' });
-  await client.connect(new StdioClientTransport({ command: process.execPath, args: ['--conditions=bezelcraft-source', '--no-warnings', path.join(repo, 'packages/mcp/src/main.ts'), '--root', root], stderr: 'pipe' }));
+  await client.connect(new StdioClientTransport({ command: process.execPath, args: ['--conditions=bezelcraft-source', '--no-warnings', path.join(repo, 'packages/mcp/src/main.ts'), '--root', root, ...more], stderr: 'pipe' }));
   return client;
 };
 type Result = { isError?: boolean; content: { type: string; text?: string; mimeType?: string; data?: string }[]; structuredContent?: any };
@@ -37,6 +37,54 @@ describe('MCP server over stdio', () => {
       assert.equal(typeof t.annotations?.readOnlyHint, 'boolean', t.name);
     }
     assert.ok(JSON.stringify(tools).length < 12_000, `tool list is ${JSON.stringify(tools).length} characters; keep it small for agent context`);
+  });
+
+  test('tool arguments stay compatible: nothing removed, nothing newly required', async () => {
+    const { tools } = await client.listTools();
+    const contract: Record<string, [required: string[], optional: string[]]> = {
+      search_assets: [[], ['query', 'category', 'license', 'renderer', 'orientation', 'format', 'max_bytes', 'limit', 'offset']],
+      inspect_asset: [['id'], []],
+      list_presets: [[], ['renderer']],
+      fetch_asset: [['id', 'out_dir'], ['format', 'mask', 'lod', 'finish', 'pose', 'overwrite']],
+      render_mockup: [['screens', 'out'], ['preset', 'device', 'finish', 'pose', 'orientation', 'fit', 'focus', 'background', 'shadow', 'glare', 'text', 'size', 'save_recipe', 'overwrite', 'preview']],
+      render_recipe: [['recipe', 'out'], ['overwrite', 'preview']],
+      validate_asset: [['path'], []],
+      get_credits: [[], ['recipe', 'devices']],
+    };
+    for (const [name, [required, optional]] of Object.entries(contract)) {
+      const schema = tools.find((t) => t.name === name)!.inputSchema as { required?: string[]; properties?: object };
+      assert.deepEqual([...(schema.required ?? [])].sort(), [...required].sort(), name);
+      for (const key of [...required, ...optional]) assert.ok(key in (schema.properties ?? {}), `${name}.${key} is gone`);
+    }
+  });
+
+  test('a cancelled or overlong render stops and leaves no file', async () => {
+    const stop = new AbortController();
+    const args = { screens: { main: 'home.png' }, size: '4k', out: 'cancelled.png' };
+    const running = client.callTool({ name: 'render_mockup', arguments: args }, { signal: stop.signal });
+    setTimeout(() => stop.abort(), 40);
+    await assert.rejects(running);
+    const hasty = await connect(p.dir, '--timeout', '0.02');
+    try {
+      const r = (await hasty.callTool({ name: 'render_mockup', arguments: { ...args, out: 'late.png' } })) as Result;
+      assert.equal(problem(r), 'E_TIMEOUT');
+    } finally {
+      await hasty.close();
+    }
+    // The server is still healthy, and by the time it has answered this the cancelled job is over.
+    assert.ok(!(await call('render_mockup', { ...args, out: 'fine.png' })).isError);
+    assert.deepEqual((await readdir(p.dir)).filter((f) => /cancelled|late|tmp/.test(f)), []);
+  });
+
+  test('answers never contain machine paths or environment values', async () => {
+    const answers = [
+      await call('render_mockup', { screens: { main: 'missing.png' }, out: 'x.png' }),
+      await call('render_mockup', { screens: { main: '../../secret.png' }, out: 'x.png' }),
+      await call('inspect_asset', { id: 'phone-slim' }),
+      await call('validate_asset', { path: 'home.png' }),
+    ];
+    const text = JSON.stringify(answers).toLowerCase();
+    for (const secret of [p.dir, homedir(), repo, path.basename(homedir())]) assert.ok(!text.includes(JSON.stringify(secret).slice(1, -1).toLowerCase()), `an answer contains ${secret}`);
   });
 
   test('search, inspect, render, re-render and credit form one flow', async () => {

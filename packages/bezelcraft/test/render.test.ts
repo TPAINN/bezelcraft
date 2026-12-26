@@ -5,28 +5,28 @@ import path from 'node:path';
 import { describe, test } from 'node:test';
 import sharp from 'sharp';
 import { BezelError, Catalog, readRecipe, recipeFromFlags, render } from '../src/index.ts';
-import { project, quadrants, raster, repo } from '../../../tests/helpers.ts';
+import { cleaned, project, quadrants, raster, repo } from '../../../tests/helpers.ts';
 
 const catalog = await Catalog.open();
 const hash = async (f: string) => createHash('sha256').update(await readFile(f)).digest('hex');
 const shots = path.join(repo, 'examples/screens');
 
 describe('recipes', () => {
-  test('a saved recipe pins versions and renders the same bytes again', async () => {
-    await using p = await project();
+  test('a saved recipe pins versions and renders the same bytes again', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 780, 1690);
     const recipe = await recipeFromFlags(catalog, { preset: 'graphite', device: 'phone-max', screens: ['a.png'], text: 'Hello', size: '640' });
     await render({ recipe, out: 'one.png', root: p.dir, catalog, saveRecipe: 'saved/mockup.recipe.json' });
     const saved = await readRecipe(p.dir, 'saved/mockup.recipe.json');
     assert.match(saved.recipe.preset, /^graphite@\d+\.\d+\.\d+$/);
-    assert.equal(saved.recipe.devices[0]!.device, 'phone-max@1.0.0');
+    assert.equal(saved.recipe.devices[0]!.device, `phone-max@${catalog.entry('phone-max').version}`);
     await render({ ...saved, out: 'two.png', root: p.dir, catalog });
     assert.equal(await hash(path.join(p.dir, 'one.png')), await hash(path.join(p.dir, 'two.png')));
     assert.ok(!/[A-Z]:[\\/]|\/(home|Users|tmp)\//.test(await readFile(path.join(p.dir, 'saved/mockup.recipe.json'), 'utf8')), 'recipe contains a machine path');
   });
 
-  test('an unknown version is refused instead of silently replaced', async () => {
-    await using p = await project();
+  test('an unknown version is refused instead of silently replaced', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 390, 844);
     await assert.rejects(
       render({ recipe: { recipeVersion: 1, preset: 'front@9.0.0', devices: [{ slot: 'device', screen: { src: 'a.png' } }] }, out: 'o.png', root: p.dir, catalog }),
@@ -36,8 +36,8 @@ describe('recipes', () => {
 });
 
 describe('output', () => {
-  test('every format has the right type, size and transparency', async () => {
-    await using p = await project();
+  test('every format has the right type, size and transparency', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 780, 1690);
     const recipe = await recipeFromFlags(catalog, { preset: 'isolated', screens: ['a.png'], size: '400' });
     for (const [ext, format] of [['png', 'png'], ['webp', 'webp'], ['svg', 'svg']] as const) {
@@ -52,8 +52,8 @@ describe('output', () => {
     assert.equal((await sharp((await render({ recipe: flat, out: 'o.jpg', root: p.dir, catalog }), path.join(p.dir, 'o.jpg'))).metadata()).format, 'jpeg');
   });
 
-  test('4K renders finish at the requested size', async () => {
-    await using p = await project();
+  test('4K renders finish at the requested size', async (t) => {
+    const p = await cleaned(t, project());
     const recipe = await recipeFromFlags(catalog, { preset: 'browser-hero', screens: ['examples/screens/browser-window.png'], size: '4k' });
     await mkdir(path.join(p.dir, 'examples/screens'), { recursive: true });
     await writeFile(path.join(p.dir, 'examples/screens/browser-window.png'), await readFile(path.join(shots, 'browser-window.png')));
@@ -61,8 +61,8 @@ describe('output', () => {
     assert.deepEqual([r.output.width, r.output.height], [3840, 2160]);
   });
 
-  test('cropping and enlarging are reported', async () => {
-    await using p = await project();
+  test('cropping and enlarging are reported', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'square.png'), 200, 200);
     const recipe = await recipeFromFlags(catalog, { screens: ['square.png'], size: '1600' });
     const r = await render({ recipe, out: 'o.png', root: p.dir, catalog });
@@ -70,15 +70,15 @@ describe('output', () => {
     assert.ok(r.warnings.some((w) => /enlarge|soft|scal/i.test(w)), r.warnings.join('; '));
   });
 
-  test('a missing screenshot is an error unless blank screens are allowed', async () => {
-    await using p = await project();
+  test('a missing screenshot is an error unless blank screens are allowed', async (t) => {
+    const p = await cleaned(t, project());
     const recipe = await recipeFromFlags(catalog, { device: 'phone-slim' });
     await assert.rejects(render({ recipe, out: 'o.png', root: p.dir, catalog }), BezelError);
     await render({ recipe, out: 'o.png', root: p.dir, catalog, allowBlank: true });
   });
 
-  test('cancelling stops the render and leaves no file', async () => {
-    await using p = await project();
+  test('cancelling stops the render and leaves no file', async (t) => {
+    const p = await cleaned(t, project());
     await quadrants(path.join(p.dir, 'a.png'), 390, 844);
     const recipe = await recipeFromFlags(catalog, { screens: ['a.png'] });
     await assert.rejects(render({ recipe, out: 'o.png', root: p.dir, catalog, signal: AbortSignal.abort() }), (e: unknown) => e instanceof BezelError && e.code === 'E_CANCELLED');
@@ -86,8 +86,8 @@ describe('output', () => {
   });
 });
 
-test('a headline the bundled font cannot draw is an error, not empty boxes', async () => {
-  await using p = await project();
+test('a headline the bundled font cannot draw is an error, not empty boxes', async (t) => {
+  const p = await cleaned(t, project());
   await quadrants(path.join(p.dir, 'a.png'), 390, 844);
   const draw = (text: string) => render({ recipe: { recipeVersion: 1, preset: 'front', devices: [{ slot: 'device', screen: { src: 'a.png' } }], text: [{ text }], output: { width: 320 } }, out: 'o.png', root: p.dir, catalog, overwrite: true });
   await assert.rejects(draw('潮汐 Tides'), (e: unknown) => e instanceof BezelError && e.code === 'E_INPUT' && /潮/.test(e.message));
@@ -101,14 +101,14 @@ test('a headline the bundled font cannot draw is an error, not empty boxes', asy
  */
 describe('reference images', { concurrency: 3 }, () => {
   for (const entry of catalog.registry.presets) {
-    test(entry.id, async () => {
-      await using p = await project();
+    test(entry.id, async (t) => {
+      const p = await cleaned(t, project());
       const preset = await catalog.preset(entry.id);
       const devices = [];
       for (const s of preset.slots) {
         const d = await catalog.device(s.device);
         const pose = s.pose ?? d.poses[0]!.id;
-        const src = d.poses.length > 1 ? `${d.id}-${pose}.png` : `${d.id}.png`;
+        const src = `${d.id}${d.poses.length > 1 ? `-${pose}` : ''}${s.orientation === 'landscape' ? '-landscape' : ''}.png`;
         await writeFile(path.join(p.dir, `${s.id}.png`), await readFile(path.join(shots, src)));
         devices.push({ slot: s.id, screen: { src: `${s.id}.png` } });
       }

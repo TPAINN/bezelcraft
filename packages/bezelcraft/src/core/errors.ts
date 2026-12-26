@@ -16,6 +16,7 @@ export const EXIT = {
   E_UNSUPPORTED: 11,
   E_MISSING_OPTIONAL: 12,
   E_VALIDATION: 13,
+  E_TIMEOUT: 124,
   E_CANCELLED: 130,
   E_INTERNAL: 1,
 } as const;
