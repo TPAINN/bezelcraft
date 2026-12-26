@@ -66,7 +66,7 @@ export function createServer(options: ServerOptions): McpServer {
       description: 'Search the device registry. Returns compact entries; use inspect_asset for files, capture sizes and licence details.',
       annotations: READ,
       inputSchema: z.object({
-        query: z.string().max(100).optional().describe('Words to match, such as "foldable" or "round watch"'),
+        query: z.string().max(100).optional().describe('Words to match, such as "foldable", "round watch" or "iphone"'),
         category: z.enum(CATEGORIES).optional(),
         license: z.string().max(40).optional().describe('SPDX id or its start, such as CC0'),
         renderer: z.enum(['flat', 'studio', 'live']).optional(),

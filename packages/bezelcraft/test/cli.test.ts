@@ -163,6 +163,12 @@ describe('command line', { concurrency: 3 }, () => {
     assert.ok(!second.items.some((d: { id: string }) => first.items.some((x: { id: string }) => x.id === d.id)));
     const tent = JSON.parse((await cli(['search', '--pose', 'tent', '--aspect', '2880x1800', '--fidelity', 'measured', '--json'], p.dir)).stdout);
     assert.deepEqual(tent.items.map((d: { id: string }) => d.id), ['laptop-convertible']);
+    const named = async (words: string) => JSON.parse((await cli(['search', words, '--json'], p.dir)).stdout);
+    for (const [words, ids] of Object.entries({ 'iPhone': ['phone-max', 'phone-standard'], 'iPhone 17 Pro Max': ['phone-max'], 'iPad mini': ['tablet-mini'], 'MacBook Pro 16-inch': ['laptop-studio'], 'dynamic island': ['phone-max', 'phone-standard'], 'Android': ['phone-compact', 'phone-slim'], 'Apple Watch': ['watch-square'], 'iMac': ['desktop-aio'] })) {
+      const found = await named(words);
+      assert.deepEqual(found.items.map((d: { id: string }) => d.id), ids, words);
+      assert.equal(/unbranded/.test(found.note ?? ''), words !== 'dynamic island', words);
+    }
     const none = await cli(['list', 'zeppelin'], p.dir);
     assert.equal(none.code, 0);
     assert.match(none.stdout, /No device matches/);
