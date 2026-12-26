@@ -4,15 +4,16 @@
   "id": "phone-classic",
   "name": "Classic phone",
   "category": "phone",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
-  "summary": "5.5-inch 16:9 phone with a full forehead and chin and a square-cornered screen. For older layouts and entry-level devices.",
+  "summary": "5.5-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.",
   "tags": [
     "classic",
     "16-9",
     "round-edge",
-    "wide-bezel"
+    "wide-bezel",
+    "front-key"
   ],
   "orientations": [
     "portrait",
@@ -52,7 +53,11 @@
           "h": 0.6
         },
         "rearCamera": "single",
-        "front": "glass"
+        "front": "glass",
+        "key": {
+          "w": 15.5,
+          "h": 4.6
+        }
       },
       "screens": [
         {
@@ -117,6 +122,16 @@
       "bezel": "#08080a",
       "metallic": 1,
       "roughness": 0.3
+    },
+    {
+      "id": "brick",
+      "name": "Brick",
+      "body": "#a4493b",
+      "shade": "#5f241c",
+      "light": "#e0958a",
+      "bezel": "#08080a",
+      "metallic": 0.2,
+      "roughness": 0.36
     }
   ],
   "warnings": [],
@@ -127,7 +142,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): front key, flush rear lens, brick finish."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

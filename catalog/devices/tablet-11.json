@@ -4,7 +4,7 @@
   "id": "tablet-11",
   "name": "11-inch tablet",
   "category": "tablet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
   "summary": "Thin 3:2 tablet with an even bezel and the camera on its long edge. Works upright or on its side.",
@@ -61,7 +61,14 @@
             "h": 232.5
           },
           "radius": 6.2,
-          "cutouts": [],
+          "cutouts": [
+            {
+              "type": "circle",
+              "cx": 166.2,
+              "cy": 123.85,
+              "r": 1.1
+            }
+          ],
           "safeArea": {
             "top": 4,
             "right": 0,
@@ -116,7 +123,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): visible front camera on the long edge."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

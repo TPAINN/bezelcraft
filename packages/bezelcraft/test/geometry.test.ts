@@ -3,7 +3,7 @@ import path from 'node:path';
 import { describe, test } from 'node:test';
 import { buildFlatScene, buildStudioScene, outputSize, parseWith, recipeSchema, resolveUses, type Recipe } from '../src/core/index.ts';
 import { Catalog, render } from '../src/index.ts';
-import { QUADRANTS, distance, project, quadrants, raster } from '../../../tests/helpers.ts';
+import { QUADRANTS, cleaned, distance, project, quadrants, raster } from '../../../tests/helpers.ts';
 
 const catalog = await Catalog.open();
 const devicesById = new Map(await Promise.all(catalog.registry.devices.map(async (d) => [d.id, await catalog.device(d.id)] as const)));
@@ -13,14 +13,23 @@ const inside = (q: readonly Point[], u: number, v: number): Point => {
   const mix = (a: Point, b: Point, t: number): Point => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   return mix(mix(q[0]!, q[1]!, u), mix(q[3]!, q[2]!, u), v);
 };
+/** A folded screen is a row of flat strips; find the one that holds this point. */
+type Bend = { axis: 'x' | 'y'; strips: readonly { to: number; quad: unknown }[] };
+const onBend = (bend: Bend, u: number, v: number): Point => {
+  const t = bend.axis === 'x' ? u : v;
+  const i = bend.strips.findIndex((s) => t <= s.to);
+  const from = i ? bend.strips[i - 1]!.to : 0;
+  const k = (t - from) / (bend.strips[i]!.to - from);
+  return inside(bend.strips[i]!.quad as readonly Point[], bend.axis === 'x' ? k : u, bend.axis === 'x' ? v : k);
+};
 const parts = [['tl', 0.3, 0.3], ['tr', 0.7, 0.3], ['br', 0.7, 0.7], ['bl', 0.3, 0.7]] as const;
 
 describe('flat scenes', { concurrency: 3 }, () => {
 for (const entry of catalog.registry.devices) {
-  for (const pose of entry.poses) {
+  for (const pose of entry.poses.filter((p) => !entry.only3d.includes(p))) {
     for (const orientation of entry.orientations) {
-      test(`flat: ${entry.id} ${pose} ${orientation} shows the screenshot upright and exactly placed`, async () => {
-        await using p = await project();
+      test(`flat: ${entry.id} ${pose} ${orientation} shows the screenshot upright and exactly placed`, async (t) => {
+        const p = await cleaned(t, project());
         const device = await catalog.device(entry.id);
         const screen = device.poses.find((x) => x.id === pose)!.screens[0]!;
         const natural = screen.rect.h >= screen.rect.w ? 'portrait' : 'landscape';
@@ -61,8 +70,8 @@ for (const entry of catalog.registry.devices) {
 });
 
 for (const p0 of catalog.registry.presets.filter((x) => x.renderer === 'studio')) {
-  test(`studio: ${p0.id} maps every screen to its real corners`, async () => {
-    await using p = await project();
+  test(`studio: ${p0.id} maps every screen to its real corners`, async (t) => {
+    const p = await cleaned(t, project());
     const preset = await catalog.preset(p0.id);
     if (preset.renderer !== 'studio') return;
     const plate = await catalog.plate(preset.plate);
@@ -82,7 +91,7 @@ for (const p0 of catalog.registry.presets.filter((x) => x.renderer === 'studio')
       const quad = s.quad as unknown as readonly Point[];
       let seen = 0;
       for (const [name, u, v] of parts) {
-        const [x, y] = inside(quad, u, v);
+        const [x, y] = s.bend ? onBend(s.bend as Bend, u, v) : inside(quad, u, v);
         const d = distance(image.at(x, y), QUADRANTS[name]);
         // Another device may stand in front of one quarter of a screen.
         if (d <= 6) seen++;

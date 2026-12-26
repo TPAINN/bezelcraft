@@ -34,7 +34,9 @@ a = ap.parse_args(sys.argv[sys.argv.index("--") + 1 :])
 spec = PLATES[a.plate]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-width = 1200 if a.draft else a.width
+width = round(min(1, 1200 / spec.get("width", a.width)) * spec.get("width", a.width)) if a.draft else spec.get("width", a.width)
+if a.draft and spec["aspect"] < 1:
+    width = 700
 height = round(width / spec["aspect"])
 studio.setup_cycles(scene, width, height, samples=40 if a.draft else a.samples)
 
@@ -79,7 +81,7 @@ def build(finish):
         else:
             if pose["body"]["kind"] in ("slab", "watch"):
                 # Slabs are modelled about their centre; stand them on the ground.
-                lift = Matrix.Translation(Vector((0, 0, pose["body"]["height"] / 2 * bz.MM)))
+                lift = Matrix.Translation(Vector((0, 0, root["bz_lift"])))
                 pivot = bpy.data.objects.new("pivot", None)
                 scene.collection.objects.link(pivot)
                 pivot["bz_device"] = True
@@ -88,7 +90,13 @@ def build(finish):
                 place(pivot, d)
             else:
                 place(root, d)
-        out.append((d, device, pose, screen, corners[screen["id"]], root))
+        out.append((d, device, pose, screen, corners, root))
+    bpy.context.view_layer.update()
+    for _, _, pose, _, _, root in out:
+        if pose["body"]["kind"] == "watch":
+            # A tilted watch rolls on its round strap; let it down until the strap touches the table.
+            low = min((o.matrix_world @ v.co).z for o in root.children_recursive if o.type == "MESH" for v in o.data.vertices)
+            root.parent.matrix_world = Matrix.Translation(Vector((0, 0, 0.0002 - low))) @ root.parent.matrix_world
     bpy.context.view_layer.update()
     return out
 
@@ -110,18 +118,24 @@ for finish in finishes:
             r = screen["rect"]
             turned = d.get("landscape", False)
             # Corner order follows the screenshot as people see it.
-            c = [corners[k] for k in ((1, 2, 3, 0) if turned else (0, 1, 2, 3))]
-            quad = []
-            for p in c:
-                v = world_to_camera_view(scene, cam, root.matrix_world @ p)
-                quad.append([round(v.x * width, 3), round((1 - v.y) * height, 3)])
+            def project(points):
+                quad = []
+                for p in points:
+                    v = world_to_camera_view(scene, cam, root.matrix_world @ p)
+                    quad.append([round(v.x * width, 3), round((1 - v.y) * height, 3)])
+                return quad
+
+            four = corners[screen["id"]]
+            quad = project([four[k] for k in ((1, 2, 3, 0) if turned else (0, 1, 2, 3))])
+            strips = corners.get(screen["id"] + ":strips")
             upright = r["h"] >= r["w"]
             screens.append({
                 "slot": d["slot"], "device": device["id"], "deviceVersion": device["version"], "pose": pose["id"], "screen": screen["id"],
                 "orientation": "landscape" if turned or not upright else "portrait",
                 "channel": "rgb"[i], "quad": quad, "aspect": round(r["h"] / r["w"] if turned else r["w"] / r["h"], 5),
+                **({"bend": {"axis": "x" if pose["body"]["crease"]["axis"] == "vertical" else "y", "strips": [{"to": round(to, 6), "quad": project(q)} for to, q in strips]}} if strips else {}),
             })
-        info = {"id": a.plate, "width": width, "height": height, "screens": screens,
+        info = {"id": a.plate, "version": spec.get("version", "1.0.0"), "finishes": spec["finishes"], "width": width, "height": height, "screens": screens,
                 "camera": {"focalLength": spec["camera"]["focal"], "sensorWidth": 36, "note": spec["note"]},
                 "engine": f"Blender {bpy.app.version_string} Cycles"}
     scene.render.filepath = os.path.join(a.work, f"{a.plate}-{finish}.png")

@@ -4,7 +4,7 @@
   "id": "tablet-mini",
   "name": "Small tablet",
   "category": "tablet",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
   "summary": "8.4-inch 16:10 tablet for reading, field work and one-handed use. Works upright or on its side.",
@@ -107,6 +107,16 @@
       "bezel": "#08080a",
       "metallic": 1,
       "roughness": 0.3
+    },
+    {
+      "id": "sage",
+      "name": "Sage",
+      "body": "#8f9b8c",
+      "shade": "#59635a",
+      "light": "#cfd8cb",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.36
     }
   ],
   "warnings": [],
@@ -117,7 +127,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): flush rear lens, sage finish."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

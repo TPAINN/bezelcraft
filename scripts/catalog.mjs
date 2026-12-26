@@ -78,6 +78,7 @@ for (const f of await listJson('catalog/devices')) {
     if (existsSync(path.join(root, rel))) files.push(await fileRecord(rel, extra));
   };
   for (const pose of device.poses) {
+    if (!core.hasFrame(pose)) continue;
     const orientation = core.naturalOrientation(pose);
     const many = device.poses.length > 1 ? `-${pose.id}` : '';
     await emit(`${dir}/mask${many}.svg`, core.maskSvg(device, { pose: pose.id }));
@@ -107,6 +108,7 @@ for (const f of await listJson('catalog/devices')) {
     attributionRequired: device.provenance.attributionRequired,
     orientations: device.orientations,
     poses: device.poses.map((p) => p.id),
+    only3d: device.poses.filter((p) => !core.hasFrame(p)).map((p) => p.id),
     finishes: device.finishes.map((x) => x.id),
     screens: device.poses.flatMap((p) => p.screens.map((s) => ({ pose: p.id, id: s.id, aspect: Math.round((s.rect.w / s.rect.h) * 1e4) / 1e4, aspectLabel: aspectLabel(s.rect.w, s.rect.h) }))),
     renderers: ['flat', ...(inStudio ? ['studio'] : []), ...(models.length ? ['live'] : [])],
@@ -141,7 +143,7 @@ const registry = {
     renderer: p.renderer,
     summary: p.summary,
     tags: p.tags,
-    slots: p.slots.map((s) => ({ id: s.id, label: s.label, device: s.device, categories: s.categories, optional: s.optional })),
+    slots: p.slots.map((s) => ({ id: s.id, label: s.label, device: s.device, ...(s.pose ? { pose: s.pose } : {}), ...(s.orientation ? { orientation: s.orientation } : {}), categories: s.categories, optional: s.optional })),
     size: p.size,
     bytes,
   })),

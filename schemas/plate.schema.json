@@ -158,6 +158,62 @@
           "aspect": {
             "type": "number",
             "exclusiveMinimum": 0
+          },
+          "bend": {
+            "type": "object",
+            "properties": {
+              "axis": {
+                "type": "string",
+                "enum": [
+                  "x",
+                  "y"
+                ]
+              },
+              "strips": {
+                "minItems": 2,
+                "maxItems": 32,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "to": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "quad": {
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    }
+                  },
+                  "required": [
+                    "to",
+                    "quad"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "axis",
+              "strips"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

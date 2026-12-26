@@ -186,10 +186,17 @@ export function quadToUnit(q: Quad): Float64Array {
   return Float64Array.of(e - f * h, c * h - b, b * f - c * e, f * g - d, a - c * g, c * d - a * f, d * h - e * g, b * g - a * h, a * e - b * d);
 }
 
+export interface Bend {
+  axis: 'x' | 'y';
+  strips: { to: number; quad: Quad }[];
+}
+
 export interface ScreenDraw {
   /** Screenshot content already cropped and scaled for this screen; fills the whole quad. */
   shot: Pixels;
   quad: Quad;
+  /** A folded screen: flat strips along one axis of the screenshot, each up to `to` (0..1). */
+  bend?: Bend | undefined;
   mask: Pixels;
   /** Mask channel: 0 red, 1 green, 2 blue, 3 alpha. */
   channel: number;
@@ -203,7 +210,24 @@ export interface ScreenDraw {
 /** Draw a screenshot through a mask with exact perspective and 4x4 supersampling. */
 export function warpScreen(canvas: Canvas, draw: ScreenDraw): void {
   const { shot, mask, channel, ox, oy } = draw;
-  const m = quadToUnit(draw.quad);
+  const { bend } = draw;
+  // One map per flat part: a homography, then the share of the screenshot it covers.
+  const parts = (bend?.strips ?? [{ to: 1, quad: draw.quad }]).map((s, i, all) => {
+    const from = i ? all[i - 1]!.to : 0;
+    const x = bend?.axis === 'x';
+    return { m: quadToUnit(s.quad), u0: x ? from : 0, uk: x ? s.to - from : 1, v0: bend && !x ? from : 0, vk: bend && !x ? s.to - from : 1 };
+  });
+  // Lines between neighbouring strips, signed so that positive is further along the screenshot.
+  const folds = (bend?.strips.slice(0, -1) ?? []).map(({ quad: q }) => {
+    const [a, b] = bend!.axis === 'x' ? [q[1], q[2]] : [q[3], q[2]];
+    const before = q[0];
+    const [lx, ly] = [b[1] - a[1], a[0] - b[0]];
+    const k = lx * (before[0] - a[0]) + ly * (before[1] - a[1]) > 0 ? -1 : 1;
+    const len = Math.hypot(lx, ly) * k;
+    return [lx / len, ly / len, -(lx * a[0] + ly * a[1]) / len] as const;
+  });
+  const first = folds[0];
+  const last = folds[folds.length - 1];
   const lut = lutFor(canvas.space);
   const { width: W, height: H, data } = canvas;
   const sw = shot.width, sh = shot.height, sd = shot.data;
@@ -219,13 +243,26 @@ export function warpScreen(canvas: Canvas, draw: ScreenDraw): void {
       const x = mx + ox;
       if (x < 0 || x >= W) continue;
       let r = 0, g = 0, b = 0;
+      // Away from the fold the whole pixel lies in the first or the last strip.
+      let part = parts[0]!;
+      let mixed = false;
+      if (first && last) {
+        if (last[0] * (x + 0.5) + last[1] * (y + 0.5) + last[2] > 1) part = parts[parts.length - 1]!;
+        else mixed = first[0] * (x + 0.5) + first[1] * (y + 0.5) + first[2] > -1;
+      }
       for (let j = 0; j < N; j++) {
         const py = y + (j + 0.5) / N;
         for (let i = 0; i < N; i++) {
           const px = x + (i + 0.5) / N;
+          if (mixed) {
+            let k = 0;
+            for (const l of folds) if (l[0] * px + l[1] * py + l[2] > 0) k++;
+            part = parts[k]!;
+          }
+          const { m } = part;
           const w = m[6]! * px + m[7]! * py + m[8]!;
-          let u = ((m[0]! * px + m[1]! * py + m[2]!) / w) * sw - 0.5;
-          let v = ((m[3]! * px + m[4]! * py + m[5]!) / w) * sh - 0.5;
+          let u = (part.u0 + part.uk * ((m[0]! * px + m[1]! * py + m[2]!) / w)) * sw - 0.5;
+          let v = (part.v0 + part.vk * ((m[3]! * px + m[4]! * py + m[5]!) / w)) * sh - 0.5;
           u = u < 0 ? 0 : u > sw - 1 ? sw - 1 : u;
           v = v < 0 ? 0 : v > sh - 1 ? sh - 1 : v;
           const u0 = u | 0, v0 = v | 0;

@@ -1,0 +1,26 @@
+[
+ {
+  "file": "lod0.glb",
+  "lod": 0,
+  "compression": "none",
+  "triangles": 8226,
+  "materials": 5,
+  "textures": 0
+ },
+ {
+  "file": "lod1.glb",
+  "lod": 1,
+  "compression": "none",
+  "triangles": 1218,
+  "materials": 3,
+  "textures": 0
+ },
+ {
+  "file": "lod0.web.glb",
+  "lod": 0,
+  "compression": "meshopt",
+  "triangles": 8226,
+  "materials": 5,
+  "textures": 0
+ }
+]

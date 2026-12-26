@@ -4,14 +4,15 @@
   "id": "watch-round",
   "name": "Round watch",
   "category": "watch",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
-  "summary": "44 mm round smartwatch with a crown and a plain strap. Content must stay inside the circle.",
+  "summary": "44 mm round smartwatch with lugs, a crown and a stitched strap. Content must stay inside the circle.",
   "tags": [
     "round",
     "wearable",
-    "crown"
+    "crown",
+    "stitched-strap"
   ],
   "orientations": [
     "portrait"
@@ -29,7 +30,8 @@
         "rim": 1.7,
         "strapWidth": 22,
         "strapLength": 34,
-        "crown": true
+        "crown": true,
+        "strap": "stitched"
       },
       "screens": [
         {
@@ -88,7 +90,7 @@
       "bezel": "#08080a",
       "metallic": 1,
       "roughness": 0.3,
-      "accent": "#d9d7d1"
+      "accent": "#6b4a35"
     }
   ],
   "warnings": [
@@ -101,7 +103,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): closed strap with lugs, stitching and buckle; sensor back; ridged crown."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

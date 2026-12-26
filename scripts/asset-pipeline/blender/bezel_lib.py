@@ -69,6 +69,8 @@ def materials_for(finish, tag=""):
         "key": material("BZ_Key", srgb("#141416"), 0.0, 0.52),
         "lens": material("BZ_Lens", srgb("#07080c"), 0.0, 0.04, coat=1.0),
         "strap": material("BZ_Strap" + tag, srgb(finish.get("accent", "#1b1b1d")), 0.0, 0.62),
+        "thread": material("BZ_Thread", srgb("#b9b2a4"), 0.0, 0.8),
+        "grille": material("BZ_Grille", srgb("#2c2c30"), 0.0, 0.7),
     }
 
 
@@ -88,11 +90,12 @@ def screen_material(screen_id):
 
 
 class Mesh:
-    """Collects rings and faces, then becomes one object."""
+    """Collects rings and faces, then becomes one object. `warp` bends points before they are placed."""
 
-    def __init__(self, name, frame=None):
+    def __init__(self, name, frame=None, warp=None):
         self.name = name
         self.frame = frame or Matrix.Identity(4)
+        self.warp = warp
         self.verts, self.faces, self.mats, self.slots, self.uv = [], [], [], [], {}
 
     def slot(self, mat):
@@ -117,13 +120,25 @@ class Mesh:
             k = (j + 1) % n
             self.face((a[j], a[k], b[k], b[j]), where(j) if where else mat)
 
-    def cap(self, ring, mat, back=False):
-        self.face(tuple(reversed(ring)) if back else tuple(ring), mat)
+    def cap(self, ring, mat, back=False, split=None, uv=None):
+        """Close a convex ring. `split` is (axis, positions, material between the outer two positions)."""
+        pieces = [(list(ring), mat)]
+        if split:
+            axis, bounds, inner = split
+            edges = [-1e9, *sorted(bounds), 1e9]
+            pieces = []
+            for lo, hi in zip(edges, edges[1:]):
+                part = [i for i in ring if lo - 1e-5 <= self.verts[i][axis] <= hi + 1e-5]
+                if len(part) > 2 and hi - lo > 1e-6:
+                    pieces.append((part, inner if inner and lo > -1e8 and hi < 1e8 else mat))
+        for part, m in pieces:
+            part = part[::-1] if back else part
+            self.face(part, m, [uv[i] for i in part] if uv else None)
 
     def build(self, parent=None, sharp=38):
         me = bpy.data.meshes.new(self.name)
-        pts = [self.frame @ Vector((u * MM, v * MM, d * MM)) for u, v, d in self.verts]
-        me.from_pydata(pts, [], self.faces)
+        pts = [self.warp(*p) for p in self.verts] if self.warp else self.verts
+        me.from_pydata([self.frame @ Vector((u * MM, v * MM, d * MM)) for u, v, d in pts], [], self.faces)
         for m in self.slots:
             me.materials.append(m)
         me.polygons.foreach_set("material_index", self.mats)
@@ -155,22 +170,102 @@ def frame(origin, u, v):
 UPRIGHT = lambda y=0.0: frame((0, y, 0), (1, 0, 0), (0, 0, 1))  # noqa: E731
 
 
-def outline(w, h, r, seg, cuts=()):
-    """Anticlockwise rounded rectangle about the origin. `cuts` adds points on the long sides."""
-    r = max(0.02, min(r, w / 2 - 1e-4, h / 2 - 1e-4))
-    cx, cy = w / 2 - r, h / 2 - r
-    pts = [(w / 2, c) for c in sorted(cuts)]
+def outline(w, h, r, seg, cuts=(), xcuts=()):
+    """Anticlockwise rounded rectangle about the origin.
+
+    `r` is one radius or (top right, top left, bottom left, bottom right).
+    `cuts` adds points on the left and right sides, `xcuts` on the top and
+    bottom. A cut that would fall on a corner moves to the end of the straight.
+    """
+    rs = [max(0.02, min(q, w / 2 - 1e-4, h / 2 - 1e-4)) for q in (r if isinstance(r, (tuple, list)) else (r,) * 4)]
+
+    def along(values, lo, hi):
+        vals = sorted(values)
+        return [min(max(c, lo + 1e-3 * (i + 1)), hi - 1e-3 * (len(vals) - i)) for i, c in enumerate(vals)]
+
+    pts = [(w / 2, c) for c in along(cuts, -h / 2 + rs[3], h / 2 - rs[0])]
     for i, (sx, sy) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+        if i == 1:
+            pts += [(c, h / 2) for c in reversed(along(xcuts, -w / 2 + rs[1], w / 2 - rs[0]))]
         if i == 2:
-            pts += [(-w / 2, c) for c in sorted(cuts, reverse=True)]
+            pts += [(-w / 2, c) for c in reversed(along(cuts, -h / 2 + rs[2], h / 2 - rs[1]))]
+        if i == 3:
+            pts += [(c, -h / 2) for c in along(xcuts, -w / 2 + rs[2], w / 2 - rs[3])]
+        q = rs[i]
         for k in range(seg + 1):
             a = math.radians(90 * i + 90 * k / seg)
-            pts.append((sx * cx + r * math.cos(a), sy * cy + r * math.sin(a)))
+            pts.append((sx * (w / 2 - q) + q * math.cos(a), sy * (h / 2 - q) + q * math.sin(a)))
     return pts
 
 
-def ring(mesh, w, h, r, d, seg, inset=0.0, cuts=(), at=(0, 0)):
-    return mesh.add([(at[0] + x, at[1] + y, d) for x, y in outline(w - 2 * inset, h - 2 * inset, max(0.0, r - inset), seg, cuts)])
+def ring(mesh, w, h, r, d, seg, inset=0.0, cuts=(), at=(0, 0), xcuts=()):
+    rs = tuple(max(0.0, q - inset) for q in r) if isinstance(r, (tuple, list)) else max(0.0, r - inset)
+    return mesh.add([(at[0] + x, at[1] + y, d) for x, y in outline(w - 2 * inset, h - 2 * inset, rs, seg, cuts, xcuts)])
+
+
+class Fold:
+    """Maps a flat foldable to its folded shape.
+
+    Everything is modelled flat. `point` bends it round a cylinder in front of
+    the crease, so lengths on the screen stay true and one drawing gives the open,
+    book and half-open poses. A flat pose only gets the shallow dent of the crease.
+    """
+
+    RADIUS = 3.6
+    DENT = 0.13
+
+    def __init__(self, body, q=None):
+        c = body.get("crease")
+        self.on = bool(c)
+        self.turn = 0.0
+        if not c:
+            return
+        self.vertical = c["axis"] == "vertical"
+        self.axis = 0 if self.vertical else 1
+        self.depth = body["depth"]
+        self.at = c["at"] - body["width"] / 2 if self.vertical else body["height"] / 2 - c["at"]
+        self.turn = math.radians(180 - c.get("angle", 180))
+        self.arc = self.RADIUS * self.turn / 2
+        steps = 12 if not q or q["small"] else 4
+        if self.turn:
+            self.bends = [self.at + self.arc * (2 * i / steps - 1) for i in range(steps + 1)]
+        else:
+            self.bends = [self.at + s for s in ((-3.6, -2.2, -1.2, -0.5, 0, 0.5, 1.2, 2.2, 3.6) if steps > 4 else (-2.4, 0, 2.4))]
+        # The hinge cover sits slightly below the two halves, so it needs its own edge.
+        self.shell = [self.at - self.arc - 0.04, *self.bends, self.at + self.arc + 0.04] if self.turn else self.bends
+
+    def cuts(self, bounds, cx=0.0, cy=0.0):
+        """Extra outline points as (left and right sides, top and bottom sides)."""
+        local = tuple(b - (cx if self.vertical else cy) for b in bounds)
+        return ((), local) if self.vertical else (local, ())
+
+    def _place(self, u, v, s, d, angle, rest):
+        r = self.RADIUS + d
+        p = self.at + r * math.sin(angle) + rest * math.cos(angle)
+        q = -self.RADIUS + r * math.cos(angle) - rest * math.sin(angle)
+        return (p, v, q) if self.vertical else (u, p, q)
+
+    def point(self, u, v, d):
+        s = (u if self.vertical else v) - self.at
+        if not self.turn:
+            return (u, v, d + self.DENT * math.exp(-((s / 1.7) ** 2)) if d < 0.05 else d)
+        if abs(s) <= self.arc + 0.02 and d > self.depth * 0.4:
+            d -= 0.45
+        inside = min(max(s, -self.arc), self.arc)
+        return self._place(u, v, s, d, inside / self.RADIUS, s - inside)
+
+    def half(self, side):
+        """Rigid placement of one half: +1 is the right or upper half."""
+        if not self.on or not self.turn:
+            return Matrix.Identity(4)
+        f = lambda u, v, d: Vector(self._place(u, v, 0, d, side * self.turn / 2, (u if self.vertical else v) - self.at - side * self.arc))  # noqa: E731
+        o = f(0, 0, 0)
+        m = Matrix((f(1, 0, 0) - o, f(0, 1, 0) - o, f(0, 0, 1) - o)).transposed().to_4x4()
+        m.translation = o * MM
+        return m
+
+
+FLAT = Fold({})
 
 
 def bevel(radius, steps, start, end):
@@ -218,26 +313,55 @@ def bar(name, fr, w, h, r, height, mat, seg, steps, parent, edge=0.25):
 # --------------------------------------------------------------------- parts
 
 
-def add_screen(screen, body_w, body_h, fr, d, q, parent):
-    """The only surface that takes a screenshot. UVs run 0..1, upright, corner to corner."""
+def add_screen(screen, body_w, body_h, fr, d, q, parent, fold=FLAT, flip=False):
+    """The only surface that takes a screenshot. UVs run 0..1, upright, corner to corner.
+
+    Returns the object, its four corners in root space and, for a bent screen,
+    the flat strips it is made of. `flip` is for a lid that stands upside down.
+    """
     rect = screen["rect"]
-    cx = rect["x"] + rect["w"] / 2 - body_w / 2
-    cy = body_h / 2 - (rect["y"] + rect["h"] / 2)
-    m = Mesh(f"screen_{screen['id']}", fr)
-    pts = outline(rect["w"], rect["h"], screen["radius"], q["corner"])
+    w, h = rect["w"], rect["h"]
+    cx = rect["x"] + w / 2 - body_w / 2
+    cy = body_h / 2 - (rect["y"] + h / 2)
+    m = Mesh(f"screen_{screen['id']}", fr, fold.point if fold.on else None)
+    cuts, xcuts = fold.cuts(fold.bends, cx, cy) if fold.on else ((), ())
+    pts = outline(w, h, screen["radius"], q["corner"], cuts, xcuts)
     idx = m.add([(cx + x, cy + y, d) for x, y in pts])
-    m.face(idx, screen_material(screen["id"]), [(x / rect["w"] + 0.5, y / rect["h"] + 0.5) for x, y in pts])
+    sign = -1 if flip else 1
+    uv = {i: (sign * x / w + 0.5, sign * y / h + 0.5) for i, (x, y) in zip(idx, pts)}
+    m.cap(idx, screen_material(screen["id"]), split=(fold.axis, fold.bends, None) if fold.on else None, uv=uv)
     obj = m.build(parent)
-    w, h = rect["w"] / 2, rect["h"] / 2
-    corners = [fr @ Vector(((cx + a * w) * MM, (cy + b * h) * MM, d * MM)) for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
     obj["bz_screen"] = screen["id"]
-    return obj, corners
+
+    def at(a, b):
+        p = (cx + a * w / 2, cy + b * h / 2, d)
+        return fr @ (Vector(fold.point(*p) if fold.on else p) * MM)
+
+    corners = [at(a * sign, b * sign) for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+    strips = []
+    if fold.on and fold.turn:
+        # Fractions of the screenshot, from its left or top edge.
+        edges = [0.0, *([(b - cx) / w + 0.5 for b in fold.bends] if fold.vertical else [0.5 - (b - cy) / h for b in reversed(fold.bends)]), 1.0]
+        for lo, hi in zip(edges, edges[1:]):
+            box = ((lo, 0), (hi, 0), (hi, 1), (lo, 1)) if fold.vertical else ((0, lo), (1, lo), (1, hi), (0, hi))
+            strips.append((hi, [at(2 * x - 1, 1 - 2 * y) for x, y in box]))
+    return obj, corners, strips
+
+
+def lens(m, x, y, r, top, mats, q, lift=0.55):
+    """A raised lens: polished ring, dark barrel, curved front element."""
+    turned(m, x, y, [(r, top), (r, top - lift), (r * 0.95, top - lift - 0.1), (r * 0.82, top - lift - 0.1), (r * 0.78, top - lift + 0.22), (r * 0.44, top - lift + 0.18), (r * 0.4, top - lift + 0.05), (r * 0.2, top - lift - 0.02)],
+           [mats["edge"]] * 4 + [mats["dark"], mats["lens"], mats["lens"], mats["lens"]], q["disc"])
 
 
 def add_cutouts(screen, body_w, body_h, fr, d, mats, q, parent):
     for i, c in enumerate(screen.get("cutouts", [])):
         m = Mesh(f"camera_{screen['id']}_{i}", fr)
         x, y = c["cx"] - body_w / 2, body_h / 2 - c["cy"]
+        if c["type"] == "circle" and c["r"] > 3:
+            lens(m, x, y, c["r"], d, mats, q, 0.9)
+            m.build(parent)
+            continue
         if c["type"] == "pill":
             r0 = ring(m, c["w"], c["h"], c["h"] / 2, d - 0.012, q["corner"], at=(x, y))
             m.cap(r0, mats["dark"])
@@ -248,23 +372,42 @@ def add_cutouts(screen, body_w, body_h, fr, d, mats, q, parent):
         m.build(parent)
 
 
-def slab_shell(name, body, screens, mats, q, fr, parent, glass=True, front_mat=None):
-    """Closed body from back to front with metal rim, bevelled edges and a hole for each screen."""
-    W, H, D, R, rim = body["width"], body["height"], body["depth"], body["radius"], body["rim"]
-    m = Mesh(name, fr)
+def slab_radii(body):
+    """Corner radii as (top right, top left, bottom left, bottom right). The hinge side of a closed foldable is squarer."""
+    R, spine = body["radius"], body.get("spine")
+    if not spine:
+        return (R,) * 4
+    r = spine["radius"]
+    return (r, r, R, R) if spine["side"] == "top" else (R, r, r, R)
+
+
+def slab_shell(name, body, screens, mats, q, fr, parent, glass=True, front_mat=None, fold=FLAT):
+    """Closed body from back to front with metal rim, bevelled edges and a hole for the first screen."""
+    W, H, D, rim = body["width"], body["height"], body["depth"], body["rim"]
+    R = slab_radii(body)
+    m = Mesh(name, fr, fold.point if fold.on else None)
     seg = q["corner"]
     steps = q["bevel"]
-    cuts = ()
-    if body.get("edge") == "flat" and rim > 0.6 and q["small"] and mats["body"].node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value > 0.5 and H / 2 - R - H * 0.035 - 0.8 > 5 and body["kind"] == "slab":
-        y = H / 2 - R - H * 0.035
-        cuts = (-y, -y + 0.8, y - 0.8, y)
-    n_cut = len(cuts)
-    total = 4 * (seg + 1) + 2 * n_cut
-    # Point order: right cuts, two top corners, left cuts, two bottom corners.
-    band_edges = {0, 2, n_cut + 2 * (seg + 1), n_cut + 2 * (seg + 1) + 2} if cuts else set()
+    metal = mats["body"].node_tree.nodes["Principled BSDF"].inputs["Metallic"].default_value > 0.5
+    y = H / 2 - max(R) - H * 0.035
+    antenna = body.get("edge") == "flat" and rim > 0.6 and q["small"] and metal and y > 5.8 and body["kind"] == "slab"
+    bands = ((-y, -y + 0.8), (y - 0.8, y)) if antenna else ()
+    fold_cuts, xcuts = fold.cuts(fold.shell) if fold.on else ((), ())
+    cuts = tuple(sorted([c for b in bands for c in b] + list(fold_cuts)))
+    split = (fold.axis, fold.shell, mats["band"] if fold.turn else None) if fold.on else None
+    base = outline(W, H, R, seg, cuts, xcuts)
 
-    def side(j):
-        return mats["band"] if j % total in band_edges else mats["body"]
+    def side(plain):
+        def pick(j):
+            (x0, y0), (x1, y1) = base[j], base[(j + 1) % len(base)]
+            mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+            if fold.turn and abs((mx if fold.vertical else my) - fold.at) < fold.arc:
+                return mats["band"]
+            if plain is mats["body"] and abs(abs(mx) - W / 2) < 1e-6 and any(lo < my < hi for lo, hi in bands):
+                return mats["band"]
+            return plain
+
+        return pick
 
     front = front_mat or mats["glass"]
     lip = min(0.22, D * 0.05) if glass else 0.0
@@ -274,78 +417,108 @@ def slab_shell(name, body, screens, mats, q, fr, parent, glass=True, front_mat=N
         profile = [(k * 0.72 * (1 - math.cos(math.radians(a))), D / 2 + D / 2 * math.sin(math.radians(a))) for a in [90 - 180 * i / (steps * 3 + 2) for i in range(steps * 3 + 3)]]
     else:
         e = min(0.62, D * 0.12)
-        profile = [(i, D - d) for i, d in reversed(bevel(e, steps, 0, 90))]
-        profile = [(i, d) for i, d in profile] + [(i, d) for i, d in bevel(e, steps, 0, 90)]
-    prev = ring(m, W, H, R, D, seg, max(back_in, profile[0][0] + 0.4), cuts)
-    m.cap(prev, mats["back"], back=True)
+        profile = [(i, D - d) for i, d in reversed(bevel(e, steps, 0, 90))] + bevel(e, steps, 0, 90)
+    prev = ring(m, W, H, R, D, seg, max(back_in, profile[0][0] + 0.4), cuts, xcuts=xcuts)
+    m.cap(prev, mats["back"], back=True, split=split)
     for k, (i, d) in enumerate(profile):
-        cur = ring(m, W, H, R, d, seg, i, cuts)
+        cur = ring(m, W, H, R, d, seg, i, cuts, xcuts=xcuts)
         flat = 0 < k and abs(profile[k - 1][0]) < 1e-6 and abs(i) < 1e-6
         polished = body.get("edge") == "flat" and not flat and k > 0 and steps > 1 and body["kind"] == "slab"
         mat = mats["back"] if k == 0 else (mats["edge"] if polished else mats["body"])
-        m.strip(prev, cur, mat, side if flat else None)
+        m.strip(prev, cur, mat, side(mat) if flat or fold.turn else None)
         prev = cur
-    cur = ring(m, W, H, R, 0.0, seg, max(rim, profile[-1][0] + 0.02), cuts)
+    inner = max(rim, profile[-1][0] + 0.02)
+    cur = ring(m, W, H, R, 0.0, seg, inner, cuts, xcuts=xcuts)
     m.strip(prev, cur, mats["body"])
     prev = cur
-    inner = max(rim, profile[-1][0] + 0.02)
     if lip:
         for i, d in ((0.03, -lip * 0.55), (0.12, -lip * 0.88), (0.34, -lip)) if steps > 1 else ((0.2, -lip),):
-            cur = ring(m, W, H, R, d, seg, inner + i, cuts)
+            cur = ring(m, W, H, R, d, seg, inner + i, cuts, xcuts=xcuts)
             m.strip(prev, cur, front)
             prev = cur
     # Bridge the outer glass edge to the screen opening.
     s = screens[0]
     rect = s["rect"]
     cx, cy = rect["x"] + rect["w"] / 2 - W / 2, H / 2 - (rect["y"] + rect["h"] / 2)
-    inner_cuts = tuple(c - cy for c in cuts)
-    hole = ring(m, rect["w"], rect["h"], s["radius"], -lip, seg, 0, inner_cuts, at=(cx, cy))
+    hole = ring(m, rect["w"], rect["h"], s["radius"], -lip, seg, 0, tuple(c - cy for c in cuts), at=(cx, cy), xcuts=tuple(c - cx for c in xcuts))
     m.strip(prev, hole, front)
     m.build(parent)
     return -lip
 
 
+def back_frame(fr, depth):
+    """Frame of the back face, turned so u runs left to right for someone looking at the back."""
+    return fr @ Matrix.Translation(Vector((0, 0, depth * MM))) @ Matrix.Rotation(math.pi, 4, "Y")
+
+
 def rear_camera(kind, body, mats, q, fr, parent):
-    """Original camera housings, seen from the front frame so depth grows towards the back."""
+    """Original camera housings. Lenses are (x, y, radius) in units of the main lens radius."""
     if kind == "none":
         return
     W, H, D = body["width"], body["height"], body["depth"]
-    # Mirror u so the housing reads left to right when the device is turned round.
-    back = fr @ Matrix.Translation(Vector((0, 0, D * MM))) @ Matrix.Rotation(math.pi, 4, "Y")
-    big = min(W, H)
-    r = min(6.2, big * 0.082)
-    lift = 1.3
-    if kind == "single":
-        spots = [(-W / 2 + r * 2.4, H / 2 - r * 2.4)]
-        w, h, at = r * 2.7, r * 2.7, spots[0]
-    elif kind == "bar":
-        w, h = r * 2.75, r * 6.3
-        at = (-W / 2 + w / 2 + 5.4, H / 2 - h / 2 - 5.4)
-        spots = [(at[0], at[1] + r * 1.72), (at[0], at[1] - r * 0.72)]
-    else:
-        w, h = r * 5.4, r * 5.4
-        at = (-W / 2 + w / 2 + 5.4, H / 2 - h / 2 - 5.4)
-        spots = [(at[0] - r * 1.2, at[1] + r * 1.2), (at[0] + r * 1.2, at[1] - r * 1.2)]
-    m = Mesh("rear_camera", back)
-    radius = min(w, h) / 2 if kind == "bar" else min(w, h) * 0.36
-    prev = ring(m, w, h, radius, 0.02, q["corner"])
-    m.verts[-len(prev) :] = [(x + at[0], y + at[1], d) for x, y, d in m.verts[-len(prev) :]]
-    for i, d in reversed(bevel(0.5, max(1, q["bevel"]), 0, 90)):
-        cur = ring(m, w, h, radius, -(lift - d), q["corner"], i, at=at)
-        m.strip(prev, cur, mats["edge"])
-        prev = cur
-    m.cap(prev, mats["body"])
-    for x, y in spots:
-        turned(m, x, y, [(r, -lift), (r, -lift - 0.55), (r * 0.94, -lift - 0.65), (r * 0.8, -lift - 0.65), (r * 0.76, -lift - 0.3), (r * 0.4, -lift - 0.34), (r * 0.36, -lift - 0.1)],
-               [mats["edge"], mats["edge"], mats["edge"], mats["edge"], mats["dark"], mats["lens"], mats["lens"]], q["disc"])
-    if kind != "single":
-        fx, fy = (at[0], at[1] - h / 2 + r * 0.95) if kind == "bar" else (at[0] + r * 1.2, at[1] + r * 1.2)
-        flash = material("BZ_Flash", srgb("#f1ead9"), 0.0, 0.3)
-        turned(m, fx, fy, [(r * 0.36, -lift), (r * 0.36, -lift - 0.08), (r * 0.1, -lift - 0.08)], [flash] * 3, max(10, q["disc"] // 2))
+    r = min(6.2, min(W, H) * 0.082)
+    if min(W, H) > 120 and not body.get("crease"):
+        r = 5.0
+    gap = 5.6
+    island, lenses, flash = {
+        "single": (None, [(1.5, 1.5, 1)], (3.35, 1.5)),
+        "pair": (None, [(1.45, 1.45, 1), (1.45, 4.0, 1)], (1.45, 5.75)),
+        "bar": ((2.75, 6.3), [(1.375, 1.43, 1), (1.375, 3.87, 1)], (1.375, 5.5)),
+        "pill": ((5.6, 2.75), [(1.375, 1.375, 1)], (3.05, 1.375)),
+        "stack": ((6.7, 5.0), [(2.15, 2.5, 1.42), (5.05, 1.5, 0.86), (5.05, 3.5, 0.86)], (3.75, 4.28)),
+    }[kind]
+    left, top = -W / 2 + gap, H / 2 - gap
+    at = lambda x, y: (left + x * r, top - y * r)  # noqa: E731
+    # A thin body needs a taller housing for the same optics.
+    lift = 0.0 if not island else (2.2 if D < 6.2 and W < 100 else 1.35)
+    m = Mesh("rear_camera", back_frame(fr, D))
+    if island:
+        w, h = island[0] * r, island[1] * r
+        c = at(island[0] / 2, island[1] / 2)
+        radius = min(w, h) / 2 if kind != "stack" else r * 1.7
+        prev = ring(m, w + 0.7, h + 0.7, radius + 0.35, 0.02, q["corner"], at=c)
+        for i, d in ((0.35, -0.3), *[(0.35 + i, -(lift - d)) for i, d in reversed(bevel(0.5, max(1, q["bevel"]), 0, 90))]):
+            cur = ring(m, w + 0.7, h + 0.7, radius + 0.35, d, q["corner"], i, at=c)
+            m.strip(prev, cur, mats["edge"])
+            prev = cur
+        m.cap(prev, mats["glass"] if kind == "stack" else mats["body"])
+    for x, y, k in lenses:
+        lens(m, *at(x, y), r * k, 0.02 - lift, mats, q, 0.6 if island else 1.15)
+    lamp = material("BZ_Flash", srgb("#c9bd9f"), 0.0, 0.22)
+    turned(m, *at(*flash), [(r * 0.42, 0.02 - lift), (r * 0.42, -lift - 0.1), (r * 0.34, -lift - 0.14), (r * 0.1, -lift - 0.14)], [mats["edge"], mats["edge"], lamp, lamp], max(12, q["disc"] // 2))
     m.build(parent)
 
 
-def side_parts(body, mats, q, fr, parent):
+def back_cover(closed, body, mats, q, fr, fold, parent):
+    """The outer screen and its cameras, seen on the back of a foldable once it is open."""
+    W, H, D, R = body["width"], body["height"], body["depth"], body["radius"]
+    s = closed["screens"][0]
+    m = Mesh("cover_glass", back_frame(fr @ fold.half(-1 if fold.vertical else 1), D))
+    gap = 1.5
+    if fold.vertical:
+        w, h, at, r = W / 2 - 2 * gap - 0.6, H - 2 * gap, (W / 4 + 0.3, 0), (R - gap, 1.6, 1.6, R - gap)
+        # The cover is on the left half and is read from outside, so its left edge is at the hinge.
+        spot = lambda c: (c["cx"], H / 2 - c["cy"])  # noqa: E731
+    else:
+        w, h, at, r = W - 2 * gap, H / 2 - 2 * gap - 0.6, (0, H / 4 + 0.3), (R - gap, R - gap, 1.6, 1.6)
+        # Closed, the hinge is at the top. Open, the same edge is in the middle.
+        spot = lambda c: (W / 2 - c["cx"], c["cy"])  # noqa: E731
+    prev = ring(m, w, h, r, 0.02, q["corner"], at=at)
+    for i, d in ((0, -0.12), (0.16, -0.3)):
+        cur = ring(m, w, h, r, d, q["corner"], i, at=at)
+        m.strip(prev, cur, mats["glass"])
+        prev = cur
+    m.cap(prev, mats["glass"])
+    for c in s.get("cutouts", []):
+        x, y = spot(c)
+        if c["r"] > 3:
+            lens(m, x, y, c["r"], -0.29, mats, q, 0.9)
+        else:
+            turned(m, x, y, [(c["r"], -0.31), (c["r"] * 0.6, -0.31), (c["r"] * 0.3, -0.31)], [mats["dark"], mats["lens"], mats["lens"]], q["disc"] // 2)
+    m.build(parent)
+
+
+def side_parts(body, mats, q, fr, parent, fold=FLAT):
     W, H, D = body["width"], body["height"], body["depth"]
     mid = D / 2
     for i, b in enumerate(body.get("buttons", [])):
@@ -354,32 +527,36 @@ def side_parts(body, mats, q, fr, parent):
         if side in ("left", "right"):
             s = 1 if side == "right" else -1
             local = Matrix(((0, 0, -s, s * W / 2), (1, 0, 0, H / 2 - c), (0, s * -1, 0, mid), (0, 0, 0, 1)))
+            half = (s if fold.vertical else (1 if c < H / 2 else -1)) if fold.on else 0
         else:
             s = 1 if side == "top" else -1
             local = Matrix(((1, 0, 0, c - W / 2), (0, 0, -s, s * H / 2), (0, s, 0, mid), (0, 0, 0, 1)))
+            half = ((1 if c > W / 2 else -1) if fold.vertical else s) if fold.on else 0
         local.translation *= MM
         width = min(2.7, D * 0.36)
-        bar(f"button_{i}", fr @ local, b["length"] if side in ("top", "bottom") else b["length"], width, width / 2, 0.5, mats["edge"], max(2, q["corner"] // 2), min(3, q["bevel"]), parent, 0.18)
+        bar(f"button_{i}", fr @ fold.half(half) @ local, b["length"], width, width / 2, 0.5, mats["edge"], max(2, q["corner"] // 2), min(3, q["bevel"]), parent, 0.18)
     if not q["small"]:
         return
-    # Charging port and speaker openings on the bottom edge.
-    under = fr @ Matrix(((1, 0, 0, 0), (0, 0, 1, -H / 2 * MM), (0, -1, 0, mid * MM), (0, 0, 0, 1)))
+    # Charging port and speaker openings on the bottom edge. A book foldable has them on its right half.
+    x0 = W / 4 if fold.on and fold.vertical else 0
+    under = fr @ fold.half((1 if fold.vertical else -1) if fold.on else 0) @ Matrix(((1, 0, 0, x0 * MM), (0, 0, 1, -H / 2 * MM), (0, -1, 0, mid * MM), (0, 0, 0, 1)))
     m = Mesh("ports", under)
-    port = ring(m, 8.9, min(3.1, D * 0.46), 1.5, -0.02, 6)
-    hole = ring(m, 8.9, min(3.1, D * 0.46), 1.5, -0.02, 6, 0.28)
+    tall = min(3.1, D * 0.46)
+    port = ring(m, 8.9, tall, tall / 2, -0.02, 6)
+    hole = ring(m, 8.9, tall, tall / 2, -0.02, 6, 0.28)
     m.strip(port, hole, mats["edge"])
     m.cap(hole, mats["dark"])
-    if D > 5 and W < 120:
+    if D > 4.4 and W < 120 or fold.on:
         for s in (-1, 1):
             for k in range(5):
-                m.cap(disc(m, s * (13 + k * 2.3), 0, 0.72, -0.02, 14), mats["dark"])
+                m.cap(disc(m, s * (12 + k * 2.3), 0, min(0.72, D * 0.12), -0.02, 14), mats["dark"])
     m.build(parent)
 
 
-def fold_marks(body, mats, fr, parent):
-    """Hinge line of an open foldable, or the gap around a closed one, as thin dark strips."""
-    W, H, D, R = body["width"], body["height"], body["depth"], body["radius"]
-    if body.get("crease"):
+def fold_marks(body, mats, q, fr, parent):
+    """Hinge line of a flat open foldable, and the gap and hinge cover of a closed one."""
+    W, H, D = body["width"], body["height"], body["depth"]
+    if body.get("crease") and body["crease"].get("angle", 180) == 180:
         m = Mesh("hinge_line", fr)
         g = 0.22
         if body["crease"]["axis"] == "vertical":
@@ -396,32 +573,84 @@ def fold_marks(body, mats, fr, parent):
                 m.face(m.add(strip if s > 0 else strip[::-1]), mats["dark"])
         m.build(parent)
     if body.get("seam"):
+        R = slab_radii(body)
         m = Mesh("seam", fr)
-        m.strip(ring(m, W + 0.02, H + 0.02, R, D / 2 + 0.16, 16), ring(m, W + 0.02, H + 0.02, R, D / 2 - 0.16, 16), mats["dark"])
+        m.strip(ring(m, W + 0.03, H + 0.03, R, D / 2 + 0.2, 16), ring(m, W + 0.03, H + 0.03, R, D / 2 - 0.2, 16), mats["dark"])
+        m.build(parent)
+    if body.get("spine"):
+        # A half-round metal cover that runs along the hinge between the two halves.
+        spine = body["spine"]
+        long, r = (H, spine["radius"]) if spine["side"] == "left" else (W, spine["radius"])
+        length, width = long - 2 * r - 1.2, D * 0.52
+        m = Mesh("spine", fr)
+        n = 10 if q["small"] else 4
+        rows = []
+        for i in range(n + 1):
+            a = math.pi * i / n
+            out, d = 0.85 * math.sin(a), D / 2 - width / 2 * math.cos(a)
+            rows.append([(-W / 2 - out, t, d) if spine["side"] == "left" else (t, H / 2 + out, d) for t in (length / 2, -length / 2)])
+        ids = [m.add(p) for p in rows]
+        flip = spine["side"] == "top"
+        for a, b in zip(ids, ids[1:]):
+            quad = (a[0], a[1], b[1], b[0])
+            m.face(quad[::-1] if flip else quad, mats["edge"])
+        for k in (0, 1):
+            end = [i[k] for i in ids]
+            m.face(end if (k == 0) == flip else end[::-1], mats["edge"])
         m.build(parent)
 
 
 def build_slab(device, pose, mats, q, parent):
     body = pose["body"]
     W, H, D = body["width"], body["height"], body["depth"]
+    fold = Fold(body, q)
     fr = UPRIGHT(-D / 2)
-    front = None
-    if body.get("front") == "matte":
-        front = mats["body"]
-    d = slab_shell("body", body, pose["screens"], mats, q, fr, parent, glass=True, front_mat=front)
+    lift = H / 2
+    if fold.turn:
+        lift = 0.0
+        if not fold.vertical:
+            # Lay the lower half on the table; the upper half leans back.
+            fr = Matrix.Rotation(-(math.pi / 2 - fold.turn / 2), 4, "X") @ fr
+        low = min((fr @ (Vector(fold.point(u, v, d)) * MM)).z for u in (-W / 2, W / 2) for v in (-H / 2, fold.at if not fold.vertical else 0, H / 2) for d in (0, D))
+        fr = Matrix.Translation(Vector((0, 0, -low))) @ fr
+    parent["bz_lift"] = lift * MM
+    front = mats["body"] if body.get("front") == "matte" else None
+    d = slab_shell("body", body, pose["screens"], mats, q, fr, parent, glass=True, front_mat=front, fold=fold)
     corners = {}
-    for s in pose["screens"][:1]:
-        _, corners[s["id"]] = add_screen(s, W, H, fr, d, q, parent)
-        add_cutouts(s, W, H, fr, d, mats, q, parent)
+    s = pose["screens"][0]
+    _, corners[s["id"]], strips = add_screen(s, W, H, fr, d, q, parent, fold)
+    if strips:
+        corners[s["id"] + ":strips"] = strips
+    # Cameras in the screen always sit in the upper or right half.
+    held = fr @ fold.half(1) if fold.on else fr
+    add_cutouts(s, W, H, held, d, mats, q, parent)
     if body.get("speaker") and q["small"]:
-        m = Mesh("earpiece", fr)
+        m = Mesh("earpiece", held)
         sp = body["speaker"]
         m.cap(ring(m, sp["w"], sp["h"], sp["h"] / 2, d - 0.006, 6, at=(0, H / 2 - body["rim"] - 0.28 - sp["h"] / 2)), mats["dark"])
         m.build(parent)
-    side_parts(body, mats, q, fr, parent)
-    fold_marks(body, mats, fr, parent)
-    rear_camera(body.get("rearCamera", "none"), body, mats, q, fr, parent)
+    if body.get("key"):
+        # Front key of a classic phone: a shallow groove around a flush plate.
+        k = body["key"]
+        below = rect_bottom(s)
+        m = Mesh("front_key", fr)
+        at = (0, H / 2 - (below + (H - below) / 2))
+        a = ring(m, k["w"], k["h"], k["h"] / 2, d - 0.01, q["corner"], at=at)
+        b = ring(m, k["w"], k["h"], k["h"] / 2, d - 0.01, q["corner"], 0.32, at=at)
+        m.strip(a, b, mats["edge"])
+        m.cap(b, mats["glass"])
+        m.build(parent)
+    side_parts(body, mats, q, fr, parent, fold)
+    fold_marks(body, mats, q, fr, parent)
+    rear_camera(body.get("rearCamera", "none"), body, mats, q, fr @ fold.half(1) if fold.on else fr, parent)
+    closed = next((p for p in device["poses"] if p["body"].get("spine")), None)
+    if fold.on and closed:
+        back_cover(closed, body, mats, q, fr, fold, parent)
     return corners
+
+
+def rect_bottom(screen):
+    return screen["rect"]["y"] + screen["rect"]["h"]
 
 
 KEY_ROWS = [
@@ -473,16 +702,74 @@ def build_keyboard(fr, width, mats, q, parent):
     return y
 
 
-def build_laptop(device, pose, mats, q, parent):
-    body = pose["body"]
-    W, H, deck, base = body["width"], body["height"], body["deck"], body["baseDepth"]
+def rod(name, fr, radius, length, mat, seg, parent):
+    """A plain cylinder along the frame's u axis, centred on its origin."""
+    m = Mesh(name, fr)
+    ends = [m.add([(x, radius * math.cos(2 * math.pi * i / seg), radius * math.sin(2 * math.pi * i / seg)) for i in range(seg)]) for x in (-length / 2, length / 2)]
+    m.strip(ends[1], ends[0], mat)
+    m.cap(ends[1], mat, back=True)
+    m.cap(ends[0], mat)
+    return m.build(parent, sharp=50)
+
+
+def tube(name, path, radius, mat, seg, parent):
+    """Round bar along a path of (x, y, z) points in millimetres."""
+    m = Mesh(name)
+    pts = [Vector(p) for p in path]
+    side = None
+    rows = []
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        if side is None:
+            side = t.orthogonal().normalized()
+        side = (side - t * side.dot(t)).normalized()
+        up = t.cross(side)
+        rows.append(m.add([tuple(p + side * radius * math.cos(2 * math.pi * k / seg) + up * radius * math.sin(2 * math.pi * k / seg)) for k in range(seg)]))
+    for a, b in zip(rows, rows[1:]):
+        m.strip(b, a, mat)
+    m.cap(rows[0], mat, back=True)
+    m.cap(rows[-1], mat)
+    return m.build(parent, sharp=60)
+
+
+def rounded(points, radius, steps):
+    """Replace the inner corners of a polyline with arcs."""
+    pts = [Vector(p) for p in points]
+    out = [pts[0]]
+    for a, b, c in zip(pts, pts[1:], pts[2:]):
+        u, v = (a - b).normalized(), (c - b).normalized()
+        half = u.angle(v) / 2
+        r = min(radius, min((a - b).length, (c - b).length) * 0.49 * math.tan(half))
+        t = r / math.tan(half)
+        centre = b + (u + v).normalized() * (r / math.sin(half))
+        p, q = b + u * t - centre, b + v * t - centre
+        full = p.angle(q)
+        for i in range(steps + 1):
+            f = i / steps
+            out.append(centre + (p * math.sin((1 - f) * full) + q * math.sin(f * full)) / math.sin(full))
+    return [tuple(p) for p in [*out, pts[-1]]]
+
+
+def edge_openings(name, fr, width, x, y, count, step, mats, parent, at_left=True):
+    """Ports on the left or right edge of a laptop base, `y` towards the hinge and `x` below the deck."""
+    s = -1 if at_left else 1
+    ports = Mesh(name, fr @ Matrix(((0, 0, -s, s * (width / 2 + 0.02) * MM), (-1, 0, 0, y * MM), (0, -1, 0, x * MM), (0, 0, 0, 1))) if at_left else fr @ Matrix(((0, 0, -s, s * (width / 2 + 0.02) * MM), (1, 0, 0, y * MM), (0, -1, 0, x * MM), (0, 0, 0, 1))))
+    for k in range(count):
+        o = ring(ports, 8.9, 3.0, 1.45, 0, 6, at=(k * step, 0))
+        i = ring(ports, 8.9, 3.0, 1.45, 0, 6, 0.3, at=(k * step, 0))
+        ports.strip(o, i, mats["edge"])
+        ports.cap(i, mats["dark"])
+    ports.build(parent)
+
+
+def build_base(device, body, fr, mats, q, parent):
+    """Keyboard half of a laptop, in deck space: v points to the hinge, d into the body."""
+    W, deck, base, R = body["width"], body["deck"], body["baseDepth"], body["radius"]
     seg = q["corner"]
-    R = body["radius"]
-    # Deck, seen from above: v points to the hinge.
-    fr = frame((0, 0, base), (1, 0, 0), (0, 1, 0))
     m = Mesh("base", fr)
     foot = 2.6
-    kw = min(W - 34, 277)
+    speakers = body.get("speakers", False)
+    kw = min(W - (66 if speakers else 30), 277)
     kd = kw / 14.5 * 5.62
     gap = kw / 14.5 * 0.135
     well_w, well_h = kw + gap + 0.8, kd + gap + 0.8
@@ -490,7 +777,8 @@ def build_laptop(device, pose, mats, q, parent):
     prev = ring(m, W, deck, R, base, seg, foot * 1.5)
     m.cap(prev, mats["body"], back=True)
     steps = max(2, q["bevel"] * 2)
-    under = [(foot * 1.5 * (1 - math.sin(math.radians(a))) , base - (base * 0.62) * (1 - math.cos(math.radians(a)))) for a in [90 * i / steps for i in range(1, steps + 1)]]
+    # A deep base curves in towards its feet; a thin one is a plain slab with a wedge.
+    under = [(foot * 1.5 * (1 - math.sin(math.radians(a))), base - (base * 0.62) * (1 - math.cos(math.radians(a)))) for a in [90 * i / steps for i in range(1, steps + 1)]]
     for i, d in under:
         cur = ring(m, W, deck, R, d, seg, i)
         m.strip(prev, cur, mats["body"])
@@ -505,8 +793,7 @@ def build_laptop(device, pose, mats, q, parent):
     m.strip(well, floor, mats["dark"])
     m.cap(floor, mats["dark"])
     m.build(parent)
-    keys = fr @ Matrix.Translation(Vector((0, (well_y + kd / 2) * MM, 0)))
-    build_keyboard(keys, kw, mats, q, parent)
+    build_keyboard(fr @ Matrix.Translation(Vector((0, (well_y + kd / 2) * MM, 0))), kw, mats, q, parent)
     # Trackpad: a dark seam around a plate level with the deck.
     pad_w, pad_h = W * 0.42, (deck - 17 - well_h) * 0.8
     pad_y = -deck / 2 + (deck - 17 - well_h) * 0.5
@@ -516,43 +803,116 @@ def build_laptop(device, pose, mats, q, parent):
     p.strip(a, b, mats["dark"])
     p.cap(b, material("BZ_Trackpad_" + device["id"] + mats["body"].name, mats["body"].node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value, 0.65, 0.42))
     p.build(parent)
+    if speakers and q["small"]:
+        # Rows of small round openings on both sides of the keyboard.
+        g = Mesh("speakers", fr)
+        columns, pitch = 5, 2.7
+        rows = int(well_h / pitch)
+        for side in (-1, 1):
+            x0 = side * (well_w / 2 + (W / 2 - well_w / 2) / 2)
+            for c in range(columns):
+                for r in range(rows):
+                    g.cap(disc(g, x0 + (c - (columns - 1) / 2) * pitch, well_y + (r - (rows - 1) / 2) * pitch, 0.62, -0.012, 6), mats["dark"])
+        g.build(parent)
     if q["small"]:
         # Finger scoop, front edge.
-        s = Mesh("scoop", frame((0, -deck / 2 - 0.02, base - 1.6), (1, 0, 0), (0, 0, 1)))
+        s = Mesh("scoop", fr @ Matrix(((1, 0, 0, 0), (0, 0, 1, (-deck / 2 - 0.02) * MM), (0, -1, 0, 1.6 * MM), (0, 0, 0, 1))))
         s.cap(ring(s, W * 0.17, 1.9, 0.9, 0, 6), mats["dark"])
         s.build(parent)
-        ports = Mesh("ports", frame((-W / 2 - 0.02, deck / 2 - 24, base * 0.56), (0, -1, 0), (0, 0, 1)))
-        for k in range(2):
-            o = ring(ports, 8.9, 3.0, 1.45, 0, 6, at=(k * 17, 0))
-            i = ring(ports, 8.9, 3.0, 1.45, 0, 6, 0.3, at=(k * 17, 0))
-            ports.strip(o, i, mats["edge"])
-            ports.cap(i, mats["dark"])
-        ports.build(parent)
-    # Lid, hinged at the back of the deck.
-    t = math.radians(body["hinge"] - 90)
-    v = Vector((0, math.sin(t), math.cos(t)))
-    normal_back = Vector((0, math.cos(t), -math.sin(t)))
-    hinge = Vector((0, deck / 2 - 6.2, base + 1.4))
-    centre = hinge + v * (H / 2 + 0.6)
-    lid = frame(centre, (1, 0, 0), v)
-    lid_body = {"kind": "lid", "width": W, "height": H, "depth": body["lidDepth"], "radius": R, "rim": body["rim"], "edge": "flat"}
-    lid_mats = dict(mats, back=mats["body"])
-    d = slab_shell("lid", lid_body, pose["screens"], lid_mats, q, lid, parent)
+        edge_openings("ports_left", fr, W, base * 0.3, deck / 2 - 24, 2, 17, mats, parent)
+        edge_openings("ports_right", fr, W, base * 0.3, deck / 2 - 24, 1, -17, mats, parent, at_left=False)
+        # Feet under the base.
+        for k, (x, y) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+            at = Matrix.Translation(Vector((x * (W / 2 - 26) * MM, y * (deck / 2 - 22) * MM, base * MM))) @ Matrix.Rotation(math.pi, 4, "X")
+            bar(f"rubber_foot_{k}", fr @ at, 34, 5, 2.4, 0.9, mats["dark"], 4, 1, parent, 0.3)
+
+
+def build_laptop(device, pose, mats, q, parent):
+    body = pose["body"]
+    W, H, deck, base = body["width"], body["height"], body["deck"], body["baseDepth"]
+    R, thick = body["radius"], body["lidDepth"]
+    tent = body["hinge"] > 180
+    if tent:
+        # Standing like an A: the screen faces the viewer, the keyboard faces away.
+        lean = math.radians((360 - body["hinge"]) / 2)
+        reach, top = 3.0, (H + 3.0) * math.cos(lean)
+        rear = math.acos(min(0.999, top / (deck + reach)))
+        apex = Vector((0, 0, top + thick * math.sin(lean)))
+        v = Vector((0, -math.sin(lean), -math.cos(lean)))
+        out = Vector((0, -math.cos(lean), math.sin(lean)))
+        lid = frame(apex + v * (H / 2 + reach) + out * (thick + 0.8), (-1, 0, 0), v)
+        vb = Vector((0, -math.sin(rear), math.cos(rear)))
+        up = Vector((0, math.cos(rear), math.sin(rear)))
+        fr = frame(apex - vb * (deck / 2 + reach) + up * (base + 0.8), (-1, 0, 0), vb)
+    else:
+        lift = 0.9 if q["small"] else 0.0
+        fr = frame((0, 0, base + lift), (1, 0, 0), (0, 1, 0))
+        t = math.radians(body["hinge"] - 90)
+        v = Vector((0, math.sin(t), math.cos(t)))
+        hinge = Vector((0, deck / 2 - 6.2, base + lift + 1.4))
+        lid = frame(hinge + v * (H / 2 + 0.6), (1, 0, 0), v)
+    build_base(device, body, fr, mats, q, parent)
+    lid_body = {"kind": "lid", "width": W, "height": H, "depth": thick, "radius": R, "rim": body["rim"], "edge": "flat"}
+    d = slab_shell("lid", lid_body, pose["screens"], dict(mats, back=mats["body"]), q, lid, parent)
     corners = {}
     s = pose["screens"][0]
-    _, corners[s["id"]] = add_screen(s, W, H, lid, d, q, parent)
+    _, corners[s["id"]], _ = add_screen(s, W, H, lid, d, q, parent, flip=tent)
     if body.get("camera", True) and q["small"]:
         c = Mesh("webcam", lid)
         turned(c, 0, H / 2 - (body["rim"] + s["rect"]["y"]) / 2, [(0.95, d - 0.01), (0.6, d - 0.012), (0.3, d - 0.012)], [mats["dark"], mats["lens"], mats["lens"]], 18)
         c.build(parent)
-    bpy.ops.mesh.primitive_cylinder_add(vertices=max(12, q["disc"] // 2), radius=3.1 * MM, depth=W * 0.84 * MM, location=(hinge + normal_back * 1.6) * MM, rotation=(0, math.pi / 2, 0))
-    cyl = bpy.context.object
-    cyl.name = "hinge"
-    cyl.data.materials.append(mats["dark"])
-    cyl.data.shade_smooth()
-    cyl.data.set_sharp_from_angle(angle=math.radians(40))
-    cyl.parent = parent
+    seg = max(12, q["disc"] // 2)
+    if body.get("hinges") == "pair":
+        # Two exposed barrels, so the lid can travel all the way round.
+        axis = apex + Vector((0, 0, -1.2)) if tent else Vector((0, deck / 2 - 1.2, base + lift + 0.6))
+        for x in (-1, 1):
+            rod(f"hinge_{x}", frame(axis + Vector((x * W * 0.31, 0, 0)), (1, 0, 0), (0, 0, 1)), 3.4 if not tent else 4.6, 38, mats["edge"], seg, parent)
+    else:
+        back = Vector((0, math.cos(t), -math.sin(t)))
+        rod("hinge", frame(hinge + back * 1.6, (1, 0, 0), (0, 0, 1)), 3.1, W * 0.84, mats["dark"], seg, parent)
+    parent["bz_lift"] = 0.0
     return corners
+
+
+def desk_set(mats, q, parent, front):
+    """A blank keyboard and mouse in front of a desktop computer."""
+    kw, plate_w, plate_h, tall = 277, 291, 116, 7.0
+    tilt = Matrix.Rotation(math.radians(3.2), 4, "X")
+    y = front - plate_h / 2
+    fr = Matrix.Translation(Vector((-46 * MM, y * MM, 0))) @ tilt @ frame((0, 0, tall + 3.6), (1, 0, 0), (0, 1, 0))
+    m = Mesh("keyboard_plate", fr)
+    seg = q["corner"]
+    prev = ring(m, plate_w, plate_h, 7, tall, seg, 0.8)
+    m.cap(prev, mats["body"], back=True)
+    for i, d in ((0, tall - 0.8), *bevel(0.7, max(1, q["bevel"]), 0, 90)):
+        cur = ring(m, plate_w, plate_h, 7, d, seg, i)
+        m.strip(prev, cur, mats["body"])
+        prev = cur
+    m.cap(prev, mats["body"])
+    m.build(parent)
+    keys = fr @ Matrix.Translation(Vector((0, kw / 14.5 * 2.81 * MM, -1.25 * MM)))
+    build_keyboard(keys, kw, mats, q, parent)
+    # Mouse: stacked outlines that shrink over a dome, higher at the back.
+    fr = frame((172, y, 0), (1, 0, 0), (0, 1, 0))
+    m = Mesh("mouse", fr)
+    n = 14 if q["small"] else 6
+    prev = ring(m, 58, 106, 29, 0, seg, 1.6)
+    m.cap(prev, mats["dark"], back=True)
+    for i in range(n + 1):
+        a = math.pi / 2 * i / n
+        k = math.cos(a) ** 0.62 if i < n else 0.0
+        z = 6 + 27 * math.sin(a)
+        if i == n:
+            cur = m.add([(0, 4, -33.0)] * len(prev))
+            break
+        w, h = 61 * k, 109 * k
+        cur = m.add([(x, yy + 4 * math.sin(a), -(z - 5.5 * math.sin(a) * max(0.0, -yy / 54.5))) for x, yy in outline(w, h, w / 2, seg)])
+        m.strip(prev, cur, mats["body"])
+        prev = cur
+    m.cap(prev, mats["body"])
+    m.build(parent, sharp=60)
+    if q["small"]:
+        rod("wheel", frame((172, y + 26, 27.2), (1, 0, 0), (0, 0, 1)), 5.2, 5.5, mats["dark"], 24, parent)
 
 
 def build_display(device, pose, mats, q, parent):
@@ -561,34 +921,90 @@ def build_display(device, pose, mats, q, parent):
     st = body["stand"]
     lift = st["drop"]
     fr = frame((0, -D / 2, lift + H / 2), (1, 0, 0), (0, 0, 1))
-    panel = {"kind": "panel", "width": W, "height": H, "depth": D * 0.45, "radius": body["radius"], "rim": body["rim"], "edge": "flat"}
+    thick = D * 0.45
+    panel = {"kind": "panel", "width": W, "height": H, "depth": thick, "radius": body["radius"], "rim": body["rim"], "edge": "flat"}
     d = slab_shell("panel", panel, pose["screens"], dict(mats, back=mats["body"]), q, fr, parent)
     corners = {}
     s = pose["screens"][0]
-    _, corners[s["id"]] = add_screen(s, W, H, fr, d, q, parent)
-    # Electronics housing behind the panel.
+    _, corners[s["id"]], _ = add_screen(s, W, H, fr, d, q, parent)
+    parent["bz_lift"] = 0.0
+    back = back_frame(fr, 0)
+    seg = q["corner"]
+    # Electronics housing behind the panel, with a vent near its top.
+    hw, hh, hr = (W * 0.62, H * 0.56, 16) if not body.get("grille") else (W * 0.9, H * 0.82, 24)
     m = Mesh("housing", fr)
-    prev = ring(m, W * 0.62, H * 0.56, 14, D, q["corner"], 6)
+    prev = ring(m, hw, hh, hr, D, seg, 6)
     m.cap(prev, mats["body"], back=True)
-    cur = ring(m, W * 0.62, H * 0.56, 14, D * 0.8, q["corner"])
-    m.strip(prev, cur, mats["body"])
-    m.strip(cur, ring(m, W * 0.7, H * 0.66, 20, D * 0.45, q["corner"]), mats["body"])
+    for i in range(1, 4):
+        a = math.radians(30 * i)
+        cur = ring(m, hw, hh, hr, D - 6 * (1 - math.cos(a)), seg, 6 * (1 - math.sin(a)))
+        m.strip(prev, cur, mats["body"])
+        prev = cur
+    m.strip(prev, ring(m, hw + 14, hh + 14, hr + 7, thick - 0.05, seg), mats["body"])
     m.build(parent)
+    if q["small"]:
+        v = Mesh("vents", back)
+        count = int(hw * 0.5 / 7)
+        for i in range(count):
+            v.cap(ring(v, 2.2, 11, 1.1, -D - 0.03, 4, at=((i - (count - 1) / 2) * 7, hh / 2 - 22)), mats["dark"])
+        v.build(parent)
+    if body.get("grille"):
+        # Speaker bar across the chin.
+        below = rect_bottom(s)
+        chin = H - below
+        g = Mesh("grille", fr)
+        y = H / 2 - below - chin * 0.52
+        width = s["rect"]["w"] * 0.985
+        if q["small"]:
+            pitch = 4.2
+            n = int(width / pitch)
+            for r in range(5):
+                for i in range(n - r % 2):
+                    x = (i - (n - 1 - r % 2) / 2) * pitch
+                    g.cap(disc(g, x, y + (r - 2) * pitch * 0.866, 1.25, d - 0.02, 6), mats["grille"])
+        else:
+            g.cap(ring(g, width, 18, 2, d - 0.02, 3, at=(0, y)), mats["dark"])
+        g.build(parent)
+        if q["small"]:
+            c = Mesh("webcam", fr)
+            turned(c, 0, H / 2 - (body["rim"] + s["rect"]["y"]) / 2, [(1.7, d - 0.01), (1.1, d - 0.02), (0.5, d - 0.02)], [mats["dark"], mats["lens"], mats["lens"]], 20)
+            c.build(parent)
     foot_t = max(4.0, W * 0.0085)
-    seg = max(3, q["corner"] // 2)
+    few = max(3, seg // 2)
     if st["type"] == "blade":
-        neck = frame((0, D * 0.35, (lift + H * 0.5) / 2), (1, 0, 0), (0, 0, 1))
-        n = Mesh("neck", neck)
-        nh = lift + H * 0.5 - foot_t * 0.5
-        a = ring(n, st["neck"], nh, 1.2, 9, seg)
+        # The neck starts inside the back of the housing, never in front of it.
+        top = lift + H * 0.5 + 34
+        near = D / 2 - 1.5
+        n = Mesh("neck", frame((0, near, top / 2 + foot_t * 0.25), (1, 0, 0), (0, 0, 1)))
+        nh = top - foot_t * 0.5
+        a = ring(n, st["neck"], nh, 5, 10, few, 1.2)
         n.cap(a, mats["body"], back=True)
-        for i, dd in ((0, 8.2), (0, 0.8), (0.8, 0)):
-            c = ring(n, st["neck"], nh, 1.2, dd, seg, i)
+        for i, dd in ((0.35, 9.65), (0, 8.8), (0, 1.2), (0.35, 0.35), (1.2, 0)):
+            c = ring(n, st["neck"], nh, 5, dd, few, i)
             n.strip(a, c, mats["body"])
             a = c
         n.cap(a, mats["body"])
         n.build(parent)
-        bar("foot", frame((0, D * 0.12, 0), (1, 0, 0), (0, 1, 0)), st["footWidth"], st["footDepth"], 7, foot_t, mats["body"], q["corner"], q["bevel"], parent, min(1.4, foot_t * 0.4))
+        # Mounting collar and cable opening.
+        bar("collar", back_frame(frame((0, near + 0.5, lift + H * 0.5), (1, 0, 0), (0, 0, 1)), 0), st["neck"] * 1.5, st["neck"] * 1.5, 9, 4.5, mats["body"], few, min(3, q["bevel"]), parent, 1.0)
+        if q["small"]:
+            hole = Mesh("cable_hole", back_frame(frame((0, near + 10.02, lift * 0.55), (1, 0, 0), (0, 0, 1)), 0))
+            o = disc(hole, 0, 0, st["neck"] * 0.24, -0.02, 40)
+            i = disc(hole, 0, 0, st["neck"] * 0.21, -0.02, 40)
+            hole.strip(o, i, mats["edge"])
+            hole.cap(i, mats["dark"])
+            hole.build(parent)
+        fr_foot = frame((0, D * 0.12, 0), (1, 0, 0), (0, 1, 0))
+        bar("foot", fr_foot, st["footWidth"], st["footDepth"], min(22, st["footDepth"] * 0.12), foot_t, mats["body"], seg, q["bevel"], parent, min(1.6, foot_t * 0.4))
+    elif st["type"] == "loop":
+        # One round bar: down behind the panel, forward along the table and back up.
+        r = st["neck"] / 2
+        x, rear, near = st["footWidth"] / 2, st["footDepth"] * 0.52, -st["footDepth"] * 0.48
+        high = lift + H * 0.34
+        path = [(-x, D / 2 - r * 0.6, high), (-x, rear, r), (-x, near, r), (x, near, r), (x, rear, r), (x, D / 2 - r * 0.6, high)]
+        tube("loop", rounded(path, 26, 10 if q["small"] else 4), r, mats["edge"], 24 if q["small"] else 8, parent)
+        for sx in (-1, 1):
+            bar(f"clamp_{sx}", back_frame(frame((sx * x, D / 2 - 0.5, high - 9), (1, 0, 0), (0, 0, 1)), 0), 24, 42, 8, r * 2 + 1.5, mats["body"], few, min(3, q["bevel"]), parent, 1.0)
     else:
         for i, sx in enumerate((-1, 1)):
             x = sx * st["footWidth"] / 2
@@ -600,6 +1016,8 @@ def build_display(device, pose, mats, q, parent):
             n.cap(b, mats["body"], back=True)
             n.strip(b, a, mats["body"])
             n.build(parent)
+    if body.get("deskSet"):
+        desk_set(mats, q, parent, -max(st["footDepth"] * 0.48, D) - 34)
     return corners
 
 
@@ -610,8 +1028,17 @@ def build_watch(device, pose, mats, q, parent):
     seg = q["corner"] * 2
     m = Mesh("body", fr)
     steps = q["bevel"] * 3
-    prev = ring(m, W, H, R, D, seg, 5)
-    m.cap(prev, mats["dark"], back=True)
+    # Sensor dome on the back, then the case, then a bezel around the glass.
+    small = min(W, H)
+    prev = ring(m, W - small * 0.36, H - small * 0.36, max(R - small * 0.18, small * 0.2), D + 1.3, seg, 1.2)
+    m.cap(prev, mats["lens"], back=True)
+    for inset, d in ((0.3, D + 1.0), (0, D + 0.3), (0, D)):
+        cur = ring(m, W - small * 0.36, H - small * 0.36, max(R - small * 0.18, small * 0.2), d, seg, inset)
+        m.strip(prev, cur, mats["glass"])
+        prev = cur
+    cur = ring(m, W, H, R, D, seg, 3.4)
+    m.strip(prev, cur, mats["edge"])
+    prev = cur
     for i in range(steps + 1):
         a = math.radians(90 - 180 * i / steps)
         inset = 2.0 * (1 - math.cos(a)) if a > 0 else 1.1 * (1 - math.cos(a))
@@ -631,42 +1058,118 @@ def build_watch(device, pose, mats, q, parent):
     hole = ring(m, rect["w"], rect["h"], s["radius"], -lip, seg)
     m.strip(prev, hole, mats["glass"])
     m.build(parent)
-    sq = dict(q, corner=seg)
-    _, c = add_screen(s, W, H, fr, -lip, sq, parent)
+    _, c, _ = add_screen(s, W, H, fr, -lip, dict(q, corner=seg), parent)
     if body.get("crown", True):
-        side = frame((W / 2 - 0.4, 0, H * 0.115), (0, 1, 0), (0, 0, 1))
+        # The crown sits on a short collar that reaches into the case.
+        side = frame((W / 2 - 1.2, 0, H * 0.115), (0, 1, 0), (0, 0, 1))
         k = Mesh("crown", side)
-        rr = H * 0.085
-        turned(k, 0, 0, [(rr * 0.8, 0), (rr * 0.8, -0.7), (rr, -0.8), (rr, -2.5), (rr * 0.9, -2.8), (rr * 0.2, -2.8)], [mats["body"]] * 3 + [mats["edge"]] * 3, q["disc"])
+        rr = min(H * 0.085, D * 0.36)
+        turned(k, 0, 0, [(rr * 0.72, 0), (rr * 0.72, -1.7), (rr * 0.96, -1.75), (rr, -1.95), (rr, -3.3), (rr * 0.92, -3.6), (rr * 0.5, -3.68), (rr * 0.45, -3.55)], [mats["body"]] * 3 + [mats["edge"]] * 5, q["disc"])
+        if q["small"]:
+            ridges = 30
+            for i in range(ridges):
+                a = 2 * math.pi * i / ridges
+                g = [((rr + 0.03) * math.cos(a + da), (rr + 0.03) * math.sin(a + da), dd) for da, dd in ((-0.03, -2.05), (0.03, -2.05), (0.03, -3.2), (-0.03, -3.2))]
+                k.face(k.add(g), mats["dark"])
         k.build(parent)
-        bar("button_0", frame((W / 2 - 0.5, 0, -H * 0.16), (0, 0, 1), (0, -1, 0)), H * 0.2, D * 0.26, D * 0.13, 1.4, mats["body"], 6, min(3, q["bevel"]), parent, 0.3)
-    # Straps follow an arc away from the case.
-    sw, L, t = body["strapWidth"], body["strapLength"], 2.4
-    n = 26 if q["small"] else 9
-    for sign, name in ((1, "strap_top"), (-1, "strap_bottom")):
-        g = Mesh(name, Matrix.Identity(4))
+        bar("button_0", frame((W / 2 - 1.3, 0, -H * 0.17), (0, 0, 1), (0, -1, 0)), H * 0.2, min(3.4, D * 0.3), min(1.7, D * 0.15), 2.1, mats["body"], 6, min(3, q["bevel"]), parent, 0.35)
+    # The strap is closed, as if worn: an oval behind the case.
+    sw, t = body["strapWidth"], 2.5
+    b, a = H / 2 + 9.5, H * 0.6
+    start = math.asin((H / 2 - 2.4) / b)
+    yc = 1.2 + a * math.cos(start)
+    n = 64 if q["small"] else 22
+    style = body.get("strap", "sport")
+
+    def at(f, off):
+        """Point and outward normal on the oval; f runs 0..1 from the top of the case round to the bottom."""
+        ang = start + (2 * math.pi - 2 * start) * f
+        y, z = yc - a * math.cos(ang), b * math.sin(ang)
+        ny, nz = -math.cos(ang) / a, math.sin(ang) / b
+        k = math.hypot(ny, nz)
+        return y + ny / k * off, z + nz / k * off, (ny / k, nz / k)
+
+    def band(name, f0, f1, off, wide, count, mat, thick=t, tip=False):
+        g = Mesh(name)
         prev = None
-        bend = 58.0
-        z0, y0 = H / 2 - 3.2, 0.6
-        for i in range(n + 1):
-            f = i / n
-            ang = f * f * L / bend * 1.15 + f * 0.22
-            if i:
-                step = L / n
-                z0 += step * math.cos(ang)
-                y0 += step * math.sin(ang)
-            taper = sw * (1 - 0.13 * f) / 2
-            ny, nz = -math.cos(ang), math.sin(ang)
-            e = 0.7
-            sec = [(-taper, -t / 2 + e), (-taper + e, -t / 2), (taper - e, -t / 2), (taper, -t / 2 + e), (taper, t / 2 - e), (taper - e, t / 2), (-taper + e, t / 2), (-taper, t / 2 - e)]
-            cur = g.add([(x, y0 - ny * k, sign * (z0 - nz * k)) for x, k in sec])
+        e = 0.7
+        for i in range(count + 1):
+            f = f0 + (f1 - f0) * i / count
+            half = wide(f) / 2
+            if tip and f > f1 - 0.03:
+                half *= math.sqrt(max(0.05, 1 - ((f - (f1 - 0.03)) / 0.03) ** 2))
+            sec = [(-half, off + e), (-half, off + thick - e), (-half + e, off + thick), (half - e, off + thick), (half, off + thick - e), (half, off + e), (half - e, off), (-half + e, off)]
+            cur = g.add([(x, *at(f, k)[:2]) for x, k in sec])
             if prev:
-                g.strip(prev, cur, mats["strap"]) if sign > 0 else g.strip(cur, prev, mats["strap"])
+                g.strip(cur, prev, mat)
             else:
-                g.cap(cur if sign < 0 else list(reversed(cur)), mats["strap"])
+                g.cap(cur, mat)
             prev = cur
-        g.cap(prev if sign > 0 else list(reversed(prev)), mats["strap"])
-        g.build(parent, sharp=50)
+        g.cap(prev, mat, back=True)
+        return g.build(parent, sharp=50)
+
+    width = lambda f: sw * (1 - 0.18 * min(1.0, 2.2 * min(f, 1 - f)))  # noqa: E731
+    band("strap", 0.0, 1.0, -t / 2, width, n, mats["strap"])
+    if q["small"]:
+        # Overlapping tail with a buckle on the outside, near the bottom.
+        tail = lambda f: width(f) - 0.4  # noqa: E731
+        band("strap_tail", 0.50, 0.72, t / 2 + 0.05, tail, 26, mats["strap"], 2.0, tip=True)
+        y, z, nrm = at(0.53, t / 2 + 1.1)
+        w0 = width(0.53)
+        tangent = Vector((0, nrm[1], -nrm[0]))
+        fb = frame((0, y, z), (1, 0, 0), tangent)
+        k = Mesh("buckle", fb)
+        outer = ring(k, w0 + 5, 9, 2.4, -1.6, 6)
+        inner = ring(k, w0 + 5, 9, 2.4, -1.6, 6, 1.6)
+        outer2 = ring(k, w0 + 5, 9, 2.4, 1.6, 6)
+        inner2 = ring(k, w0 + 5, 9, 2.4, 1.6, 6, 1.6)
+        for p0, p1 in ((outer2, outer), (outer, inner), (inner, inner2), (inner2, outer2)):
+            k.strip(p0, p1, mats["edge"])
+        k.build(parent)
+        holes = Mesh("strap_holes")
+        for i in range(6):
+            f = 0.6 + i * 0.026
+            y, z, nrm = at(f, t / 2 + 2.08)
+            tv = Vector((0, nrm[1], -nrm[0]))
+            pts = []
+            for j in range(12):
+                p = Vector((0, y, z)) + Vector((1, 0, 0)) * 1.0 * math.cos(math.pi * j / 6) + tv * 1.0 * math.sin(math.pi * j / 6)
+                pts.append(tuple(p))
+            holes.cap(holes.add(pts), mats["dark"], back=True)
+        holes.build(parent)
+    if style == "stitched":
+        # Lugs hold the strap, and two rows of stitches run along it.
+        for sz in (1, -1):
+            for sx in (1, -1):
+                lug_x = sx * (sw / 2 + 1.75)
+                rows = []
+                g = Mesh(f"lug_{sx}_{sz}")
+                for i in range(7):
+                    f = i / 6
+                    z, y = H / 2 - 6.5 + 10.5 * f, D * 0.02 + 5.2 * f * f - 0.6
+                    hw, tall = 1.55, 3.6 - 1.5 * f
+                    rows.append(g.add([(lug_x + dx * hw, y + dy * tall, sz * z) for dx, dy in ((-1, -0.5), (1, -0.5), (1, 0.5), (-1, 0.5))]))
+                order = rows if sz > 0 else rows[::-1]
+                for r0, r1 in zip(order, order[1:]):
+                    g.strip(r0, r1, mats["body"])
+                g.cap(order[-1], mats["body"])
+                g.cap(order[0], mats["body"], back=True)
+                g.build(parent, sharp=60)
+        if q["small"]:
+            thread = Mesh("stitches")
+            count = 58
+            for i in range(count):
+                f = 0.035 + 0.93 * i / (count - 1)
+                if 0.49 < f < 0.73:
+                    continue
+                for sx in (-1, 1):
+                    x = sx * (width(f) / 2 - 1.9)
+                    y0, z0, _ = at(f, t / 2 + 0.03)
+                    y1, z1, _ = at(f + 0.0085, t / 2 + 0.03)
+                    quad = [(x - 0.17, y0, z0), (x + 0.17, y0, z0), (x + 0.17, y1, z1), (x - 0.17, y1, z1)]
+                    thread.face(thread.add(quad[::-1]), mats["thread"])
+            thread.build(parent)
+    parent["bz_lift"] = (b + t / 2) * MM
     return {s["id"]: c}
 
 

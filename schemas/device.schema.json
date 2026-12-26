@@ -193,7 +193,9 @@
                     "enum": [
                       "none",
                       "single",
+                      "pair",
                       "bar",
+                      "pill",
                       "stack"
                     ]
                   },
@@ -217,6 +219,12 @@
                       },
                       "at": {
                         "type": "number"
+                      },
+                      "angle": {
+                        "default": 180,
+                        "type": "number",
+                        "minimum": 60,
+                        "maximum": 180
                       }
                     },
                     "required": [
@@ -228,6 +236,48 @@
                   "seam": {
                     "default": false,
                     "type": "boolean"
+                  },
+                  "spine": {
+                    "type": "object",
+                    "properties": {
+                      "side": {
+                        "type": "string",
+                        "enum": [
+                          "left",
+                          "top"
+                        ]
+                      },
+                      "radius": {
+                        "type": "number",
+                        "minimum": 0.5,
+                        "maximum": 20
+                      }
+                    },
+                    "required": [
+                      "side",
+                      "radius"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "key": {
+                    "type": "object",
+                    "properties": {
+                      "w": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "h": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "w",
+                      "h"
+                    ],
+                    "additionalProperties": false
                   }
                 },
                 "required": [
@@ -284,11 +334,23 @@
                   "hinge": {
                     "type": "number",
                     "minimum": 60,
-                    "maximum": 150
+                    "maximum": 340
                   },
                   "camera": {
                     "default": true,
                     "type": "boolean"
+                  },
+                  "speakers": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "hinges": {
+                    "default": "bar",
+                    "type": "string",
+                    "enum": [
+                      "bar",
+                      "pair"
+                    ]
                   }
                 },
                 "required": [
@@ -341,7 +403,8 @@
                         "type": "string",
                         "enum": [
                           "blade",
-                          "feet"
+                          "feet",
+                          "loop"
                         ]
                       },
                       "neck": {
@@ -373,6 +436,14 @@
                       "footDepth"
                     ],
                     "additionalProperties": false
+                  },
+                  "grille": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "deskSet": {
+                    "default": false,
+                    "type": "boolean"
                   }
                 },
                 "required": [
@@ -429,6 +500,14 @@
                   "crown": {
                     "default": true,
                     "type": "boolean"
+                  },
+                  "strap": {
+                    "default": "sport",
+                    "type": "string",
+                    "enum": [
+                      "sport",
+                      "stitched"
+                    ]
                   }
                 },
                 "required": [

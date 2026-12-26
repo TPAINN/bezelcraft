@@ -17,6 +17,8 @@ export interface Box {
   r: number;
   /** Bottom corner radius when it differs from the top. */
   rb?: number | undefined;
+  /** All four radii when they differ: top left, top right, bottom right, bottom left. */
+  rs?: readonly [number, number, number, number] | undefined;
 }
 export interface FrameScreen extends Box {
   id: string;
@@ -39,14 +41,23 @@ const n = (value: number) => String(Math.round(value * 1000) / 1000);
 /** Rounded rectangle markup shared by frames, masks and clip paths. */
 export function rr(b: Box, attrs: string): string {
   const r = Math.max(0, Math.min(b.r, b.w / 2, b.h / 2));
-  if (b.rb !== undefined && b.rb !== b.r) {
-    const q = Math.max(0, Math.min(b.rb, b.w / 2, b.h / 2));
+  if (b.rs || (b.rb !== undefined && b.rb !== b.r)) {
+    const [tl, tr, br, bl] = corners(b).map((k) => Math.max(0, Math.min(k, b.w / 2, b.h / 2))) as [number, number, number, number];
     const arc = (k: number, dx: number, dy: number) => (k > 0 ? `a${n(k)} ${n(k)} 0 0 1 ${n(dx * k)} ${n(dy * k)}` : '');
-    return `<path d="M${n(b.x + r)} ${n(b.y)}H${n(b.x + b.w - r)}${arc(r, 1, 1)}V${n(b.y + b.h - q)}${arc(q, -1, 1)}H${n(b.x + q)}${arc(q, -1, -1)}V${n(b.y + r)}${arc(r, 1, -1)}Z" ${attrs}/>`;
+    return `<path d="M${n(b.x + tl)} ${n(b.y)}H${n(b.x + b.w - tr)}${arc(tr, 1, 1)}V${n(b.y + b.h - br)}${arc(br, -1, 1)}H${n(b.x + bl)}${arc(bl, -1, -1)}V${n(b.y + tl)}${arc(tl, 1, -1)}Z" ${attrs}/>`;
   }
   return `<rect x="${n(b.x)}" y="${n(b.y)}" width="${n(b.w)}" height="${n(b.h)}" rx="${n(r)}" ${attrs}/>`;
 }
-const inset = (b: Box, d: number): Box => ({ x: b.x + d, y: b.y + d, w: b.w - 2 * d, h: b.h - 2 * d, r: Math.max(0, b.r - d), ...(b.rb === undefined ? {} : { rb: Math.max(0, b.rb - d) }) });
+const corners = (b: Box): readonly [number, number, number, number] => b.rs ?? [b.r, b.r, b.rb ?? b.r, b.rb ?? b.r];
+const inset = (b: Box, d: number): Box => ({
+  x: b.x + d,
+  y: b.y + d,
+  w: b.w - 2 * d,
+  h: b.h - 2 * d,
+  r: Math.max(0, b.r - d),
+  ...(b.rb === undefined ? {} : { rb: Math.max(0, b.rb - d) }),
+  ...(b.rs ? { rs: b.rs.map((k) => Math.max(0, k - d)) as [number, number, number, number] } : {}),
+});
 const stops = (list: [number, string, number?][]) =>
   list.map(([o, c, a]) => `<stop offset="${n(o)}" stop-color="${c}"${a === undefined ? '' : ` stop-opacity="${n(a)}"`}/>`).join('');
 
@@ -83,9 +94,18 @@ const panel = (s: Screen, colour = '#050506') => rr(inset(asScreen(s), -0.06), `
 /* ------------------------------------------------------------------ slab */
 
 function slab(body: Extract<Body, { kind: 'slab' }>, screens: Screen[], f: Finish, uid: string): FrameDrawing {
-  const outer: Box = { x: 0, y: 0, w: body.width, h: body.height, r: body.radius };
+  const { spine } = body;
+  const R = body.radius;
+  // Next to the hinge a closed foldable has squarer corners.
+  const outer: Box = { x: 0, y: 0, w: body.width, h: body.height, r: R, ...(spine ? { rs: spine.side === 'left' ? [spine.radius, R, R, spine.radius] : [spine.radius, spine.radius, R, R] } : {}) };
   const glass = inset(outer, body.rim);
   const out = 0.55;
+  const cover = 0.85;
+  const hinge = !spine
+    ? ''
+    : spine.side === 'left'
+      ? rr({ x: -cover, y: spine.radius + 0.6, w: cover + 1, h: body.height - 2 * spine.radius - 1.2, r: 0.5 }, `fill="url(#${uid}-spine)"`)
+      : rr({ x: spine.radius + 0.6, y: -cover, w: body.width - 2 * spine.radius - 1.2, h: cover + 1, r: 0.5 }, `fill="url(#${uid}-spine)"`);
   const btn = body.buttons
     .map((b) => {
       const vertical = b.side === 'left' || b.side === 'right';
@@ -106,9 +126,10 @@ function slab(body: Extract<Body, { kind: 'slab' }>, screens: Screen[], f: Finis
     `<linearGradient id="${uid}-btnv" x2="0" y2="1">${stops([[0, f.shade], [0.06, f.light], [0.16, f.body], [0.86, f.body], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-btnh">${stops([[0, f.shade], [0.06, f.light], [0.16, f.body], [0.86, f.body], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.3], [0.3, '#ffffff', 0.06], [0.7, '#ffffff', 0.04], [1, '#ffffff', 0.18]])}</linearGradient>` +
+    (spine ? `<linearGradient id="${uid}-spine"${spine.side === 'top' ? ' x2="0" y2="1"' : ''}>${stops([[0, f.shade], [0.18, mix(f.body, f.light, 0.6)], [0.42, f.body], [0.55, mix(f.shade, '#000000', 0.5)], [1, f.shade]])}</linearGradient>` : '') +
     lensDef(uid);
 
-  let under = btn + rr(outer, `fill="url(#${uid}-rim)"`) + rr(outer, `fill="url(#${uid}-rimv)"`);
+  let under = hinge + btn + rr(outer, `fill="url(#${uid}-rim)"`) + rr(outer, `fill="url(#${uid}-rimv)"`);
   // Antenna breaks: hairlines across the metal, near the corners.
   if (f.metallic > 0.5 && body.rim > 0.6 && body.edge === 'flat') {
     const line = `fill="${mix(f.body, f.shade, 0.4)}"`;
@@ -122,6 +143,11 @@ function slab(body: Extract<Body, { kind: 'slab' }>, screens: Screen[], f: Finis
   if (body.speaker) {
     under += rr({ x: (body.width - body.speaker.w) / 2, y: body.rim + 0.28, w: body.speaker.w, h: body.speaker.h, r: body.speaker.h / 2 }, 'fill="#000" stroke="#fff" stroke-opacity=".09" stroke-width=".07"');
   }
+  if (body.key) {
+    const top = screens[0]!.rect.y + screens[0]!.rect.h;
+    const box: Box = { x: (body.width - body.key.w) / 2, y: (top + body.height - body.key.h) / 2, w: body.key.w, h: body.key.h, r: body.key.h / 2 };
+    under += rr(box, `fill="${mix(f.bezel, '#ffffff', 0.05)}" stroke="${mix(f.body, f.bezel, 0.25)}" stroke-width=".3"`);
+  }
   under += screens.map((s) => panel(s, body.front === 'matte' ? '#d9d7cf' : undefined)).join('');
 
   let over = screens.map((s) => cutouts(s, uid)).join('');
@@ -132,8 +158,8 @@ function slab(body: Extract<Body, { kind: 'slab' }>, screens: Screen[], f: Finis
     const band = vertical ? { x: body.crease.at - 3.2, y, w: 6.4, h } : { x, y: body.crease.at - 3.2, w, h: 6.4 };
     over = `<defs><linearGradient id="${uid}-crease"${vertical ? '' : ' x2="0" y2="1"'}>${shade}</linearGradient></defs>${rr({ ...band, r: 0 }, `fill="url(#${uid}-crease)"`)}` + over;
   }
-  const ox = body.buttons.some((b) => b.side === 'left' || b.side === 'right') ? out : 0;
-  const oy = body.buttons.some((b) => b.side === 'top' || b.side === 'bottom') ? out : 0;
+  const ox = Math.max(body.buttons.some((b) => b.side === 'left' || b.side === 'right') ? out : 0, spine?.side === 'left' ? cover : 0);
+  const oy = Math.max(body.buttons.some((b) => b.side === 'top' || b.side === 'bottom') ? out : 0, spine?.side === 'top' ? cover : 0);
   return {
     bounds: { x: -ox, y: -oy, w: body.width + 2 * ox, h: body.height + 2 * oy },
     defs,
@@ -202,8 +228,24 @@ function display(body: Extract<Body, { kind: 'display' }>, screens: Screen[], f:
     `<linearGradient id="${uid}-neck">${stops([[0, f.shade], [0.05, f.light], [0.14, f.body], [0.5, mix(f.body, f.light, 0.55)], [0.86, f.body], [0.95, f.light], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-neckv" x2="0" y2="1">${stops([[0, '#000000', 0.62], [0.32, '#000000', 0.16], [0.82, '#000000', 0], [1, '#000000', 0.3]])}</linearGradient>` +
     `<linearGradient id="${uid}-foot" x2="0" y2="1">${stops([[0, f.light], [0.22, f.body], [1, f.shade]])}</linearGradient>` +
+    (body.grille ? lensDef(uid) : '') +
     `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.22], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.1]])}</linearGradient>`;
   let base = '';
+  let front = '';
+  if (body.grille) {
+    // Speaker openings across the area below the screen, and a camera above it.
+    const s = screens[0]!.rect;
+    const w = s.w * 0.985;
+    const chin = body.height - s.y - s.h;
+    const pitch = 4.2;
+    const row = pitch * 0.866;
+    const y = s.y + s.h + chin * 0.52 - row * 2.5;
+    const x = (body.width - w) / 2;
+    front =
+      `<pattern id="${uid}-holes" x="${n(x)}" y="${n(y)}" width="${n(pitch)}" height="${n(row * 2)}" patternUnits="userSpaceOnUse"><g fill="${mix(f.bezel, '#ffffff', 0.17)}"><circle cx="${n(pitch / 2)}" cy="${n(row / 2)}" r="1.2"/><circle cx="0" cy="${n(row * 1.5)}" r="1.2"/><circle cx="${n(pitch)}" cy="${n(row * 1.5)}" r="1.2"/></g></pattern>` +
+      `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(row * 5)}" fill="url(#${uid}-holes)"/>` +
+      `<circle cx="${n(cx)}" cy="${n((body.rim + s.y) / 2)}" r="1.5" fill="#0c0e14"/><circle cx="${n(cx)}" cy="${n((body.rim + s.y) / 2)}" r=".8" fill="url(#${uid}-lens)"/>`;
+  }
   const silhouette: Box[] = [shell];
   if (stand.type === 'blade') {
     const nx = cx - stand.neck / 2;
@@ -212,6 +254,15 @@ function display(body: Extract<Body, { kind: 'display' }>, screens: Screen[], f:
       `<rect x="${n(nx)}" y="${n(body.height - 4)}" width="${n(stand.neck)}" height="${n(stand.drop + 4 - footH * 0.5)}" fill="url(#${uid}-neckv)"/>` +
       rr({ x: cx - stand.footWidth / 2, y: floor - footH, w: stand.footWidth, h: footH, r: footH * 0.42 }, `fill="url(#${uid}-foot)"`);
     silhouette.push({ x: cx - stand.footWidth / 2, y: floor - footH, w: stand.footWidth, h: footH, r: footH * 0.4 });
+  } else if (stand.type === 'loop') {
+    // One round bar: two legs behind the panel and a cross bar on the table.
+    const [a, b, t] = [cx - stand.footWidth / 2, cx + stand.footWidth / 2, stand.neck];
+    const y = floor - t / 2;
+    const line = `M${n(a)} ${n(body.height - 3)}V${n(y - 14)}q0 14 14 14H${n(b - 14)}q14 0 14 -14V${n(body.height - 3)}`;
+    base =
+      `<g fill="none"><path d="${line}" stroke="${mix(f.body, f.shade, 0.7)}" stroke-width="${n(t)}"/><path d="${line}" stroke="${f.body}" stroke-width="${n(t * 0.66)}"/><path d="${line}" stroke="${f.light}" stroke-width="${n(t * 0.22)}"/></g>` +
+      [a, b].map((x) => `<rect x="${n(x - t / 2)}" y="${n(body.height - 3)}" width="${n(t)}" height="${n(stand.drop * 0.5)}" fill="url(#${uid}-neckv)"/>`).join('');
+    silhouette.push({ x: a - t / 2, y: floor - t, w: b - a + t, h: t, r: t / 2 });
   } else {
     const spread = stand.footWidth / 2;
     for (const s of [-1, 1]) {
@@ -229,6 +280,7 @@ function display(body: Extract<Body, { kind: 'display' }>, screens: Screen[], f:
       rr(shell, `fill="url(#${uid}-shell)"`) +
       rr(glass, `fill="${f.bezel}"`) +
       rr(inset(glass, 0.2), `fill="none" stroke="url(#${uid}-edge)" stroke-width=".4"`) +
+      front +
       screens.map((s) => panel(s)).join(''),
     over: '',
     screens: screens.map(asScreen),
@@ -252,6 +304,7 @@ function watch(body: Extract<Body, { kind: 'watch' }>, screens: Screen[], f: Fin
     `<linearGradient id="${uid}-strap">${stops([[0, mix(strap, '#000000', 0.45)], [0.07, strap], [0.3, mix(strap, '#ffffff', 0.08)], [0.7, mix(strap, '#ffffff', 0.05)], [0.93, strap], [1, mix(strap, '#000000', 0.45)]])}</linearGradient>` +
     `<linearGradient id="${uid}-fadeT" x2="0" y2="1">${stops([[0, '#000000', 0.1], [0.6, '#000000', 0], [1, '#000000', 0.55]])}</linearGradient>` +
     `<linearGradient id="${uid}-fadeB" x2="0" y2="1">${stops([[0, '#000000', 0.55], [0.4, '#000000', 0], [1, '#000000', 0.16]])}</linearGradient>` +
+    (body.strap === 'stitched' ? `<linearGradient id="${uid}-lug">${stops([[0, f.shade], [0.3, f.light], [0.6, f.body], [1, f.shade]])}</linearGradient>` : '') +
     `<linearGradient id="${uid}-crown" x2="0" y2="1">${stops([[0, f.shade], [0.2, f.light], [0.5, f.body], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.34], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.16]])}</linearGradient>`;
   const strapPath = (up: boolean) => {
@@ -260,6 +313,21 @@ function watch(body: Extract<Body, { kind: 'watch' }>, screens: Screen[], f: Fin
     const r = 2.2 * (up ? 1 : -1);
     return `M${n(cx - sw / 2)} ${n(y0)}L${n(cx - sw / 2 + taper)} ${n(y1 + r)}Q${n(cx - sw / 2 + taper)} ${n(y1)} ${n(cx - sw / 2 + taper + 2.2)} ${n(y1)}H${n(cx + sw / 2 - taper - 2.2)}Q${n(cx + sw / 2 - taper)} ${n(y1)} ${n(cx + sw / 2 - taper)} ${n(y1 + r)}L${n(cx + sw / 2)} ${n(y0)}Z`;
   };
+  let detail = '';
+  if (body.strap === 'stitched') {
+    // Lugs on both sides of the strap, and two rows of stitches.
+    const lugs = [1, -1]
+      .flatMap((up) => [-1, 1].map((s) => {
+        const x = cx + s * (sw / 2 + 1.75);
+        const [y0, y1] = up > 0 ? [body.height * 0.2, -3.2] : [body.height * 0.8, body.height + 3.2];
+        return `<path d="M${n(x - 1.9)} ${n(y0)}L${n(x - 1.45)} ${n(y1 + up)}Q${n(x - 1.4)} ${n(y1)} ${n(x)} ${n(y1)}Q${n(x + 1.4)} ${n(y1)} ${n(x + 1.45)} ${n(y1 + up)}L${n(x + 1.9)} ${n(y0)}Z" fill="url(#${uid}-lug)"/>`;
+      }))
+      .join('');
+    const seam = [-1, 1]
+      .flatMap((s) => [[-0.6, -L + 1.6], [body.height + 0.6, body.height + L - 1.6]].map(([a, b]) => `<path d="M${n(cx + s * (sw / 2 - 1.9))} ${n(a!)}L${n(cx + s * (sw / 2 - taper - 1.7))} ${n(b!)}"/>`))
+      .join('');
+    detail = `<g fill="none" stroke="#cfc7b6" stroke-opacity=".8" stroke-width=".32" stroke-dasharray="1.5 1">${seam}</g>${lugs}`;
+  }
   const crownBox: Box = { x: body.width - 0.8, y: body.height * 0.3, w: 2.4, h: body.height * 0.17, r: 0.9 };
   const sideBtn: Box = { x: body.width - 0.8, y: body.height * 0.56, w: 1.3, h: body.height * 0.2, r: 0.6 };
   const ridges = Array.from({ length: 6 }, (_, i) => `<rect x="${n(body.width + 0.25)}" y="${n(crownBox.y + 0.7 + (i * (crownBox.h - 1.4)) / 5.5)}" width="1.3" height=".28" fill="#000" fill-opacity=".34"/>`).join('');
@@ -269,6 +337,7 @@ function watch(body: Extract<Body, { kind: 'watch' }>, screens: Screen[], f: Fin
     under:
       `<path d="${strapPath(true)}" fill="url(#${uid}-strap)"/><path d="${strapPath(true)}" fill="url(#${uid}-fadeT)"/>` +
       `<path d="${strapPath(false)}" fill="url(#${uid}-strap)"/><path d="${strapPath(false)}" fill="url(#${uid}-fadeB)"/>` +
+      detail +
       (body.crown ? rr(crownBox, `fill="url(#${uid}-crown)"`) + ridges + rr(sideBtn, `fill="url(#${uid}-crown)"`) : '') +
       rr(shell, `fill="url(#${uid}-shell)"`) +
       rr(inset(shell, body.rim * 0.42), `fill="${mix(f.body, f.shade, 0.35)}"`) +
@@ -357,8 +426,29 @@ export function naturalOrientation(pose: Pose): Orientation {
   return r.w > r.h ? 'landscape' : 'portrait';
 }
 
+/** Whether showing the device this way needs a quarter turn. Refuses what the device does not support. */
+export function checkOrientation(device: Device, pose: Pose, wanted?: Orientation): boolean {
+  const natural = naturalOrientation(pose);
+  if (!wanted || wanted === natural || (device.category === 'watch' && wanted === 'portrait')) return false;
+  if (!device.orientations.includes(wanted) || pose.body.kind !== 'slab' || !hasFrame(pose)) {
+    throw new BezelError('E_UNSUPPORTED', `${device.id} cannot be shown in ${wanted}`, { hint: `Supported: ${device.orientations.join(', ')}` });
+  }
+  return true;
+}
+
+/** False for poses that only exist in 3D, such as a half-open phone. */
+export function hasFrame(pose: Pose): boolean {
+  const { body } = pose;
+  return !(body.kind === 'slab' && body.crease && body.crease.angle < 180) && !(body.kind === 'laptop' && body.hinge > 180);
+}
+
 export function drawFrame(device: Device, options: FrameOptions = {}): FrameDrawing {
   const pose = resolvePose(device, options.pose);
+  if (!hasFrame(pose)) {
+    throw new BezelError('E_UNSUPPORTED', `${device.id} in pose "${pose.id}" has no flat frame`, {
+      hint: `Use a studio preset that contains it or the live renderer. Flat poses: ${device.poses.filter(hasFrame).map((p) => p.id).join(', ')}`,
+    });
+  }
   const finish = resolveFinish(device, options.finish);
   const uid = options.uid ?? 'bz';
   const { body, screens } = pose;
@@ -369,18 +459,15 @@ export function drawFrame(device: Device, options: FrameOptions = {}): FrameDraw
     : body.kind === 'watch' ? watch(body, screens, finish, uid)
     : browser(body, screens, finish, uid);
 
-  const natural = naturalOrientation(pose);
-  const wanted = options.orientation ?? natural;
-  if (wanted === natural || (device.category === 'watch' && wanted === 'portrait')) return drawing;
-  if (!device.orientations.includes(wanted) || body.kind !== 'slab') {
-    throw new BezelError('E_UNSUPPORTED', `${device.id} cannot be shown in ${wanted}`, { hint: `Supported: ${device.orientations.join(', ')}` });
-  }
-  return rotateQuarter(drawing);
+  return checkOrientation(device, pose, options.orientation) ? rotateQuarter(drawing) : drawing;
 }
 
 /** Turn the device a quarter anticlockwise: its top edge ends up on the left. */
 function rotateQuarter(d: FrameDrawing): FrameDrawing {
-  const turn = (b: Box): Box => ({ x: b.y, y: -(b.x + b.w), w: b.h, h: b.w, r: b.r });
+  const turn = (b: Box): Box => {
+    const [tl, tr, br, bl] = corners(b);
+    return { x: b.y, y: -(b.x + b.w), w: b.h, h: b.w, r: b.r, ...(b.rs || b.rb !== undefined ? { rs: [tr, br, bl, tl] as const } : {}) };
+  };
   const g = (s: string) => (s ? `<g transform="matrix(0 -1 1 0 0 0)">${s}</g>` : '');
   const b = turn({ ...d.bounds, r: 0 });
   return {

@@ -4,12 +4,13 @@
   "id": "phone-slim",
   "name": "Slim phone",
   "category": "phone",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
-  "summary": "Flat-sided 6.3-inch slab with even narrow bezels and a centred camera. The default choice for app screenshots.",
+  "summary": "Very thin 6.3-inch slab with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.",
   "tags": [
     "modern",
+    "thin",
     "flat-edge",
     "punch-hole",
     "narrow-bezel"
@@ -26,7 +27,7 @@
         "kind": "slab",
         "width": 71.5,
         "height": 149.43,
-        "depth": 7.8,
+        "depth": 5.7,
         "radius": 11.4,
         "rim": 0.95,
         "edge": "flat",
@@ -51,7 +52,7 @@
           "w": 9,
           "h": 0.42
         },
-        "rearCamera": "bar",
+        "rearCamera": "pill",
         "front": "glass"
       },
       "screens": [
@@ -137,7 +138,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): body 5.7 mm deep instead of 7.8 mm; new rear housing."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

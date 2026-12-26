@@ -71,14 +71,48 @@ def overhead(scene):
     lights(scene, key=26, fill=0.3, side=5, scale=0.9, target=(0, 0, 0), key_at=(-1.1, 0.75, 0.95), side_at=(1.2, -0.4, 1.0), back_at=(0.4, 1.3, 0.9), key_size=(0.42, 0.34))
 
 
+def foldables(scene):
+    ground()
+    lights(scene, key=11, fill=0.25, side=14, scale=0.5, target=(0, 0, 0.06), key_at=(-1.1, -0.2, 1.5), side_at=(1.3, 0.45, 0.7), back_at=(0.1, 0.8, 1.9))
+
+
+def workspace(scene):
+    ground(9)
+    lights(scene, key=11, fill=0.27, side=11, scale=1.25, target=(0, 0, 0.15), key_at=(-1.0, -0.4, 1.5))
+
+
+def landscape_phone(scene):
+    ground()
+    lights(scene, key=12, fill=0.22, side=16, scale=0.36, target=(0, 0, 0.05), key_at=(-1.2, -0.1, 1.4), side_at=(1.35, -0.2, 0.6))
+    return [plinth(0.108, 0.02)]
+
+
+def story_phone(scene):
+    ground()
+    lights(scene, key=11, fill=0.24, side=15, scale=0.42, target=(0, 0, 0.09), key_at=(-1.15, -0.15, 1.35), side_at=(1.25, -0.15, 0.55))
+    return [plinth(0.054, 0.028)]
+
+
+def tent(scene):
+    ground()
+    lights(scene, key=10, fill=0.25, side=13, scale=0.72, target=(0, 0, 0.09), key_at=(-1.0, -0.3, 1.5))
+
+
+def watches(scene):
+    ground()
+    lights(scene, key=12, fill=0.24, side=15, scale=0.24, target=(0, 0, 0.03), key_at=(-1.1, -0.3, 1.4), side_at=(1.3, -0.2, 0.6))
+
+
 PLATES = {
     "hero-phone": {
+        "version": "1.1.0",
         "aspect": 4 / 3, "stage": hero_phone, "finishes": ["graphite", "silver"],
         "note": "Phone floating above a surface, seen from the upper right.",
         "devices": [{"slot": "phone", "device": "phone-slim", "at": (0.012, -0.072, 0.045), "pitch": -84, "roll": -5, "turn": 0}],
         "camera": {"focal": 85, "at": (0.222, -0.352, 0.438), "look": (0.004, 0.0, 0.036), "roll": 0},
     },
     "trio": {
+        "version": "1.1.0",
         "aspect": 16 / 9, "stage": trio, "finishes": ["silver", "graphite"],
         "note": "Laptop, tablet and phone standing on one surface, seen slightly from above.",
         "devices": [
@@ -89,12 +123,14 @@ PLATES = {
         "camera": {"focal": 85, "at": (0.0, -1.6, 0.34), "look": (0.0, 0, 0.108)},
     },
     "desk": {
+        "version": "1.1.0",
         "aspect": 4 / 3, "stage": desk, "finishes": ["silver", "graphite"],
         "note": "Laptop on a low round plinth, three-quarter view.",
         "devices": [{"slot": "laptop", "device": "laptop-thin", "at": (0, 0, 0.0345), "turn": 27}],
         "camera": {"focal": 85, "at": (0.0, -1.35, 0.52), "look": (0, 0, 0.115)},
     },
     "duo": {
+        "version": "1.1.0",
         "aspect": 4 / 3, "stage": duo, "finishes": ["graphite", "silver"],
         "note": "Tablet with a phone in front of it, seen from the left.",
         "devices": [
@@ -104,6 +140,7 @@ PLATES = {
         "camera": {"focal": 85, "at": (0.0, -1.04, 0.29), "look": (-0.02, 0, 0.116)},
     },
     "overhead": {
+        "version": "1.1.0",
         "aspect": 4 / 3, "stage": overhead, "finishes": ["graphite", "silver"],
         "note": "Tablet and phone lying flat, seen from directly above in low side light.",
         "devices": [
@@ -111,5 +148,51 @@ PLATES = {
             {"slot": "phone", "device": "phone-slim", "at": (0.105, -0.07, 0.0045), "pitch": -90, "turn": 0},
         ],
         "camera": {"focal": 100, "at": (-0.012, -0.001, 1.36), "look": (-0.012, 0, 0), "roll": 14},
+    },
+    "foldables": {
+        "aspect": 4 / 3, "stage": foldables, "finishes": ["graphite", "silver"],
+        "note": "Book-style foldable standing half open behind a half-open flip phone.",
+        "devices": [
+            {"slot": "book", "device": "phone-fold", "pose": "book", "at": (-0.052, 0.045, 0), "turn": 10},
+            {"slot": "flip", "device": "phone-flip", "pose": "half", "at": (0.082, -0.03, 0), "turn": -20},
+        ],
+        "camera": {"focal": 85, "at": (0.0, -0.86, 0.385), "look": (0.006, 0, 0.066)},
+    },
+    "workspace": {
+        "aspect": 16 / 9, "stage": workspace, "finishes": ["silver", "graphite"],
+        "note": "All-in-one desktop with keyboard and mouse, a tablet and a phone on one table.",
+        "devices": [
+            {"slot": "desktop", "device": "desktop-aio", "at": (-0.02, 0.06, 0), "turn": 0},
+            {"slot": "tablet", "device": "tablet-13", "at": (0.368, -0.03, 0), "pitch": -14, "turn": -17},
+            {"slot": "phone", "device": "phone-max", "at": (-0.345, -0.12, 0), "pitch": -14, "turn": 17},
+        ],
+        "camera": {"focal": 85, "at": (0.03, -2.55, 0.74), "look": (0.036, 0, 0.178)},
+    },
+    "landscape-phone": {
+        "aspect": 16 / 9, "stage": landscape_phone, "finishes": ["ink", "graphite"],
+        "note": "Large phone in landscape, leaning back on a low round plinth.",
+        "devices": [{"slot": "phone", "device": "phone-max", "landscape": True, "at": (0, -0.012, 0.0203), "pitch": -17, "turn": 21}],
+        "camera": {"focal": 85, "at": (0.0, -0.74, 0.2), "look": (0, 0, 0.047)},
+    },
+    "story-phone": {
+        "aspect": 9 / 16, "width": 2160, "stage": story_phone, "finishes": ["sand", "graphite"],
+        "note": "Phone standing on a small plinth in a tall frame, seen from slightly above.",
+        "devices": [{"slot": "phone", "device": "phone-slim", "at": (0, 0.004, 0.0283), "pitch": -9, "turn": 24}],
+        "camera": {"focal": 85, "at": (0.0, -0.66, 0.2), "look": (0, 0, 0.088)},
+    },
+    "tent": {
+        "aspect": 4 / 3, "stage": tent, "finishes": ["ink", "silver"],
+        "note": "Convertible laptop standing like a tent, screen facing the viewer.",
+        "devices": [{"slot": "laptop", "device": "laptop-convertible", "pose": "tent", "at": (0, 0, 0), "turn": 24}],
+        "camera": {"focal": 85, "at": (0.0, -1.3, 0.4), "look": (0, 0, 0.09)},
+    },
+    "watches": {
+        "aspect": 4 / 3, "stage": watches, "finishes": ["silver", "graphite"],
+        "note": "Round and square watch standing on their closed straps.",
+        "devices": [
+            {"slot": "round", "device": "watch-round", "at": (-0.031, 0.006, 0), "pitch": -12, "turn": 22},
+            {"slot": "square", "device": "watch-square", "at": (0.032, -0.006, 0), "pitch": -12, "turn": -20},
+        ],
+        "camera": {"focal": 100, "at": (0.0, -0.43, 0.13), "look": (0.0015, 0, 0.034)},
     },
 }

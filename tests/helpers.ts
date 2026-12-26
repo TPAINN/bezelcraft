@@ -2,6 +2,7 @@ import { mkdtemp, realpath, rm } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import type { TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
@@ -10,7 +11,14 @@ sharp.cache(false);
 
 export const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
-/** A throwaway project folder that removes itself. */
+/** Removes the thing when its test ends. `await using` would do this, but Node.js 22 cannot read it. */
+export async function cleaned<T extends AsyncDisposable>(t: TestContext, thing: Promise<T>): Promise<T> {
+  const made = await thing;
+  t.after(() => made[Symbol.asyncDispose]());
+  return made;
+}
+
+/** A throwaway project folder that can remove itself. */
 export async function project(): Promise<{ dir: string; [Symbol.asyncDispose](): Promise<void> }> {
   const dir = await realpath(await mkdtemp(path.join(tmpdir(), 'bezelcraft-test-')));
   return { dir, [Symbol.asyncDispose]: () => rm(dir, { recursive: true, force: true, maxRetries: 5 }) };

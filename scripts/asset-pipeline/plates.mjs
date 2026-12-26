@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const at = args.indexOf('--blender');
 const blender = at >= 0 ? args.splice(at, 2)[1] : (process.env.BLENDER ?? 'blender');
 const packOnly = args.includes('--pack-only');
-const all = ['hero-phone', 'trio', 'desk', 'duo', 'overhead'];
+const all = ['hero-phone', 'trio', 'desk', 'duo', 'overhead', 'foldables', 'workspace', 'landscape-phone', 'story-phone', 'tent', 'watches'];
 const wanted = args.filter((a) => !a.startsWith('--'));
 for (const w of wanted) if (!all.includes(w)) throw new Error(`Unknown plate "${w}". Available: ${all.join(', ')}`);
 const work = path.join(root, '.cache/plates');
@@ -85,11 +85,10 @@ const record = async (dir, file, data) => {
 for (const plate of wanted.length ? wanted : all) {
   const start = Date.now();
   if (!packOnly) await run(plate);
-  const { engine, id, width, height, screens, camera } = JSON.parse(await readFile(path.join(work, `${plate}.json`), 'utf8'));
-  const finishes = plate === 'trio' || plate === 'desk' ? ['silver', 'graphite'] : ['graphite', 'silver'];
+  const { engine, id, version, finishes, width, height, screens, camera } = JSON.parse(await readFile(path.join(work, `${plate}.json`), 'utf8'));
   const dir = path.join(root, 'assets/plates', plate);
   await mkdir(dir, { recursive: true });
-  const out = { $schema: '../../../schemas/plate.schema.json', schemaVersion: 1, id, version: '1.0.0', width, height, engine, beauty: {}, mask: undefined, screens, camera };
+  const out = { $schema: '../../../schemas/plate.schema.json', schemaVersion: 1, id, version, width, height, engine, beauty: {}, mask: undefined, screens, camera };
   for (const f of finishes) out.beauty[f] = await record(dir, `${f}.webp`, await beauty(path.join(work, `${plate}-${f}.png`)));
   out.mask = await record(dir, 'mask.webp', await mask(path.join(work, `${plate}-mask.png`)));
   await writeFile(path.join(dir, 'plate.json'), `${JSON.stringify(out, null, 2)}\n`);

@@ -4,15 +4,15 @@
   "id": "phone-fold",
   "name": "Book foldable",
   "category": "foldable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
-  "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a tall cover screen when closed.",
+  "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a tall outer screen. Open, closed, or standing half open in 3D.",
   "tags": [
     "foldable",
     "book",
     "crease",
-    "two-poses"
+    "three-poses"
   ],
   "orientations": [
     "portrait",
@@ -42,7 +42,7 @@
             "length": 9
           }
         ],
-        "rearCamera": "none",
+        "rearCamera": "bar",
         "front": "glass",
         "crease": {
           "axis": "vertical",
@@ -116,7 +116,11 @@
         ],
         "rearCamera": "bar",
         "front": "glass",
-        "seam": true
+        "seam": true,
+        "spine": {
+          "side": "left",
+          "radius": 2.8
+        }
       },
       "screens": [
         {
@@ -159,6 +163,79 @@
           }
         }
       ]
+    },
+    {
+      "id": "book",
+      "label": "Standing half open, main screen",
+      "body": {
+        "kind": "slab",
+        "width": 144.3,
+        "height": 155.3,
+        "depth": 4.7,
+        "radius": 9.4,
+        "rim": 0.95,
+        "edge": "flat",
+        "buttons": [
+          {
+            "side": "right",
+            "at": 42,
+            "length": 14
+          },
+          {
+            "side": "right",
+            "at": 62,
+            "length": 9
+          }
+        ],
+        "rearCamera": "bar",
+        "front": "glass",
+        "crease": {
+          "axis": "vertical",
+          "at": 72.15,
+          "angle": 128
+        }
+      },
+      "screens": [
+        {
+          "id": "inner",
+          "label": "Inner display",
+          "rect": {
+            "x": 3.2,
+            "y": 3.19,
+            "w": 137.9,
+            "h": 148.93
+          },
+          "radius": 6.2,
+          "cutouts": [
+            {
+              "type": "circle",
+              "cx": 108,
+              "cy": 8.4,
+              "r": 1.6
+            }
+          ],
+          "safeArea": {
+            "top": 7,
+            "right": 0,
+            "bottom": 4,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 768,
+              "height": 829
+            },
+            "deviceScaleFactor": 2.5,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "mesh": {
+            "node": "screen_inner",
+            "material": "BZ_Screen_inner",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
     }
   ],
   "finishes": [
@@ -191,7 +268,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): book pose; hinge cover, crease, rear cameras and outer screen on the open model."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

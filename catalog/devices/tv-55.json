@@ -4,7 +4,7 @@
   "id": "tv-55",
   "name": "55-inch television",
   "category": "tv",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
   "summary": "Large 16:9 television on two feet, with a very thin bezel. For streaming apps, signage and presentations.",
@@ -91,7 +91,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): rounded rear housing with vents."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

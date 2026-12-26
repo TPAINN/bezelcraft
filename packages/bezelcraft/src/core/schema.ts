@@ -91,13 +91,21 @@ export const bodySchema = z.discriminatedUnion('kind', [
     edge: z.enum(['flat', 'round']),
     buttons: z.array(button).max(8).default([]),
     speaker: z.strictObject({ w: mmPos, h: mmPos }).optional(),
-    rearCamera: z.enum(['none', 'single', 'bar', 'stack']).default('none'),
+    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'pill', 'stack']).default('none'),
     /** Matte plastic front (e-readers) instead of glass. */
     front: z.enum(['glass', 'matte']).default('glass'),
-    /** Fold line of an open foldable, in mm from the left (vertical) or top (horizontal). */
-    crease: z.strictObject({ axis: z.enum(['vertical', 'horizontal']), at: mm }).optional(),
+    /**
+     * Fold line of an open foldable, in mm from the left (vertical) or top (horizontal).
+     * `angle` is how far it is open in degrees. Below 180 the body is still described
+     * unfolded, and only the 3D renderers can draw it.
+     */
+    crease: z.strictObject({ axis: z.enum(['vertical', 'horizontal']), at: mm, angle: z.number().min(60).max(180).default(180) }).optional(),
     /** Closed foldables: a gap runs around the edge between the two halves. */
     seam: z.boolean().default(false),
+    /** Closed foldables: hinge cover on one side, where the two corners are squarer. */
+    spine: z.strictObject({ side: z.enum(['left', 'top']), radius: z.number().min(0.5).max(20) }).optional(),
+    /** Capsule key below the screen of a classic phone. */
+    key: z.strictObject({ w: mmPos, h: mmPos }).optional(),
   }),
   z.strictObject({
     kind: z.literal('laptop'),
@@ -109,9 +117,13 @@ export const bodySchema = z.discriminatedUnion('kind', [
     rim: z.number().min(0),
     deck: mmPos,
     baseDepth: mmPos,
-    /** Opening angle between deck and lid in degrees. */
-    hinge: z.number().min(60).max(150),
+    /** Opening angle between deck and lid in degrees. Above 180 the computer stands like a tent, screen outwards. */
+    hinge: z.number().min(60).max(340).refine((a) => a <= 150 || a >= 270, { message: 'use 60 to 150 for a laptop or 270 to 340 for a tent' }),
     camera: z.boolean().default(true),
+    /** Rows of speaker openings beside the keyboard. */
+    speakers: z.boolean().default(false),
+    /** One long barrel, or two exposed ones that let the lid turn all the way round. */
+    hinges: z.enum(['bar', 'pair']).default('bar'),
   }),
   z.strictObject({
     kind: z.literal('display'),
@@ -121,12 +133,16 @@ export const bodySchema = z.discriminatedUnion('kind', [
     radius: z.number().min(0),
     rim: z.number().min(0),
     stand: z.strictObject({
-      type: z.enum(['blade', 'feet']),
+      type: z.enum(['blade', 'feet', 'loop']),
       neck: mmPos,
       drop: mmPos,
       footWidth: mmPos,
       footDepth: mmPos,
     }),
+    /** Speaker openings across the area below the screen. */
+    grille: z.boolean().default(false),
+    /** Add a blank keyboard and mouse to the 3D model. */
+    deskSet: z.boolean().default(false),
   }),
   z.strictObject({
     kind: z.literal('watch'),
@@ -138,6 +154,7 @@ export const bodySchema = z.discriminatedUnion('kind', [
     strapWidth: mmPos,
     strapLength: mmPos,
     crown: z.boolean().default(true),
+    strap: z.enum(['sport', 'stitched']).default('sport'),
   }),
   z.strictObject({
     kind: z.literal('browser'),
@@ -199,7 +216,7 @@ export const deviceSchema = z
     summary: z.string().min(20).max(240),
     tags: z.array(id).min(1).max(12),
     orientations: z.array(z.enum(['portrait', 'landscape'])).min(1),
-    /** The first pose is the default. Foldables list open and closed poses. */
+    /** The first pose is the default. Foldables and convertibles list several. */
     poses: z.array(poseSchema).min(1).max(3),
     finishes: z.array(finishSchema).min(1).max(6),
     warnings: z.array(z.string()).default([]),
@@ -351,6 +368,16 @@ export const plateSchema = z.strictObject({
         /** Exact projected corners in pixels: top-left, top-right, bottom-right, bottom-left. */
         quad: z.array(z.tuple([z.number(), z.number()])).length(4),
         aspect: z.number().positive(),
+        /**
+         * A folded screen is several flat strips. Each covers the screenshot from the
+         * end of the one before it up to `to` (0..1), along x (left to right) or y.
+         */
+        bend: z
+          .strictObject({
+            axis: z.enum(['x', 'y']),
+            strips: z.array(z.strictObject({ to: z.number().min(0).max(1), quad: z.array(z.tuple([z.number(), z.number()])).length(4) })).min(2).max(32),
+          })
+          .optional(),
       }),
     )
     .min(1)
@@ -468,6 +495,8 @@ export const registrySchema = z.strictObject({
       attributionRequired: z.boolean(),
       orientations: z.array(z.string()),
       poses: z.array(z.string()),
+      /** Poses without a flat frame: only a studio scene or the live renderer can show them. */
+      only3d: z.array(z.string()),
       finishes: z.array(z.string()),
       screens: z.array(z.strictObject({ pose: id, id, aspect: z.number(), aspectLabel: z.string() })),
       renderers: z.array(z.enum(['flat', 'studio', 'live'])),
@@ -483,7 +512,7 @@ export const registrySchema = z.strictObject({
       renderer: z.enum(['flat', 'studio']),
       summary: z.string(),
       tags: z.array(z.string()),
-      slots: z.array(z.strictObject({ id, label: z.string(), device: id, categories: z.array(z.string()), optional: z.boolean() })),
+      slots: z.array(z.strictObject({ id, label: z.string(), device: id, pose: id.optional(), orientation: z.enum(['portrait', 'landscape']).optional(), categories: z.array(z.string()), optional: z.boolean() })),
       size: z.strictObject({ width: z.int(), height: z.int() }),
       bytes: z.int(),
     }),

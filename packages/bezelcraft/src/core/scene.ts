@@ -1,4 +1,4 @@
-import type { Quad } from './composite.ts';
+import type { Bend, Quad } from './composite.ts';
 import { drawFrame, naturalOrientation, rr, resolveFinish, resolvePose, type FrameDrawing } from './frame.ts';
 import { BezelError } from './errors.ts';
 import { shadowSchema, type Background, type Device, type FlatPreset, type Orientation, type Plate, type Preset, type Recipe, type Shadow, type StudioPreset } from './schema.ts';
@@ -18,6 +18,8 @@ export interface Use {
 export interface PlacedScreen {
   use: Use;
   quad: Quad;
+  /** Set for a folded screen in a studio plate. */
+  bend?: Bend | undefined;
   /** Set when the screen is axis-aligned on whole pixels, so no warp is needed. */
   rect?: { x: number; y: number; w: number; h: number };
   aspect: number;
@@ -250,13 +252,26 @@ export function buildStudioScene(recipe: Recipe, preset: StudioPreset, plate: Pl
     for (const [field, got, fixed] of locked) {
       if (got !== fixed) throw new BezelError('E_UNSUPPORTED', `Studio preset "${preset.id}" is pre-rendered with ${field} "${fixed}" in slot "${s.slot}"; "${got}" cannot be swapped in`, { hint: 'Use a flat preset or the live renderer to change the device, pose or orientation.' });
     }
-    const quad = s.quad.map(([x, y]) => [place.x + x * kx, place.y + y * ky]) as unknown as Quad;
-    const len = (i: number, j: number) => Math.hypot(quad[i]![0] - quad[j]![0], quad[i]![1] - quad[j]![1]);
+    const onCanvas = (q: typeof s.quad) => q.map(([x, y]) => [place.x + x * kx, place.y + y * ky]) as unknown as Quad;
+    const quad = onCanvas(s.quad);
+    const bend = s.bend && { axis: s.bend.axis, strips: s.bend.strips.map((t) => ({ to: t.to, quad: onCanvas(t.quad) })) };
+    const size = (q: Quad) => {
+      const len = (i: number, j: number) => Math.hypot(q[i]![0] - q[j]![0], q[i]![1] - q[j]![1]);
+      return { w: Math.max(len(0, 1), len(3, 2)), h: Math.max(len(0, 3), len(1, 2)) };
+    };
+    let pixels = size(quad);
+    if (bend) {
+      const parts = bend.strips.map((t) => size(t.quad));
+      const sum = (k: 'w' | 'h') => parts.reduce((total, p) => total + p[k], 0);
+      const max = (k: 'w' | 'h') => Math.max(...parts.map((p) => p[k]));
+      pixels = bend.axis === 'x' ? { w: sum('w'), h: max('h') } : { w: max('w'), h: sum('h') };
+    }
     return {
       use: { ...use, finish },
       quad,
+      ...(bend ? { bend } : {}),
       aspect: s.aspect,
-      pixels: { w: Math.max(len(0, 1), len(3, 2)), h: Math.max(len(0, 3), len(1, 2)) },
+      pixels,
       channel: { r: 0, g: 1, b: 2 }[s.channel],
     };
   });

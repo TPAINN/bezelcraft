@@ -4,10 +4,10 @@
   "id": "laptop-studio",
   "name": "16-inch laptop",
   "category": "laptop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
-  "summary": "Large 16-inch 16:10 laptop with a deeper base. For editors, analytics and other dense interfaces.",
+  "summary": "Large 16-inch 16:10 laptop with a deeper base and speakers beside the keys. For editors, analytics and other dense interfaces.",
   "tags": [
     "large",
     "aluminium",
@@ -31,7 +31,8 @@
         "deck": 248,
         "baseDepth": 15.6,
         "hinge": 109,
-        "camera": true
+        "camera": true,
+        "speakers": true
       },
       "screens": [
         {
@@ -99,7 +100,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): speaker openings beside the keyboard, rubber feet."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

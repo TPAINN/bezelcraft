@@ -4,7 +4,7 @@
   "id": "monitor-27",
   "name": "27-inch monitor",
   "category": "desktop",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "fidelity": "generic",
   "summary": "16:9 desktop monitor with thin even bezels on a single blade stand. For full-size desktop apps and sites.",
@@ -101,7 +101,9 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
-    "modifications": [],
+    "modifications": [
+      "1.1.0 (2026-12-26): stand neck no longer passes through the housing; rounded foot, mounting collar, vents and cable opening."
+    ],
     "upstream": [],
     "attributionRequired": false,
     "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."

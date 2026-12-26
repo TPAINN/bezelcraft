@@ -85,6 +85,12 @@
               "type": "string"
             }
           },
+          "only3d": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "finishes": {
             "type": "array",
             "items": {
@@ -241,6 +247,7 @@
           "attributionRequired",
           "orientations",
           "poses",
+          "only3d",
           "finishes",
           "screens",
           "renderers",
@@ -307,6 +314,18 @@
                   "type": "string",
                   "maxLength": 48,
                   "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "pose": {
+                  "type": "string",
+                  "maxLength": 48,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                "orientation": {
+                  "type": "string",
+                  "enum": [
+                    "portrait",
+                    "landscape"
+                  ]
                 },
                 "categories": {
                   "type": "array",
