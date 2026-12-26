@@ -15,8 +15,10 @@ test('every internal link and file in the built pages exists', async () => {
   const ids = new Map<string, string>();
   for (const f of files) ids.set(f.replaceAll('\\', '/'), await readFile(path.join(dist, f), 'utf8'));
   for (const [f, html] of ids) {
-    for (const [, raw] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-      const link = new URL(raw!.replaceAll('&amp;', '&'), `http://site/${f}`);
+    const plain = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((m) => m[1]!);
+    const sizes = [...html.matchAll(/srcset="([^"]+)"/g)].flatMap((m) => m[1]!.split(',').map((x) => x.trim().split(/\s+/)[0]!));
+    for (const raw of [...plain, ...sizes]) {
+      const link = new URL(raw.replaceAll('&amp;', '&'), `http://site/${f}`);
       if (link.host !== 'site' || !/^https?:$/.test(link.protocol)) continue;
       let target = decodeURIComponent(link.pathname).slice(1);
       if (target === '' || target.endsWith('/')) target += 'index.html';
