@@ -365,7 +365,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (se
 
 ## 27-inch monitor
 
-`monitor-27@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`monitor-27@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side passed by a separate AI, no person yet; rights original design, no marks.
 
 Measured against: Dell UltraSharp 27 U2725QE, 2025. Sources: [U2725QE product page with specifications](https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr) (specification page, opened 2026-12-26); [Photos on the product page](https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr) (product photos, opened 2026-12-26).
 
@@ -389,11 +389,11 @@ Unknown or estimated: The split of the vertical bezel, the exact port positions 
 
 Different on purpose: The shape of the back shell, column and foot is our own. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Ultrawide monitor
 
-`monitor-ultrawide@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`monitor-ultrawide@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side passed by a separate AI, no person yet; rights original design, no marks.
 
 Measured against: Dell UltraSharp 34 U3425WE, 2024. Sources: [U3425WE product page with specifications](https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/) (specification page, opened 2026-12-26); [Photos on the product page](https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/) (product photos, opened 2026-12-26).
 
@@ -417,7 +417,7 @@ Unknown or estimated: The page gives one width, 813.46 mm. We take it as the wid
 
 Different on purpose: The shape of the back shell, column and foot is our own. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No major fault, no mark or sign. Minor: from behind at an angle, light bands make the cable opening in the stand look partly blocked.
 
 ## Round watch
 

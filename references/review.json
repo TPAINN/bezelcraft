@@ -160,6 +160,14 @@
      "result": "pass",
      "note": "Self-review beside photos of real devices of the same class",
      "sha256": "2bc9241640f0e0d0aa03efca5b20f5ae92f7df3b9000a8a4c4e59ed30de3a15c"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "2bc9241640f0e0d0aa03efca5b20f5ae92f7df3b9000a8a4c4e59ed30de3a15c"
     }
    ]
   },
@@ -178,6 +186,14 @@
      "date": "2026-12-26",
      "result": "pass",
      "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "31d4677801743bcdb3b7079c9e15cfd4f3b8ecf7ccb084a66d9fbd816738a125"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No major fault, no mark or sign. Minor: from behind at an angle, light bands make the cable opening in the stand look partly blocked",
      "sha256": "31d4677801743bcdb3b7079c9e15cfd4f3b8ecf7ccb084a66d9fbd816738a125"
     }
    ]
