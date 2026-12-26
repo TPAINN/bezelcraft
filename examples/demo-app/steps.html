@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sixteen, a step sequencer</title>
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 400 700; font-stretch: 100% 112%; }
+@font-face { font-family: Familjen; src: url(familjen-grotesk.woff2) format('woff2'); font-weight: 400 700; }
+@font-face { font-family: Martian; src: url(martian-mono.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+html, body, #app { height: 100%; }
+body { overflow: hidden; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+:root { --case: #d9dce1; --plate: #eceef1; --off: #c3c8d0; --ink: #1a1d24; --soft: #5b626f; --a: #ff5545; --b: #ffb31a; --c: #12a08c; --d: #6b4ef2; --e: #1686e8; --u: 1vh; }
+body { background: var(--case); color: var(--ink); font: 600 calc(2.5 * var(--u))/1.2 Archivo, sans-serif; }
+.app { height: 100%; padding: calc(4 * var(--u)) var(--pad, calc(4.6 * var(--u))); display: grid; grid-template-rows: auto minmax(0, 1fr) var(--foot, auto); gap: calc(3 * var(--u)); }
+header { display: flex; align-items: center; gap: calc(3 * var(--u)); } header h1 { font-size: calc(4.6 * var(--u)); font-weight: 650; font-stretch: 112%; letter-spacing: -.035em; } header .soft { font-weight: 500; }
+.soft { color: var(--soft); }
+.key { display: grid; place-items: center; width: calc(9 * var(--u)); height: calc(7.4 * var(--u)); border-radius: calc(1.4 * var(--u)); background: var(--plate); box-shadow: 0 calc(.5 * var(--u)) 0 #b3b8c2; } .key svg { width: 42%; } .key.on { background: var(--ink); color: #fff; box-shadow: 0 calc(.5 * var(--u)) 0 #000; }
+.lcd { margin-left: auto; display: flex; gap: calc(3.4 * var(--u)); background: #20242c; color: #ffcf5c; border-radius: calc(1.4 * var(--u)); padding: calc(1.7 * var(--u)) calc(2.6 * var(--u)); font: 400 calc(2.6 * var(--u))/1.2 Martian, monospace; } .lcd span span { color: #8d94a3; margin-right: .5em; }
+.grid { display: grid; grid-template-columns: calc(17 * var(--u)) repeat(16, minmax(0, 1fr)); gap: calc(1.15 * var(--u)); min-height: 0; } .grid > b { align-self: center; font-weight: 600; white-space: nowrap; } .grid > b i { display: inline-block; width: .72em; height: .72em; border-radius: 50%; background: var(--t); margin-right: .55em; }
+.pad { border-radius: calc(1.1 * var(--u)); background: var(--off); position: relative; } .pad.beat { background: #b4bac4; } .pad.on { background: var(--t); } .pad.soft { opacity: .55; } .pad.now::after { content: ''; position: absolute; inset: calc(-.42 * var(--u)); border-radius: calc(1.4 * var(--u)); border: calc(.42 * var(--u)) solid var(--ink); }
+.mix { display: grid; grid-template-columns: repeat(8, 1fr); gap: calc(2.4 * var(--u)); } .ch { background: var(--plate); border-radius: calc(1.6 * var(--u)); padding: calc(1.8 * var(--u)); display: grid; grid-template-columns: auto 1fr; gap: calc(1.4 * var(--u)) calc(1.8 * var(--u)); align-items: center; font-size: calc(1.9 * var(--u)); } .ch .f { grid-row: 1 / 3; width: calc(1.1 * var(--u)); height: calc(17 * var(--u)); border-radius: 9px; background: linear-gradient(0deg, var(--t) var(--v), var(--off) 0); position: relative; } .ch .f::after { content: ''; position: absolute; left: 50%; bottom: calc(var(--v) - 1.2 * var(--u)); translate: -50% 0; width: calc(4.4 * var(--u)); height: calc(2.4 * var(--u)); border-radius: calc(.6 * var(--u)); background: var(--ink); } .ch svg { width: 100%; max-width: calc(9 * var(--u)); justify-self: center; } .ch p { justify-self: center; }
+</style>
+</head>
+<body>
+<!-- Sixteen is a fictional instrument made for Bezelcraft's example images. -->
+<div id="app"></div>
+<script type="module">
+const tracks = [['Kick', 'a', 'x...x...x...x.x.'], ['Snare', 'b', '....x.......x..o'], ['Hat', 'c', 'xoxoxoxoxoxoxoxx'], ['Clap', 'e', '....x..o....x...'], ['Bass', 'd', 'x..x..x...x..x..'], ['Keys', 'c', 'x.....x.....x...'], ['Pluck', 'b', '..x...x.x...x.x.'], ['Voice', 'a', 'x.......o.......']];
+const app = document.querySelector('#app'), q = new URLSearchParams(location.search);
+const rows = Number(q.get('rows') ?? 6), mix = q.has('mix');
+if (q.has('pad')) document.body.style.setProperty('--pad', `${Number(q.get('pad'))}px`);
+if (q.has('u')) document.body.style.setProperty('--u', `${Number(q.get('u'))}vh`);
+const icon = { play: '<path d="M5 3l12 7-12 7z" fill="currentColor"/>', stop: '<rect x="4" y="4" width="12" height="12" rx="1.5" fill="currentColor"/>', rec: '<circle cx="10" cy="10" r="6.5" fill="#ff5545"/>' };
+const key = (k, on) => `<span class="key ${on ? 'on' : ''}"><svg viewBox="0 0 20 20">${icon[k]}</svg></span>`;
+const knob = (a, c) => `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="#c3c8d0" stroke-width="5" pathLength="360" stroke-dasharray="270 90" transform="rotate(135 30 30)"/><circle cx="30" cy="30" r="27" fill="none" stroke="var(--${c})" stroke-width="5" pathLength="360" stroke-dasharray="${a} 360" transform="rotate(135 30 30)"/><circle cx="30" cy="30" r="19" fill="#1a1d24"/><path d="M30 30V15" stroke="#fff" stroke-width="4" stroke-linecap="round" transform="rotate(${a - 135} 30 30)"/></svg>`;
+app.innerHTML = `<div class="app"><header><h1>Rooftop, take 3</h1>${key('play', 1)}${key('stop')}${key('rec')}<div class="lcd"><span><span>BPM</span>112</span><span><span>Swing</span>58%</span><span><span>Bar</span>3.2</span></div></header>
+<div class="grid" style="grid-template-rows:repeat(${rows},minmax(0,1fr))">${tracks.slice(0, rows).map(([n, c, s]) => `<b style="--t:var(--${c})"><i></i>${n}</b>${[...s].map((p, i) => `<span class="pad ${i % 4 ? '' : 'beat'} ${p === 'x' ? 'on' : p === 'o' ? 'on soft' : ''} ${i === 6 ? 'now' : ''}" style="--t:var(--${c})"></span>`).join('')}`).join('')}</div>
+${mix ? `<div class="mix">${tracks.map(([n, c], i) => `<div class="ch" style="--t:var(--${c});--v:${[82, 64, 45, 52, 74, 58, 40, 66][i]}%"><span class="f"></span>${knob([200, 135, 90, 170, 120, 220, 60, 150][i], c)}<p>${n}</p></div>`).join('')}</div>` : ''}</div>`;
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crate, a greengrocer that delivers</title>
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 400 700; font-stretch: 100% 112%; }
+@font-face { font-family: Familjen; src: url(familjen-grotesk.woff2) format('woff2'); font-weight: 400 700; }
+@font-face { font-family: Martian; src: url(martian-mono.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+html, body, #app { height: 100%; }
+body { overflow: hidden; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+:root { --ink: #141a12; --soft: #5e665a; --line: #e3e6df; --tom: #e8381f; --leaf: #1c7c3c; --lem: #ffcf1a; --plum: #5a1b57; --sky: #c4e4f7; --blush: #ffc9c2; }
+html { font-size: clamp(15px, 1.06vw, 19px); }
+body { background: #fff; color: var(--ink); font: 500 1rem/1.4 Familjen, sans-serif; }
+h1 { font-weight: 700; letter-spacing: -.045em; line-height: .95; } h2 { font-weight: 700; letter-spacing: -.03em; line-height: 1.05; }
+.soft { color: var(--soft); }
+.brand { font-weight: 700; font-size: 1.6rem; letter-spacing: -.05em; color: var(--leaf); }
+.btn { display: inline-grid; place-items: center; height: 3.2rem; padding: 0 1.5rem; border-radius: 1.6rem; background: var(--ink); color: #fff; font-weight: 600; font-size: 1.05rem; } .btn.sun { background: var(--lem); color: var(--ink); }
+.pic { display: block; width: 100%; height: 100%; }
+.item .pic { border-radius: 1rem; height: auto; aspect-ratio: var(--r, 1); } .item p { display: flex; justify-content: space-between; margin-top: .6rem; font-weight: 600; } .item small { color: var(--soft); font-size: .9rem; }
+.web { height: 100%; display: grid; grid-template-rows: auto auto 1fr; } .web header { display: flex; align-items: center; gap: 2.2rem; padding: 1.15rem 3rem; } .web header span:nth-of-type(4) { margin-left: auto; } .web header .btn { height: 2.6rem; }
+.hero { display: grid; grid-template-columns: 1.02fr 1fr; background: var(--leaf); color: #fff; height: 27.5rem; } .hero > div:first-child { padding: 3.4rem 3rem; display: flex; flex-direction: column; } .hero h1 { font-size: 5.1rem; } .hero p { font-size: 1.25rem; max-width: 26rem; margin: 1.3rem 0 auto; color: #d8f0dc; } .hero .acts { display: flex; align-items: center; gap: 1.3rem; }
+.box { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(3, 1fr); min-height: 0; } .box svg { width: 100%; height: 100%; }
+.grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.4rem; padding: 1.9rem 3rem; } .grid .item { --r: 1.24; }
+.tab { height: 100%; padding: 1.8rem 1.9rem; display: grid; grid-template-rows: auto auto 1fr; gap: 1.5rem; } .tab .top { display: flex; justify-content: space-between; align-items: center; } .tab .card { background: var(--leaf); border-radius: 1.4rem; color: #fff; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; height: 19rem; } .tab .card > div:first-child { padding: 1.7rem; display: flex; flex-direction: column; } .tab h1 { font-size: 3rem; } .tab .card .btn { margin-top: auto; justify-self: start; align-self: start; } .tab .box { grid-template-columns: repeat(3, 1fr); } .tab .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; align-content: start; }
+.fold { height: 100%; display: grid; grid-template-columns: 1fr 1fr; } .fold .l { padding: 52px 26px 24px 28px; } .fold .l h1 { font-size: 34px; margin-bottom: 20px; } .fold .li { display: grid; grid-template-columns: 78px 1fr; gap: 0 16px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); } .fold .li svg { width: 78px; height: 78px; border-radius: 16px; grid-row: 1 / 3; } .fold .li b { font-size: 18px; align-self: end; } .fold .li span { align-self: start; color: var(--soft); font-size: 15.5px; } .fold .li.on b { color: var(--tom); }
+.fold .r { background: var(--sky); display: grid; grid-template-rows: 1.02fr 1fr; min-height: 0; } .fold .r > div { padding: 26px 30px 30px 30px; background: #fff; display: flex; flex-direction: column; border-left: 1px solid var(--line); } .fold .r h2 { font-size: 40px; } .fold .r p { margin-top: 10px; } .fold .buy { margin-top: auto; display: flex; justify-content: space-between; align-items: center; font-size: 26px; font-weight: 700; }
+.ph { height: 100%; display: grid; grid-template-rows: auto auto 1fr auto; padding: var(--bar, 14px) 18px 18px; font-size: 16px; } .ph .top { display: flex; justify-content: space-between; align-items: center; padding: 6px 0 12px; } .ph .card { height: var(--card, 196px); border-radius: 20px; background: var(--leaf); color: #fff; display: grid; grid-template-columns: 1.4fr 1fr; overflow: hidden; } .ph .card > div:first-child { padding: 18px; display: flex; flex-direction: column; } .ph h1 { font-size: 31px; } .ph .card .btn { height: 40px; font-size: 15px; padding: 0 18px; margin-top: auto; align-self: start; } .ph .box { grid-template: repeat(2, 1fr) / repeat(2, 1fr); } .ph .g { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding-top: 18px; overflow: hidden; min-height: 0; align-content: start; } .ph .item { --r: 1.22; } .ph .bag { height: 52px; border-radius: 26px; background: var(--ink); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-weight: 600; margin-top: 12px; }
+</style>
+</head>
+<body>
+<!-- Crate is a fictional shop made for Bezelcraft's example images. Drawings, names and prices are original. -->
+<div id="app"></div>
+<script type="module">
+const leaf = (x, y, r, s = 1, c = '#1c7c3c') => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M0 0C-9 -8 -9 -24 0 -34C9 -24 9 -8 0 0Z" fill="${c}"/>`;
+const art = {
+  tomato: ['#ffc9c2', '<circle cx="50" cy="55" r="33" fill="#e8381f"/><path d="M27 46a27 27 0 0 1 12-14" stroke="#ff8d78" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 32L37 25l8-2-3-9 8 6 8-6-3 9 8 2z" fill="#1c7c3c"/>'],
+  lemon: ['#1c7c3c', '<path d="M12 52q6 -4 9 -10a33 33 0 0 1 58 0q3 6 9 10q-6 4 -9 10a33 33 0 0 1 -58 0q-3 -6 -9 -10z" fill="#ffcf1a"/><path d="M31 42a22 22 0 0 1 14-10" stroke="#fff3b0" stroke-width="5" stroke-linecap="round" fill="none"/>'],
+  slice: ['#5a1b57', `<circle cx="50" cy="50" r="36" fill="#ff8a1f"/><circle cx="50" cy="50" r="31" fill="#ffe7c2"/>${Array.from({ length: 8 }, (_, i) => `<path transform="rotate(${i * 45} 50 50)" d="M50 46L40.5 24.5Q50 18.5 59.5 24.5Z" fill="#ff6a13" stroke="#ff6a13" stroke-width="2" stroke-linejoin="round"/>`).join('')}`],
+  aubergine: ['#ffcf1a', '<path d="M62 28C82 44 80 86 48 88C18 89 18 60 36 48C46 41 46 34 50 26Z" fill="#5a1b57"/><path d="M30 66q-2 12 9 15" stroke="#a066a0" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M45 35q4 -12 0 -20l10 -3q0 8 10 14q4 8 -2 12q-4 -6 -8 -4q-4 6 -10 1z" fill="#1c7c3c"/>'],
+  radish: ['#c4e4f7', `${leaf(46, 42, -28, 1.05)}${leaf(54, 42, 26, 1.1)}${leaf(50, 42, 0, 1.15, '#2d9a50')}<path d="M50 92Q48 80 38 74A22 22 0 1 1 62 74Q52 80 50 92Z" fill="#e0245e"/><path d="M50 92Q49 84 41 76H59Q51 84 50 92Z" fill="#fff"/><path d="M34 54q2 -7 8 -9" stroke="#ff8fb1" stroke-width="4.5" stroke-linecap="round" fill="none"/>`],
+  pear: ['#ff8a1f', '<path d="M50 24C60 24 61 36 64 46C72 58 76 88 50 88C24 88 28 58 36 46C39 36 40 24 50 24Z" fill="#c8d92b"/><path d="M36 66q1 9 7 13" stroke="#eef6a0" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M50 26q0 -9 5 -13" stroke="#5b3a1c" stroke-width="4.5" stroke-linecap="round" fill="none"/>'],
+  carrot: ['#c7ecc9', `${leaf(56, 40, -4, .95)}${leaf(60, 42, 34, .95, '#2d9a50')}${leaf(62, 46, 68, .9)}<path d="M66 40Q74 50 62 58L22 90Q14 90 18 82L50 38Q58 32 66 40Z" fill="#ff7a1a"/><path d="M49 47l7 6M39 61l8 6M31 73l6 5" stroke="#d65a05" stroke-width="3.6" stroke-linecap="round"/>`],
+  peas: ['#e0245e', '<path d="M12 40Q44 92 90 58Q84 34 74 40Q44 58 12 40Z" fill="#1c7c3c"/><circle cx="37" cy="58" r="8.5" fill="#a5d63a"/><circle cx="53" cy="62" r="9.5" fill="#a5d63a"/><circle cx="70" cy="58" r="8.5" fill="#a5d63a"/><path d="M12 40q-4 -6 -2 -12" stroke="#1c7c3c" stroke-width="5" stroke-linecap="round" fill="none"/>'],
+  berries: ['#fff0b3', [[36, 62], [58, 66], [47, 44], [68, 46], [28, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13.5" fill="#33409e"/><path d="M${x - 5} ${y - 3}l3 -2 2 -3 2 3 3 2 -2 3v3h-6v-3z" fill="#1b2360"/><path d="M${x - 9} ${y + 1}q0 6 5 8" stroke="#8791e0" stroke-width="2.6" stroke-linecap="round" fill="none"/>`).join('') + leaf(50, 32, 30, .7)],
+  leek: ['#e8381f', '<path d="M38 92V46L22 12Q34 14 42 30L50 8L58 30Q66 14 78 12L62 46V92Q50 98 38 92Z" fill="#2d9a50"/><path d="M38 92V56H62V92Q50 98 38 92Z" fill="#f4f8e6"/><path d="M46 92V30M54 92V30" stroke="#1c7c3c" stroke-opacity=".5" stroke-width="2.4"/>'],
+  mushroom: ['#33409e', '<path d="M38 52H62L66 84Q50 92 34 84Z" fill="#f3e3cc"/><path d="M12 54Q14 20 50 20Q86 20 88 54Q50 64 12 54Z" fill="#c98b57"/><path d="M26 42q6 -10 18 -12" stroke="#f0c79d" stroke-width="5" stroke-linecap="round" fill="none"/>'],
+  beet: ['#bfe8d8', `${leaf(46, 40, -30, 1.05, '#2d9a50')}${leaf(54, 40, 28, 1.05)}<path d="M50 38v-22" stroke="#e0245e" stroke-width="5" stroke-linecap="round"/><path d="M50 94Q48 84 36 78A24 24 0 1 1 64 78Q52 84 50 94Z" fill="#8c1650"/><path d="M31 58q1 -8 8 -11" stroke="#d35c93" stroke-width="4.5" stroke-linecap="round" fill="none"/>`],
+};
+const pic = (k, bare) => `<svg class="pic" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">${bare ? '' : `<rect x="-60" y="-60" width="220" height="220" fill="${art[k][0]}"/>`}${art[k][1]}</svg>`;
+const goods = [['slice', 'Blood oranges', '€3.20', 'per kilo'], ['aubergine', 'Aubergines', '€1.10', 'each'], ['radish', 'Radishes', '€1.60', 'bunch'], ['pear', 'Pears', '€2.80', 'per kilo'], ['leek', 'Leeks', '€2.10', 'bunch'], ['berries', 'Blueberries', '€3.90', '250 g'], ['mushroom', 'Chestnut mushrooms', '€2.70', '250 g']];
+const item = ([k, n, p, u]) => `<div class="item">${pic(k)}<p><span>${n}</span><span>${p}</span></p><small>${u}</small></div>`;
+const box = (n) => `<div class="box">${['tomato', 'lemon', 'peas', 'beet', 'carrot', 'berries', 'leek', 'pear', 'aubergine', 'radish', 'slice', 'mushroom'].slice(0, n).map((k) => pic(k)).join('')}</div>`;
+const app = document.querySelector('#app'), q = new URLSearchParams(location.search), W = innerWidth;
+if (W > 700 && W < 900) document.documentElement.style.fontSize = '19px';
+for (const k of ['bar', 'card']) if (q.has(k)) document.body.style.setProperty(`--${k}`, `${Number(q.get(k))}px`);
+if (q.get('view') === 'fold') app.innerHTML = `<div class="fold"><div class="l"><h1>In season</h1>${goods.slice(0, 6).map(([k, n, p, u], i) => `<div class="li ${i ? '' : 'on'}">${pic(k)}<b>${n}</b><span>${p} ${u}</span></div>`).join('')}</div><div class="r">${pic('slice')}<div><h2>Blood oranges</h2><p class="soft">Sharp, dark and full of juice. Picked on Tuesday, good for ten days in a cool room.</p><div class="buy"><span>€3.20</span><span class="btn">Add a kilo</span></div></div></div></div>`;
+else if (W < 560) app.innerHTML = `<div class="ph"><div class="top"><span class="brand">Crate</span><span class="soft">Friday, 7 to 9</span></div><div class="card"><div><h1>This week’s box</h1><span class="btn sun">€19</span></div>${box(4)}</div><div class="g">${goods.slice(0, q.has('card') ? 6 : 4).map(item).join('')}</div><div class="bag"><span>6 things in your crate</span><span>€23.40</span></div></div>`;
+else if (W < 900) app.innerHTML = `<div class="tab"><div class="top"><span class="brand">Crate</span><span class="soft">Friday, 7 to 9 in the morning</span></div><div class="card"><div><h1>This week’s box</h1><p style="margin-top:.8rem;color:#d8f0dc">Nine things from four farms.</p><span class="btn sun">Add for €19</span></div>${box(9)}</div><div class="g">${goods.slice(0, 6).map(item).join('')}</div></div>`;
+else app.innerHTML = `<div class="web"><header><span class="brand">Crate</span><span>Fruit</span><span>Vegetables</span><span class="soft">Delivery on Friday, 7 to 9</span><span class="btn">Crate, 6</span></header><section class="hero"><div><h1>This week’s box is loud</h1><p>Twelve things from four farms, picked on Tuesday and at your door on Friday.</p><div class="acts"><span class="btn sun">Add the box for €19</span><span>or build your own</span></div></div>${box(12)}</section><section class="grid">${goods.slice(0, 5).map(item).join('')}</section></div>`;
+</script>
+</body>
+</html>

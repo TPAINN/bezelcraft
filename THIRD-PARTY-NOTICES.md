@@ -5,8 +5,8 @@
 | Work | Copyright | Licence | Where |
 |---|---|---|---|
 | Inter (subset) | The Inter Project Authors | SIL OFL 1.1 | `packages/bezelcraft/fonts`, text in `OFL-Inter.txt` |
-| Archivo (subset) | The Archivo Project Authors | SIL OFL 1.1 | `apps/gallery/src/assets/fonts`, text in `OFL-archivo.txt` |
-| Martian Mono (subset) | The Martian Mono Project Authors | SIL OFL 1.1 | `apps/gallery/src/assets/fonts`, text in `OFL-martian-mono.txt` |
+| Archivo (subset) | The Archivo Project Authors | SIL OFL 1.1 | `apps/gallery/src/assets/fonts` and `examples/demo-app`, text in `OFL-archivo.txt` and `OFL-Archivo.txt` |
+| Martian Mono (subset) | The Martian Mono Project Authors | SIL OFL 1.1 | `apps/gallery/src/assets/fonts` and `examples/demo-app`, text in `OFL-martian-mono.txt` and `OFL-Martian-Mono.txt` |
 | Familjen Grotesk (subset) | The Familjen Grotesk Project Authors | SIL OFL 1.1 | `examples/demo-app`, text in `OFL-Familjen-Grotesk.txt` |
 
 ## Included in the built gallery site

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kilnhouse, firing control for pottery studios</title>
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 400 700; font-stretch: 100% 112%; }
+@font-face { font-family: Familjen; src: url(familjen-grotesk.woff2) format('woff2'); font-weight: 400 700; }
+@font-face { font-family: Martian; src: url(martian-mono.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+html, body, #app { height: 100%; }
+body { overflow: hidden; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+:root { --bg: #17121c; --panel: #211a28; --lift: #2c2335; --line: #3a2f45; --ink: #f6eff4; --soft: #b3a3b9; --hot: #ff9b3d; }
+html { font-size: clamp(15px, .93vw, 21px); }
+body { background: var(--bg); color: var(--ink); font: 500 1rem/1.4 Archivo, sans-serif; }
+h1, h2 { font-weight: 600; font-stretch: 112%; letter-spacing: -.02em; line-height: 1.1; }
+h1 { font-size: 1.75rem; } h2 { font-size: 1.05rem; }
+.soft { color: var(--soft); }
+.brand { display: flex; align-items: center; gap: .6rem; font-size: 1.2rem; font-weight: 650; font-stretch: 112%; letter-spacing: -.02em; }
+.brand svg { width: 1.7rem; height: 1.7rem; }
+.temp { font-size: 5.4rem; font-weight: 600; font-stretch: 112%; letter-spacing: -.055em; line-height: .86; }
+.temp sup { font-size: .42em; vertical-align: .95em; letter-spacing: 0; margin-left: .06em; color: var(--hot); }
+.btn { display: inline-grid; place-items: center; height: 2.7rem; padding: 0 1.2rem; border-radius: .55rem; background: var(--lift); font-weight: 600; }
+.btn.go { background: var(--hot); color: #2a1200; }
+.kiln { display: grid; grid-template-columns: 2.4rem 1fr auto; gap: 0 .85rem; align-items: center; padding: .8rem .85rem; border-radius: .7rem; }
+.kiln.on { background: var(--lift); }
+.kiln svg { width: 2.4rem; height: 2.6rem; }
+.kiln strong { font-weight: 600; } .kiln small { font-size: .86rem; color: var(--soft); grid-column: 2; }
+.kiln b { grid-row: 1 / 3; grid-column: 3; font-weight: 600; font-size: 1.12rem; }
+.chart { min-height: 0; min-width: 0; position: relative; } .chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.chart text { font: 500 13px Archivo; fill: var(--soft); }
+.seg { display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 1rem; padding: .72rem 0; border-top: 1px solid var(--line); }
+.seg span:nth-child(n+2) { color: var(--soft); } .seg span:last-child { text-align: right; min-width: 5.2rem; }
+.seg.done { color: var(--soft); } .seg.on span { color: var(--ink); } .seg.on span:first-child { color: var(--hot); font-weight: 600; }
+.chamber svg { display: block; width: 100%; height: 100%; }
+.zones { display: grid; gap: .55rem; } .zones div { display: grid; grid-template-columns: 4.6rem 1fr auto; gap: .8rem; align-items: center; }
+.zones i { height: .5rem; border-radius: .25rem; background: var(--line); overflow: hidden; } .zones i::before { content: ''; display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #8e2f6b, #e0482c 60%, #ffb247); }
+.wide { height: 100%; display: grid; grid-template-columns: 17rem 1fr 24rem; }
+.wide nav { padding: 1.7rem 1.1rem; display: flex; flex-direction: column; gap: .35rem; border-right: 1px solid var(--line); } .wide nav .brand { padding: 0 .85rem 1.5rem; } .wide nav p { margin-top: auto; padding: 0 .85rem; }
+.wide main { padding: 1.9rem 2.2rem 1.4rem; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 1.5rem; min-width: 0; }
+.top { display: flex; align-items: center; gap: .8rem; } .top > div { margin-right: auto; }
+.now { display: flex; align-items: flex-end; gap: 3.2rem; } .now dl { display: flex; gap: 2.8rem; } .now dt { color: var(--soft); font-size: .92rem; } .now dd { margin: 0; font-size: 1.45rem; font-weight: 600; letter-spacing: -.02em; }
+.wide aside { background: var(--panel); padding: 1.9rem 1.8rem; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 1.3rem; }
+.ultra .wide { grid-template-columns: 17rem 1.15fr 25rem 29rem; } .ultra .extra { padding: 1.9rem 1.8rem; border-left: 1px solid var(--line); display: grid; grid-template-rows: auto auto 1fr; gap: 1.2rem; }
+.shelf { display: grid; grid-template-columns: 1fr auto; padding: .74rem 0; border-top: 1px solid var(--line); } .shelf span { color: var(--soft); }
+.tab { height: 100%; padding: 3rem 2.4rem 2.2rem; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 1.8rem; font-size: 1.18rem; }
+.tab .hero { display: grid; grid-template-columns: 1fr 21rem; gap: 2.4rem; align-items: end; } .tab .chamber { height: 22rem; } .tab .temp { font-size: 8.4rem; margin: 1.6rem 0 1.4rem; } .tab .now dl { gap: 2.4rem; }
+.ph { height: 100%; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto auto; padding: 0 22px 30px; font-size: 16px; }
+.ph .status { height: 56px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 15px; margin: 0 8px; }
+.ph .temp { font-size: 104px; margin: 14px 0 14px; } .ph h1 { font-size: 22px; margin-top: 10px; }
+.ph .chart { margin: 24px 0 18px; } .ph .seg { grid-template-columns: 1.3fr 1fr auto; padding: 12px 0; } .ph .seg span:nth-child(3) { display: none; }
+.ph .acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; } .ph .btn { height: 52px; border-radius: 12px; font-size: 16px; }
+.wt { height: 100%; display: grid; place-items: center; text-align: center; position: relative; background: #0e0a12; } .wt svg { position: absolute; inset: 0; width: 100%; height: 100%; } .wt .temp { font-size: 47px; } .wt p { font-size: 15px; line-height: 1.25; margin-top: 10px; }
+</style>
+</head>
+<body>
+<!-- Kilnhouse is a fictional product made for Bezelcraft's example images. Names and readings are invented. -->
+<div id="app"></div>
+<script type="module">
+const plan = [[0, 20], [2.2, 230], [5.2, 600], [5.9, 600], [8.6, 1100], [10.6, 1222], [10.9, 1222], [13.2, 960], [20, 240]];
+const at = (t) => { for (let i = 1; i < plan.length; i++) if (t <= plan[i][0]) { const [[a, p], [b, q]] = [plan[i - 1], plan[i]]; return p + ((q - p) * (t - a)) / (b - a); } return 240; };
+const now = 9.7;
+const lag = (t) => at(t) - 9 * Math.exp(-(((t - 3.4) / 1.1) ** 2)) * 2.4 + 5 * Math.sin(t * 2.7) - (t > 8.6 ? 6 * (t - 8.6) : 0);
+const heat = [[0, '#5b4a86'], [.35, '#8e2f6b'], [.62, '#d8402e'], [.84, '#ff9b3d'], [1, '#ffe08a']];
+const stops = heat.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('');
+const chart = (w, h, small) => {
+  const [l, r, t, b] = small ? [0, 0, 8, 22] : [44, 6, 10, 26];
+  const x = (v) => l + (v / 20) * (w - l - r), y = (v) => h - b - (v / 1300) * (h - t - b);
+  const line = (f, to) => Array.from({ length: 161 }, (_, i) => (i * to) / 160).map((v, i) => `${i ? 'L' : 'M'}${x(v).toFixed(1)} ${y(f(v)).toFixed(1)}`).join('');
+  const real = line(lag, now);
+  return `<svg viewBox="0 0 ${w} ${h}"><defs><linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${y(0)}" y2="${y(1250)}">${stops}</linearGradient><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity=".03"/></linearGradient><mask id="m"><path d="${real}L${x(now)} ${y(0)}L${x(0)} ${y(0)}Z" fill="url(#fade)"/></mask></defs>
+  ${[0, 400, 800, 1200].map((v) => `<path d="M${l} ${y(v)}H${w - r}" stroke="#3a2f45"/>${small ? '' : `<text x="${l - 10}" y="${y(v) + 4}" text-anchor="end">${v.toLocaleString('en')}</text>`}`).join('')}
+  ${[0, 4, 8, 12, 16, 20].map((v) => `<text x="${x(v)}" y="${h - 4}" text-anchor="${v === 0 ? 'start' : v === 20 ? 'end' : 'middle'}">${v} h</text>`).join('')}
+  <rect x="${l}" y="0" width="${w}" height="${h}" fill="url(#heat)" mask="url(#m)"/>
+  <path d="${line(at, 20)}" fill="none" stroke="#b3a3b9" stroke-width="1.6" stroke-dasharray="2 6" stroke-linecap="round"/>
+  <path d="${real}" fill="none" stroke="url(#heat)" stroke-width="${small ? 4 : 3.6}" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="${x(now)}" cy="${y(lag(now))}" r="7" fill="#17121c" stroke="#ffcf6b" stroke-width="3.5"/>
+  <g transform="translate(${x(10.75)} ${y(1222)})"><text x="12" y="4" fill="#f6eff4" style="fill:#f6eff4">Cone 6</text></g></svg>`;
+};
+const pots = { mug: 'M-9 0V-17H9V0ZM9 -14h4q3 0 3 3.5t-3 4h-4', bowl: 'M-15 -13H15Q14 -1 4 0H-4Q-14 -1 -15 -13Z', vase: 'M-6 0Q-13 -8 -9 -17Q-5 -22 -5 -28H5Q5 -22 9 -17Q13 -8 6 0Z', plate: 'M-19 -5H19L14 0H-14Z', jar: 'M-11 0V-19Q-11 -22 -8 -22H8Q11 -22 11 -19V0ZM-4 -22v-4H4v4', pot: 'M-13 0Q-17 -10 -11 -16H11Q17 -10 13 0ZM13 -9l9 -7M-13 -5q-8 -1 -7 -7t7 -2' };
+const chamber = (wide) => {
+  const rows = [['vase', 'mug', 'mug', 'jar'], ['bowl', 'bowl', 'pot'], ['plate', 'mug', 'plate', 'mug'], ['jar', 'vase', 'bowl', 'mug']];
+  return `<svg viewBox="0 0 240 ${wide}" preserveAspectRatio="xMidYMid meet"><defs><radialGradient id="glow" cy=".56" r=".75"><stop stop-color="#ffb14e"/><stop offset=".45" stop-color="#ea5a26"/><stop offset="1" stop-color="#8d2430"/></radialGradient></defs>
+  <rect x="2" y="2" width="236" height="${wide - 4}" rx="20" fill="#3b2f3f"/><rect x="18" y="18" width="204" height="${wide - 36}" rx="9" fill="url(#glow)"/>
+  ${Array.from({ length: Math.floor((wide - 56) / 13) }, (_, i) => `<path d="M22 ${32 + i * 13}h9M209 ${32 + i * 13}h9" stroke="#ffe3a0" stroke-width="4" stroke-linecap="round"/>`).join('')}
+  ${rows.map((row, r) => { const y = 18 + ((wide - 36) * (r + 1)) / rows.length - 6; return `<path d="M36 ${y + 2.5}H204" stroke="#6d1c22" stroke-width="5"/>${row.map((p, i) => `<path transform="translate(${40 + (160 * (i + .5)) / row.length} ${y}) scale(${wide > 260 ? 1.18 : 1})" d="${pots[p]}" fill="#7a1f22" stroke="#ffd48a" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/>`).join('')}`; }).join('')}</svg>`;
+};
+const kiln = (name, note, t, c, on) => `<div class="kiln ${on ? 'on' : ''}"><svg viewBox="0 0 36 40"><rect x="2" y="2" width="32" height="32" rx="6" fill="#43364d"/><rect x="7.5" y="7.5" width="21" height="21" rx="3" fill="${c}"/><path d="M8 34v5M28 34v5" stroke="#43364d" stroke-width="4"/></svg><strong>${name}</strong><small>${note}</small><b>${t}°</b></div>`;
+const list = kiln('Big Ada', 'Glaze, cone 6', '1,160', '#ff9b3d', 1) + kiln('Ofelia', 'Bisque, cone 04', '655', '#b0323f') + kiln('Nils', 'Cooling', '412', '#6b3d80') + kiln('Test kiln', 'Empty', '21', '#554668');
+const segs = [['Warm up', '95° per hour', 'to 230°', '2 h 12', 'done'], ['Water smoke', '123° per hour', 'to 600°', '3 h 42', 'done'], ['Climb', '185° per hour', 'to 1,100°', '2 h 42', 'done'], ['Final climb', '61° per hour', 'to 1,222°', '54 min left', 'on'], ['Hold', 'Steady', '1,222°', '18 min', '']];
+const seg = (n, m = segs.length) => segs.slice(n, m).map(([a, b, c, d, k]) => `<div class="seg ${k}"><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></div>`).join('');
+const brand = `<div class="brand"><svg viewBox="0 0 30 30"><path d="M3 27V14a12 12 0 0 1 24 0v13z" fill="#ff9b3d"/><path d="M10 27v-9a5 5 0 0 1 10 0v9z" fill="#17121c"/></svg>Kilnhouse</div>`;
+const facts = `<dl><div><dt>Climbing</dt><dd>58° / h</dd></div><div><dt>To cone 6</dt><dd>62°</dd></div><div><dt>Hold starts</dt><dd>23:14</dd></div></dl>`;
+const zones = `<div class="zones"><div style="--w:88%"><span class="soft">Top</span><i></i><b>1,154°</b></div><div style="--w:92%"><span class="soft">Middle</span><i></i><b>1,163°</b></div><div style="--w:90%"><span class="soft">Bottom</span><i></i><b>1,160°</b></div></div>`;
+const app = document.querySelector('#app'), W = innerWidth, view = new URLSearchParams(location.search).get('view');
+const temp = '<div class="temp">1,160<sup>°C</sup></div>';
+if (view === 'watch') app.innerHTML = `<div class="wt"><svg viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" x2="1" y1="1" y2="0">${stops}</linearGradient></defs><g fill="none" stroke-width="13" stroke-linecap="round" transform="rotate(130 100 100)"><circle cx="100" cy="100" r="87" stroke="#2c2335" pathLength="360" stroke-dasharray="280 80"/><circle cx="100" cy="100" r="87" stroke="url(#g)" pathLength="360" stroke-dasharray="262 98"/></g></svg><div><div class="temp">1,160°</div><p class="soft">Big Ada<br>62° to cone 6</p></div></div>`;
+else if (W < 600) app.innerHTML = `<div class="ph"><div class="status"><span>22:20</span><span>84%</span></div><div><h1>Big Ada <span class="soft">glaze, cone 6</span></h1>${temp}<p class="soft">Climbing 58° an hour. The hold starts at 23:14.</p></div><div class="chart">${chart(368, 300, 1)}</div><div>${seg(2)}</div><div class="acts"><span class="btn">Hold here</span><span class="btn go">Add 10 min</span></div></div>`;
+else if (W < 1100) app.innerHTML = `<div class="tab"><div class="top"><div>${brand}</div><span class="btn">All kilns</span></div><div class="hero"><div><h1>Big Ada</h1><p class="soft">Glaze firing, cone 6, 38 pieces</p>${temp}<div class="now">${facts}</div></div><div class="chamber">${chamber(262)}</div></div><div class="chart">${chart(930, 520)}</div><div>${seg(1)}</div></div>`;
+else {
+  const ultra = W / innerHeight > 2; if (ultra) document.body.className = 'ultra';
+  app.innerHTML = `<div class="wide"><nav>${brand}${list}<p class="soft">Harbour Street studio</p></nav><main><div class="top"><div><h1>Big Ada</h1><p class="soft">Glaze firing, cone 6, started 12:38</p></div><span class="btn">Hold here</span><span class="btn go">Add 10 minutes</span></div><div class="now">${temp}${facts}</div><div class="chart"></div><div>${seg(ultra ? 2 : 1)}</div></main><aside><h2>Inside the kiln</h2><div class="chamber">${chamber(330)}</div>${zones}</aside>${ultra ? `<div class="extra"><h2>On the shelves</h2><div>${[['Shelf 1', 'Tall vase, 2 mugs, jar'], ['Shelf 2', '2 bowls, teapot'], ['Shelf 3', '2 plates, 2 mugs'], ['Shelf 4', 'Jar, vase, bowl, mug']].map((s) => `<div class="shelf"><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join('')}</div><div><h2 style="margin-bottom:.8rem">Next in line</h2>${[['Ofelia, bisque', 'tonight 01:30'], ['Nils, raku tests', 'Saturday'], ['Big Ada, stoneware', 'Monday']].map((s) => `<div class="shelf"><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join('')}</div></div>` : ''}</div>`;
+  await document.fonts.ready;
+  const c = document.querySelector('.chart'); c.innerHTML = chart(c.clientWidth, c.clientHeight);
+}
+</script>
+</body>
+</html>

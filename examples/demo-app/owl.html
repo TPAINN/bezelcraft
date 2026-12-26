@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Owl, night buses</title>
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 400 700; font-stretch: 100% 112%; }
+@font-face { font-family: Familjen; src: url(familjen-grotesk.woff2) format('woff2'); font-weight: 400 700; }
+@font-face { font-family: Martian; src: url(martian-mono.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; }
+html, body, #app { height: 100%; }
+body { overflow: hidden; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+:root { --blue: #1b2fd0; --deep: #0b1466; --sun: #ffe04a; --pale: #cdd5ff; }
+body { background: var(--blue); color: #fff; font: 500 17px/1.35 Familjen, sans-serif; }
+.line { display: inline-grid; place-items: center; min-width: 2.5em; height: 1.7em; padding: 0 .45em; border-radius: .4em; background: var(--sun); color: var(--deep); font-weight: 700; letter-spacing: -.02em; }
+.line.b { background: #fff; } .line.c { background: #ff8fb1; } .line.d { background: #7fe3c4; }
+.soft { color: var(--pale); }
+.big { font-weight: 700; letter-spacing: -.06em; line-height: .78; }
+.row { display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; align-items: center; padding: 15px 0; border-top: 1.5px solid rgb(255 255 255 / .24); }
+.row strong { font-weight: 600; font-size: 1.12em; } .row small { display: block; font-size: .85em; color: var(--pale); } .row b { font-size: 1.5em; font-weight: 700; letter-spacing: -.03em; } .row b i { font: 500 .6em Familjen; letter-spacing: 0; color: var(--pale); margin-left: .2em; }
+.moon { width: 1.5em; height: 1.5em; }
+.ph { height: 100%; display: grid; grid-template-rows: 1fr 1fr; }
+.up { padding: 0 24px 22px; display: flex; flex-direction: column; min-height: 0; }
+.status { flex: none; height: var(--bar, 56px); display: flex; align-items: center; justify-content: space-between; font-weight: 600; font-size: 15px; }
+.status .lead { margin-left: var(--lead, 6px); }
+.up h1 { font-size: 27px; font-weight: 600; letter-spacing: -.025em; line-height: 1.1; margin-top: 8px; }
+.up .count { margin-top: auto; display: flex; align-items: flex-end; gap: 14px; } .up .big { font-size: 208px; margin-left: -10px; } .up .count p { font-size: 22px; line-height: 1.15; padding-bottom: 2px; }
+.down { background: var(--deep); padding: 16px 24px 30px; display: flex; flex-direction: column; min-height: 0; } .down .row:first-child { border-top: 0; } .down .btn { margin-top: auto; }
+.btn { display: grid; place-items: center; height: 54px; border-radius: 14px; background: var(--sun); color: var(--deep); font-weight: 700; font-size: 18px; }
+.route { position: relative; padding: 6px 0 0 34px; } .route::before { content: ''; position: absolute; left: 10px; top: 20px; bottom: 16px; width: 6px; border-radius: 3px; background: var(--sun); }
+.route div { position: relative; display: flex; justify-content: space-between; padding: 11px 0; font-size: 18px; } .route div::before { content: ''; position: absolute; left: -30px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--deep); border: 3.5px solid var(--sun); } .route .me { font-weight: 700; } .route .me::before { background: #fff; }
+.mini { height: 100%; padding: 26px 26px; display: grid; grid-template-rows: auto 1fr; } .mini .big { font-size: 190px; align-self: center; margin-left: -8px; } .mini header { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 600; } .mini .unit { font-size: 26px; font-weight: 600; letter-spacing: 0; line-height: 1.1; margin-left: 12px; } .mini .n { display: flex; align-items: center; }
+.sq { height: 100%; padding: 18px 16px; display: flex; flex-direction: column; } .sq .big { font-size: 122px; margin: auto 0; } .sq p { font-size: 17px; line-height: 1.2; } .sq .n { display: flex; align-items: center; gap: 8px; margin: auto 0; } .sq .line { font-size: 19px; align-self: start; }
+.tv { height: 100%; padding: 74px 96px 60px; display: grid; grid-template-rows: auto 1fr auto; font-size: 40px; } .tv header { display: flex; align-items: center; gap: 28px; padding-bottom: 46px; } .tv h1 { font-size: 76px; letter-spacing: -.035em; font-weight: 600; line-height: 1; } .tv time { margin-left: auto; font-size: 96px; font-weight: 700; letter-spacing: -.045em; line-height: 1; }
+.tv .row { grid-template-columns: 190px 1fr 420px 210px; gap: 0; padding: 0; border-width: 3px; } .tv .rows { display: grid; grid-auto-rows: 1fr; } .tv .row > span:first-child { justify-self: start; } .tv .row b { text-align: right; font-size: 68px; } .tv .row strong { font-size: 54px; letter-spacing: -.02em; } .tv .row .soft { font-size: 38px; } .tv footer { padding-top: 34px; font-size: 34px; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+<!-- Owl is a fictional transit app made for Bezelcraft's example images. Stops and times are invented. -->
+<div id="app"></div>
+<script type="module">
+const q = new URLSearchParams(location.search), view = q.get('view'), app = document.querySelector('#app');
+for (const k of ['bar', 'lead']) if (q.has(k)) document.body.style.setProperty(`--${k}`, `${Number(q.get(k))}px`);
+const row = (l, k, to, via, m) => `<div class="row"><span class="line ${k}">${l}</span><div><strong>${to}</strong><small>${via}</small></div><b>${m}<i>min</i></b></div>`;
+const status = `<div class="status"><span class="lead">01:12</span><span>71%</span></div>`;
+const moon = `<svg class="moon" viewBox="0 0 24 24"><path d="M20.5 14.6A9.3 9.3 0 0 1 9.4 3.5a9.3 9.3 0 1 0 11.1 11.1z" fill="#ffe04a"/></svg>`;
+const head = `<h1>Mill Bridge</h1><p class="soft">Stop B, towards the harbour</p>`;
+if (view === 'tv') app.innerHTML = `<div class="tv"><header>${moon.replace('class="moon"', 'style="width:84px;height:84px"')}<h1>Mill Bridge</h1><time>01:12</time></header><div class="rows">${[['N7', '', 'Harbour, Pier 4', 'Stop B', '4'], ['N2', 'b', 'North Station', 'Stop A', '6'], ['N11', 'c', 'Botanic Garden', 'Stop C', '9'], ['N4', 'd', 'Old Brewery', 'Stop A', '13'], ['N7', '', 'Harbour, Pier 4', 'Stop B', '24']].map(([l, k, a, s, m]) => `<div class="row"><span class="line ${k}">${l}</span><strong>${a}</strong><span class="soft">${s}</span><b>${m}<i>min</i></b></div>`).join('')}</div><footer class="soft"><span>N2 stops at Weaver Lane tonight, not at Weaver Square</span><span>Last day bus left at 00:41</span></footer></div>`;
+else if (view === 'cover') app.innerHTML = `<div class="mini"><header><span class="line">N7</span>Mill Bridge</header><div class="n"><span class="big">4</span><span class="unit">min to<br>Harbour</span></div></div>`;
+else if (view === 'watch') app.innerHTML = `<div class="sq"><span class="line">N7</span><div class="n"><span class="big">4</span><p>min</p></div><p><b>Harbour</b><br><span class="soft">Mill Bridge, B</span></p></div>`;
+else {
+  const lower = view === 'ride' ? `<div class="route"><div class="me"><span>Mill Bridge</span><span>01:16</span></div><div><span>Ropewalk</span><span>01:19</span></div><div><span>Fish Market</span><span>01:23</span></div><div><span>Lantern Yard</span><span>01:26</span></div><div><span>Harbour, Pier 4</span><span>01:31</span></div></div><span class="btn">Wake me at Pier 4</span>` : row('N2', 'b', 'North Station', 'Stop A', 6) + row('N11', 'c', 'Botanic Garden', 'Stop C', 9) + row('N4', 'd', 'Old Brewery', 'Stop A', 13) + `<span class="btn">Track the N7</span>`;
+  app.innerHTML = `<div class="ph"><section class="up">${status}${head}<div class="count"><span class="big">4</span><p><span class="line">N7</span><br>minutes to<br>Harbour</p></div></section><section class="down">${lower}</section></div>`;
+}
+</script>
+</body>
+</html>
