@@ -1,5 +1,5 @@
 export * from './core/index.ts';
-export { Catalog, defaultDataRoot, sha256, type DeviceFilter, type Page } from './node/catalog.ts';
+export { Catalog, defaultDataRoot, parseRatio, sha256, type DeviceFilter, type Page } from './node/catalog.ts';
 export { render, readRecipe, formatFor, type RenderOptions, type RenderResult } from './node/render.ts';
 export { renderBatch, type BatchItem, type BatchOptions, type BatchResult } from './node/batch.ts';
 export { fetchAsset, type FetchOptions, type FetchResult } from './node/fetch.ts';

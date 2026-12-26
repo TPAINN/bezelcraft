@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parseArgs, type ParseArgsConfig } from 'node:util';
 import { BezelError, CATEGORIES, EXIT } from '../core/index.ts';
 import { renderBatch } from '../node/batch.ts';
-import { Catalog, packageInfo, page } from '../node/catalog.ts';
+import { Catalog, packageInfo, page, parseRatio } from '../node/catalog.ts';
 import { doctor } from '../node/doctor.ts';
 import { fetchAsset } from '../node/fetch.ts';
 import { checkJson } from '../node/check.ts';
@@ -160,37 +160,33 @@ const commands: Record<string, Command> = {
   },
   list: {
     summary: 'Find devices',
-    usage: 'bezelcraft list [words] [--category phone] [--license CC0] [--max-size 1MB]',
-    options: { category: s, license: s, renderer: s, orientation: s, fidelity: s, format: s, 'max-size': s, aspect: s, offset: s, limit: s },
+    usage: 'bezelcraft list [words] [--category phone] [--license CC0] [--max-size 1MB]\n       bezelcraft search [words]',
+    options: { category: s, license: s, renderer: s, orientation: s, fidelity: s, format: s, 'max-size': s, aspect: s, pose: s, offset: s, limit: s },
     positionals: 8,
     help: [
       ['--category <name>', CATEGORIES.join(', ')],
       ['--renderer flat|studio|live', 'Only devices this renderer supports'],
       ['--format svg|glb', 'Only devices with this kind of file'],
       ['--max-size <size>', 'Largest acceptable file, such as 300KB'],
-      ['--aspect <w:h>', 'Screen ratio, such as 16:10 or 9:19.5'],
+      ['--aspect <w:h>', 'Screen ratio, such as 16:10, or the size of your screenshot, such as 1170x2532'],
+      ['--pose <id>', 'Only devices with this pose, such as open, half or tent'],
       ['--license, --orientation, --fidelity', 'Further filters'],
       ['--limit <n>, --offset <n>', 'Paging (default 20)'],
     ],
     async run(v, positionals) {
       const catalog = await Catalog.open();
-      const raw = str(v, 'aspect');
-      let aspect: number | undefined;
-      if (raw) {
-        const [w, h = '1'] = raw.split(/[:/x]/);
-        aspect = Number(w) / Number(h);
-        if (!Number.isFinite(aspect) || aspect <= 0) throw new BezelError('E_USAGE', `Not a ratio: "${raw}"`);
-      }
+      const aspect = str(v, 'aspect');
       const result = catalog.list({
         query: positionals.join(' '),
         category: oneOf(v, 'category', CATEGORIES),
         license: str(v, 'license'),
         renderer: oneOf(v, 'renderer', ['flat', 'studio', 'live']),
         orientation: oneOf(v, 'orientation', ['portrait', 'landscape']),
-        fidelity: oneOf(v, 'fidelity', ['generic', 'approximate', 'licensed-exact']),
+        fidelity: oneOf(v, 'fidelity', ['generic', 'measured', 'approximate', 'licensed-exact']),
         format: oneOf(v, 'format', ['svg', 'glb', 'webp']),
         maxBytes: bytes(str(v, 'max-size')),
-        aspect,
+        aspect: aspect ? parseRatio(aspect) : undefined,
+        pose: str(v, 'pose'),
         offset: num(v, 'offset'),
         limit: num(v, 'limit'),
       });
@@ -430,7 +426,7 @@ async function main(argv: string[]): Promise<number> {
     process.stdout.write(`${overview()}\n`);
     return name ? 0 : EXIT.E_USAGE;
   }
-  const command = Object.hasOwn(commands, name) ? commands[name] : name === 'describe' ? commands.inspect : undefined;
+  const command = Object.hasOwn(commands, name) ? commands[name] : ({ describe: commands.inspect, search: commands.list } as Record<string, Command | undefined>)[name];
   if (!command) return fail(new BezelError('E_USAGE', `Unknown command "${name}"`, { hint: `Commands: ${Object.keys(commands).join(', ')}` }));
 
   const abort = new AbortController();

@@ -1,6 +1,6 @@
 # bezelcraft
 
-Puts your screenshots into open, unbranded device frames, on your own computer. 20 devices and 21 scenes are included, and rendering needs no browser, graphics card or network.
+Puts your screenshots into open, unbranded device frames, on your own computer. 21 devices and 22 scenes are included, and rendering needs no browser, graphics card or network.
 
 ```sh
 npx bezelcraft render --preset hero-phone --screen shots/home.png --out mockups/home.png
@@ -21,4 +21,4 @@ await render({ recipe, catalog, out: 'mockups/home.png' });
 
 Add `bezelcraft-live` for free 3D angles and page capture, or `bezelcraft-mcp` for a local MCP server.
 
-Needs Node.js 22.18 or newer. Code is MIT. Devices and scenes are CC0 1.0. The devices are generic, and the project is not affiliated with any manufacturer.
+Needs Node.js 22.18 or newer. Code is MIT. Devices and scenes are CC0 1.0. The devices are original designs with the size of real hardware, and the project is not affiliated with any manufacturer.

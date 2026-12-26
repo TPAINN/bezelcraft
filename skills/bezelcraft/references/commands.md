@@ -49,12 +49,14 @@ Usage: bezelcraft batch --screens <folder> --out-dir <folder> [--device <id>]...
 Find devices
 
 Usage: bezelcraft list [words] [--category phone] [--license CC0] [--max-size 1MB]
+       bezelcraft search [words]
 
   --category <name>                     phone, foldable, tablet, laptop, desktop, browser, watch, ereader, tv
   --renderer flat|studio|live           Only devices this renderer supports
   --format svg|glb                      Only devices with this kind of file
   --max-size <size>                     Largest acceptable file, such as 300KB
-  --aspect <w:h>                        Screen ratio, such as 16:10 or 9:19.5
+  --aspect <w:h>                        Screen ratio, such as 16:10, or the size of your screenshot, such as 1170x2532
+  --pose <id>                           Only devices with this pose, such as open, half or tent
   --license, --orientation, --fidelity  Further filters
   --limit <n>, --offset <n>             Paging (default 20)
 ```

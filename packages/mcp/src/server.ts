@@ -2,7 +2,7 @@ import { homedir } from 'node:os';
 import path from 'node:path';
 import { readFile } from 'node:fs/promises';
 import { McpServer } from '@modelcontextprotocol/server';
-import { BezelError, CATEGORIES, Catalog, checkJson, deviceCredits, deviceDetail, deviceSummary, fetchAsset, presetSummary, readRecipe, recipeCredits, recipeFromFlags, render, resolveInput, validateModel, type RenderResult } from 'bezelcraft';
+import { BezelError, CATEGORIES, Catalog, checkJson, deviceCredits, deviceDetail, deviceSummary, fetchAsset, parseRatio, presetSummary, readRecipe, recipeCredits, recipeFromFlags, render, resolveInput, validateModel, type RenderResult } from 'bezelcraft';
 import sharp from 'sharp';
 import { z } from 'zod';
 
@@ -16,7 +16,7 @@ export interface ServerOptions {
 }
 
 const INSTRUCTIONS = `Bezelcraft puts the user's screenshots into device mockups on this computer. Nothing is uploaded.
-Typical flow: search_assets or list_presets, then render_mockup with a screenshot path inside the project. To get a screenshot at the right size, read the "capture" viewport from inspect_asset. Pass save_recipe so the user can render the same image again. Read "warnings" in every render result. Devices are generic and unbranded; do not present them as a manufacturer's product.`;
+Typical flow: search_assets or list_presets, then render_mockup with a screenshot path inside the project. To get a screenshot at the right size, read the "capture" viewport from inspect_asset. Pass save_recipe so the user can render the same image again. Read "warnings" in every render result. Devices are original and unbranded; do not present them as a manufacturer's product.`;
 
 const file = (what: string) => z.string().min(1).max(500).describe(`${what}, relative to the project folder`);
 const READ = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };
@@ -71,15 +71,18 @@ export function createServer(options: ServerOptions): McpServer {
         license: z.string().max(40).optional().describe('SPDX id or its start, such as CC0'),
         renderer: z.enum(['flat', 'studio', 'live']).optional(),
         orientation: z.enum(['portrait', 'landscape']).optional(),
+        fidelity: z.enum(['generic', 'measured', 'approximate', 'licensed-exact']).optional(),
+        aspect: z.string().max(20).optional().describe('Screen ratio such as 16:10, or a screenshot size such as 1170x2532'),
+        pose: z.string().max(40).optional().describe('Such as open, half or tent'),
         format: z.enum(['svg', 'glb', 'webp']).optional(),
         max_bytes: z.int().positive().optional().describe('Largest acceptable file'),
         limit: z.int().min(1).max(50).default(10),
         offset: z.int().min(0).default(0),
       }),
     },
-    ({ max_bytes, ...filter }) =>
+    ({ max_bytes, aspect, ...filter }) =>
       answer(async () => {
-        const result = (await catalog()).list({ ...filter, maxBytes: max_bytes });
+        const result = (await catalog()).list({ ...filter, maxBytes: max_bytes, aspect: aspect ? parseRatio(aspect) : undefined });
         return { data: { ...result, items: result.items.map(deviceSummary) } };
       }),
   );

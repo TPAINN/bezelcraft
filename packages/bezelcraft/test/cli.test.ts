@@ -161,6 +161,8 @@ describe('command line', { concurrency: 3 }, () => {
     const second = JSON.parse((await cli(['list', '--limit', '5', '--offset', String(first.next), '--json'], p.dir)).stdout);
     assert.equal(first.items.length, 5);
     assert.ok(!second.items.some((d: { id: string }) => first.items.some((x: { id: string }) => x.id === d.id)));
+    const tent = JSON.parse((await cli(['search', '--pose', 'tent', '--aspect', '2880x1800', '--fidelity', 'measured', '--json'], p.dir)).stdout);
+    assert.deepEqual(tent.items.map((d: { id: string }) => d.id), ['laptop-convertible']);
     const none = await cli(['list', 'zeppelin'], p.dir);
     assert.equal(none.code, 0);
     assert.match(none.stdout, /No device matches/);

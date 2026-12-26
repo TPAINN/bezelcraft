@@ -100,7 +100,7 @@ export async function render(options: RenderOptions): Promise<RenderResult> {
   for (const use of uses) {
     if (!use.screen) {
       if (!options.allowBlank) {
-        throw new BezelError('E_INPUT', `Slot "${use.slot}" (${use.device.id}) has no screenshot`, { hint: `Pass --screen ${use.slot}=<image>, or --blank to draw the screen switched off.` });
+        throw new BezelError('E_INPUT', `Slot "${use.slot}" (${use.device.id}) has no screenshot`, { hint: `Pass --screen ${use.slot}=<image>, or --blank to draw the screen switched off. "bezelcraft presets" lists scenes with other devices.` });
       }
       continue;
     }

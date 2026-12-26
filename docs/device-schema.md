@@ -12,7 +12,7 @@ Each device is `catalog/devices/<id>.json`, checked against [`schemas/device.sch
 |---|---|
 | `id`, `version` | Stable name and semantic version. A published version never changes; a fix gets a new number |
 | `status` | `stable`, `beta` or `deprecated` |
-| `fidelity` | `generic`: common proportions, no specific product. `approximate`: resembles a class of product. `licensed-exact`: a specific product, from a source whose licence allows it. None ship today |
+| `fidelity` | `generic`: common proportions, no specific product. `measured`: an original design with the size of a published product of its class, checked against a [reference record](accuracy.md). `approximate`: resembles a class of product, not measured. `licensed-exact`: a specific product, from a source whose licence allows it. None of the last two ship today |
 | `poses[]` | Ways the device can stand, such as open and closed. The first is the default |
 | `poses[].body` | Shape and size of the hardware |
 | `poses[].screens[].rect`, `radius` | The lit area and its corner radius |
@@ -26,7 +26,7 @@ Each device is `catalog/devices/<id>.json`, checked against [`schemas/device.sch
 
 `catalog/registry.json` lists every device and preset with each file's size and SHA-256. It is generated. Before it uses a model, a studio scene or a downloaded file, Bezelcraft checks the hash and refuses one that differs.
 
-A device's files sit in a folder named for the version, such as `assets/devices/phone-slim/1.0.0`. A link to that folder keeps meaning the same thing after the device is improved.
+A device's files sit in a folder named for the version, such as `assets/devices/phone-slim/2.0.0`. A link to that folder keeps meaning the same thing after the device is improved.
 
 ## 3D models
 

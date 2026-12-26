@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
-import { access, readdir } from 'node:fs/promises';
+import { access, open, readFile, readdir, writeFile } from 'node:fs/promises';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { Client } from '@modelcontextprotocol/client';
 import { StdioClientTransport } from '@modelcontextprotocol/client/stdio';
-import { project, quadrants, repo } from '../../../tests/helpers.ts';
+import sharp from 'sharp';
+import { cli, project, quadrants, repo } from '../../../tests/helpers.ts';
 
 const connect = async (root: string, ...more: string[]) => {
   const client = new Client({ name: 'bezelcraft-tests', version: '0.0.0' });
@@ -42,7 +43,7 @@ describe('MCP server over stdio', () => {
   test('tool arguments stay compatible: nothing removed, nothing newly required', async () => {
     const { tools } = await client.listTools();
     const contract: Record<string, [required: string[], optional: string[]]> = {
-      search_assets: [[], ['query', 'category', 'license', 'renderer', 'orientation', 'format', 'max_bytes', 'limit', 'offset']],
+      search_assets: [[], ['query', 'category', 'license', 'renderer', 'orientation', 'fidelity', 'aspect', 'pose', 'format', 'max_bytes', 'limit', 'offset']],
       inspect_asset: [['id'], []],
       list_presets: [[], ['renderer']],
       fetch_asset: [['id', 'out_dir'], ['format', 'mask', 'lod', 'finish', 'pose', 'overwrite']],
@@ -91,7 +92,7 @@ describe('MCP server over stdio', () => {
     const found = (await call('search_assets', { query: 'slim phone', limit: 3 })).structuredContent;
     assert.equal(found.items[0].id, 'phone-slim');
     const detail = (await call('inspect_asset', { id: 'phone-slim' })).structuredContent;
-    assert.equal(detail.poses[0].screens[0].capture.viewport.width, 390);
+    assert.equal(detail.poses[0].screens[0].capture.viewport.width, 420);
     assert.ok((await call('list_presets')).structuredContent.items.length >= 8);
     const r = await call('render_mockup', { screens: { main: 'home.png' }, device: 'phone-slim', out: 'mockups/a.png', size: '480', save_recipe: 'mockups/a.recipe.json', preview: true });
     assert.ok(!r.isError, r.content[0]?.text);
@@ -108,6 +109,46 @@ describe('MCP server over stdio', () => {
     assert.equal((await call('get_credits', { recipe: 'mockups/a.recipe.json' })).structuredContent.required, false);
     const saved = await call('fetch_asset', { id: 'phone-slim', out_dir: 'assets', format: 'glb' });
     assert.equal((await call('validate_asset', { path: saved.structuredContent.file.path })).structuredContent.ok, true);
+  });
+
+  test('the command line and the server give the same answers', async () => {
+    const ask = async (...args: string[]) => JSON.parse((await cli([...args, '--json'], p.dir)).stdout);
+    const [a, b] = [await ask('list', 'fold', '--pose', 'book', '--aspect', '1968x2184', '--limit', '10'), (await call('search_assets', { query: 'fold', pose: 'book', aspect: '1968x2184' })).structuredContent];
+    assert.deepEqual(a, { ok: true, ...b });
+    assert.equal(a.items.length, 1);
+    assert.deepEqual(await ask('describe', 'phone-fold'), { ok: true, ...(await call('inspect_asset', { id: 'phone-fold' })).structuredContent });
+    const { items: credits, required } = (await call('get_credits', { devices: ['phone-slim'] })).structuredContent;
+    assert.deepEqual([credits.length, credits[0].license, required], [1, 'CC0-1.0', false]);
+    const own = await ask('credits', 'phone-slim');
+    assert.deepEqual([own.items, own.required], [credits, required]);
+
+    // A screenshot with transparent parts, one of the wrong shape, one that is too large, and one that is not a picture.
+    await sharp({ create: { width: 420, height: 912, channels: 4, background: { r: 200, g: 40, b: 40, alpha: 0.5 } } }).png().toFile(path.join(p.dir, 'clear.png'));
+    await quadrants(path.join(p.dir, 'wide.png'), 900, 500);
+    const huge = await open(path.join(p.dir, 'huge.png'), 'w');
+    await huge.truncate(65 * 1024 * 1024);
+    await huge.close();
+    await writeFile(path.join(p.dir, 'not-a-picture.png'), 'hello');
+    const both = async (screen: string, more: { device?: string; fit?: string; preset?: string } = {}, out = 'same') => {
+      const flags = Object.entries(more).flatMap(([k, v]) => [`--${k}`, v]);
+      const c = await ask('render', '--screen', screen, ...flags, '--size', '600', '--out', `${out}-cli.png`);
+      const s = await call('render_mockup', { screens: { main: screen }, ...more, size: '600', out: `${out}-mcp.png` });
+      return [c.ok ? c.output.sha256 : c.error.code, s.isError ? problem(s) : s.structuredContent.output.sha256];
+    };
+    for (const [name, screen, more] of [['flat', 'home.png', {}], ['clear', 'clear.png', { device: 'phone-slim' }], ['studio', 'home.png', { preset: 'hero-phone' }]] as const) {
+      const [c, s] = await both(screen, more, name);
+      assert.match(c, /^[0-9a-f]{64}$/, name);
+      assert.equal(c, s, name);
+    }
+    // Existing files are kept, by both.
+    const kept = await readFile(path.join(p.dir, 'flat-cli.png'));
+    assert.deepEqual(await both('wide.png', {}, 'flat'), ['E_EXISTS', 'E_EXISTS']);
+    assert.ok(kept.equals(await readFile(path.join(p.dir, 'flat-cli.png'))));
+    for (const [screen, more, want] of [
+      ['../outside.png', {}, 'E_PATH_SCOPE'], ['missing.png', {}, 'E_NOT_FOUND'], ['home.png', { device: 'phone-nine' }, 'E_NOT_FOUND'], ['wide.png', { fit: 'exact' }, 'E_INPUT'],
+      ['huge.png', {}, 'E_LIMIT'], ['not-a-picture.png', {}, 'E_INPUT'],
+    ] as const) assert.deepEqual(await both(screen, more, 'refused'), [want, want], `${screen} ${JSON.stringify(more)}`);
+    assert.deepEqual((await readdir(p.dir)).filter((f) => f.startsWith('refused')), []);
   });
 
   test('mistakes come back as readable tool errors', async () => {

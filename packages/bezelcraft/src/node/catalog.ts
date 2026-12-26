@@ -31,6 +31,8 @@ export interface DeviceFilter {
   renderer?: string | undefined;
   orientation?: string | undefined;
   fidelity?: string | undefined;
+  /** A pose the device must have, such as "half" or "tent". */
+  pose?: string | undefined;
   format?: string | undefined;
   /** Largest acceptable file, in bytes, among files of `format` (or of the 3D model). */
   maxBytes?: number | undefined;
@@ -38,6 +40,14 @@ export interface DeviceFilter {
   aspect?: number | undefined;
   offset?: number | undefined;
   limit?: number | undefined;
+}
+
+/** Reads "16:10", "9/19.5" or the pixel size of a screenshot, "1170x2532". */
+export function parseRatio(text: string): number {
+  const [w, h = '1'] = text.split(/[:/x]/);
+  const ratio = Number(w) / Number(h);
+  if (!Number.isFinite(ratio) || ratio <= 0) throw new BezelError('E_USAGE', `Not a ratio: "${text}"`, { hint: 'Write it as 16:10, or as the size of a screenshot, such as 1170x2532.' });
+  return ratio;
 }
 
 export interface Page<T> {
@@ -77,6 +87,7 @@ export class Catalog {
       if (filter.renderer && !d.renderers.includes(filter.renderer as never)) return false;
       if (filter.orientation && !d.orientations.includes(filter.orientation)) return false;
       if (filter.fidelity && d.fidelity !== filter.fidelity) return false;
+      if (filter.pose && !d.poses.includes(filter.pose)) return false;
       if (filter.aspect && !d.screens.some((s) => Math.abs(s.aspect / filter.aspect! - 1) < 0.03)) return false;
       const files = d.files.filter((f) => (filter.format ? f.format === filter.format : f.role === 'model'));
       if (filter.format && files.length === 0) return false;
