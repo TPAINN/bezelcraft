@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "story-phone",
+  "name": "Tall story",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "One phone on a small plinth in a 9:16 frame, sized for stories and short video covers.",
+  "tags": [
+    "single",
+    "3d",
+    "social",
+    "vertical",
+    "app"
+  ],
+  "size": {
+    "width": 1080,
+    "height": 1920
+  },
+  "background": {
+    "type": "studio",
+    "center": "#d3ece5",
+    "edge": "#83bdb6",
+    "x": 0.5,
+    "y": 0.36,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-slim"
+    }
+  ],
+  "plate": "story-phone",
+  "text": {
+    "x": 0.5,
+    "y": 0.09,
+    "align": "center",
+    "color": "#0c3a45"
+  }
+}

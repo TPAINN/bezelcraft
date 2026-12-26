@@ -565,6 +565,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -826,6 +827,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -1418,6 +1420,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -2869,6 +2872,47 @@
    "bytes": 1905
   },
   {
+   "id": "foldables",
+   "name": "Foldables",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "A book-style foldable standing half open behind a half-open flip phone. The screenshot follows the bend of each screen.",
+   "tags": [
+    "group",
+    "3d",
+    "foldable",
+    "app"
+   ],
+   "slots": [
+    {
+     "id": "book",
+     "label": "Book foldable",
+     "device": "phone-fold",
+     "pose": "book",
+     "categories": [
+      "foldable"
+     ],
+     "optional": false
+    },
+    {
+     "id": "flip",
+     "label": "Flip phone",
+     "device": "phone-flip",
+     "pose": "half",
+     "categories": [
+      "foldable"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 697793
+  },
+  {
    "id": "front",
    "name": "Studio front",
    "version": "1.0.0",
@@ -3241,6 +3285,38 @@
     "height": 1920
    },
    "bytes": 385021
+  },
+  {
+   "id": "tent",
+   "name": "Tent laptop",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "A convertible laptop standing like a tent with its screen towards the viewer. For kiosks, players and second screens.",
+   "tags": [
+    "single",
+    "3d",
+    "landscape",
+    "web",
+    "app"
+   ],
+   "slots": [
+    {
+     "id": "laptop",
+     "label": "Laptop",
+     "device": "laptop-convertible",
+     "pose": "tent",
+     "categories": [
+      "laptop"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 493406
   },
   {
    "id": "trio",

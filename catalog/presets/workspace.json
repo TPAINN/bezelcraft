@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "workspace",
+  "name": "Workspace",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "An all-in-one desktop with keyboard and mouse, a large tablet and a phone. For products that run on every screen size.",
+  "tags": [
+    "group",
+    "3d",
+    "responsive",
+    "saas",
+    "web"
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "background": {
+    "type": "studio",
+    "center": "#eee6ee",
+    "edge": "#bfaec6",
+    "x": 0.5,
+    "y": 0.36,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "desktop",
+      "label": "Desktop",
+      "categories": [
+        "desktop"
+      ],
+      "device": "desktop-aio"
+    },
+    {
+      "id": "tablet",
+      "label": "Tablet",
+      "categories": [
+        "tablet"
+      ],
+      "device": "tablet-13"
+    },
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-max"
+    }
+  ],
+  "plate": "workspace",
+  "text": {
+    "x": 0.5,
+    "y": 0.08,
+    "align": "center",
+    "color": "#2a1f30"
+  }
+}

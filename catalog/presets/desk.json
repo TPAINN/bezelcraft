@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "desk",
   "name": "Laptop on a plinth",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "renderer": "studio",
   "summary": "A laptop turned three-quarters on a low round plinth, for a quiet product shot.",

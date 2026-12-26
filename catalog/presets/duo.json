@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "duo",
   "name": "Tablet and phone",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "renderer": "studio",
   "summary": "A phone standing in front of a tablet, both turned the same way.",

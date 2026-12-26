@@ -1,0 +1,47 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "tent",
+  "name": "Tent laptop",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A convertible laptop standing like a tent with its screen towards the viewer. For kiosks, players and second screens.",
+  "tags": [
+    "single",
+    "3d",
+    "landscape",
+    "web",
+    "app"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#ffc6b8",
+    "edge": "#ee8069",
+    "x": 0.5,
+    "y": 0.36,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "categories": [
+        "laptop"
+      ],
+      "device": "laptop-convertible",
+      "pose": "tent"
+    }
+  ],
+  "plate": "tent",
+  "text": {
+    "x": 0.06,
+    "y": 0.1,
+    "align": "left",
+    "color": "#3d120a"
+  }
+}

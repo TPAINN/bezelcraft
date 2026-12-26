@@ -1,0 +1,89 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "watches",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 2400,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "silver": {
+      "file": "silver.webp",
+      "bytes": 308234,
+      "sha256": "1f746ba358deb7a01aa6c9a650cb4f2c961c3e4cdb69884d9d2cb02706bb18b9"
+    },
+    "graphite": {
+      "file": "graphite.webp",
+      "bytes": 314704,
+      "sha256": "1d4eb871abea84088ae60d2b1e7662941d9ef505240945d11e269d8dbdc08499"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 14508,
+    "sha256": "a469b49c3f626a579c4b11d7f9bea28a2ad5ffab7315a10c466a63ff7d68c010"
+  },
+  "screens": [
+    {
+      "slot": "round",
+      "device": "watch-round",
+      "deviceVersion": "1.1.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "portrait",
+      "channel": "r",
+      "quad": [
+        [
+          571.066,
+          725.254
+        ],
+        [
+          1253.115,
+          681.149
+        ],
+        [
+          1309.016,
+          1382.573
+        ],
+        [
+          630.048,
+          1447.652
+        ]
+      ],
+      "aspect": 1
+    },
+    {
+      "slot": "square",
+      "device": "watch-square",
+      "deviceVersion": "1.1.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "portrait",
+      "channel": "g",
+      "quad": [
+        [
+          1951.619,
+          673.531
+        ],
+        [
+          2576.719,
+          709.065
+        ],
+        [
+          2518.51,
+          1506.691
+        ],
+        [
+          1896.01,
+          1452.287
+        ]
+      ],
+      "aspect": 0.81865
+    }
+  ],
+  "camera": {
+    "focalLength": 100,
+    "sensorWidth": 36,
+    "note": "Round and square watch standing on their closed straps."
+  }
+}

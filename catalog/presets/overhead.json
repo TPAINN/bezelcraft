@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "overhead",
   "name": "Overhead",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "renderer": "studio",
   "summary": "Tablet and phone lying flat under low light, photographed from directly above.",

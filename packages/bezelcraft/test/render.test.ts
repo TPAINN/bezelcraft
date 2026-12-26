@@ -97,6 +97,8 @@ test('a headline the bundled font cannot draw is an error, not empty boxes', asy
 /**
  * Small reference images catch visual changes. They are compared by average
  * difference, not by hash, because image libraries round differently per CPU.
+ * Blocks of 8 by 8 pixels are compared too: a redrawn device in a large scene
+ * hardly moves the average of the whole picture.
  * Update on purpose with UPDATE_GOLDEN=1 and look at the diff.
  */
 describe('reference images', { concurrency: 3 }, () => {
@@ -116,15 +118,21 @@ describe('reference images', { concurrency: 3 }, () => {
       const small = () => sharp(path.join(p.dir, 'o.png')).flatten({ background: '#ff00ff' }).resize(160).removeAlpha();
       const golden = path.join(repo, 'tests/golden', `${entry.id}.png`);
       if (process.env.UPDATE_GOLDEN) await small().png({ compressionLevel: 9 }).toFile(golden);
-      const [a, b] = await Promise.all([small().raw().toBuffer(), sharp(golden).removeAlpha().raw().toBuffer()]);
+      const [{ data: a, info }, b] = await Promise.all([small().raw().toBuffer({ resolveWithObject: true }), sharp(golden).removeAlpha().raw().toBuffer()]);
       assert.equal(a.length, b.length, 'size changed');
       let [sum, worst] = [0, 0];
+      const blocks = new Map<string, { sum: number; n: number }>();
       for (let i = 0; i < a.length; i++) {
         const d = Math.abs(a[i]! - b[i]!);
+        const pixel = Math.floor(i / 3);
+        const key = `${Math.floor((pixel % info.width) / 8)},${Math.floor(pixel / info.width / 8)}`;
+        const block = blocks.get(key) ?? { sum: 0, n: 0 };
+        blocks.set(key, { sum: block.sum + d, n: block.n + 1 });
         sum += d;
         worst = Math.max(worst, d);
       }
-      assert.ok(sum / a.length < 0.6 && worst < 48, `average difference ${(sum / a.length).toFixed(2)}, largest ${worst}`);
+      const local = Math.max(...[...blocks.values()].map((x) => x.sum / x.n));
+      assert.ok(sum / a.length < 0.6 && worst < 48 && local < 3, `average difference ${(sum / a.length).toFixed(2)}, largest ${worst}, worst block ${local.toFixed(1)}`);
     });
   }
 });

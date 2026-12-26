@@ -1,11 +1,11 @@
 {
-  "generator": "bezelcraft 0.1.0",
+  "generator": "bezelcraft 0.2.0",
   "recipeVersion": 1,
   "preset": "dashboard-wide@1.0.0",
   "devices": [
     {
       "slot": "monitor",
-      "device": "monitor-27@1.0.0",
+      "device": "monitor-27@1.1.0",
       "pose": "front",
       "finish": "silver",
       "orientation": "landscape",

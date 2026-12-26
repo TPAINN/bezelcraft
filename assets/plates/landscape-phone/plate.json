@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "landscape-phone",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 1800,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "ink": {
+      "file": "ink.webp",
+      "bytes": 167578,
+      "sha256": "f23559e60c148ab9800d90a895d625013dc6e53de61d193a5db09efeb7e28461"
+    },
+    "graphite": {
+      "file": "graphite.webp",
+      "bytes": 162774,
+      "sha256": "278cb1113935e885cf241c402b4667d616e5618981a269d0e045ae1407ad0030"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 12326,
+    "sha256": "6847614148720935e6d60d637d5f3dac1e534304e8777355372fdda9690cf76f"
+  },
+  "screens": [
+    {
+      "slot": "phone",
+      "device": "phone-max",
+      "deviceVersion": "1.1.0",
+      "pose": "front",
+      "screen": "main",
+      "orientation": "landscape",
+      "channel": "r",
+      "quad": [
+        [
+          754.559,
+          486.285
+        ],
+        [
+          2262.644,
+          403.593
+        ],
+        [
+          2340.771,
+          1096.754
+        ],
+        [
+          827.657,
+          1234.236
+        ]
+      ],
+      "aspect": 2.22225
+    }
+  ],
+  "camera": {
+    "focalLength": 85,
+    "sensorWidth": 36,
+    "note": "Large phone in landscape, leaning back on a low round plinth."
+  }
+}

@@ -2,32 +2,32 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "overhead",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "width": 3200,
   "height": 2400,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 436354,
-      "sha256": "5432f9fe1ec7934944ecc55e2a7b3d9e0f0f75efa3991a33d370e52205de9ecb"
+      "bytes": 422568,
+      "sha256": "a2c1ad23ecf157132be4653a06ec97f958ac3bce2d2950f08135e257d6f66806"
     },
     "silver": {
       "file": "silver.webp",
-      "bytes": 379302,
-      "sha256": "3add18118c8bc84d9d28a2bf9ba52f958623231980111b9c79bcdf14435e1f8a"
+      "bytes": 370990,
+      "sha256": "d15749db6406a8fc24fa30341a2a4c4765ffd28ba38e945581cbf5abe608f267"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 21550,
-    "sha256": "8c3190b2f355bbd352263c24018ec954f2c7073cf0cf4273f8a50b5261cc9c4c"
+    "bytes": 21560,
+    "sha256": "90fe6e0e6797f55aa83bf3b86aeb9460d1d0344711e5b279984726b4c87208ef"
   },
   "screens": [
     {
       "slot": "tablet",
       "device": "tablet-11",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "1.1.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
@@ -55,27 +55,27 @@
     {
       "slot": "phone",
       "device": "phone-slim",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "1.1.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "g",
       "quad": [
         [
-          2256.292,
-          840.674
+          2255.781,
+          840.958
         ],
         [
-          2682.61,
-          946.967
+          2681.768,
+          947.168
         ],
         [
-          2452.377,
-          1870.684
+          2451.714,
+          1870.167
         ],
         [
-          2026.028,
-          1764.383
+          2025.696,
+          1763.949
         ]
       ],
       "aspect": 0.46155

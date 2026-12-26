@@ -2,52 +2,52 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "desk",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "width": 3200,
   "height": 2400,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 222188,
-      "sha256": "e3e3662c106412888f1bc17e49ce3e9e9d6988755f3df1790bb3e8a9380cc066"
+      "bytes": 228302,
+      "sha256": "8a87eba10fde7c55061cb30fa1a14a24186d9902aa43cc05977380986397a72d"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 283316,
-      "sha256": "3cb76316bee0e6b3ccdd1e04f61bf32895ca98f84256acf99e123e8e3d5b36b3"
+      "bytes": 284700,
+      "sha256": "922593a7d0900014a4abcc77dcf3aa23574c696a66355851f0cc08b70cee83ca"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 13376,
-    "sha256": "460b77eefac28b9b575ba9155cf7a669c049ae9e2dfe8f4289aa8b5db59cce5b"
+    "bytes": 13410,
+    "sha256": "0c3cae3568be016c073c834d17cf5af678326f7575c6d63261f9745a28a5969d"
   },
   "screens": [
     {
       "slot": "laptop",
       "device": "laptop-thin",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "1.1.0",
       "pose": "open",
       "screen": "main",
       "orientation": "landscape",
       "channel": "r",
       "quad": [
         [
-          511.286,
-          478.62
+          511.092,
+          473.995
         ],
         [
-          1886.618,
-          350.361
+          1886.665,
+          346.1
         ],
         [
-          2012.598,
-          1242.703
+          2012.665,
+          1238.592
         ],
         [
-          650.363,
-          1451.47
+          650.194,
+          1447.025
         ]
       ],
       "aspect": 1.6

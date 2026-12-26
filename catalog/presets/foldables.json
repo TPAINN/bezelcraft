@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "foldables",
+  "name": "Foldables",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A book-style foldable standing half open behind a half-open flip phone. The screenshot follows the bend of each screen.",
+  "tags": [
+    "group",
+    "3d",
+    "foldable",
+    "app"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#dde2fa",
+    "edge": "#a3aee4",
+    "x": 0.5,
+    "y": 0.36,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "book",
+      "label": "Book foldable",
+      "categories": [
+        "foldable"
+      ],
+      "device": "phone-fold",
+      "pose": "book"
+    },
+    {
+      "id": "flip",
+      "label": "Flip phone",
+      "categories": [
+        "foldable"
+      ],
+      "device": "phone-flip",
+      "pose": "half"
+    }
+  ],
+  "plate": "foldables",
+  "text": {
+    "x": 0.06,
+    "y": 0.1,
+    "align": "left",
+    "color": "#16193d"
+  }
+}

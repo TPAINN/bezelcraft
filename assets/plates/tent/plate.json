@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "tent",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 2400,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "ink": {
+      "file": "ink.webp",
+      "bytes": 235408,
+      "sha256": "1b9824b3e5143bca68c270153efa20a3c9bc5e2e46d6dcd8b9a3164fe2623fa3"
+    },
+    "silver": {
+      "file": "silver.webp",
+      "bytes": 242350,
+      "sha256": "6e294b678c9b76f72964d5abc0f728205e2696abef204a8d441960c8ba6ef2b3"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 14764,
+    "sha256": "cd7f680801fd87fb0b0fe35d14824b9c0b5dd16cee2ed3274c19534ea046645c"
+  },
+  "screens": [
+    {
+      "slot": "laptop",
+      "device": "laptop-convertible",
+      "deviceVersion": "1.0.0",
+      "pose": "tent",
+      "screen": "main",
+      "orientation": "landscape",
+      "channel": "r",
+      "quad": [
+        [
+          839.06,
+          755.842
+        ],
+        [
+          2347.665,
+          643.356
+        ],
+        [
+          2569.075,
+          1672.081
+        ],
+        [
+          1034.51,
+          1883.85
+        ]
+      ],
+      "aspect": 1.50003
+    }
+  ],
+  "camera": {
+    "focalLength": 85,
+    "sensorWidth": 36,
+    "note": "Convertible laptop standing like a tent, screen facing the viewer."
+  }
+}

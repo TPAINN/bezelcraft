@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "watches",
+  "name": "Two watches",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A round and a square watch side by side, close enough to read a small interface.",
+  "tags": [
+    "group",
+    "3d",
+    "wearable",
+    "app"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#edf0ea",
+    "edge": "#b9c5b6",
+    "x": 0.5,
+    "y": 0.36,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "round",
+      "label": "Round watch",
+      "categories": [
+        "watch"
+      ],
+      "device": "watch-round"
+    },
+    {
+      "id": "square",
+      "label": "Square watch",
+      "categories": [
+        "watch"
+      ],
+      "device": "watch-square"
+    }
+  ],
+  "plate": "watches",
+  "text": {
+    "x": 0.5,
+    "y": 0.1,
+    "align": "center",
+    "color": "#1f2a1f"
+  }
+}

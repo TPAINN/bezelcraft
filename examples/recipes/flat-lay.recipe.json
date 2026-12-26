@@ -1,11 +1,11 @@
 {
-  "generator": "bezelcraft 0.1.0",
+  "generator": "bezelcraft 0.2.0",
   "recipeVersion": 1,
   "preset": "flat-lay@1.0.0",
   "devices": [
     {
       "slot": "tablet",
-      "device": "tablet-11@1.0.0",
+      "device": "tablet-11@1.1.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",
@@ -18,7 +18,7 @@
     },
     {
       "slot": "phone",
-      "device": "phone-slim@1.0.0",
+      "device": "phone-slim@1.1.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",

@@ -1,5 +1,5 @@
 {
-  "generator": "bezelcraft 0.1.0",
+  "generator": "bezelcraft 0.2.0",
   "recipeVersion": 1,
   "preset": "browser-hero@1.0.0",
   "devices": [
@@ -20,7 +20,7 @@
   "glare": 1,
   "text": [
     {
-      "text": "Know when the water is yours",
+      "text": "A louder box of vegetables",
       "size": 0.06,
       "weight": "semibold",
       "tracking": -0.02,

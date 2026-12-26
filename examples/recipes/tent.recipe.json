@@ -1,0 +1,28 @@
+{
+  "generator": "bezelcraft 0.2.0",
+  "recipeVersion": 1,
+  "preset": "tent@1.0.0",
+  "devices": [
+    {
+      "slot": "laptop",
+      "device": "laptop-convertible@1.0.0",
+      "pose": "tent",
+      "finish": "ink",
+      "orientation": "landscape",
+      "screen": {
+        "src": "../screens/laptop-convertible-tent.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    }
+  ],
+  "glare": 1,
+  "text": [],
+  "output": {
+    "quality": 90,
+    "width": 1600,
+    "height": 1200
+  },
+  "renderer": "studio"
+}

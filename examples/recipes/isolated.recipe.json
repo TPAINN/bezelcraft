@@ -1,16 +1,16 @@
 {
-  "generator": "bezelcraft 0.1.0",
+  "generator": "bezelcraft 0.2.0",
   "recipeVersion": 1,
   "preset": "isolated@1.0.0",
   "devices": [
     {
       "slot": "device",
-      "device": "phone-max@1.0.0",
-      "pose": "front",
+      "device": "phone-fold@1.1.0",
+      "pose": "open",
       "finish": "graphite",
       "orientation": "portrait",
       "screen": {
-        "src": "../screens/phone-max.png",
+        "src": "../screens/phone-fold-open.png",
         "fit": "cover",
         "focus": "top",
         "background": "#000000"

@@ -2,52 +2,52 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "trio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "width": 3200,
   "height": 1800,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 146246,
-      "sha256": "e40c3b258061c604350a6b24116c3681964ab681c6d6a6e641076273757ab118"
+      "bytes": 153200,
+      "sha256": "e0e9ab69ab0300922caa9cbdfdb93e5354034c5af4d87727d5a6975dd0c0f885"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 156684,
-      "sha256": "5716323a80e539b76f3837d98fff922fc762314a6cb9fd78344b5f30c78c6f60"
+      "bytes": 150762,
+      "sha256": "2bd366da7e84bb3f40e1c5e7a0a1f896bd6e785e88c8697ec336ce3a926cef85"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 26850,
-    "sha256": "86054ab73f6af03d8cfac0f954d987d2800cc29dc97d8ceb0ee641d28060e3a6"
+    "bytes": 21784,
+    "sha256": "fa2b68efd59f4d34bc43a47fed898e1ef2d182198a26eabecae37a043f79df70"
   },
   "screens": [
     {
       "slot": "laptop",
       "device": "laptop-thin",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "1.1.0",
       "pose": "open",
       "screen": "main",
       "orientation": "landscape",
       "channel": "r",
       "quad": [
         [
-          830.711,
-          386.382
+          830.657,
+          382.637
         ],
         [
-          2086.217,
-          386.382
+          2086.252,
+          382.637
         ],
         [
-          2094.921,
-          1164.39
+          2094.957,
+          1160.634
         ],
         [
-          816.939,
-          1164.39
+          816.883,
+          1160.634
         ]
       ],
       "aspect": 1.6
@@ -55,7 +55,7 @@
     {
       "slot": "tablet",
       "device": "tablet-11",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "1.1.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
@@ -83,27 +83,27 @@
     {
       "slot": "phone",
       "device": "phone-slim",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "1.1.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "b",
       "quad": [
         [
-          442.295,
-          803.795
+          441.817,
+          804.046
         ],
         [
-          780.798,
-          793.149
+          780.096,
+          793.405
         ],
         [
-          809.457,
-          1522.118
+          808.733,
+          1521.879
         ],
         [
-          470.422,
-          1540.658
+          469.924,
+          1540.403
         ]
       ],
       "aspect": 0.46155

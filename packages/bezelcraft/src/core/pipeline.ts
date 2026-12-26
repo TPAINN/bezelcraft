@@ -96,7 +96,7 @@ export async function renderScene(scene: FlatScene | StudioScene, text: TextLaye
     for (const s of scene.screens) {
       const ready = await prepare(s, backend, 1.6);
       if (!ready) continue;
-      warpScreen(canvas, { shot: ready.shot, quad: s.quad, mask, channel: s.channel, ox: place.x, oy: place.y, mode: 'add' });
+      warpScreen(canvas, { shot: ready.shot, quad: s.quad, bend: s.bend, mask, channel: s.channel, ox: place.x, oy: place.y, mode: 'add' });
       screens.push(ready.report);
     }
   }

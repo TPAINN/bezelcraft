@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "landscape-phone",
+  "name": "Landscape phone",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A large phone on its side, leaning back on a round plinth. For games, video, music and camera apps.",
+  "tags": [
+    "single",
+    "3d",
+    "landscape",
+    "app"
+  ],
+  "size": {
+    "width": 1920,
+    "height": 1080
+  },
+  "background": {
+    "type": "studio",
+    "center": "#ffe08a",
+    "edge": "#f3b634",
+    "x": 0.5,
+    "y": 0.36,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "phone",
+      "label": "Phone",
+      "categories": [
+        "phone"
+      ],
+      "device": "phone-max",
+      "orientation": "landscape"
+    }
+  ],
+  "plate": "landscape-phone",
+  "text": {
+    "x": 0.5,
+    "y": 0.12,
+    "align": "center",
+    "color": "#33230a"
+  }
+}

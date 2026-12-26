@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "id": "trio",
   "name": "Studio trio",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "stable",
   "renderer": "studio",
   "summary": "Laptop, tablet and phone standing together on one surface. Made for README heroes and landing pages.",

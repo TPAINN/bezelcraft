@@ -1,16 +1,16 @@
 {
-  "generator": "bezelcraft 0.1.0",
+  "generator": "bezelcraft 0.2.0",
   "recipeVersion": 1,
-  "preset": "desk@1.0.0",
+  "preset": "desk@1.1.0",
   "devices": [
     {
       "slot": "laptop",
-      "device": "laptop-thin@1.0.0",
+      "device": "laptop-thin@1.1.0",
       "pose": "open",
       "finish": "silver",
       "orientation": "landscape",
       "screen": {
-        "src": "../screens/laptop-thin.png",
+        "src": "../screens/laptop-thin-crate.png",
         "fit": "cover",
         "focus": "top",
         "background": "#000000"
