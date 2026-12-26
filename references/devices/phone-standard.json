@@ -1,0 +1,71 @@
+{
+  "device": "phone-standard",
+  "benchmark": {
+    "product": "Apple iPhone 17",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      1206,
+      2622
+    ],
+    "ppi": 460
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPhone 17 technical specifications",
+      "url": "https://support.apple.com/en-us/125089",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, iphone-17",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 71.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 149.6,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 7.95,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 66.59,
+        "tolerance": 0.25,
+        "status": "derived",
+        "source": "specs",
+        "note": "1206 pixels at 460 per inch; the density is rounded, so the size is only good to about 0.25 mm"
+      },
+      "screen.height": {
+        "mm": 144.78,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "2622 pixels at 460 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

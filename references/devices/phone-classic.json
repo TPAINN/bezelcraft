@@ -1,0 +1,72 @@
+{
+  "device": "phone-classic",
+  "benchmark": {
+    "product": "Apple iPhone SE (3rd generation)",
+    "year": 2022
+  },
+  "display": {
+    "pixels": [
+      750,
+      1334
+    ],
+    "ppi": 326
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPhone SE (3rd generation) technical specifications",
+      "url": "https://support.apple.com/en-us/111866",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, iphone-se-3rd-generation",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-se-3rd-generation.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 67.3,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 138.4,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 7.3,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 58.44,
+        "tolerance": 0.25,
+        "status": "derived",
+        "source": "specs",
+        "note": "750 pixels at 326 per inch; the density is rounded, so the size is only good to about 0.25 mm"
+      },
+      "screen.height": {
+        "mm": 103.94,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "1334 pixels at 326 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "The front key is a flat capsule, not a round button.",
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

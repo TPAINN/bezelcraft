@@ -1,0 +1,102 @@
+{
+  "device": "tv-55",
+  "benchmark": {
+    "product": "LG OLED evo C5 55-inch (OLED55C54LA)",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      3840,
+      2160
+    ]
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "OLED55C54LA product page with specifications",
+      "url": "https://www.lg.com/uk/small-medium-business/tvs-soundbars/oled-evo/oled55c54la/",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos on the product page",
+      "url": "https://www.lg.com/uk/small-medium-business/tvs-soundbars/oled-evo/oled55c54la/",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 1222,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 703,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "head.depth": {
+        "mm": 45.1,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.height": {
+        "mm": 757,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.depth": {
+        "mm": 230,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "stand.width": {
+        "mm": 470,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "mount.width": {
+        "mm": 300,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "mount.height": {
+        "mm": 200,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 1209.6,
+        "tolerance": 5,
+        "status": "derived",
+        "source": "specs",
+        "note": "nominal 55-inch class; the exact lit area is not published"
+      },
+      "screen.height": {
+        "mm": 680.4,
+        "tolerance": 3,
+        "status": "derived",
+        "source": "specs",
+        "note": "nominal 55-inch class"
+      }
+    }
+  },
+  "unknown": [
+    "The lit area, the thickness of the upper panel and the port positions are not published. They follow the photos."
+  ],
+  "different": [
+    "The shape of the rear housing and the stand is our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

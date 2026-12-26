@@ -1,0 +1,142 @@
+{
+  "device": "phone-flip",
+  "benchmark": {
+    "product": "Samsung Galaxy Z Flip7",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      1080,
+      2520
+    ]
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "Galaxy Z Flip7 announcement with specifications",
+      "url": "https://news.samsung.com/global/samsung-galaxy-z-flip7-a-pocket-sized-ai-powerhouse-with-a-new-edge-to-edge-flexwindow",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "sheet",
+      "kind": "specification page",
+      "title": "Galaxy Z Flip7 specification sheet",
+      "url": "https://image-us.samsung.com/us/smartphones/galaxy-z-flip7/pdf/B7_B2B_Spec_Sheet_R3Lc.pdf",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Press photos in the same announcement",
+      "url": "https://news.samsung.com/global/samsung-galaxy-z-flip7-a-pocket-sized-ai-powerhouse-with-a-new-edge-to-edge-flexwindow",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "open": {
+      "body.width": {
+        "mm": 75.2,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 166.7,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 6.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 69.04,
+        "tolerance": 0.7,
+        "status": "derived",
+        "source": "specs",
+        "note": "6.9 inches diagonal at 2520 by 1080; the diagonal is rounded to 0.1 inch"
+      },
+      "screen.height": {
+        "mm": 161.09,
+        "tolerance": 1.3,
+        "status": "derived",
+        "source": "specs",
+        "note": "6.9 inches diagonal at 2520 by 1080"
+      }
+    },
+    "closed": {
+      "overall.width": {
+        "mm": 75.2,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.height": {
+        "mm": 85.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 13.7,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs",
+        "note": "glass to glass"
+      },
+      "screen.width": {
+        "mm": 69.86,
+        "tolerance": 0.9,
+        "status": "derived",
+        "source": "specs",
+        "note": "4.1 inches diagonal at 1048 by 948"
+      },
+      "screen.height": {
+        "mm": 77.23,
+        "tolerance": 0.9,
+        "status": "derived",
+        "source": "specs",
+        "note": "4.1 inches diagonal at 1048 by 948"
+      }
+    },
+    "half": {
+      "body.width": {
+        "mm": 75.2,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "half.depth": {
+        "mm": 6.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.length": {
+        "mm": 161.09,
+        "tolerance": 1.3,
+        "status": "derived",
+        "source": "specs",
+        "note": "the unfolded length of the open screen"
+      },
+      "hinge.angle": {
+        "deg": 112,
+        "tolerance": 0.5,
+        "status": "chosen",
+        "source": "design",
+        "note": "our own angle; the benchmark holds many"
+      }
+    }
+  },
+  "unknown": [
+    "Corner curve, button positions, lens diameters and hinge cover size are not published. They follow the photos."
+  ],
+  "different": [
+    "Hinge cover, camera rings and button shapes are our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

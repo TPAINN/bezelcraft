@@ -1,0 +1,72 @@
+{
+  "device": "phone-compact",
+  "benchmark": {
+    "product": "Apple iPhone 13 mini",
+    "year": 2021
+  },
+  "display": {
+    "pixels": [
+      1080,
+      2340
+    ],
+    "ppi": 476
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPhone 13 mini technical specifications",
+      "url": "https://support.apple.com/en-in/111873",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, iphone-13-mini",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-13-mini.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 64.2,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 131.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 7.65,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 57.63,
+        "tolerance": 0.25,
+        "status": "derived",
+        "source": "specs",
+        "note": "1080 pixels at 476 per inch; the density is rounded, so the size is only good to about 0.25 mm"
+      },
+      "screen.height": {
+        "mm": 124.87,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "2340 pixels at 476 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "The camera in the screen is a round hole in the corner, not a notch.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

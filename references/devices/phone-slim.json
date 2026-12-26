@@ -1,0 +1,72 @@
+{
+  "device": "phone-slim",
+  "benchmark": {
+    "product": "Apple iPhone Air",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      1260,
+      2736
+    ],
+    "ppi": 460
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPhone Air technical specifications",
+      "url": "https://www.apple.com/iphone-air/specs/",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, iphone-air",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-air.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 74.7,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 156.2,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 5.64,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 69.57,
+        "tolerance": 0.25,
+        "status": "derived",
+        "source": "specs",
+        "note": "1260 pixels at 460 per inch; the density is rounded, so the size is only good to about 0.25 mm"
+      },
+      "screen.height": {
+        "mm": 151.07,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "2736 pixels at 460 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "The camera in the screen is a round hole, not a pill.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

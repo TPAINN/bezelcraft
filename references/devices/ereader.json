@@ -1,0 +1,73 @@
+{
+  "device": "ereader",
+  "benchmark": {
+    "product": "Rakuten Kobo Libra Colour",
+    "year": 2024
+  },
+  "display": {
+    "pixels": [
+      1264,
+      1680
+    ],
+    "ppi": 300
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "Kobo Libra Colour product page with specifications",
+      "url": "https://ereader.kobo.com/en-ww/collections/colour-ereaders/products/kobo-libra-colour",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos on the same page",
+      "url": "https://ereader.kobo.com/en-ww/collections/colour-ereaders/products/kobo-libra-colour",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 144.6,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 161,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 8.3,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 107.02,
+        "tolerance": 0.2,
+        "status": "derived",
+        "source": "specs",
+        "note": "1264 pixels at 300 per inch; the density is rounded, so the size is only good to about 0.2 mm"
+      },
+      "screen.height": {
+        "mm": 142.24,
+        "tolerance": 0.4,
+        "status": "derived",
+        "source": "specs",
+        "note": "1680 pixels at 300 per inch"
+      }
+    }
+  },
+  "unknown": [
+    "Corner radius, bezel widths, thickness of the thin side and key positions are not published. They follow the photos."
+  ],
+  "different": [
+    "Key shape and the pattern on the back are our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

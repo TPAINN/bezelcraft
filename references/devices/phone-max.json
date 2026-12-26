@@ -1,0 +1,73 @@
+{
+  "device": "phone-max",
+  "benchmark": {
+    "product": "Apple iPhone 17 Pro Max",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      1320,
+      2868
+    ],
+    "ppi": 460
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPhone 17 Pro and Pro Max technical specifications",
+      "url": "https://support.apple.com/en-us/125091",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, iphone-17-pro-max",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro-max.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 78,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 163.4,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 8.75,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 72.89,
+        "tolerance": 0.25,
+        "status": "derived",
+        "source": "specs",
+        "note": "1320 pixels at 460 per inch; the density is rounded, so the size is only good to about 0.25 mm"
+      },
+      "screen.height": {
+        "mm": 158.36,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "2868 pixels at 460 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "The camera in the screen is a round hole, not a pill.",
+    "The back edge uses the same curve as the front edge.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

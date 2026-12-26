@@ -1,0 +1,57 @@
+{
+  "device": "watch-round",
+  "benchmark": {
+    "product": "Google Pixel Watch 4, 41 mm",
+    "year": 2025
+  },
+  "display": {
+    "ppi": 320
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "Pixel Watch 4 technical specifications",
+      "url": "https://store.google.com/us/product/pixel_watch_4_specs?hl=en-US",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos on the product pages",
+      "url": "https://store.google.com/us/product/pixel_watch_4_specs?hl=en-US",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 41,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 41,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.depth": {
+        "mm": 12.3,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs",
+        "note": "from the sensor to the top of the glass"
+      }
+    }
+  },
+  "unknown": [
+    "The diameter of the lit area is not published. 32.4 mm is our estimate from photos.",
+    "Height of the glass dome, crown size and strap width are not published."
+  ],
+  "different": [
+    "Lugs and a stitched strap instead of a hidden band connection.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

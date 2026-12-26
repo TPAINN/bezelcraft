@@ -1,0 +1,74 @@
+{
+  "device": "laptop-thin",
+  "benchmark": {
+    "product": "Apple MacBook Air 13-inch (M5)",
+    "year": 2026
+  },
+  "display": {
+    "pixels": [
+      2560,
+      1664
+    ],
+    "ppi": 224
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "MacBook Air 13-inch (M5) technical specifications",
+      "url": "https://support.apple.com/en-us/126320",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photo on the specification page",
+      "url": "https://support.apple.com/en-us/126320",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "open": {
+      "base.width": {
+        "mm": 304.1,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "base.depth": {
+        "mm": 215,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "closed.thickness": {
+        "mm": 11.3,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 290.29,
+        "tolerance": 0.7,
+        "status": "derived",
+        "source": "specs",
+        "note": "2560 pixels at 224 per inch; the density is rounded, so the size is only good to about 0.7 mm"
+      },
+      "screen.height": {
+        "mm": 188.69,
+        "tolerance": 1.4,
+        "status": "derived",
+        "source": "specs",
+        "note": "1664 pixels at 224 per inch"
+      }
+    }
+  },
+  "unknown": [
+    "The split of the thickness between lid, base and feet, the bezel widths and the port positions are not published. They follow the photos."
+  ],
+  "different": [
+    "No notch: the camera sits in the bezel.",
+    "The hinge, keys and speaker openings are our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "device": "tablet-11",
+  "benchmark": {
+    "product": "Apple iPad Pro 11-inch (M5)",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      1668,
+      2420
+    ],
+    "ppi": 264
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPad Pro 11-inch (M5) technical specifications",
+      "url": "https://support.apple.com/en-gb/125406",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, ipad-pro-11-inch-m5",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m5.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 177.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 249.7,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 5.3,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 160.48,
+        "tolerance": 0.4,
+        "status": "derived",
+        "source": "specs",
+        "note": "1668 pixels at 264 per inch; the density is rounded, so the size is only good to about 0.4 mm"
+      },
+      "screen.height": {
+        "mm": 232.83,
+        "tolerance": 0.8,
+        "status": "derived",
+        "source": "specs",
+        "note": "2420 pixels at 264 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "No contacts on the back.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

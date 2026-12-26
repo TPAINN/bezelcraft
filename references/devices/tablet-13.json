@@ -1,0 +1,74 @@
+{
+  "device": "tablet-13",
+  "benchmark": {
+    "product": "Apple iPad Pro 13-inch (M5)",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      2064,
+      2752
+    ],
+    "ppi": 264
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "iPad Pro 13-inch (M5) technical specifications",
+      "url": "https://support.apple.com/en-gb/125407",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, ipad-pro-13-inch-m5",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 215.5,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 281.6,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 5.1,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 198.58,
+        "tolerance": 0.6,
+        "status": "derived",
+        "source": "specs",
+        "note": "2064 pixels at 264 per inch; the density is rounded, so the size is only good to about 0.6 mm"
+      },
+      "screen.height": {
+        "mm": 264.78,
+        "tolerance": 1.2,
+        "status": "derived",
+        "source": "specs",
+        "note": "2752 pixels at 264 per inch"
+      }
+    }
+  },
+  "unknown": [
+    "Only the size, the screen and the outline were read from the drawing. The edge curve, the buttons and the port follow the 11-inch model of the same series."
+  ],
+  "different": [
+    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
+    "No contacts on the back.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

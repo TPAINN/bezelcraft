@@ -1,0 +1,106 @@
+{
+  "device": "laptop-convertible",
+  "benchmark": {
+    "product": "Lenovo Yoga 7 2-in-1 14ILL10",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      1920,
+      1200
+    ]
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "Yoga 7 2-in-1 14ILL10 datasheet",
+      "url": "https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Yoga%207%202-in-1%2014ILL10_Datasheet.pdf",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos in the product reference",
+      "url": "https://psref.lenovo.com/Detail/2608?M=83JQ00P5IX",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "laptop": {
+      "base.width": {
+        "mm": 317,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "base.depth": {
+        "mm": 228,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "closed.thickness": {
+        "mm": 15.45,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 301.6,
+        "tolerance": 1.1,
+        "status": "derived",
+        "source": "specs",
+        "note": "14.0 inches diagonal at 16:10"
+      },
+      "screen.height": {
+        "mm": 188.5,
+        "tolerance": 0.7,
+        "status": "derived",
+        "source": "specs",
+        "note": "14.0 inches diagonal at 16:10"
+      }
+    },
+    "tent": {
+      "base.width": {
+        "mm": 317,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "base.depth": {
+        "mm": 228,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "closed.thickness": {
+        "mm": 15.45,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 301.6,
+        "tolerance": 1.1,
+        "status": "derived",
+        "source": "specs",
+        "note": "14.0 inches diagonal at 16:10"
+      },
+      "screen.height": {
+        "mm": 188.5,
+        "tolerance": 0.7,
+        "status": "derived",
+        "source": "specs",
+        "note": "14.0 inches diagonal at 16:10"
+      }
+    }
+  },
+  "unknown": [
+    "The split of the thickness, the outer rim of the lid and the port positions are not published. They follow the photos."
+  ],
+  "different": [
+    "Hinge barrels, keys and vents are our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

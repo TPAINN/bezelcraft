@@ -1,0 +1,74 @@
+{
+  "device": "laptop-studio",
+  "benchmark": {
+    "product": "Apple MacBook Pro 16-inch",
+    "year": 2026
+  },
+  "display": {
+    "pixels": [
+      3456,
+      2234
+    ],
+    "ppi": 254
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "MacBook Pro technical specifications",
+      "url": "https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos on the specification page",
+      "url": "https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "open": {
+      "base.width": {
+        "mm": 355.7,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "base.depth": {
+        "mm": 248.1,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "closed.thickness": {
+        "mm": 16.8,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "screen.width": {
+        "mm": 345.6,
+        "tolerance": 0.7,
+        "status": "derived",
+        "source": "specs",
+        "note": "3456 pixels at 254 per inch; the density is rounded, so the size is only good to about 0.7 mm"
+      },
+      "screen.height": {
+        "mm": 223.4,
+        "tolerance": 1.4,
+        "status": "derived",
+        "source": "specs",
+        "note": "2234 pixels at 254 per inch"
+      }
+    }
+  },
+  "unknown": [
+    "The split of the thickness between lid, base and feet, the bezel widths and the port positions are not published for this revision. They follow the photos."
+  ],
+  "different": [
+    "No notch: the camera sits in the bezel.",
+    "The hinge, keys and speaker openings are our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

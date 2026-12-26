@@ -1,0 +1,106 @@
+{
+  "device": "monitor-ultrawide",
+  "benchmark": {
+    "product": "Dell UltraSharp 34 U3425WE",
+    "year": 2024
+  },
+  "display": {
+    "pixels": [
+      3440,
+      1440
+    ]
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "U3425WE product page with specifications",
+      "url": "https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos on the product page",
+      "url": "https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 813.46,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs",
+        "note": "straight across, from side to side"
+      },
+      "body.height": {
+        "mm": 359.15,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "head.depth": {
+        "mm": 105.08,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.depth": {
+        "mm": 240.43,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.height": {
+        "min": 392.83,
+        "max": 542.83,
+        "status": "published",
+        "source": "specs",
+        "note": "range of the height adjustment"
+      },
+      "screen.length": {
+        "mm": 799.8,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "3440 pixels at a pitch of 0.2325 mm, along the curve"
+      },
+      "screen.height": {
+        "mm": 334.8,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "1440 pixels at a pitch of 0.2325 mm"
+      },
+      "screen.curve": {
+        "mm": 1900,
+        "tolerance": 2,
+        "status": "published",
+        "source": "specs",
+        "note": "radius of the curve"
+      },
+      "mount.width": {
+        "mm": 100,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "mount.height": {
+        "mm": 100,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      }
+    }
+  },
+  "unknown": [
+    "The page gives one width, 813.46 mm. We take it as the widest point of the curved head.",
+    "The split of the vertical bezel, the width of the foot, the exact port positions and the thickness of the panel edge are not published on the page used. They follow the photos."
+  ],
+  "different": [
+    "The shape of the back shell, column and foot is our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

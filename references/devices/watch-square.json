@@ -1,0 +1,67 @@
+{
+  "device": "watch-square",
+  "benchmark": {
+    "product": "Apple Watch Series 11, 46 mm",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      416,
+      496
+    ],
+    "ppi": 326
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "Apple Watch Series 11 technical specifications",
+      "url": "https://support.apple.com/en-am/125093",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "drawing",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, apple-watch-series-11-46mm",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/apple-watch-series-11-46mm.pdf",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.height": {
+        "mm": 46,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.depth": {
+        "mm": 9.7,
+        "tolerance": 0.1,
+        "status": "published",
+        "source": "specs",
+        "note": "from the flat of the back to the glass, without the sensor dome"
+      },
+      "screen.width": {
+        "mm": 32.41,
+        "tolerance": 0.2,
+        "status": "derived",
+        "source": "specs",
+        "note": "416 pixels at 326 per inch; the density is rounded, so the size is only good to about 0.2 mm"
+      },
+      "screen.height": {
+        "mm": 38.65,
+        "tolerance": 0.4,
+        "status": "derived",
+        "source": "specs",
+        "note": "496 pixels at 326 per inch"
+      }
+    }
+  },
+  "unknown": [],
+  "different": [
+    "Strap, buckle and crown texture are our own.",
+    "The published width of 39 mm is rounded; the drawing gives the exact case width used here.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

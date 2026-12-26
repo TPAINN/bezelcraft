@@ -1,0 +1,103 @@
+{
+  "device": "monitor-27",
+  "benchmark": {
+    "product": "Dell UltraSharp 27 U2725QE",
+    "year": 2025
+  },
+  "display": {
+    "pixels": [
+      3840,
+      2160
+    ]
+  },
+  "sources": [
+    {
+      "id": "specs",
+      "kind": "specification page",
+      "title": "U2725QE product page with specifications",
+      "url": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "photos",
+      "kind": "product photos",
+      "title": "Photos on the product page",
+      "url": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr",
+      "opened": "2026-12-26"
+    }
+  ],
+  "poses": {
+    "front": {
+      "body.width": {
+        "mm": 612.44,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "body.height": {
+        "mm": 353.51,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "head.depth": {
+        "mm": 55.6,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.depth": {
+        "mm": 189,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "stand.width": {
+        "mm": 272.8,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "overall.height": {
+        "min": 385.68,
+        "max": 535.68,
+        "status": "published",
+        "source": "specs",
+        "note": "range of the height adjustment"
+      },
+      "screen.width": {
+        "mm": 596.74,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "3840 pixels at a pitch of 0.1554 mm"
+      },
+      "screen.height": {
+        "mm": 335.66,
+        "tolerance": 0.5,
+        "status": "derived",
+        "source": "specs",
+        "note": "2160 pixels at a pitch of 0.1554 mm"
+      },
+      "mount.width": {
+        "mm": 100,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      },
+      "mount.height": {
+        "mm": 100,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "specs"
+      }
+    }
+  },
+  "unknown": [
+    "The split of the vertical bezel, the exact port positions and the thickness of the panel edge are not published. They follow the photos."
+  ],
+  "different": [
+    "The shape of the back shell, column and foot is our own.",
+    "No logo, wordmark, regulatory text or colour name is reproduced."
+  ]
+}

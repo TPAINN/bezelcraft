@@ -1,9 +1,10 @@
 /**
  * Renders every picture used by the README and the gallery with the toolkit
  * itself, from the five fictional demo apps in examples/screens.
- *   node --conditions=bezelcraft-source scripts/media.mjs thumbs|views|scenes|site [device or preset ...]
+ *   node --conditions=bezelcraft-source scripts/media.mjs thumbs|views|sides|scenes|site [device or preset ...]
  */
-import { mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Catalog, recipeFromFlags, render } from 'bezelcraft';
@@ -47,6 +48,16 @@ if (task === 'thumbs') {
     await renderLive({ catalog, root, out: tmp, device: entry.id, pose, screen: shot(device, pose), camera: { ...camera, fill: 0.84 }, background: 'transparent', size: '1400x1050', overwrite: true });
     await save(`media/views/${entry.id}${entry.poses.length > 1 ? `-${pose}` : ''}-${name}.webp`, sharp(path.join(root, tmp)).resize(1200).webp({ quality: 82, alphaQuality: 90, effort: 6 }));
   });
+} else if (task === 'sides') {
+  // Every side of each model to scale, close-ups, and a full turn: the pictures a review is based on.
+  const dir = path.join(scratch, `sides-${process.pid}`);
+  const run = spawnSync(process.execPath, ['--conditions=bezelcraft-source', '--no-warnings', path.join(root, 'scripts/views.mjs'), ...only, '--out', dir], { encoding: 'utf8' });
+  if (run.status !== 0) throw new Error(run.stderr);
+  await pool((await readdir(dir)).filter((f) => f.endsWith('.png')), 4, async (f) => {
+    const turn = f.endsWith('.turn.png');
+    await save(`media/sides/${f.replace(/\.turn\.png$/, '-turn').replace(/\.png$/, '').replace('.', '-')}.webp`, sharp(path.join(dir, f)).resize(turn ? 1600 : 2000).webp({ quality: 80, effort: 6 }));
+  });
+  await rm(dir, { recursive: true, force: true });
 } else if (task === 'scenes') {
   // One genuine result per preset, with the recipe that made it.
   // `devices` swaps a slot's device; `screens` names a picture in examples/screens, or a variant such as "-dark".
@@ -88,6 +99,6 @@ if (task === 'thumbs') {
   for (const w of [2000, 1200, 800]) await save(`media/site/hero-${w}.webp`, sharp(cut).resize(w).webp({ quality: 84, alphaQuality: 92, effort: 6 }));
   for (const [name, w] of [['phone-slim', 420], ['laptop-thin-crate', 960], ['tablet-11', 640]]) await save(`media/site/shot-${name}.webp`, sharp(path.join(root, `examples/screens/${name}.png`)).resize(w).webp({ quality: 84, effort: 6 }));
 } else {
-  console.error('Usage: media.mjs thumbs|views|scenes|site [id ...]');
+  console.error('Usage: media.mjs thumbs|views|sides|scenes|site [id ...]');
   process.exitCode = 2;
 }

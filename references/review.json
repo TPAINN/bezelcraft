@@ -1,0 +1,627 @@
+{
+ "desktop-aio": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "3fbac122d95ff7c026433669e89cca3e338bdbee1697d57607b4447f8ce8b8a9"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "3fbac122d95ff7c026433669e89cca3e338bdbee1697d57607b4447f8ce8b8a9"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "ereader": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "a8d7a6417393e607cdce24b98b2f7894d0e7a87e599b31ec02237c2803d8a34a"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "a8d7a6417393e607cdce24b98b2f7894d0e7a87e599b31ec02237c2803d8a34a"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "laptop-convertible": {
+  "poses": {
+   "laptop": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "0565ad79e7f6440eb80134bec18f53887d53357f57409d9aa40034f05c972bc9"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "0565ad79e7f6440eb80134bec18f53887d53357f57409d9aa40034f05c972bc9"
+    }
+   ],
+   "tent": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "d0c13bc61626d230f77cb3b24d730da01910e4f6f801e1112ee9e65b778be73a"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "d0c13bc61626d230f77cb3b24d730da01910e4f6f801e1112ee9e65b778be73a"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "laptop-studio": {
+  "poses": {
+   "open": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "7a957155165cac041336ae5704e28030f0ef8c075d5cef51148b95675323eded"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "7a957155165cac041336ae5704e28030f0ef8c075d5cef51148b95675323eded"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "laptop-thin": {
+  "poses": {
+   "open": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "f90ec4cf7a3117531da731e02c3f68db44db6835220b41245c54fe10a1f7dd76"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "f90ec4cf7a3117531da731e02c3f68db44db6835220b41245c54fe10a1f7dd76"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "monitor-27": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "2fe8f2a48c2f3796bcab8e592f351e36df6bc6392d7bcc864ecbe758db62fba8"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "2fe8f2a48c2f3796bcab8e592f351e36df6bc6392d7bcc864ecbe758db62fba8"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "monitor-ultrawide": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "2a648e02f05f452d968b6621f16f85c5bc8693da64b67719d9d2bd0402f43a49"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "2a648e02f05f452d968b6621f16f85c5bc8693da64b67719d9d2bd0402f43a49"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-classic": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "f89997bd00f1e3fc63d72ec62f03220e319d14f9dccd7393d358ec23bd625947"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "f89997bd00f1e3fc63d72ec62f03220e319d14f9dccd7393d358ec23bd625947"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-compact": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "d93958f44ca9f3439450defabacbbfdf93a8ec517ebf6596e27de40ad6a60897"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "d93958f44ca9f3439450defabacbbfdf93a8ec517ebf6596e27de40ad6a60897"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-flip": {
+  "poses": {
+   "open": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "0a59b19ac1512e268bd8a7a0ace69493812830ac9a611a2949a0693ea55a0e4a"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "0a59b19ac1512e268bd8a7a0ace69493812830ac9a611a2949a0693ea55a0e4a"
+    }
+   ],
+   "closed": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "f1bcf297705e4ec139f821c0681110820314fc1f6d1254193ff2e70a44b816fb"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "f1bcf297705e4ec139f821c0681110820314fc1f6d1254193ff2e70a44b816fb"
+    }
+   ],
+   "half": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "b56cd4961f16d5b8dfef940a047a20ae641c0c99cbc27560207436b84c457ccb"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "b56cd4961f16d5b8dfef940a047a20ae641c0c99cbc27560207436b84c457ccb"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-fold": {
+  "poses": {
+   "open": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "ffd0f781edbd73eb37cf8f0df109a4789bbcaa0a50369f63aab6eaa3dfc8c80e"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
+     "sha256": "ffd0f781edbd73eb37cf8f0df109a4789bbcaa0a50369f63aab6eaa3dfc8c80e"
+    }
+   ],
+   "closed": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "b3b23bdd6850a3c18d32540521b3251f66d80827ddffa1b1aba2582a1131c596"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
+     "sha256": "b3b23bdd6850a3c18d32540521b3251f66d80827ddffa1b1aba2582a1131c596"
+    }
+   ],
+   "book": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "3e9ae7ddf27421a00e830bba7ea7a48f44f1abbdc3283cdb2919a89a377106f0"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "3e9ae7ddf27421a00e830bba7ea7a48f44f1abbdc3283cdb2919a89a377106f0"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-max": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-slim": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "3fd0029b10243341538624bf5eb9a2dcc6abb42b9604df8e77326600858c541f"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "3fd0029b10243341538624bf5eb9a2dcc6abb42b9604df8e77326600858c541f"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "phone-standard": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "7be15b366a840097e4fbf98eff151bf09c6a4ce4ebc2278649632fb5331a28b5"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "7be15b366a840097e4fbf98eff151bf09c6a4ce4ebc2278649632fb5331a28b5"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "tablet-11": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "8ad8a09d7067dfee7b00b96be9ee7ec18cbfc85b92674b8a6e93d210e87d321c"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
+     "sha256": "8ad8a09d7067dfee7b00b96be9ee7ec18cbfc85b92674b8a6e93d210e87d321c"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "tablet-13": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "c12787efd40d7000d84b2e9a547af94166c95561fb79f04a37bd3b0e931a07a3"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
+     "sha256": "c12787efd40d7000d84b2e9a547af94166c95561fb79f04a37bd3b0e931a07a3"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "tablet-mini": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "9398c0a11a49ff51d97351e25751eff465bdb949d8f4be3251934c10ded9c4d9"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
+     "sha256": "9398c0a11a49ff51d97351e25751eff465bdb949d8f4be3251934c10ded9c4d9"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "tv-55": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "8ef52440391233fb640f943b83618ef556116ef79b80fc5127a024676aa0a953"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "8ef52440391233fb640f943b83618ef556116ef79b80fc5127a024676aa0a953"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "watch-round": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "b415fa9e12dbadf5929bef5d6ef19a61e1169be6bda787214a53cf832ce408bc"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "b415fa9e12dbadf5929bef5d6ef19a61e1169be6bda787214a53cf832ce408bc"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ },
+ "watch-square": {
+  "poses": {
+   "front": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of both sheets",
+     "sha256": "f72d1a4f4895cf9ea87d3b53eb3133dc4f6e4edfd8aa4fa38f5c6db19d31b430"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "f72d1a4f4895cf9ea87d3b53eb3133dc4f6e4edfd8aa4fa38f5c6db19d31b430"
+    }
+   ]
+  },
+  "rights": {
+   "by": "Claude Code with Opus 5.6, made the models",
+   "date": "2026-12-26",
+   "result": "pass",
+   "note": "No logo, name or copied file on any model, and every number has a source. Not a legal review"
+  }
+ }
+}
