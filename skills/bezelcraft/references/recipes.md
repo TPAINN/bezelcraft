@@ -9,7 +9,7 @@ A recipe is a small JSON file that describes one image. The same recipe, assets 
   "devices": [
     { "slot": "laptop", "screen": { "src": "../shots/desktop.png" } },
     { "slot": "tablet", "screen": { "src": "../shots/tablet.png" } },
-    { "slot": "phone", "device": "phone-max@2.0.0", "finish": "ink", "screen": { "src": "../shots/phone.png", "fit": "cover", "focus": "top" } }
+    { "slot": "phone", "device": "phone-max@2.1.0", "finish": "ink", "screen": { "src": "../shots/phone.png", "fit": "cover", "focus": "top" } }
   ],
   "background": { "type": "linear", "from": "#eef1f0", "to": "#c9d2d0", "angle": 160 },
   "text": [{ "text": "One product, three sizes", "x": 0.5, "y": 0.08 }],

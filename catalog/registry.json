@@ -260,14 +260,14 @@
    "id": "phone-max",
    "name": "Large phone",
    "category": "phone",
-   "version": "2.0.0",
+   "version": "2.1.0",
    "status": "stable",
    "fidelity": "measured",
-   "summary": "Large 6.9-inch phone with rounded corners, a centred camera and three rear lenses. Fits long screens and large text.",
+   "summary": "Large 6.9-inch phone with rounded corners, a pill-shaped camera area and a camera panel across the metal back with three lenses. Fits long screens and large text.",
    "tags": [
     "large",
     "soft-edge",
-    "punch-hole",
+    "pill-cutout",
     "three-cameras",
     "6-9-inch"
    ],
@@ -284,7 +284,8 @@
    "finishes": [
     "graphite",
     "silver",
-    "ink"
+    "ink",
+    "orange"
    ],
    "screens": [
     {
@@ -305,7 +306,7 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/2.0.0/mask.svg",
+     "path": "assets/devices/phone-max/2.1.0/mask.svg",
      "bytes": 554,
      "sha256": "da6faae8eab46f8cefcba6c76eefa4645ecf4a62e0a28e42973eb5db8680c4de"
     },
@@ -315,9 +316,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/2.0.0/frame-graphite.svg",
-     "bytes": 6558,
-     "sha256": "03dcf133c7d8a5e5fb422e3fd5bc1930bfebf08d8a3d8f9c51595febad69b903"
+     "path": "assets/devices/phone-max/2.1.0/frame-graphite.svg",
+     "bytes": 6645,
+     "sha256": "656d758b3d0fe46b604eca3db2fc44b0a31143bd8233adcb7922be32a302f32e"
     },
     {
      "role": "frame",
@@ -325,9 +326,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/2.0.0/frame-silver.svg",
-     "bytes": 6526,
-     "sha256": "0374d8dbe311f839e98008d817a61c738d7330c2554287b09a994980f85a521d"
+     "path": "assets/devices/phone-max/2.1.0/frame-silver.svg",
+     "bytes": 6613,
+     "sha256": "3a6d842ba77a37ae3e8488d61911efba00503cef4d96e39dfc4a81ff77b41bba"
     },
     {
      "role": "frame",
@@ -335,52 +336,62 @@
      "pose": "front",
      "finish": "ink",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/2.0.0/frame-ink.svg",
-     "bytes": 6478,
-     "sha256": "ca334edd157e98f8edcc1f81883f4a3c6ff2ebecadde470b0e012152648b10a1"
+     "path": "assets/devices/phone-max/2.1.0/frame-ink.svg",
+     "bytes": 6565,
+     "sha256": "562b53180647fc664db0716b3a16c20b5e728ed3ccf83daf6d760807407cae8e"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "orange",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-max/2.1.0/frame-orange.svg",
+     "bytes": 6613,
+     "sha256": "6f5081310292c96f60ed5bb60c33851f571533d568295ca232c820aff9b3a66f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 15028,
-     "materials": 10,
+     "triangles": 14694,
+     "materials": 9,
      "textures": 0,
-     "path": "assets/devices/phone-max/2.0.0/lod0.glb",
-     "bytes": 346108,
-     "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461"
+     "path": "assets/devices/phone-max/2.1.0/lod0.glb",
+     "bytes": 335360,
+     "sha256": "c2c96efd46437a79224997333b4525fe99880b5f83e39de4b5b5d5140dd49537"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2268,
-     "materials": 8,
+     "triangles": 2234,
+     "materials": 7,
      "textures": 0,
-     "path": "assets/devices/phone-max/2.0.0/lod1.glb",
-     "bytes": 61640,
-     "sha256": "0e898b5758b2a4c5272276d93ca49faf872cde2f48ba9870eac8f154d9054f2c"
+     "path": "assets/devices/phone-max/2.1.0/lod1.glb",
+     "bytes": 59880,
+     "sha256": "481dd87975b05e4a5c4fd1310af28eaa47353c6bb9285aac46248c781dd3bf5e"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 15028,
-     "materials": 10,
+     "triangles": 14694,
+     "materials": 9,
      "textures": 0,
-     "path": "assets/devices/phone-max/2.0.0/lod0.web.glb",
-     "bytes": 99396,
-     "sha256": "36ffbe19b4dbf57ee221d231f88115e060cdd6214759e26413d842c5e6df49ea"
+     "path": "assets/devices/phone-max/2.1.0/lod0.web.glb",
+     "bytes": 100980,
+     "sha256": "d5310658b4a55e8271f34115c1966f38e49fe08d78d17ac10b3a8fc404e4cdfb"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-max/2.0.0/thumb.webp",
-     "bytes": 12874,
-     "sha256": "62b07f87058c8aa4e092e8b0ba3014e1050e3bd3a28d665d864fc88f3abcf121"
+     "path": "assets/devices/phone-max/2.1.0/thumb.webp",
+     "bytes": 12908,
+     "sha256": "8783ecb7fd17f1e8e1487da8c1ea62a3dd74b3141666eae526433e608c781323"
     }
    ]
   },
@@ -553,6 +564,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -3228,7 +3240,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 342851
+   "bytes": 350377
   },
   {
    "id": "laptop-phone",
@@ -3510,7 +3522,7 @@
   {
    "id": "trio",
    "name": "Studio trio",
-   "version": "1.1.0",
+   "version": "1.2.0",
    "status": "stable",
    "renderer": "studio",
    "summary": "Laptop, tablet and phone standing together on one surface. Made for README heroes and landing pages.",
@@ -3543,7 +3555,7 @@
     {
      "id": "phone",
      "label": "Phone",
-     "device": "phone-slim",
+     "device": "phone-standard",
      "categories": [
       "phone"
      ],
@@ -3554,7 +3566,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 332726
+   "bytes": 331594
   },
   {
    "id": "watches",
@@ -3642,7 +3654,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 464653
+   "bytes": 465543
   }
  ]
 }

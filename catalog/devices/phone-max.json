@@ -4,14 +4,14 @@
   "id": "phone-max",
   "name": "Large phone",
   "category": "phone",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "status": "stable",
   "fidelity": "measured",
-  "summary": "Large 6.9-inch phone with rounded corners, a centred camera and three rear lenses. Fits long screens and large text.",
+  "summary": "Large 6.9-inch phone with rounded corners, a pill-shaped camera area and a camera panel across the metal back with three lenses. Fits long screens and large text.",
   "tags": [
     "large",
     "soft-edge",
-    "punch-hole",
+    "pill-cutout",
     "three-cameras",
     "6-9-inch"
   ],
@@ -123,14 +123,15 @@
           "h": 0.6,
           "y": 1.6
         },
-        "rearCamera": "stack",
+        "rearCamera": "panel",
         "rearCameraSize": {
           "lens": 8.1,
           "housing": 2.55,
           "rise": 1.88,
           "inset": 5
         },
-        "front": "glass"
+        "front": "glass",
+        "back": "metal"
       },
       "screens": [
         {
@@ -146,14 +147,15 @@
           "smoothing": 0.734,
           "cutouts": [
             {
-              "type": "circle",
+              "type": "pill",
               "cx": 38.99,
-              "cy": 7.9,
-              "r": 1.8
+              "cy": 7.91,
+              "w": 20.76,
+              "h": 6.07
             }
           ],
           "safeArea": {
-            "top": 10.4,
+            "top": 10.7,
             "right": 0,
             "bottom": 5.8,
             "left": 0
@@ -206,6 +208,16 @@
       "bezel": "#07080b",
       "metallic": 1,
       "roughness": 0.34
+    },
+    {
+      "id": "orange",
+      "name": "Orange",
+      "body": "#d8702c",
+      "shade": "#7a3710",
+      "light": "#ffb685",
+      "bezel": "#0a0807",
+      "metallic": 1,
+      "roughness": 0.36
     }
   ],
   "warnings": [],
@@ -218,7 +230,8 @@
     "created": "2026-12-25",
     "modifications": [
       "1.1.0 (2026-12-26): new three-lens rear housing.",
-      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height.",
+      "2.1.0 (2026-12-26): a pill-shaped camera area instead of a round hole, a metal back with a full-width camera panel, and an orange finish."
     ],
     "upstream": [],
     "attributionRequired": false,

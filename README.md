@@ -93,6 +93,12 @@ To use it in your own project, see [Get started](docs/getting-started.md).
 
 Every device is one JSON file in millimetres. Its SVG frame, screen mask and 3D model are generated from that file, so they always agree. All are CC0: use them in client work, change them, sell what you make, no credit needed.
 
+### Looking for a phone you know?
+
+`bezelcraft search iphone`, `android`, `ipad` or `"dynamic island"` finds the devices with that kind of screen. The standard and the large phone have the pill-shaped camera area of current iPhones, the slim and the compact one the round camera hole of most Android phones. They are still our own designs, without a logo or a product name.
+
+![Five phones side by side at one scale: the back and the front of the large phone in orange, the standard phone in silver, the slim phone in graphite and the compact phone in sage](media/readme/phones.webp)
+
 ### Drawn to real size
 
 The devices are our own designs, but their size is not made up. Each one except the browser window is measured against a published product of its class: phones, tablets, watches and the e-reader to 0.1 mm, laptops, monitors and the television to 0.5 mm. A script measures the finished 3D files again in every test run.

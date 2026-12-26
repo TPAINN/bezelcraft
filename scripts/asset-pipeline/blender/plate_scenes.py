@@ -118,7 +118,7 @@ PLATES = {
         "devices": [
             {"slot": "laptop", "device": "laptop-thin", "at": (-0.034, 0.05, 0), "turn": 0},
             {"slot": "tablet", "device": "tablet-11", "at": (0.166, -0.1, 0), "pitch": -11, "turn": -13},
-            {"slot": "phone", "device": "phone-slim", "at": (-0.202, -0.14, 0), "pitch": -10, "turn": 14},
+            {"slot": "phone", "device": "phone-standard", "at": (-0.202, -0.14, 0), "pitch": -10, "turn": 14},
         ],
         "camera": {"focal": 85, "at": (0.0, -1.6, 0.34), "look": (0.0, 0, 0.108)},
     },

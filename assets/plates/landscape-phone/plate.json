@@ -9,25 +9,25 @@
   "beauty": {
     "ink": {
       "file": "ink.webp",
-      "bytes": 166826,
-      "sha256": "e0b0210e5e3900c7dfb8b78e5eeb0630d81ba53b815dd51d8ee08e332d8c6547"
+      "bytes": 170068,
+      "sha256": "e9b5d3ca49f63409c0ab279f5ad690b5a241c6b74f21b9bd46761272ccadcfa0"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 163198,
-      "sha256": "4a3cf4047bddff2962695882f970bba8cfbce4ea01b2dc8342878fa6a32d159b"
+      "bytes": 166604,
+      "sha256": "ab0417a728a88438ca69b12281504ae844257da48c50c85d58be016e8c839435"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 11944,
-    "sha256": "8392e740f663b8fd38dd51f8e35ce684a9ea0206ad11302e64c56c8061f6f146"
+    "bytes": 12822,
+    "sha256": "e8ed17ddef34dfe56aaf75dfc1647fafca20d3de0d19bba0a505ab3d41cb8f4b"
   },
   "screens": [
     {
       "slot": "phone",
       "device": "phone-max",
-      "deviceVersion": "2.0.0",
+      "deviceVersion": "2.1.0",
       "pose": "front",
       "screen": "main",
       "orientation": "landscape",

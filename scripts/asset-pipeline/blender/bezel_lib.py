@@ -663,6 +663,7 @@ def rear_camera(kind, body, mats, q, fr, parent):
         "bar": ((2.75, 6.3), [(1.375, 1.43, 1), (1.375, 3.87, 1)], (1.375, 5.5)),
         "row": ((6.4, 2.75), [(1.43, 1.375, 1), (3.87, 1.375, 1)], (5.55, 1.375)),
         "pill": ((5.6, 2.75), [(1.375, 1.375, 1)], (3.05, 1.375)),
+        "panel": (((W - 2 * size["inset"]) / size["lens"], 3.4), [(1.45, 1.7, 1), (3.6, 1.7, 1), (5.75, 1.7, 1)], (7.5, 1.7)),
         "stack": ((6.7, 5.0), [(2.15, 2.5, 1.42), (5.05, 1.5, 0.86), (5.05, 3.5, 0.86)], (3.75, 4.28)),
     }[kind]
     r = size["lens"] / max(k for _, _, k in lenses)
@@ -673,7 +674,7 @@ def rear_camera(kind, body, mats, q, fr, parent):
     if island and lift:
         w, h = island[0] * r, island[1] * r
         c = at(island[0] / 2, island[1] / 2)
-        radius = min(w, h) / 2 if kind != "stack" else r * 1.7
+        radius = {"stack": r * 1.7, "panel": r * 1.25}.get(kind, min(w, h) / 2)
         soft_edge = min(1.5, lift * 0.55)
         prev = ring(m, w, h, radius, 0.02, q["corner"], at=c)
         for i, d in ((0, -(lift - soft_edge)), *[(i, -(lift - d)) for i, d in reversed(bevel(soft_edge, max(1, q["bevel"]), 0, 90))]):

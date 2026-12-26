@@ -13,11 +13,14 @@ Devices
 - All 17 earlier 3D devices redrawn. They are now version 2.0.0, because sizes and screenshot sizes changed. They differ in more than size: camera layouts, hinges, keyboards, stands, straps, edges and thickness
 - Six new studio scenes: foldables, a desk with a computer, tablet and phone, a phone on its side, a tall phone picture for stories, a tent, and two watches
 - A flat scene with a laptop and a phone, `laptop-phone`. In our tests one coding agent could not make that picture and another had to glue two together
+- The large phone has a pill-shaped camera area instead of a round hole, a metal back with a camera panel across its width, and an orange finish. It is now version 2.1.0
+- The scene `trio` uses the standard phone, which has the pill-shaped camera area too. It is now version 1.2.0
 - Silver and white devices keep their shading in the 3D camera instead of turning flat white
 
 Command line and library
 
 - `list` finds devices by pose and by the size of a screenshot, and also answers to `search`
+- Searching for "iphone", "android", "ipad", "dynamic island" and similar words finds the closest unbranded device and says that it is not that product. Before, they found nothing
 - `batch` renders a folder of screenshots on one or more devices
 - `describe` explains a device or a scene and prints the command to use
 - `--orientation landscape` for `capture` and `live`

@@ -9,19 +9,19 @@
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 212350,
-      "sha256": "360f7e921e919d10398974a0926f969727b26e076be2abea32b27e189ce3a870"
+      "bytes": 212608,
+      "sha256": "4c18b8d6ea3e88b899a904fe609d2208ba8c82654e16d3ab70325e824fafee12"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 232912,
-      "sha256": "8442116c307dd6b1fb82316796df47f6c2e21caab862e6cece15615d747aebd4"
+      "bytes": 232858,
+      "sha256": "b9f9c3d1c1a8330f005899bde1000403b6b1f71ad2be9034fc4c715080d45885"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 18252,
-    "sha256": "d521879a6e7dcbe32fed9288db195db5e904bc1d04f888a430e507542cabbb5e"
+    "bytes": 18938,
+    "sha256": "e62d785dc1c7864d763ddb1863900e558035c507ce7219dcded160a7499213bc"
   },
   "screens": [
     {
@@ -83,7 +83,7 @@
     {
       "slot": "phone",
       "device": "phone-max",
-      "deviceVersion": "2.0.0",
+      "deviceVersion": "2.1.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",

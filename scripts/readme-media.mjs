@@ -2,7 +2,7 @@
  * Makes the README pictures, the demo GIF, the social preview and the launch picture.
  * `gallery` needs a built site.
  * Every device in them is a file the toolkit rendered; Chrome only sets the type around it.
- *   npm run media:readme -- [banner] [demo] [tiles] [social] [launch] [gallery] [gif]
+ *   npm run media:readme -- [banner] [demo] [tiles] [social] [launch] [phones] [gallery] [gif]
  */
 import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, rm, stat } from 'node:fs/promises';
@@ -33,8 +33,29 @@ const styles = async () => `
   @font-face { font-family: M; src: url(${await data('apps/gallery/src/assets/fonts/martian-mono.woff2', 'font/woff2')}); font-weight: 400 700; }
   * { box-sizing: border-box; margin: 0; } body { background: #f0f0ec; color: #232629; font: 400 20px/1.5 A; overflow: hidden; }`;
 
+/** A device cut out along its edge, so that its picture is exactly as wide as the device. The file it comes from has a soft shadow. */
+const cutout = async (id, MM, { finish, back } = {}) => {
+  const device = await catalog.device(id);
+  const file = `.cache/media/cut-${id}${back ? '-back' : ''}.png`;
+  const box = drawFrame(device).bounds;
+  const side = Math.max(1000, Math.ceil(Math.max(box.w, box.h) * MM * 2 * 1.35));
+  const screen = `examples/screens/${device.poses.length > 1 ? `${id}-${device.poses[0].id}` : id}.png`;
+  if (back) {
+    const { renderLive } = await import('bezelcraft-live');
+    await renderLive({ catalog, root, out: file, device: id, finish, screen, camera: { yaw: 180, pitch: 0, focalLength: 200, fill: 0.9 }, background: 'transparent', size: `${side}x${side}`, overwrite: true });
+  } else await render({ recipe: await recipeFromFlags(catalog, { preset: 'isolated', device: id, finish, screens: [screen], size: `${side}x${side}` }), out: file, root, catalog, overwrite: true });
+  const { data: px, info } = await sharp(at(file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let [l, t, r, b] = [info.width, info.height, 0, 0];
+  for (let y = 0, i = 3; y < info.height; y++) for (let x = 0; x < info.width; x++, i += 4) if (px[i] > 200) [l, t, r, b] = [Math.min(l, x), Math.min(t, y), Math.max(r, x), Math.max(b, y)];
+  const [w, h] = [r - l + 1, b - t + 1];
+  if (Math.abs(w / h / (box.w / box.h) - 1) > 0.01) throw new Error(`${id}: cut-out is ${w}x${h}, the device is ${box.w}x${box.h} mm`);
+  for (let i = 3; i < px.length; i += 4) if (px[i] < 120) px[i] = 0;
+  const png = await sharp(px, { raw: info }).extract({ left: l, top: t, width: w, height: h }).resize(Math.round(box.w * MM * 2)).png().toBuffer();
+  return { w: box.w * MM, h: box.h * MM, src: `data:image/png;base64,${png.toString('base64')}` };
+};
+
 if (want('banner')) {
-  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin-crate.png', 'tablet=examples/screens/tablet-11-crate.png', 'phone=examples/screens/phone-slim-crate.png'], size: '2400x1350' });
+  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin-crate.png', 'tablet=examples/screens/tablet-11-crate.png', 'phone=examples/screens/phone-standard.png'], size: '2400x1350' });
   await render({ recipe, out: '.cache/media/banner.png', root, catalog, overwrite: true });
   await sharp(at('.cache/media/banner.png')).resize(2000).webp({ quality: 84, effort: 6 }).toFile(at('media/readme/banner.webp'));
   await report('media/readme/banner.webp');
@@ -79,29 +100,12 @@ if (want('launch')) {
   // A cross-section of the devices in front of a television and a desktop computer, all at one scale. Sizes come from the device files.
   const MM = 0.8;
   const back = [['tv-55', 48], ['desktop-aio', 1090]];
-  const front = ['laptop-studio', 'watch-round', 'tablet-13', 'phone-slim', 'phone-fold', 'tablet-11', 'watch-square', 'ereader', 'phone-max', 'laptop-convertible', 'phone-flip'];
-  const cut = async (id) => {
-    const device = await catalog.device(id);
-    const file = `.cache/media/launch-${id}.png`;
-    const box = drawFrame(device).bounds;
-    const side = Math.max(1000, Math.ceil(Math.max(box.w, box.h) * MM * 2 * 1.35));
-    const recipe = await recipeFromFlags(catalog, { preset: 'isolated', device: id, screens: [`examples/screens/${device.poses.length > 1 ? `${id}-${device.poses[0].id}` : id}.png`], size: `${side}x${side}` });
-    await render({ recipe, out: file, root, catalog, overwrite: true });
-    // The cut-out has a soft shadow. Keep only the device, or it would be too small for the ruler.
-    const { data: px, info } = await sharp(at(file)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    let [l, t, r, b] = [info.width, info.height, 0, 0];
-    for (let y = 0, i = 3; y < info.height; y++) for (let x = 0; x < info.width; x++, i += 4) if (px[i] > 200) [l, t, r, b] = [Math.min(l, x), Math.min(t, y), Math.max(r, x), Math.max(b, y)];
-    const [w, h] = [r - l + 1, b - t + 1];
-    if (Math.abs(w / h / (box.w / box.h) - 1) > 0.01) throw new Error(`${id}: cut-out is ${w}x${h}, the device is ${box.w}x${box.h} mm`);
-    for (let i = 3; i < px.length; i += 4) if (px[i] < 120) px[i] = 0;
-    const png = await sharp(px, { raw: info }).extract({ left: l, top: t, width: w, height: h }).resize(Math.round(box.w * MM * 2)).png().toBuffer();
-    return { w: box.w * MM, h: box.h * MM, src: `data:image/png;base64,${png.toString('base64')}` };
-  };
+  const front = ['laptop-studio', 'watch-round', 'tablet-13', 'phone-standard', 'phone-slim', 'phone-fold', 'tablet-11', 'watch-square', 'ereader', 'phone-max', 'laptop-convertible', 'phone-flip'];
   const img = (c, x) => `<img src="${c.src}" style="left:${x}px;bottom:0;width:${c.w}px">`;
   const [behind, row] = [[], []];
-  for (const [id, x] of back) behind.push(img(await cut(id), x));
+  for (const [id, x] of back) behind.push(img(await cutout(id, MM), x));
   const cuts = [];
-  for (const id of front) cuts.push(await cut(id));
+  for (const id of front) cuts.push(await cutout(id, MM));
   const gap = (1600 - 2 * 56 - cuts.reduce((sum, c) => sum + c.w, 0)) / (cuts.length - 1);
   let x = 56;
   for (const c of cuts) {
@@ -119,6 +123,32 @@ if (want('launch')) {
   </style><main><h1>Open devices, one true scale</h1><img class="mark" src="${await data('media/brand/wordmark-light.svg', 'image/svg+xml')}"><div class="stage behind">${behind.join('')}</div><div class="stage front">${row.join('')}</div><div class="rule"></div></main>`, 1.5);
   await sharp(await p.screenshot()).jpeg({ quality: 88, mozjpeg: true }).toFile(at('media/brand/launch.jpg'));
   await report('media/brand/launch.jpg');
+  await browser.close();
+}
+if (want('phones')) {
+  // The phones people use now, at one scale: two with a pill-shaped camera area, two with a round hole.
+  const MM = 3.5;
+  const row = [];
+  for (const [id, options, name, note] of [
+    ['phone-max', { finish: 'orange', back: true }, 'Large phone', 'Back, in orange'],
+    ['phone-max', { finish: 'orange' }, 'Large phone', 'Pill camera area'],
+    ['phone-standard', { finish: 'silver' }, 'Standard phone', 'Pill camera area'],
+    ['phone-slim', { finish: 'graphite' }, 'Slim phone', 'Round camera hole'],
+    ['phone-compact', { finish: 'sage' }, 'Compact phone', 'Round camera hole'],
+  ]) {
+    const c = await cutout(id, MM, options);
+    row.push(`<figure style="width:${c.w}px"><img src="${c.src}" style="width:${c.w}px"><figcaption><b>${name}</b><br>${note}</figcaption></figure>`);
+  }
+  const browser = await launch();
+  const p = await page(browser, 1600, 860, `<style>${await styles()}
+    main { position: relative; width: 1600px; height: 860px; background: #2b3a9b; color: #fff; }
+    h1 { position: absolute; left: 70px; top: 48px; font: 650 50px/1 A; font-stretch: 112%; letter-spacing: -0.035em; }
+    .mark { position: absolute; right: 72px; top: 52px; height: 38px; }
+    .row { position: absolute; inset: auto 72px 42px; display: flex; justify-content: space-between; align-items: flex-end; }
+    figure img { display: block; filter: drop-shadow(0 14px 22px rgb(8 12 48 / .45)); } figcaption { margin-top: 22px; font-size: 20px; line-height: 1.35; color: #dfe3f3; } b { font-weight: 600; color: #fff; }
+  </style><main><h1>Today’s phones, at one true scale</h1><img class="mark" src="${await data('media/brand/wordmark-dark.svg', 'image/svg+xml')}"><div class="row">${row.join('')}</div></main>`, 1.5);
+  await sharp(await p.screenshot()).resize(2000).webp({ quality: 86, effort: 6 }).toFile(at('media/readme/phones.webp'));
+  await report('media/readme/phones.webp');
   await browser.close();
 }
 if (want('gallery')) {

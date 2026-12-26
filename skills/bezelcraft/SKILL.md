@@ -31,7 +31,7 @@ Add `--json` to any command for one JSON object on stdout. On failure `ok` is `f
    bezelcraft describe phone-slim --json
    ```
 
-   Use `poses[].screens[].capture`. If the user already has a screenshot, use that, and find a device it fits: `bezelcraft search --aspect 1170x2532`. Search also takes words, `--category` and `--pose`. For a page running on this computer (needs `bezelcraft-live`):
+   Use `poses[].screens[].capture`. If the user already has a screenshot, use that, and find a device it fits: `bezelcraft search --aspect 1170x2532`. Search also takes words (`iphone`, `android` and `dynamic island` find the closest unbranded design), `--category` and `--pose`. For a page running on this computer (needs `bezelcraft-live`):
 
    ```
    bezelcraft capture --url http://localhost:3000 --device phone-slim --out shots/home.png

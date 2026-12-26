@@ -138,7 +138,7 @@ export const bodySchema = z.discriminatedUnion('kind', [
     /** Earpiece. `y` is its centre, from the top; without it the slot sits just inside the rim. */
     speaker: z.strictObject({ w: mmPos, h: mmPos, y: mmPos.optional() }).optional(),
     /** Arrangement of the rear cameras. The arrangements are our own. */
-    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'row', 'pill', 'stack']).default('none'),
+    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'row', 'pill', 'stack', 'panel']).default('none'),
     /** Their size: radius of the main lens ring, height of the housing and of the lens above it, distance from the edges. */
     rearCameraSize: z.strictObject({ lens: mmPos, housing: z.number().min(0).max(10), rise: z.number().min(0).max(10), inset: mmPos }).optional(),
     /** Matte plastic front (e-readers) instead of glass. */

@@ -58,7 +58,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (se
 
 ## Large phone
 
-`phone-max@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side passed by a separate AI, no person yet; rights original design, no marks.
+`phone-max@2.1.0`. **Partial**: size within tolerance; screen size and shape; every side passed by a separate AI, no person yet; rights original design, no marks.
 
 Measured against: Apple iPhone 17 Pro Max, 2025. Sources: [iPhone 17 Pro and Pro Max technical specifications](https://support.apple.com/en-us/125091) (specification page, opened 2026-12-26); [Accessory dimensional drawing, iphone-17-pro-max](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro-max.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -75,9 +75,9 @@ From the drawing: 29 of 29 readings within tolerance (body, screen, camera, port
 
 The Blender source, the light model and the compressed model were measured too: 3 of 3 agree.
 
-Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. The camera in the screen is a round hole, not a pill. The back edge uses the same curve as the front edge. No logo, wordmark, regulatory text or colour name is reproduced.
+Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. The back edge uses the same curve as the front edge. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No major fault, no mark or sign. It noted that the test picture's thin border is cut at the screen corners, which is the test picture and not the model.
 
 ## Slim phone
 

@@ -389,15 +389,15 @@
      "date": "2026-12-26",
      "result": "pass",
      "note": "Self-review of both sheets",
-     "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461"
+     "sha256": "c2c96efd46437a79224997333b4525fe99880b5f83e39de4b5b5d5140dd49537"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461"
+     "note": "No major fault, no mark or sign. It noted that the test picture's thin border is cut at the screen corners, which is the test picture and not the model",
+     "sha256": "c2c96efd46437a79224997333b4525fe99880b5f83e39de4b5b5d5140dd49537"
     }
    ]
   },

@@ -42,16 +42,16 @@ Small 5.4-inch phone with straight sides and an offset camera. Shows that an int
 
 <img src="../media/readme/devices/phone-max.webp" width="240" alt="Large phone">
 
-Large 6.9-inch phone with rounded corners, a centred camera and three rear lenses. Fits long screens and large text.
+Large 6.9-inch phone with rounded corners, a pill-shaped camera area and a camera panel across the metal back with three lenses. Fits long screens and large text.
 
 | | |
 |---|---|
-| Id | `phone-max@2.0.0` |
+| Id | `phone-max@2.1.0` |
 | Screen | 9:19.5 |
-| Finishes | graphite, silver, ink |
+| Finishes | graphite, silver, ink, orange |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-max/2.0.0). For the web: 97 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-max/2.1.0). For the web: 99 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-max.json) |
 
@@ -84,7 +84,7 @@ Very thin 6.5-inch phone with flat sides, even narrow bezels and a centred camer
 | Screen | 9:19.5 |
 | Finishes | graphite, silver, sand |
 | Poses | front |
-| Works with | flat scenes, 3D camera |
+| Works with | flat scenes, studio scenes, 3D camera |
 | Files | [SVG frames and masks, GLB models](../assets/devices/phone-standard/1.0.0). For the web: 91 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-standard.json) |

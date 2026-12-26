@@ -27,6 +27,7 @@ const pages = {
   // Tern, tides for swimmers.
   'phone-slim': 'index.html',
   'phone-slim-dark': ['index.html', { device: 'phone-slim', colorScheme: 'dark' }],
+  'phone-standard-tern': ['index.html', { device: 'phone-standard' }],
   'tablet-11': 'index.html',
   'laptop-thin': 'index.html',
   'laptop-thin-dark': ['index.html', { device: 'laptop-thin', colorScheme: 'dark' }],

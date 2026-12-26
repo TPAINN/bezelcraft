@@ -2147,11 +2147,11 @@
   }
  },
  "phone-max": {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461",
+    "sha256": "c2c96efd46437a79224997333b4525fe99880b5f83e39de4b5b5d5140dd49537",
     "checks": [
      {
       "id": "body.width",
