@@ -96,6 +96,9 @@ describe('MCP server over stdio', () => {
     const r = await call('render_mockup', { screens: { main: 'home.png' }, device: 'phone-slim', out: 'mockups/a.png', size: '480', save_recipe: 'mockups/a.recipe.json', preview: true });
     assert.ok(!r.isError, r.content[0]?.text);
     assert.equal(r.structuredContent.output.path, 'mockups/a.png');
+    // An agent reads all of this, so the answer must not grow with the screenshot.
+    assert.deepEqual(Object.keys(r.structuredContent.screens[0].source), ['width', 'height']);
+    assert.ok(r.content[0]!.text!.length < 1500, `the answer is ${r.content[0]!.text!.length} characters long`);
     const image = r.content.find((c) => c.type === 'image')!;
     assert.equal(image.mimeType, 'image/jpeg');
     assert.ok(image.data!.length < 200_000);

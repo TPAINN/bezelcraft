@@ -23,6 +23,17 @@ describe('command line', { concurrency: 3 }, () => {
     assert.equal(JSON.parse(credits.stdout).items[0].license, 'CC0-1.0');
   });
 
+  test('answers stay short and never contain the screenshot itself', async (t) => {
+    const p = await cleaned(t, project());
+    await quadrants(path.join(p.dir, 'home.png'), 780, 1690);
+    for (const out of ['m.png', 'm.svg']) {
+      const r = await cli(['render', '--screen', 'home.png', '--device', 'phone-slim', '--size', '480', '--out', out, '--json'], p.dir);
+      const json = JSON.parse(r.stdout);
+      assert.deepEqual(json.screens[0].source, { width: 780, height: 1690 }, out);
+      assert.ok(r.stdout.length < 1500, `${out}: the answer is ${r.stdout.length} characters long`);
+    }
+  });
+
   test('batch renders a folder on several devices, and one damaged file does not stop the rest', async (t) => {
     const p = await cleaned(t, project());
     const shots = path.join(p.dir, 'Οθόνες της εφαρμογής');

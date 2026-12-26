@@ -52,7 +52,7 @@ async function prepare(p: PlacedScreen, backend: Backend, oversample: number): P
       device: p.use.device.id,
       screen: p.use.screenId,
       fit,
-      source: size,
+      source: { width: size.width, height: size.height },
       drawn: { width: Math.round(p.pixels.w), height: Math.round(p.pixels.h) },
       cropped: r(result.cropped),
       padded: r(result.padded),
@@ -157,7 +157,7 @@ export async function sceneToSvg(
       body +=
         `<g clip-path="url(#${layer.uid}-screen)"><rect x="${num(s.x)}" y="${num(s.y)}" width="${num(s.w)}" height="${num(s.h)}" fill="${use?.background ?? '#000000'}"/>` +
         `<svg x="${num(ix)}" y="${num(iy)}" width="${num(iw)}" height="${num(ih)}" viewBox="${num(f.crop.x)} ${num(f.crop.y)} ${num(f.crop.w)} ${num(f.crop.h)}" preserveAspectRatio="none"><image width="${size.width}" height="${size.height}" href="${await source.dataUri(layer.use.slot)}"/></svg></g>`;
-      screens.push({ slot: layer.use.slot, device: layer.use.device.id, screen: s.id, fit: use?.fit ?? 'cover', source: size, drawn: { width: Math.round(s.w * layer.scale), height: Math.round(s.h * layer.scale) }, cropped: f.cropped, padded: f.padded, scale: (s.w * layer.scale * f.inner.w) / f.crop.w });
+      screens.push({ slot: layer.use.slot, device: layer.use.device.id, screen: s.id, fit: use?.fit ?? 'cover', source: { width: size.width, height: size.height }, drawn: { width: Math.round(s.w * layer.scale), height: Math.round(s.h * layer.scale) }, cropped: f.cropped, padded: f.padded, scale: (s.w * layer.scale * f.inner.w) / f.crop.w });
     }
     body += `${layer.drawing.over}</g>`;
   }
