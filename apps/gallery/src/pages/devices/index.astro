@@ -27,7 +27,7 @@ const fidelities = uniq(devices.map((d) => d.fidelity));
       <label class="field"><span>Poses</span><select name="poses"><option value="">Any</option><option value="fold">Folds, or stands more than one way</option><option value="fixed">One fixed pose</option></select></label>
       <label class="field"><span>Largest 3D file</span><select name="max"><option value="">Any size</option><option value="50">50 KB</option><option value="100">100 KB</option></select></label>
       {licenses.length > 1 && <label class="field"><span>Licence</span><select name="license"><option value="">Any licence</option>{licenses.map((l) => <option>{l}</option>)}</select></label>}
-      {fidelities.length > 1 && <label class="field"><span>Accuracy</span><select name="fidelity"><option value="">Any</option>{fidelities.map((l) => <option>{l}</option>)}</select></label>}
+      {fidelities.length > 1 && <label class="field"><span>Accuracy</span><select name="fidelity"><option value="">Any</option>{fidelities.map((l) => <option value={l}>{{ measured: 'Measured against a real product', generic: 'Common proportions' }[l] ?? l}</option>)}</select></label>}
       <button type="reset" class="btn">Clear filters</button>
       </div></details>
     </form>

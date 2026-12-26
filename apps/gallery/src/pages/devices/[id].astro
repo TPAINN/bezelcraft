@@ -4,7 +4,7 @@ import Command from '../../components/Command.astro';
 import DeviceCard from '../../components/DeviceCard.astro';
 import Drawing from '../../components/Drawing.astro';
 import { drawFrame, hasFrame } from 'bezelcraft';
-import { CATEGORY, catalog, detail, devices, kb, presets, screenName, traits, url, viewName, REPO } from '../../lib/data.ts';
+import { CATEGORY, catalog, closeness, detail, devices, kb, presets, screenName, sidesHeight, sidesName, traits, url, viewName, REPO } from '../../lib/data.ts';
 
 export const getStaticPaths = () => devices.map((d) => ({ params: { id: d.id }, props: { d } }));
 const { d } = Astro.props;
@@ -30,6 +30,8 @@ const config = {
   }])),
   finishes: Object.fromEntries(device.finishes.map((f) => [f.id, f])),
 };
+const close = closeness(d.id);
+const sheets = close ? Object.fromEntries(await Promise.all(device.poses.map(async (p) => [p.id, await sidesHeight(d, p.id)] as const))) : {};
 const flat = device.poses.filter(hasFrame);
 const only3d = device.poses.filter((p) => !hasFrame(p));
 const from = device.provenance;
@@ -135,6 +137,32 @@ const drawn = (pose: string) => {
     </div>
   </section>
 
+  {close && (
+    <section class="wrap close" aria-labelledby="close-title">
+      <h2 id="close-title">Compared with real hardware</h2>
+      <div>
+        <p>An original design with the measured size of a published product of its class. It is not a model of that product. <a href={url('docs/accuracy/')}>How we measure</a></p>
+        <dl>
+          {close.facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
+          {close.unknown.length > 0 && <div><dt>Not known</dt><dd>{close.unknown.join(' ')}</dd></div>}
+          <div><dt>Different on purpose</dt><dd>{close.different.join(' ')}</dd></div>
+        </dl>
+      </div>
+    </section>
+    <section class="wrap sides" aria-labelledby="sides-title">
+      <h2 id="sides-title">Every side</h2>
+      {device.poses.map((p) => (
+        <div>
+          {many && <h3>{p.label ?? p.id}</h3>}
+          <div class="scroll" tabindex="0" role="region" aria-label={`${d.name}${many ? `, ${p.label ?? p.id}` : ''}, every side`}>
+            <img src={url(sidesName(d, p.id))} width="2000" height={sheets[p.id]} loading="lazy" alt={`${d.name} from the front, back, left, right, top and bottom at one scale with a ruler, two angled views and four close-ups`} />
+          </div>
+          <details><summary>A full turn in 24 steps</summary><div class="scroll" tabindex="0" role="region" aria-label={`${d.name}${many ? `, ${p.label ?? p.id}` : ''}, full turn`}><img src={url(sidesName(d, p.id, true))} width="1600" height="600" loading="lazy" alt={`${d.name} turned once around, 15 degrees at a time`} /></div></details>
+        </div>
+      ))}
+    </section>
+  )}
+
   <section class="wrap origin" aria-labelledby="origin-title">
     <h2 id="origin-title">Where it comes from</h2>
     <dl>
@@ -236,7 +264,11 @@ const drawn = (pose: string) => {
   figcaption { margin-top: 0.5rem; text-align: center; font-size: 0.95rem; }
   dl > div { display: grid; grid-template-columns: 11rem 1fr; gap: 1rem; padding-block: 0.8rem; border-bottom: 1px solid var(--line); }
   dt { font-weight: 600; }
-  .origin { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.25rem 3rem; align-items: start; }
+  .origin, .close { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.25rem 3rem; align-items: start; }
+  .close > div { display: grid; gap: 0.75rem; }
+  .sides { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .sides h3 { margin-bottom: 0.6rem; }
+  .sides img { display: block; width: 100%; min-width: 62rem; height: auto; }
   .change { display: block; color: var(--soft); font-size: 0.95rem; }
   .files { display: grid; gap: 1.5rem; }
   .files table { min-width: 32rem; }
@@ -247,7 +279,7 @@ const drawn = (pose: string) => {
   .in a { display: inline-flex; align-items: center; min-height: 2.75rem; }
   .more ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.25rem; margin-top: 1.5rem; }
   @media (max-width: 64rem) {
-    .studio, .use, .spec, .origin { grid-template-columns: 1fr; }
+    .studio, .use, .spec, .origin, .close { grid-template-columns: 1fr; }
     .panel { grid-column: 1; grid-row: auto; }
     .stage { height: min(66vh, 125vw); }
     .stage.wide { height: min(66vh, 82vw); }

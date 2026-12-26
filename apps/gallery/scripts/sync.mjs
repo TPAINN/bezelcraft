@@ -18,6 +18,7 @@ await Promise.all([
   copy('schemas'),
   copy('assets/devices'),
   copy('media/views'),
+  copy('media/sides'),
   copy('media/scenes'),
   copy('media/site'),
   copy('examples/recipes', 'recipes'),

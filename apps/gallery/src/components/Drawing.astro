@@ -7,7 +7,7 @@ const uid = `dw-${device.id}-${pose}`;
 const f = drawFrame(device, { pose, uid });
 const shown = device.poses.find((p) => p.id === pose)!;
 // Phones and tablets are measured without their buttons, as in the table next to the drawing.
-const { x, y, w, h } = shown.body.type === 'slab' ? { x: 0, y: 0, w: shown.body.width, h: shown.body.height } : f.bounds;
+const { x, y, w, h } = shown.body.kind === 'slab' ? { x: 0, y: 0, w: shown.body.width, h: shown.body.height } : f.bounds;
 const u = Math.max(w, h) / 100;
 const s = f.screens[0]!;
 const label = (v: number) => `${Math.round(v * 10) / 10}`;
