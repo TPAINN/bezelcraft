@@ -58,10 +58,10 @@ def enrich():
             _grain(mat, 0.3, 0.2, 0.05)
             p["Sheen Weight"].default_value, p["Sheen Roughness"].default_value = 0.08, 0.4
         elif kind in ("Lens", "Coating"):
-            # The anti-reflection layer of a camera lens leaves a faint violet to green shine.
-            p["Thin Film Thickness"].default_value = 105 if kind == "Lens" else 210
-            p["Thin Film IOR"].default_value = 1.36
-            p["IOR"].default_value = 1.6
+            # Coated glass: hardly any shine, and what is left is violet on one element and green on the next.
+            p["Specular Tint"].default_value = (0.78, 0.76, 1.0, 1) if kind == "Lens" else (0.5, 0.72, 0.85, 1)
+            p["Specular IOR Level"].default_value = 0.25 if kind == "Lens" else 0.6
+            p["Coat Weight"].default_value = 0.0
         elif kind == "Cut" or kind == "Glass":
             p["Coat Weight"].default_value, p["Coat Roughness"].default_value = 0.4, 0.02
         else:

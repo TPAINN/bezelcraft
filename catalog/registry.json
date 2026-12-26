@@ -90,36 +90,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 12200,
+     "triangles": 12760,
      "materials": 12,
      "textures": 0,
      "path": "assets/devices/phone-classic/2.0.0/lod0.glb",
-     "bytes": 289164,
-     "sha256": "da66ee3d716a20baacdc49ab11bd5990e99f262904e3e1659fab3a1ae94e5a1b"
+     "bytes": 303300,
+     "sha256": "f2323b0cdf7ac2883e681c17698f0de9698e21cd40d24f2cb3f0eb38a22e31bc"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1628,
-     "materials": 10,
+     "triangles": 1884,
+     "materials": 9,
      "textures": 0,
      "path": "assets/devices/phone-classic/2.0.0/lod1.glb",
-     "bytes": 48996,
-     "sha256": "86c717353150e4db6c4049803e6a4a23831c3f9a476a876ad1fa206eb3107edb"
+     "bytes": 55964,
+     "sha256": "44e32122486468dfba6775d7c825d70c625f3913b47fea25ce0b35bc649e0a5c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 12200,
+     "triangles": 12760,
      "materials": 12,
      "textures": 0,
      "path": "assets/devices/phone-classic/2.0.0/lod0.web.glb",
-     "bytes": 84676,
-     "sha256": "4b5766c69fb6da5e43ee41583b738b03ae7c4b7485fe7298153d942e71ccb207"
+     "bytes": 89836,
+     "sha256": "c4dc481c41cd17f04666ea9cde265aa6fb9b1522a67cdabe27c178f25d6a7d08"
     },
     {
      "role": "thumbnail",
@@ -216,36 +216,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 16006,
+     "triangles": 16678,
      "materials": 12,
      "textures": 0,
      "path": "assets/devices/phone-compact/2.0.0/lod0.glb",
-     "bytes": 371460,
-     "sha256": "e8f3e9457c0f24bd7c8ef1a867a66e6ea5fba71d57c8917d45ab87fc6c43384e"
+     "bytes": 380860,
+     "sha256": "30b2435f15ab016cb198c7f6c2e53c9551fff8aab27d764408e49691c05b25cc"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1820,
-     "materials": 10,
+     "triangles": 2076,
+     "materials": 9,
      "textures": 0,
      "path": "assets/devices/phone-compact/2.0.0/lod1.glb",
-     "bytes": 53052,
-     "sha256": "c02f5043a98ae568febb8e58d8ff6a7df1f3da9153fa670d570b2bb80554a7a7"
+     "bytes": 56928,
+     "sha256": "9cb2a4ac415fe1e78e9852e3fb507607619df5e5f64ea81281d2f10481a3dfa4"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 16006,
+     "triangles": 16678,
      "materials": 12,
      "textures": 0,
      "path": "assets/devices/phone-compact/2.0.0/lod0.web.glb",
-     "bytes": 104240,
-     "sha256": "dc907948fa43069969a9ea82303f34ec72201d5facd2bd328ccf2f03cc75b76c"
+     "bytes": 108564,
+     "sha256": "fde7da760a71bcbc0088cef9acf23fdc30eaa4e88dbbd73758d1db839c03e1fa"
     },
     {
      "role": "thumbnail",
@@ -348,43 +348,43 @@
      "orientation": "portrait",
      "path": "assets/devices/phone-max/2.1.0/frame-orange.svg",
      "bytes": 6613,
-     "sha256": "6f5081310292c96f60ed5bb60c33851f571533d568295ca232c820aff9b3a66f"
+     "sha256": "ec98a08927200ebf05c39b2c46bfcdd0af421ffe9f4463b784ee570cdba1a5f4"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 18258,
+     "triangles": 19042,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/phone-max/2.1.0/lod0.glb",
-     "bytes": 432164,
-     "sha256": "1f4b3ad1370464593cf3982772be71a1b267717fa59d7607b5a7d9dcb43971ba"
+     "bytes": 442240,
+     "sha256": "f13e0b2bb0ce51602afd25c5e1921d53886ae115a2b128579f9e911786626c28"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2164,
+     "triangles": 2420,
      "materials": 10,
      "textures": 0,
      "path": "assets/devices/phone-max/2.1.0/lod1.glb",
-     "bytes": 61536,
-     "sha256": "cdee5d3bab7752dcac65e36226e1b278a7dc4a93edf91ba404cee1ba45534f25"
+     "bytes": 66128,
+     "sha256": "4ab8054f296d8a49f21a61146b3c7a8b5d73360a373566bf8be608342dfb00ce"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 18258,
+     "triangles": 19042,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/phone-max/2.1.0/lod0.web.glb",
-     "bytes": 127464,
-     "sha256": "3bcdbaf2231b4c106a4ac02311d1c2614d785fb9a36b119b81042ecb4caac4e8"
+     "bytes": 132556,
+     "sha256": "23dbf189f13be2218d9f1245a65d9736a0af95faaf95e5fe7f6dca7369a31c6f"
     },
     {
      "role": "thumbnail",
@@ -484,36 +484,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14982,
+     "triangles": 15542,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/phone-slim/2.0.0/lod0.glb",
-     "bytes": 341608,
-     "sha256": "e3fa1f2a14304fc2b868027816bb6a75f3b7a5d3bb5ddac8ae05646c7f509fa1"
+     "bytes": 350356,
+     "sha256": "d2c504876b5ab3f81813d9ec3c0b670d007bc33799d531531340ef57e163daa1"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1850,
-     "materials": 10,
+     "triangles": 2106,
+     "materials": 9,
      "textures": 0,
      "path": "assets/devices/phone-slim/2.0.0/lod1.glb",
-     "bytes": 53128,
-     "sha256": "a3ae90d27c2b9c9fde7e7df4c2ec7f098b2632e7fc823d0be54c275d8b958422"
+     "bytes": 57012,
+     "sha256": "af39b26fc78947877e9e70c25f07a90431aff420f761560c2818ab9b9fba7d6d"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14982,
+     "triangles": 15542,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/phone-slim/2.0.0/lod0.web.glb",
-     "bytes": 100488,
-     "sha256": "b9f760f69f9fe1d7423f269bd5741a7e6afd72a428bf35336587fe1411a9c4a2"
+     "bytes": 103076,
+     "sha256": "c584b2b36a1afe187ecada9fb2dfbc27af6c2ae05adb18d424e0ccb12aaadc2a"
     },
     {
      "role": "thumbnail",
@@ -612,36 +612,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 16532,
+     "triangles": 17204,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/phone-standard/1.0.0/lod0.glb",
-     "bytes": 384300,
-     "sha256": "cf92be91823c5741a2f662e0afebe490270addb0658bbb4ee495ad88c9696ba7"
+     "bytes": 393720,
+     "sha256": "03fecdfde78f0a1052ed22c67d2079846dce8db22d81b1f85f4b30a63f65b303"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1992,
-     "materials": 10,
+     "triangles": 2248,
+     "materials": 9,
      "textures": 0,
      "path": "assets/devices/phone-standard/1.0.0/lod1.glb",
-     "bytes": 56668,
-     "sha256": "f086c13f2de9436b29475c477f3f28b230f4d781f4040928dc57e37a4e8a521f"
+     "bytes": 60548,
+     "sha256": "caa5bec6ddc991159c332d5c150000d5997dd2c43c93ad1c53ba6ee82736edcc"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 16532,
+     "triangles": 17204,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/phone-standard/1.0.0/lod0.web.glb",
-     "bytes": 110400,
-     "sha256": "467783019d1b1b4044bea09a72b206f927e2dce8fa96939fde21631c23e90ba7"
+     "bytes": 114224,
+     "sha256": "73c4743fdd63b797e9a2ebf6fcacda60368000fa52f6069fb980c1fb0818de02"
     },
     {
      "role": "thumbnail",
@@ -766,8 +766,8 @@
      "finish": "graphite",
      "orientation": "portrait",
      "path": "assets/devices/phone-flip/2.0.0/frame-closed-graphite.svg",
-     "bytes": 6761,
-     "sha256": "46eeccd181fcbef8eff075d91fbb6e83638350afda850e6675144d13cead68be"
+     "bytes": 6750,
+     "sha256": "dc6cf804f35f696abd1a538ffb90b14d31ecafc661357720220f242ad792c74d"
     },
     {
      "role": "frame",
@@ -776,8 +776,8 @@
      "finish": "silver",
      "orientation": "portrait",
      "path": "assets/devices/phone-flip/2.0.0/frame-closed-silver.svg",
-     "bytes": 6725,
-     "sha256": "ab671307d69ac257acb9f54f4bf138789cb9f60ba02e3fa494fca49ebaced2b9"
+     "bytes": 6714,
+     "sha256": "5df3b4f206d7736d4ed2c901bbd74d637ccc017ef615b426ce96e44e44c02c7f"
     },
     {
      "role": "frame",
@@ -786,125 +786,125 @@
      "finish": "sand",
      "orientation": "portrait",
      "path": "assets/devices/phone-flip/2.0.0/frame-closed-sand.svg",
-     "bytes": 6689,
-     "sha256": "ec50bc83d74c370ea5f60116c29507477782a6caa76ea4cb98cf4e463630943b"
+     "bytes": 6678,
+     "sha256": "03696621766d282fa9ec137f008a17735248afbcf449e2d203c282ab0e175c33"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 13748,
-     "materials": 11,
+     "triangles": 14620,
+     "materials": 13,
      "textures": 0,
      "pose": "open",
      "path": "assets/devices/phone-flip/2.0.0/open.lod0.glb",
-     "bytes": 322772,
-     "sha256": "bbf14b25848a909d29c18bf6cef28d4e3075cd06a4f59766786be00b793a8cfe"
+     "bytes": 344824,
+     "sha256": "5fc893d72d14892941b90af184542f8894025f6fce6e6f18c053672bc488e403"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1660,
-     "materials": 8,
+     "triangles": 2084,
+     "materials": 10,
      "textures": 0,
      "pose": "open",
      "path": "assets/devices/phone-flip/2.0.0/open.lod1.glb",
-     "bytes": 46740,
-     "sha256": "afefb1616ee137f7a27fdaaf3c03206b5aaeea36ec86822379f1eb9009433512"
+     "bytes": 60536,
+     "sha256": "4e3ba60b548fa51588c592ccd0fb12e0afd3c1709cd9527ee86b72365fe57ea4"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 13748,
-     "materials": 11,
+     "triangles": 14620,
+     "materials": 13,
      "textures": 0,
      "pose": "open",
      "path": "assets/devices/phone-flip/2.0.0/open.lod0.web.glb",
-     "bytes": 88944,
-     "sha256": "36e3b9671060cea899504546b339b0a7cbadeb8823251e62811c26f772bf33f9"
+     "bytes": 99340,
+     "sha256": "1013e3080e292426d363e074c378b3c28e1552fe1bbe79dd81770addb7093bec"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 13252,
-     "materials": 11,
+     "triangles": 13872,
+     "materials": 13,
      "textures": 0,
      "pose": "closed",
      "path": "assets/devices/phone-flip/2.0.0/closed.lod0.glb",
-     "bytes": 324100,
-     "sha256": "336dffd723f2b8bd5b2f0c6f0eabb755daa21d240442f198538193b72dc86208"
+     "bytes": 339332,
+     "sha256": "8a8608fe631f43aff50e47fead5ea7aa170f4e4853c64afa8b0aae35b42fb311"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1712,
-     "materials": 8,
+     "triangles": 2064,
+     "materials": 10,
      "textures": 0,
      "pose": "closed",
      "path": "assets/devices/phone-flip/2.0.0/closed.lod1.glb",
-     "bytes": 50628,
-     "sha256": "1408a161eedb4fa73adda0e03275f8dce6c3f14217441b191f9299bc9bdc4fed"
+     "bytes": 62100,
+     "sha256": "22e802ef0833ccdc3df572efdc529b3fcf8ed0e193f91519a330699c166ad4d6"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 13252,
-     "materials": 11,
+     "triangles": 13872,
+     "materials": 13,
      "textures": 0,
      "pose": "closed",
      "path": "assets/devices/phone-flip/2.0.0/closed.lod0.web.glb",
-     "bytes": 90144,
-     "sha256": "e55096af9529452dc39ef75940396c5f5ef984df7f5310c32ec402ab2c9358df"
+     "bytes": 97760,
+     "sha256": "78b83e70662ccafce3946e22cb0497f1dc2cabb0e4c92dcdb2c2791a0fed8739"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14530,
-     "materials": 11,
+     "triangles": 15402,
+     "materials": 13,
      "textures": 0,
      "pose": "half",
      "path": "assets/devices/phone-flip/2.0.0/half.lod0.glb",
-     "bytes": 341024,
-     "sha256": "9289b882386697c91f777bc75969392fa8e93b451fc85af6725fa3bc2db04ca2"
+     "bytes": 363020,
+     "sha256": "4fdf8dac823402440560c65fd5b28536bd0c339935603b7b6b875bd5831032d1"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1842,
-     "materials": 8,
+     "triangles": 2266,
+     "materials": 10,
      "textures": 0,
      "pose": "half",
      "path": "assets/devices/phone-flip/2.0.0/half.lod1.glb",
-     "bytes": 51836,
-     "sha256": "c556e8d932c28e39a685b8a0cf92905e4ee73d4b2d292b61aab3d6a4175226f0"
+     "bytes": 65624,
+     "sha256": "6cf084be7119650cac2511bb508d948a1542b483893c6cfe584287eececbeb31"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14530,
-     "materials": 11,
+     "triangles": 15402,
+     "materials": 13,
      "textures": 0,
      "pose": "half",
      "path": "assets/devices/phone-flip/2.0.0/half.lod0.web.glb",
-     "bytes": 106636,
-     "sha256": "4bff59ee5f2134e21ca6c7419b40078a9b25213e4fc5c89b7d7466b482213b30"
+     "bytes": 117392,
+     "sha256": "3b42d79a5721bbea4feb31eb54ae7103cae9e4131e4eff6cc00e7f4da7707826"
     },
     {
      "role": "thumbnail",
@@ -1037,117 +1037,117 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14126,
+     "triangles": 14910,
      "materials": 13,
      "textures": 0,
      "pose": "open",
      "path": "assets/devices/phone-fold/2.0.0/open.lod0.glb",
-     "bytes": 349256,
-     "sha256": "681e4700d6485cf1ae35a19de37618bc95d5a0dd9c826059991630b5f5d048c4"
+     "bytes": 364712,
+     "sha256": "26d0cc06e09a771d253f43ebcc110e3973f533d4c9eb9caca870796899667020"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1774,
+     "triangles": 2030,
      "materials": 10,
      "textures": 0,
      "pose": "open",
      "path": "assets/devices/phone-fold/2.0.0/open.lod1.glb",
-     "bytes": 57244,
-     "sha256": "a3fa28ae45189763fb9b6a52b8267f29a14079f3ec9eef34912f2993f1e68a2a"
+     "bytes": 64920,
+     "sha256": "3b1c7cc972aca1fc5014061f25b82becc19f9b4f561a8980e10b7be5e565b677"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14126,
+     "triangles": 14910,
      "materials": 13,
      "textures": 0,
      "pose": "open",
      "path": "assets/devices/phone-fold/2.0.0/open.lod0.web.glb",
-     "bytes": 97368,
-     "sha256": "7c5fc46208b16584fedffe184b9ed925a3f2cc1537c7c8d2ac8f76a1ef4081be"
+     "bytes": 105000,
+     "sha256": "b73f522fdaa15e6e2411148fc03e00270ba0c32b4db725f1720fa5139ac74b14"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14206,
+     "triangles": 14990,
      "materials": 13,
      "textures": 0,
      "pose": "closed",
      "path": "assets/devices/phone-fold/2.0.0/closed.lod0.glb",
-     "bytes": 361076,
-     "sha256": "d27be741112ee4ebb22b86a97d796ed15aac21ae104fc97a523741ff5502b3e1"
+     "bytes": 376536,
+     "sha256": "d4c96641f53ad484c75fab27900440f3f1f2a3dd40f7a670919c8396f22154d4"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1898,
+     "triangles": 2154,
      "materials": 10,
      "textures": 0,
      "pose": "closed",
      "path": "assets/devices/phone-fold/2.0.0/closed.lod1.glb",
-     "bytes": 61976,
-     "sha256": "e0c001207f301522a6507760778d6e6c6f3940202bcdc0a1ebb6c9a2eb58eb91"
+     "bytes": 69664,
+     "sha256": "6f64ad06c37ede383f83701c838d258f11d2a6b328993e50ab615733c04cd5dc"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14206,
+     "triangles": 14990,
      "materials": 13,
      "textures": 0,
      "pose": "closed",
      "path": "assets/devices/phone-fold/2.0.0/closed.lod0.web.glb",
-     "bytes": 99632,
-     "sha256": "72cf5c77d88513d2c4de7cd628ae9f739bd60b940ba5c997a6de6a12bd3e20cc"
+     "bytes": 107424,
+     "sha256": "b0908a4777a03781f8d14640d3c1bcaf96cc084784b886a539da141d76c16d21"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14524,
+     "triangles": 15308,
      "materials": 13,
      "textures": 0,
      "pose": "book",
      "path": "assets/devices/phone-fold/2.0.0/book.lod0.glb",
-     "bytes": 359032,
-     "sha256": "ab224d16c6bee0d048136e6b4ab4c08051999de5c957855b03c0865ce1a05049"
+     "bytes": 374488,
+     "sha256": "86d6bd5710c26e2a6d6e6aef9c681ad1eabaf8550cb124f93551b6021c345a21"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1860,
-     "materials": 11,
+     "triangles": 2116,
+     "materials": 10,
      "textures": 0,
      "pose": "book",
      "path": "assets/devices/phone-fold/2.0.0/book.lod1.glb",
-     "bytes": 61216,
-     "sha256": "acbc58a0f66e5891fdb0a7843e24bc7eedd5e2f41e0d4646ec4857c143411aee"
+     "bytes": 68188,
+     "sha256": "179f6dc199208f0555a10e5382f75e7926b17427034d7a9697803d690b5ea0c7"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14524,
+     "triangles": 15308,
      "materials": 13,
      "textures": 0,
      "pose": "book",
      "path": "assets/devices/phone-fold/2.0.0/book.lod0.web.glb",
-     "bytes": 116148,
-     "sha256": "970a2a5037ea1264ff2fe6aa4e21640089e52eb76a8ec4854486ce4266b9930d"
+     "bytes": 123460,
+     "sha256": "560db1c3895c84f9767ed0aa2793554736122e13ef9b706ac7f66cced0014afe"
     },
     {
      "role": "thumbnail",
@@ -1235,36 +1235,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 15946,
+     "triangles": 16506,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/tablet-11/2.0.0/lod0.glb",
-     "bytes": 370700,
-     "sha256": "f403c3c2efb71f93f41b24d9edb3cbd922ae90313439219b50176188daf14642"
+     "bytes": 379448,
+     "sha256": "b7ef3b1abab8de8fe82b15f31d7432360b0d1d49715629ebb057ba7424b4c940"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1794,
-     "materials": 10,
+     "triangles": 2050,
+     "materials": 9,
      "textures": 0,
      "path": "assets/devices/tablet-11/2.0.0/lod1.glb",
-     "bytes": 52516,
-     "sha256": "f3796b4a44978d7e1f70e6426675ef17e792dcfa7a634afbe1cdf3b7c24a0ba1"
+     "bytes": 56404,
+     "sha256": "de01371f6fe4294d7c6271c86d8d6904afdb12e96a7cd4b0b28e8d046ec89eb2"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 15946,
+     "triangles": 16506,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/tablet-11/2.0.0/lod0.web.glb",
-     "bytes": 109504,
-     "sha256": "8dde28f95e43b8f61110da2f252e0aaae93c8ff147b35f7640a067acf183b3a1"
+     "bytes": 112328,
+     "sha256": "fab6570788c844370675d3663eb482888c4d9fa14cc88c44e3a4db56ad3e2dd0"
     },
     {
      "role": "thumbnail",
@@ -1353,36 +1353,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 15946,
+     "triangles": 16506,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/tablet-13/2.0.0/lod0.glb",
-     "bytes": 370704,
-     "sha256": "2441e5f4c42a4ae8aec1bf6d316c27a935f8407fc38dbec4039f418132d58086"
+     "bytes": 379444,
+     "sha256": "dc64c52161c8eb3ee508091973178905b55d2d74dd5e81f8c63d5a42d40a639e"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1794,
-     "materials": 10,
+     "triangles": 2050,
+     "materials": 9,
      "textures": 0,
      "path": "assets/devices/tablet-13/2.0.0/lod1.glb",
-     "bytes": 52512,
-     "sha256": "03b77082977e6647425e30106e9e97143862b04ac07a929429709093a5d47b17"
+     "bytes": 56404,
+     "sha256": "a5e9232cb29adf7ff03b3993340f01a0fa0350e497189ebcc05f5855c6c9e9d4"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 15946,
+     "triangles": 16506,
      "materials": 13,
      "textures": 0,
      "path": "assets/devices/tablet-13/2.0.0/lod0.web.glb",
-     "bytes": 109144,
-     "sha256": "78ba9526f81b58a909eb3bbb2c521acd39d2da873775150e31aedd81b9de2770"
+     "bytes": 112024,
+     "sha256": "edd78882cbef197b7ff431f60be914fc35d85aebf9aefb8fb06b9f29eb3750fc"
     },
     {
      "role": "thumbnail",
@@ -1479,36 +1479,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 11796,
+     "triangles": 12356,
      "materials": 12,
      "textures": 0,
      "path": "assets/devices/tablet-mini/2.0.0/lod0.glb",
-     "bytes": 279708,
-     "sha256": "85057ab7055106c2d9cc8fd46d291d21c18283670c9d4df8f4eafbcd7a848fb7"
+     "bytes": 293828,
+     "sha256": "79bc7ba9270584148f07daca278826092fd90973c29cc3d301675bf8d89a4a2d"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1572,
-     "materials": 9,
+     "triangles": 1828,
+     "materials": 8,
      "textures": 0,
      "path": "assets/devices/tablet-mini/2.0.0/lod1.glb",
-     "bytes": 47000,
-     "sha256": "e416ebf125db51f41bfd852b14a5fa5d2bce2895fff5d66b16bd96d3ed84cada"
+     "bytes": 53964,
+     "sha256": "35aca95f44f73289dfb0c769919944c6be2f144066f62bff685a7024fbf9e568"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 11796,
+     "triangles": 12356,
      "materials": 12,
      "textures": 0,
      "path": "assets/devices/tablet-mini/2.0.0/lod0.web.glb",
-     "bytes": 89120,
-     "sha256": "dad2e11c23d5df1028da94102701a9404da48fd3b801c74c466d08f551fc65b3"
+     "bytes": 94192,
+     "sha256": "4eb94c0abf68dd2f3e86d121f51b4aece11292c8fd93b16311c2e4cc56a82ead"
     },
     {
      "role": "thumbnail",
@@ -2906,7 +2906,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 537751
+   "bytes": 539253
   },
   {
    "id": "diagonal-pair",
@@ -2985,7 +2985,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 478942
+   "bytes": 478030
   },
   {
    "id": "flat-lay",
@@ -3068,7 +3068,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 676783
+   "bytes": 675609
   },
   {
    "id": "front",
@@ -3172,7 +3172,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 812312
+   "bytes": 812238
   },
   {
    "id": "isolated",
@@ -3240,7 +3240,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 337297
+   "bytes": 337105
   },
   {
    "id": "laptop-phone",
@@ -3321,7 +3321,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 767285
+   "bytes": 766823
   },
   {
    "id": "phone-row",
@@ -3485,7 +3485,7 @@
     "width": 1080,
     "height": 1920
    },
-   "bytes": 386535
+   "bytes": 387065
   },
   {
    "id": "tent",
@@ -3566,7 +3566,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 351472
+   "bytes": 352620
   },
   {
    "id": "watches",
@@ -3654,7 +3654,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 476463
+   "bytes": 476113
   }
  ]
 }

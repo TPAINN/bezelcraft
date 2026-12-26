@@ -20,6 +20,8 @@ export interface FinishColors {
   metallic: number;
   roughness: number;
   accent?: string | undefined;
+  /** Glass on the back when its colour differs from the metal around it. */
+  back?: string | undefined;
 }
 export interface View {
   yaw: number;
@@ -148,7 +150,7 @@ export class Stage {
       } else if (m.name === 'BZ_Edge') {
         m.color.copy(DARK(f.body) ? mix(f.body, f.light, 0.55) : new Color(f.light));
         m.metalness = f.metallic;
-      } else if (m.name === 'BZ_Back') m.color.copy(mix(f.body, f.shade, 0.28));
+      } else if (m.name === 'BZ_Back') m.color.copy(f.back ? new Color(f.back) : mix(f.body, f.shade, 0.28));
       else if (m.name === 'BZ_Band') m.color.copy(mix(f.body, f.shade, 0.55));
       else if (m.name === 'BZ_Glass') {
         m.color.set(f.bezel);
@@ -157,6 +159,9 @@ export class Stage {
         m.envMapIntensity = 0.42;
         m.needsUpdate = true;
       }
+      // White parts would lose their rings in this bright room.
+      else if (m.name === 'BZ_Flash') { m.color.set('#8f9196'); m.envMapIntensity = 0.5; }
+      else if (m.name === 'BZ_Led') { m.color.set('#b3a77f'); m.envMapIntensity = 0.5; }
       else if (m.name === 'BZ_Strap' && f.accent) m.color.set(f.accent);
       else if (m.name.startsWith('BZ_Trackpad')) m.color.set(f.body);
     });

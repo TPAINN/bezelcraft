@@ -311,6 +311,8 @@ export const finishSchema = z.strictObject({
   roughness: z.number().min(0).max(1),
   /** Accent used for straps, keycaps or toolbar controls. */
   accent: hex.optional(),
+  /** Glass on the back when its colour differs from the metal around it. 3D only. */
+  back: hex.optional(),
 });
 
 export const provenanceSchema = z.strictObject({

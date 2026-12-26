@@ -157,7 +157,7 @@
     },
     "back": {
       "status": "confirmed",
-      "shows": "The cover screen over the upper half, with two cameras and a flash set into its corner. The lower half is plain.",
+      "shows": "The cover screen over the upper half, with two cameras and a small flash in a row in its upper left corner when the phone is open. The lower half is plain.",
       "sources": [
         "manual",
         "guide"
@@ -182,7 +182,7 @@
     },
     "top": {
       "status": "confirmed",
-      "shows": "A microphone hole and a second small hole.",
+      "shows": "Two small holes on one side of the middle, one of them a microphone.",
       "sources": [
         "manual",
         "guide"
@@ -190,7 +190,7 @@
     },
     "bottom": {
       "status": "confirmed",
-      "shows": "A USB-C port in the middle, a microphone hole on the left and the speaker on the right.",
+      "shows": "A USB-C port in the middle, two small holes on one side and one long speaker slot on the other.",
       "sources": [
         "manual",
         "guide"

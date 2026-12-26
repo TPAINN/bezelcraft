@@ -61,21 +61,6 @@
             "tall": 3
           },
           {
-            "side": "bottom",
-            "type": "hole",
-            "at": 50.5,
-            "count": 5,
-            "pitch": 2.2,
-            "size": 1.3
-          },
-          {
-            "side": "bottom",
-            "type": "hole",
-            "at": 25,
-            "count": 1,
-            "size": 1.1
-          },
-          {
             "side": "left",
             "type": "tray",
             "at": 41.35,
@@ -89,22 +74,35 @@
             "size": 0.7
           },
           {
-            "side": "top",
-            "type": "hole",
-            "at": 28,
-            "size": 0.8
-          },
-          {
-            "side": "top",
-            "type": "hole",
-            "at": 22,
-            "size": 1
+            "side": "bottom",
+            "type": "slot",
+            "at": 56.5,
+            "size": 9.6,
+            "tall": 1.2
           },
           {
             "side": "bottom",
             "type": "hole",
-            "at": 21.4,
+            "at": 21,
             "size": 0.8
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 12.6,
+            "size": 1
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 21,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 12.6,
+            "size": 1
           }
         ],
         "rearCamera": "none",
@@ -202,23 +200,6 @@
             "depth": 10.45
           },
           {
-            "side": "bottom",
-            "type": "hole",
-            "at": 50.5,
-            "count": 5,
-            "pitch": 2.2,
-            "size": 1.3,
-            "depth": 10.45
-          },
-          {
-            "side": "bottom",
-            "type": "hole",
-            "at": 25,
-            "count": 1,
-            "size": 1.1,
-            "depth": 10.45
-          },
-          {
             "side": "left",
             "type": "tray",
             "at": 42,
@@ -235,24 +216,39 @@
           },
           {
             "side": "bottom",
-            "type": "hole",
-            "at": 28,
-            "size": 0.8,
-            "depth": 3.25
+            "type": "slot",
+            "at": 56.5,
+            "size": 9.6,
+            "tall": 1.2,
+            "depth": 10.45
           },
           {
             "side": "bottom",
             "type": "hole",
-            "at": 22,
-            "size": 1,
-            "depth": 3.25
-          },
-          {
-            "side": "bottom",
-            "type": "hole",
-            "at": 21.4,
+            "at": 21,
             "size": 0.8,
             "depth": 10.45
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 12.6,
+            "size": 1,
+            "depth": 10.45
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 21,
+            "size": 0.8,
+            "depth": 3.25
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 12.6,
+            "size": 1,
+            "depth": 3.25
           }
         ],
         "rearCamera": "none",
@@ -279,21 +275,21 @@
           "cutouts": [
             {
               "type": "circle",
-              "cx": 14.2,
+              "cx": 61,
               "cy": 70.2,
               "r": 5.6
             },
             {
               "type": "circle",
-              "cx": 28.2,
+              "cx": 47,
               "cy": 70.2,
               "r": 5.6
             },
             {
               "type": "circle",
-              "cx": 38.2,
+              "cx": 36.8,
               "cy": 70.2,
-              "r": 1.5
+              "r": 2
             }
           ],
           "safeArea": {
@@ -361,21 +357,6 @@
             "tall": 3
           },
           {
-            "side": "bottom",
-            "type": "hole",
-            "at": 50.5,
-            "count": 5,
-            "pitch": 2.2,
-            "size": 1.3
-          },
-          {
-            "side": "bottom",
-            "type": "hole",
-            "at": 25,
-            "count": 1,
-            "size": 1.1
-          },
-          {
             "side": "left",
             "type": "tray",
             "at": 41.35,
@@ -389,22 +370,35 @@
             "size": 0.7
           },
           {
-            "side": "top",
-            "type": "hole",
-            "at": 28,
-            "size": 0.8
-          },
-          {
-            "side": "top",
-            "type": "hole",
-            "at": 22,
-            "size": 1
+            "side": "bottom",
+            "type": "slot",
+            "at": 56.5,
+            "size": 9.6,
+            "tall": 1.2
           },
           {
             "side": "bottom",
             "type": "hole",
-            "at": 21.4,
+            "at": 21,
             "size": 0.8
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 12.6,
+            "size": 1
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 21,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 12.6,
+            "size": 1
           }
         ],
         "rearCamera": "none",

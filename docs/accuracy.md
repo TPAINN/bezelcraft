@@ -31,16 +31,16 @@ Measurements within tolerance: 468 of 468. Physical devices with all four checks
 
 | Device | Measurements within tolerance | Largest difference from a published size | Allowed | Screen | Every side | Overall |
 |---|---|---|---|---|---|---|
-| [Classic phone](../references/README.md#classic-phone) | 39 of 39 | 0.04 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [Compact phone](../references/README.md#compact-phone) | 39 of 39 | 0.01 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [Large phone](../references/README.md#large-phone) | 39 of 39 | 0.03 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [Slim phone](../references/README.md#slim-phone) | 39 of 39 | 0.02 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [Standard phone](../references/README.md#standard-phone) | 39 of 39 | 0.05 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [Clamshell foldable](../references/README.md#clamshell-foldable) | 28 of 28 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
-| [Book foldable](../references/README.md#book-foldable) | 28 of 28 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
-| [11-inch tablet](../references/README.md#11-inch-tablet) | 30 of 30 | 0.01 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [13-inch tablet](../references/README.md#13-inch-tablet) | 17 of 17 | 0.03 mm | 0.1 mm | Size and shape | Self-review only | Partial |
-| [Small tablet](../references/README.md#small-tablet) | 29 of 29 | 0.05 mm | 0.1 mm | Size and shape | Self-review only | Partial |
+| [Classic phone](../references/README.md#classic-phone) | 39 of 39 | 0.04 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [Compact phone](../references/README.md#compact-phone) | 39 of 39 | 0.01 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [Large phone](../references/README.md#large-phone) | 39 of 39 | 0.03 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [Slim phone](../references/README.md#slim-phone) | 39 of 39 | 0.02 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [Standard phone](../references/README.md#standard-phone) | 39 of 39 | 0.05 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [Clamshell foldable](../references/README.md#clamshell-foldable) | 28 of 28 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Not reviewed yet | Partial |
+| [Book foldable](../references/README.md#book-foldable) | 28 of 28 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Not reviewed yet | Partial |
+| [11-inch tablet](../references/README.md#11-inch-tablet) | 30 of 30 | 0.01 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [13-inch tablet](../references/README.md#13-inch-tablet) | 17 of 17 | 0.03 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
+| [Small tablet](../references/README.md#small-tablet) | 29 of 29 | 0.05 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
 | [Convertible laptop](../references/README.md#convertible-laptop) | 20 of 20 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
 | [16-inch laptop](../references/README.md#16-inch-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
 | [Thin laptop](../references/README.md#thin-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |

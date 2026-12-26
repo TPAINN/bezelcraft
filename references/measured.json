@@ -1002,7 +1002,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "da66ee3d716a20baacdc49ab11bd5990e99f262904e3e1659fab3a1ae94e5a1b",
+    "sha256": "f2323b0cdf7ac2883e681c17698f0de9698e21cd40d24f2cb3f0eb38a22e31bc",
     "checks": [
      {
       "id": "body.width",
@@ -1284,7 +1284,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "e8f3e9457c0f24bd7c8ef1a867a66e6ea5fba71d57c8917d45ab87fc6c43384e",
+    "sha256": "30b2435f15ab016cb198c7f6c2e53c9551fff8aab27d764408e49691c05b25cc",
     "checks": [
      {
       "id": "body.width",
@@ -1566,7 +1566,7 @@
   "poses": {
    "open": {
     "model": "open.lod0.glb",
-    "sha256": "bbf14b25848a909d29c18bf6cef28d4e3075cd06a4f59766786be00b793a8cfe",
+    "sha256": "5fc893d72d14892941b90af184542f8894025f6fce6e6f18c053672bc488e403",
     "checks": [
      {
       "id": "body.width",
@@ -1675,7 +1675,7 @@
    },
    "closed": {
     "model": "closed.lod0.glb",
-    "sha256": "336dffd723f2b8bd5b2f0c6f0eabb755daa21d240442f198538193b72dc86208",
+    "sha256": "8a8608fe631f43aff50e47fead5ea7aa170f4e4853c64afa8b0aae35b42fb311",
     "checks": [
      {
       "id": "overall.width",
@@ -1774,7 +1774,7 @@
    },
    "half": {
     "model": "half.lod0.glb",
-    "sha256": "9289b882386697c91f777bc75969392fa8e93b451fc85af6725fa3bc2db04ca2",
+    "sha256": "4fdf8dac823402440560c65fd5b28536bd0c339935603b7b6b875bd5831032d1",
     "checks": [
      {
       "id": "body.width",
@@ -1869,7 +1869,7 @@
   "poses": {
    "open": {
     "model": "open.lod0.glb",
-    "sha256": "681e4700d6485cf1ae35a19de37618bc95d5a0dd9c826059991630b5f5d048c4",
+    "sha256": "26d0cc06e09a771d253f43ebcc110e3973f533d4c9eb9caca870796899667020",
     "checks": [
      {
       "id": "body.width",
@@ -1978,7 +1978,7 @@
    },
    "closed": {
     "model": "closed.lod0.glb",
-    "sha256": "d27be741112ee4ebb22b86a97d796ed15aac21ae104fc97a523741ff5502b3e1",
+    "sha256": "d4c96641f53ad484c75fab27900440f3f1f2a3dd40f7a670919c8396f22154d4",
     "checks": [
      {
       "id": "overall.width",
@@ -2078,7 +2078,7 @@
    },
    "book": {
     "model": "book.lod0.glb",
-    "sha256": "ab224d16c6bee0d048136e6b4ab4c08051999de5c957855b03c0865ce1a05049",
+    "sha256": "86d6bd5710c26e2a6d6e6aef9c681ad1eabaf8550cb124f93551b6021c345a21",
     "checks": [
      {
       "id": "body.height",
@@ -2173,7 +2173,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "1f4b3ad1370464593cf3982772be71a1b267717fa59d7607b5a7d9dcb43971ba",
+    "sha256": "f13e0b2bb0ce51602afd25c5e1921d53886ae115a2b128579f9e911786626c28",
     "checks": [
      {
       "id": "body.width",
@@ -2455,7 +2455,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "e3fa1f2a14304fc2b868027816bb6a75f3b7a5d3bb5ddac8ae05646c7f509fa1",
+    "sha256": "d2c504876b5ab3f81813d9ec3c0b670d007bc33799d531531340ef57e163daa1",
     "checks": [
      {
       "id": "body.width",
@@ -2737,7 +2737,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "cf92be91823c5741a2f662e0afebe490270addb0658bbb4ee495ad88c9696ba7",
+    "sha256": "03fecdfde78f0a1052ed22c67d2079846dce8db22d81b1f85f4b30a63f65b303",
     "checks": [
      {
       "id": "body.width",
@@ -3019,7 +3019,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "f403c3c2efb71f93f41b24d9edb3cbd922ae90313439219b50176188daf14642",
+    "sha256": "b7ef3b1abab8de8fe82b15f31d7432360b0d1d49715629ebb057ba7424b4c940",
     "checks": [
      {
       "id": "body.width",
@@ -3249,7 +3249,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "2441e5f4c42a4ae8aec1bf6d316c27a935f8407fc38dbec4039f418132d58086",
+    "sha256": "dc64c52161c8eb3ee508091973178905b55d2d74dd5e81f8c63d5a42d40a639e",
     "checks": [
      {
       "id": "body.width",
@@ -3404,7 +3404,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "85057ab7055106c2d9cc8fd46d291d21c18283670c9d4df8f4eafbcd7a848fb7",
+    "sha256": "79bc7ba9270584148f07daca278826092fd90973c29cc3d301675bf8d89a4a2d",
     "checks": [
      {
       "id": "body.width",

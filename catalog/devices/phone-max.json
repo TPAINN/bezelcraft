@@ -277,7 +277,8 @@
     {
       "id": "orange",
       "name": "Orange",
-      "body": "#d8702c",
+      "body": "#d9794c",
+      "back": "#e2712f",
       "shade": "#7a3710",
       "light": "#ffb685",
       "bezel": "#0a0807",

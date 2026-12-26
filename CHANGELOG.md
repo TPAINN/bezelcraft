@@ -15,7 +15,9 @@ Devices
 - A flat scene with a laptop and a phone, `laptop-phone`. In our tests one coding agent could not make that picture and another had to glue two together
 - The large phone has a pill-shaped camera area instead of a round hole, a metal back with a camera panel across its width, and an orange finish. It is now version 2.1.0
 - The scene `trio` uses the standard phone, which has the pill-shaped camera area too. It is now version 1.2.0
-- Camera lenses have a metal ring, a stepped barrel and a coated front lens instead of a flat black disc, and the flash is a clear cover over a yellow light
+- Camera lenses are deep and nearly black, with a thin polished ring, a stepped barrel and a coated front lens, instead of a flat black disc. In the studio pictures a sheet of glass covers them. The flash is a frosted white disc with fine rings
+- The orange large phone has a copper-coloured metal body around a stronger orange glass panel, and the line between them is a fine gap instead of a black stroke. A finish can now give the glass on the back its own colour, `back`
+- Clamshell foldable: the cameras on the cover screen were mirrored. They now sit in the upper left corner seen from behind, with a small flash next to them. The speaker is one long slot, and the small holes on both short edges moved to match
 - The round watch has a strap that widens and runs straight into the case, instead of separate lugs. New strap type `flared`
 - The backs of the monitors are matt and rise gently from a thin edge. Before, they looked like a shiny cushion
 - Buttons near a rounded corner bend with the edge. On the tablets one end of the top button stood in the air
@@ -57,6 +59,7 @@ Gallery
 
 Build
 
+- `scripts/film.mjs` makes the 15-second film: Blender renders the frames, Chrome draws the titles and the sound is made in code
 - `scripts/measure.mjs` measures the finished 3D models and the Blender sources, and `scripts/views.mjs` draws them from every side
 - The tests run on Node.js 22.18, the oldest version the packages support
 - Fixed versions of `css-what`, `css-select` and `domutils` for the site build. `npm audit` reports no known problem

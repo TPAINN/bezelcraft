@@ -18,7 +18,7 @@ Each device has a record for its six sides, named as seen by someone who looks a
 
 ## Classic phone
 
-`phone-classic@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`phone-classic@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPhone SE (3rd generation), 2022. Sources: [iPhone SE (3rd generation) technical specifications](https://support.apple.com/en-us/111866) (specification page, opened 2026-12-26); [Accessory dimensional drawing, iphone-se-3rd-generation](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-se-3rd-generation.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -50,7 +50,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Compact phone
 
-`phone-compact@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`phone-compact@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPhone 13 mini, 2021. Sources: [iPhone 13 mini technical specifications](https://support.apple.com/en-in/111873) (specification page, opened 2026-12-26); [Accessory dimensional drawing, iphone-13-mini](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-13-mini.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -82,7 +82,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Large phone
 
-`phone-max@2.1.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`phone-max@2.1.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPhone 17 Pro Max, 2025. Sources: [iPhone 17 Pro and Pro Max technical specifications](https://support.apple.com/en-us/125091) (specification page, opened 2026-12-26); [Accessory dimensional drawing, iphone-17-pro-max](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro-max.pdf) (dimensional drawing, opened 2026-12-26); [Review of the iPhone 17 Pro Max, Notebookcheck](https://www.notebookcheck.net/Setting-new-battery-life-records-Apple-iPhone-17-Pro-Max-smartphone-review.1148795.0.html) (review, opened 2026-12-26).
 
@@ -114,7 +114,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Slim phone
 
-`phone-slim@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`phone-slim@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPhone Air, 2025. Sources: [iPhone Air technical specifications](https://www.apple.com/iphone-air/specs/) (specification page, opened 2026-12-26); [Accessory dimensional drawing, iphone-air](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-air.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -146,7 +146,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Standard phone
 
-`phone-standard@1.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`phone-standard@1.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPhone 17, 2025. Sources: [iPhone 17 technical specifications](https://support.apple.com/en-us/125089) (specification page, opened 2026-12-26); [Accessory dimensional drawing, iphone-17](https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -178,7 +178,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Clamshell foldable
 
-`phone-flip@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side self-review only; rights original design, no marks.
+`phone-flip@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Samsung Galaxy Z Flip7, 2025. Sources: [Galaxy Z Flip7 announcement with specifications](https://news.samsung.com/global/samsung-galaxy-z-flip7-a-pocket-sized-ai-powerhouse-with-a-new-edge-to-edge-flexwindow) (specification page, opened 2026-12-26); [Galaxy Z Flip7 specification sheet](https://image-us.samsung.com/us/smartphones/galaxy-z-flip7/pdf/B7_B2B_Spec_Sheet_R3Lc.pdf) (specification page, opened 2026-12-26); [Press photos in the same announcement](https://news.samsung.com/global/samsung-galaxy-z-flip7-a-pocket-sized-ai-powerhouse-with-a-new-edge-to-edge-flexwindow) (product photos, opened 2026-12-26); [Galaxy Z Flip7 online manual, names of the parts (in Japanese), au](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html) (user guide, opened 2026-12-26); [Galaxy Z Fold7 and Z Flip7 user guide, AT&T edition (PDF)](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) (user guide, opened 2026-12-26).
 
@@ -206,11 +206,11 @@ The Blender source, the light model and the compressed model were measured too: 
 | Side | Evidence | What the sources show | Ours leaves out or changes | Still open | Sources |
 |---|---|---|---|---|---|
 | Front | Confirmed | The folding screen with a round camera hole near the upper edge. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
-| Back | Confirmed | The cover screen over the upper half, with two cameras and a flash set into its corner. The lower half is plain. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
+| Back | Confirmed | The cover screen over the upper half, with two cameras and a small flash in a row in its upper left corner when the phone is open. The lower half is plain. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
 | Left | Confirmed | A SIM tray with a pin hole on the upper half. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
 | Right | Confirmed | On the upper half, the volume button with the side button below it, and a small microphone hole between them. |  | The heights of both buttons were read from pictures, not from a published size. | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
-| Top | Confirmed | A microphone hole and a second small hole. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
-| Bottom | Confirmed | A USB-C port in the middle, a microphone hole on the left and the speaker on the right. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
+| Top | Confirmed | Two small holes on one side of the middle, one of them a microphone. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
+| Bottom | Confirmed | A USB-C port in the middle, two small holes on one side and one long speaker slot on the other. |  |  | [user guide](https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html), [user guide](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) |
 
 Unknown or estimated: Corner curve, button positions, lens diameters and hinge cover size are not published. The buttons follow the pictures in the user guides, the rest follows the photos.
 
@@ -220,7 +220,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Book foldable
 
-`phone-fold@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side self-review only; rights original design, no marks.
+`phone-fold@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Samsung Galaxy Z Fold7, 2025. Sources: [Galaxy Z Fold7 announcement with specifications](https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones) (specification page, opened 2026-12-26); [Press photos in the same announcement](https://news.samsung.com/global/samsung-galaxy-z-fold7-raising-the-bar-for-smartphones) (product photos, opened 2026-12-26); [Galaxy Z Fold7 online manual, names of the parts (in Japanese), au](https://www.au.com/online-manual/galaxy_z_fold7/galaxy_z_fold7_01/m_02_00_00.html) (user guide, opened 2026-12-26); [Galaxy Z Fold7 and Z Flip7 user guide, AT&T edition (PDF)](https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf) (user guide, opened 2026-12-26).
 
@@ -262,7 +262,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## 11-inch tablet
 
-`tablet-11@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`tablet-11@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPad Pro 11-inch (M5), 2025. Sources: [iPad Pro 11-inch (M5) technical specifications](https://support.apple.com/en-gb/125406) (specification page, opened 2026-12-26); [Accessory dimensional drawing, ipad-pro-11-inch-m5](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-11-inch-m5.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -294,7 +294,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## 13-inch tablet
 
-`tablet-13@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`tablet-13@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPad Pro 13-inch (M5), 2025. Sources: [iPad Pro 13-inch (M5) technical specifications](https://support.apple.com/en-gb/125407) (specification page, opened 2026-12-26); [Accessory dimensional drawing, ipad-pro-13-inch-m5](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-pro-13-inch-m5.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -328,7 +328,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Small tablet
 
-`tablet-mini@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
+`tablet-mini@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple iPad mini (A17 Pro), 2024. Sources: [iPad mini (A17 Pro) technical specifications](https://support.apple.com/en-mide/121456) (specification page, opened 2026-12-26); [Accessory dimensional drawing, ipad-mini-a17-pro](https://developer.apple.com/download/files/accessories/dimensional-drawings/ipad-mini-a17-pro.pdf) (dimensional drawing, opened 2026-12-26).
 

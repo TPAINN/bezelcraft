@@ -17,13 +17,7 @@ import bezel_lib as bz  # noqa: E402
 import realism  # noqa: E402
 import studio  # noqa: E402
 
-ap = argparse.ArgumentParser()
-ap.add_argument("repo")
-ap.add_argument("out")
-ap.add_argument("shot")
-ap.add_argument("--draft", action="store_true")
-a = ap.parse_args(sys.argv[sys.argv.index("--") + 1 :])
-
+REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 BLUE = "#2b3a9b"
 
 
@@ -99,12 +93,12 @@ def lit_screen(o, picture, glow):
 
 def put(device_id, finish, at=(0, 0, 0), turn=0, pitch=0, roll=0, pose=None, shot=None, glow=1.0, flat=False):
     """Stand a device on the table. `flat` lays it down with the screen up, or the back up when `flat` is "back"."""
-    device = bz.load_device(a.repo, device_id)
+    device = bz.load_device(REPO, device_id)
     root, _, used = bz.build(device, pose, finish, bz.HIGH, tag=f"_{device_id}_{finish}")
     bz.fix_normals(root.children_recursive)
     for o in root.children_recursive:
         if o.name.startswith("screen_") and shot:
-            lit_screen(o, os.path.join(a.repo, "examples", "screens", shot + ".png"), glow)
+            lit_screen(o, os.path.join(REPO, "examples", "screens", shot + ".png"), glow)
     pivot = bpy.data.objects.new("pivot", None)
     bpy.context.scene.collection.objects.link(pivot)
     root.parent = pivot
@@ -191,12 +185,32 @@ def hero(scene):
     shoot(scene, 85, (0.0, -2.0, 0.38), (-0.026, 0, 0.1), focus=(0.1, -0.05, 0.1), stop=11)
 
 
+def lens_light(at):
+    """Light for cameras that face the viewer: soft on the metal, with something bright for every lens to mirror."""
+    studio.world(bpy.context.scene, 0.5, (0.92, 0.95, 1.0))
+    studio.softbox("wall", (0.0, 0.2, 0.9), (0.1, 1.2, 0.35), 1.2, 0.3, 16)
+    key = studio.softbox("key", (-0.5, -0.42, 0.45), at, 0.34, 0.4, 30)
+    studio.softbox("rim", (0.42, 0.24, 0.32), at, 0.12, 0.6, 60, (1.0, 0.93, 0.86))
+    strip = studio.softbox("strip", (0.3, -0.5, 0.2), at, 0.05, 0.5, 30)
+    # Two small lamps beside the camera reach into the barrels and leave a bright point on every element.
+    studio.softbox("lamp", (-0.05, -0.55, 0.3), at, 0.035, 0.035, 420)
+    studio.softbox("lamp2", (0.12, -0.6, 0.02), at, 0.02, 0.12, 120, (0.8, 0.88, 1.0))
+    card((-0.1, -0.9, 0.55), at, 0.9, 0.35, 5)
+    # The glass turns past two tall windows, so a bright edge runs over every lens.
+    for x, w, bright in ((-1.05, 0.3, 5.5), (-0.42, 0.08, 10)):
+        card((at.x + x, at.y - 0.7, at.z + 0.12), at, w, 0.8, bright)
+    return key, strip
+
+
 def camera(scene):
-    sweep(PAPER)
-    phone = put("phone-max", "orange", (0, 0, 0), turn=150, flat="back")
+    # White paper would throw so much light back that the orange turns pale.
+    sweep(BLUE, rough=0.7)
+    phone = put("phone-max", "orange", (0, 0, 0), turn=180)
+    phone.matrix_world = Matrix.Rotation(math.radians(-18), 4, "Z") @ Matrix.Rotation(math.radians(-7), 4, "X") @ phone.matrix_world
+    bpy.context.view_layer.update()
     at = find(phone, "BZ_Lens")
-    daylight(at, key=27, fill=0.6, scale=0.3)
-    close_up(scene, at, 14, 42, 0.42, stop=14, look=(0.012, -0.004, -0.004))
+    lens_light(at)
+    close_up(scene, at, 11, 7, 0.36, stop=14, look=(0.008, 0, -0.012))
 
 
 def crown(scene):
@@ -230,19 +244,31 @@ SHOTS = {
     "mark": {"size": (1200, 1200), "stage": mark},
 }
 
-spec = SHOTS[a.shot]
-bpy.ops.wm.read_factory_settings(use_empty=True)
-scene = bpy.context.scene
-w, h = spec["size"]
-if a.draft:
-    w, h = w // 2, h // 2
-studio.setup_cycles(scene, w, h, samples=40 if a.draft else spec.get("samples", 160))
-scene.render.film_transparent = False
-scene.render.image_settings.color_mode = "RGB"
-scene.cycles.adaptive_threshold = 0.04 if a.draft else 0.012
-set_view(scene)
-spec["stage"](scene)
-realism.enrich()
-scene.render.filepath = os.path.join(a.out, a.shot + ".png")
-bpy.ops.render.render(write_still=True)
-print("SHOT", a.shot, scene.view_settings.view_transform)
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("repo")
+    ap.add_argument("out")
+    ap.add_argument("shot")
+    ap.add_argument("--draft", action="store_true")
+    a = ap.parse_args(sys.argv[sys.argv.index("--") + 1 :])
+    spec = SHOTS[a.shot]
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene = bpy.context.scene
+    w, h = spec["size"]
+    if a.draft:
+        w, h = w // 2, h // 2
+    studio.setup_cycles(scene, w, h, samples=40 if a.draft else spec.get("samples", 160))
+    scene.render.film_transparent = False
+    scene.render.image_settings.color_mode = "RGB"
+    scene.cycles.adaptive_threshold = 0.04 if a.draft else 0.012
+    set_view(scene)
+    spec["stage"](scene)
+    realism.enrich()
+    scene.render.filepath = os.path.join(a.out, a.shot + ".png")
+    bpy.ops.render.render(write_still=True)
+    print("SHOT", a.shot, scene.view_settings.view_transform)
+
+
+if __name__ == "__main__":
+    main()

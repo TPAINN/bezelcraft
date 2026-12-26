@@ -9,6 +9,8 @@
 
 ![A laptop, a folding phone, an orange phone, a watch and a book-style foldable around a large blue metal letter b](media/brand/hero.webp)
 
+<p align="center"><a href="media/brand/film.mp4">Watch the 15-second film</a></p>
+
 ## Try it
 
 You need [Node.js](https://nodejs.org) 22.18 or newer. In a clone of this repository:
@@ -28,7 +30,7 @@ It takes about three seconds, and nothing is uploaded.
 
 <table>
 <tr>
-<td width="33%"><img src="media/brand/camera.webp" alt="Close-up of the three camera lenses, the flash and the side buttons of an orange phone"></td>
+<td width="33%"><img src="media/brand/camera.webp" alt="Close-up of the three camera lenses, the flash and the side buttons of an orange phone in front of dark blue"></td>
 <td width="33%"><img src="media/brand/crown.webp" alt="Close-up of a round watch with a ridged crown and a brown strap"></td>
 <td width="33%"><img src="media/brand/keys.webp" alt="Close-up of a laptop keyboard, its speaker holes and the trackpad"></td>
 </tr>

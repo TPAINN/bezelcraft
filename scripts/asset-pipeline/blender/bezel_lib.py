@@ -21,7 +21,7 @@ DETAIL = {
     0: {"corner": 24, "bevel": 6, "disc": 56, "key_corner": 4, "key_bevel": True, "small": True},
     1: {"corner": 7, "bevel": 1, "disc": 16, "key_corner": 1, "key_bevel": False, "small": False},
 }
-HIGH = {"corner": 40, "bevel": 9, "disc": 72, "key_corner": 6, "key_bevel": True, "small": True}
+HIGH = {"corner": 40, "bevel": 9, "disc": 72, "key_corner": 6, "key_bevel": True, "small": True, "cover": True}
 
 
 def load_device(root, device_id):
@@ -63,7 +63,7 @@ def materials_for(finish, tag=""):
     return {
         "body": material("BZ_Body" + tag, body, finish["metallic"], finish["roughness"]),
         "edge": material("BZ_Edge" + tag, srgb(finish["light"]) if not dark else srgb(mix(finish["body"], finish["light"], 0.55)), finish["metallic"], 0.16),
-        "back": material("BZ_Back" + tag, srgb(mix(finish["body"], finish["light"], 0.16)), 0.0, 0.34, coat=0.25, coat_roughness=0.3),
+        "back": material("BZ_Back" + tag, srgb(finish.get("back") or mix(finish["body"], finish["light"], 0.16)), 0.0, 0.34, coat=0.25, coat_roughness=0.3),
         "glass": material("BZ_Glass" + tag, srgb(finish["bezel"]), 0.0, 0.07),
         "dark": material("BZ_Dark", srgb("#0c0c0d"), 0.0, 0.55),
         "cut": material("BZ_Cut" + tag, srgb(finish["bezel"]), 0.0, 0.07),
@@ -512,11 +512,33 @@ def lens(m, x, y, r, top, mats, q, lift=0.55):
         turned(m, x, y, [(r, top), (r, up), (r * 0.92, up), (r * 0.5, up + 0.1), (r * 0.42, up + deep * 0.5)], [mats["edge"]] * 3 + [mats["lens"], mats["coating"]], q["disc"])
         return
     steps = [
-        (r, top, "edge"), (r, up + 0.12, "edge"), (r - 0.1, up, "edge"), (r * 0.93, up, "edge"), (r * 0.92, up + 0.1, "edge"),
-        (r * 0.68, up + 0.1, "lens"), (r * 0.66, up + 0.1 + deep * 0.35, "dark"), (r * 0.57, up + 0.1 + deep * 0.4, "barrel"), (r * 0.55, up + 0.1 + deep * 0.75, "dark"),
-        (r * 0.47, up + 0.1 + deep * 0.78, "barrel"), (r * 0.36, up + 0.1 + deep * 0.6, "coating"), (r * 0.24, up + 0.1 + deep * 0.5, "coating"), (r * 0.18, up + 0.1 + deep * 0.47, "coating"), (r * 0.15, up + 0.1 + deep * 0.46, "lens"),
+        (r, top, "edge"), (r, up + 0.14, "edge"), (r - 0.05, up + 0.04, "edge"), (r - 0.14, up, "edge"), (r * 0.93, up, "edge"), (r * 0.92, up + 0.08, "edge"),
+        (r * 0.62, up + 0.08, "lens"), (r * 0.6, up + 0.08 + deep * 0.4, "dark"), (r * 0.53, up + 0.08 + deep * 0.44, "barrel"), (r * 0.51, up + 0.08 + deep * 0.75, "dark"),
+        (r * 0.42, up + 0.08 + deep * 0.78, "barrel"), (r * 0.36, up + 0.08 + deep * 0.66, "coating"), (r * 0.28, up + 0.08 + deep * 0.57, "coating"), (r * 0.2, up + 0.08 + deep * 0.52, "coating"), (r * 0.13, up + 0.08 + deep * 0.5, "lens"),
     ]
     turned(m, x, y, [(a, d) for a, d, _ in steps], [mats[n] for _, _, n in steps], q["disc"])
+    if q.get("cover"):
+        # Pictures get the sheet of glass over the barrel. A web model would pay for it with a transparent layer.
+        m.cap(disc(m, x, y, r * 0.925, up + 0.03, q["disc"]), cover_glass())
+
+
+def cover_glass():
+    """Clear glass with an anti-reflection coating: straight on it is invisible, at an angle it mirrors the room in blue."""
+    mat = bpy.data.materials.get("BZ_Cover")
+    if mat:
+        return mat
+    mat = bpy.data.materials.new("BZ_Cover")
+    mat.use_nodes = True
+    n, link = mat.node_tree.nodes, mat.node_tree.links
+    n.clear()
+    clear, shine, mix, angle, out = (n.new("ShaderNode" + k) for k in ("BsdfTransparent", "BsdfGlossy", "MixShader", "Fresnel", "OutputMaterial"))
+    clear.inputs["Color"].default_value = (0.82, 0.84, 0.88, 1)
+    shine.inputs["Color"].default_value = (0.8, 0.86, 1.0, 1)
+    shine.inputs["Roughness"].default_value = 0.0
+    angle.inputs["IOR"].default_value = 1.38
+    for a, b in ((angle.outputs[0], mix.inputs[0]), (clear.outputs[0], mix.inputs[1]), (shine.outputs[0], mix.inputs[2]), (mix.outputs[0], out.inputs[0])):
+        link.new(a, b)
+    return mat
 
 
 def add_cutouts(screen, body_w, body_h, fr, d, mats, q, parent):
@@ -525,6 +547,10 @@ def add_cutouts(screen, body_w, body_h, fr, d, mats, q, parent):
         x, y = c["cx"] - body_w / 2, body_h / 2 - c["cy"]
         if c["type"] == "circle" and c["r"] > 3:
             lens(m, x, y, c["r"], d, mats, q, 0.9)
+            m.build(parent)
+            continue
+        if c["type"] == "circle" and any(o.get("r", 0) > 3 for o in screen["cutouts"]):
+            flash(m, x, y, c["r"], d + 0.02, mats, q)
             m.build(parent)
             continue
         if c["type"] == "notch":
@@ -780,10 +806,14 @@ def rear_layout(layout, body, mats, q, fr, parent):
 
 
 def flash(m, x, y, f, base, mats, q):
-    """A clear diffuser over a yellow light-emitting chip, in a thin ring."""
-    clear, chip = material("BZ_Flash", srgb("#e6e4dd"), 0.0, 0.16), material("BZ_Led", srgb("#e0cb8c"), 0.0, 0.4)
-    turned(m, x, y, [(f, base), (f, base - 0.12), (f * 0.94, base - 0.12), (f * 0.91, base - 0.05), (f * 0.74, base - 0.14), (f * 0.46, base - 0.2), (f * 0.4, base - 0.2)],
-           [mats["edge"]] * 3 + [mats["dark"], clear, clear, chip], max(16, q["disc"] // 2))
+    """A frosted white diffuser with fine rings over a pale light-emitting chip, in a thin metal ring."""
+    clear, chip = material("BZ_Flash", srgb("#dfe0e3"), 0.0, 0.2, coat=0.6), material("BZ_Led", srgb("#f0ebda"), 0.0, 0.3, coat=0.6)
+    profile = [(f, base), (f, base - 0.1), (f * 0.95, base - 0.12), (f * 0.92, base - 0.06), (f * 0.84, base - 0.12)]
+    used = [mats["edge"]] * 3 + [clear] * 2
+    for k in (0.74, 0.64, 0.54, 0.44):
+        profile += [(f * (k + 0.06), base - 0.15), (f * k, base - 0.1)]
+        used += [clear, clear]
+    turned(m, x, y, [*profile, (f * 0.34, base - 0.16), (f * 0.2, base - 0.18)], [*used, clear, chip], max(16, q["disc"] // 2))
 
 
 def back_cover(closed, body, mats, q, fr, fold, parent):
@@ -810,6 +840,8 @@ def back_cover(closed, body, mats, q, fr, fold, parent):
         x, y = spot(c)
         if c["r"] > 3:
             lens(m, x, y, c["r"], -0.04, mats, q, 0.9)
+        elif any(o["r"] > 3 for o in s["cutouts"]):
+            flash(m, x, y, c["r"], -0.03, mats, q)
         else:
             turned(m, x, y, [(c["r"], -0.06), (c["r"] * 0.6, -0.06), (c["r"] * 0.3, -0.06)], [mats["dark"], mats["lens"], mats["lens"]], q["disc"] // 2)
     m.build(parent)
@@ -1019,8 +1051,8 @@ def build_slab(device, pose, mats, q, parent):
         m = Mesh("back_panel", back_frame(rear, D))
         c = (b["x"] + b["w"] / 2 - W / 2, H / 2 - b["y"] - b["h"] / 2)
         a = ring(m, b["w"], b["h"], b["r"], -0.015, q["corner"], at=c)
-        z = ring(m, b["w"], b["h"], b["r"], -0.015, q["corner"], 0.12, at=c)
-        m.strip(a, z, mats["dark"])
+        z = ring(m, b["w"], b["h"], b["r"], -0.015, q["corner"], 0.1, at=c)
+        m.strip(a, z, mats["band"])
         m.cap(z, mats["back"])
         m.build(parent)
     if body.get("rearLayout"):
