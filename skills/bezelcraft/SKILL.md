@@ -19,7 +19,7 @@ Check that it runs:
 npx --no-install bezelcraft --version
 ```
 
-If that fails, tell the user the project needs the `bezelcraft` package and ask before installing it. In a clone of the repository, use `npm run bezelcraft -- <command>` instead.
+If that fails, stop and tell the user that the project needs the `bezelcraft` package. Ask before you install it. It is not on npm yet, so it has to come from a clone of the Bezelcraft repository: `npm run build` there, then `npm install --save-dev <clone>/packages/bezelcraft <clone>/packages/live` here. Do not make a stand-in picture some other way. Inside the clone itself, use `npm run bezelcraft -- <command>`.
 
 Add `--json` to any command for one JSON object on stdout. On failure `ok` is `false` and `error` has `code`, `message` and usually `hint`. Follow the hint.
 
@@ -31,7 +31,7 @@ Add `--json` to any command for one JSON object on stdout. On failure `ok` is `f
    bezelcraft describe phone-slim --json
    ```
 
-   Use `poses[].screens[].capture`. If the user already has a screenshot, use that. For a page running on this computer (needs `bezelcraft-live`):
+   Use `poses[].screens[].capture`. If the user already has a screenshot, use that, and find a device it fits: `bezelcraft search --aspect 1170x2532`. Search also takes words, `--category` and `--pose`. For a page running on this computer (needs `bezelcraft-live`):
 
    ```
    bezelcraft capture --url http://localhost:3000 --device phone-slim --out shots/home.png
@@ -63,6 +63,7 @@ Add `--json` to any command for one JSON object on stdout. On failure `ok` is `f
 |---|---|
 | One phone on a plain page | `--preset front` or `isolated` (transparent) |
 | A README or landing page hero | `--preset trio` (laptop, tablet, phone), `workspace` (desktop computer, tablet, phone) or `browser-hero --text "..."` |
+| A laptop and a phone together | `--preset laptop-phone` |
 | A phone at an angle | `--preset hero-phone`, or `landscape-phone` on its side |
 | Folding phones | `--preset foldables`, or `live --device phone-fold --pose book` |
 | A watch app | `--preset watches` |
@@ -78,7 +79,7 @@ More detail: [commands and options](references/commands.md), [recipes](reference
 
 - Never stretch a screenshot. If the ratio is wrong, capture again at the right viewport, or use `--fit contain`. `--fit exact` fails instead of cropping.
 - Do not put real customer data, names, email addresses or keys in a mockup. If a screenshot shows any, tell the user and suggest demo data.
-- Devices are generic and unbranded. Do not call one an iPhone, Galaxy or MacBook, and do not add a logo to it.
+- Devices are original and unbranded. They have the size of real hardware and are not models of a product. Do not call one an iPhone, Galaxy or MacBook, and do not add a logo to it.
 - Keep every path inside the project. The tool refuses paths outside it; do not widen `--root` to get around that without asking.
 - Existing files are kept. Use `--overwrite` only when replacing the user's earlier output is what they asked for.
 - Capturing a site that is not on this computer needs `--allow-origin <origin>`. Ask first.

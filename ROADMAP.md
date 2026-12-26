@@ -4,7 +4,8 @@ There are no dates. A milestone is done when everything in it is true.
 
 ## 0.2: ready to publish
 
-- [x] 20 devices and 21 scenes, each device recognisable by more than its size
+- [x] 21 devices and 22 scenes, each device recognisable by more than its size
+- [x] Physical devices measured against published products of their class
 - [x] Poses for folding phones and a convertible laptop
 - [x] Rendering a folder, and commands that explain themselves
 - [ ] All checks pass on macOS and Linux

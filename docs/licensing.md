@@ -10,6 +10,7 @@ order: 8
 |---|---|---|
 | Code: packages, scripts, site | MIT | Keep the licence text when you redistribute the code |
 | Devices: frames, masks, models, Blender sources, studio scenes | CC0 1.0 | No |
+| Reference records with sizes of real products, in the source repository only | Facts, not covered by CC0. See the [notes there](../references/README.md) | Name the source of a number |
 | Demo app, demo screenshots and example pictures | CC0 1.0 | No |
 | Fonts bundled with the tool, the site and the demo | SIL Open Font License 1.1 | Keep the licence when you redistribute the font files |
 
@@ -23,7 +24,7 @@ New assets may be CC0 1.0, CC BY 4.0, MIT, Apache 2.0 or OFL 1.1. These are not 
 
 ## Brands
 
-The devices are original and generic. None is a copy of a product, and none carries a logo. Do not describe them as a particular manufacturer's product.
+The devices are original and unbranded. They have the [measured size](accuracy.md) of real products of their class. None is a copy of a product, and none carries a logo. Do not describe them as a particular manufacturer's product.
 
 Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer. Product and company names belong to their owners.
 

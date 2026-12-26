@@ -12,7 +12,8 @@ One JSON file describes a device in millimetres. Its SVG frames, screen masks an
 
 - Draw it yourself from measurements, or describe a common format. Do not trace a manufacturer's artwork, marketing picture or CAD file.
 - Leave out logos, brand names and distinctive decoration. Name it for what it is, such as "Compact phone".
-- State where the numbers come from in `provenance.dimensionBasis`.
+- State where the numbers come from in `provenance.dimensionBasis`. Use `fidelity: generic` for common proportions.
+- `fidelity: measured` needs a record in [`references/devices`](../references/README.md): the product you compared with, each number with its source, date and tolerance, and what you could not find out. `node scripts/measure.mjs my-device` then compares the finished model with it. Write down facts only. Do not add drawings or photos.
 - If any part is someone else's work, its licence must be on the [accepted list](licensing.md#accepted-licences). If you are not sure, open an asset request instead of a pull request.
 
 ## 2. Write the file
@@ -54,6 +55,12 @@ Render it with a real screenshot, in every finish and pose:
 
 ```powershell
 bezelcraft render --device my-device --screen examples/screens/phone-slim.png --out out/my-device.png
+```
+
+Look at the model from every side. This writes one sheet with six flat views, a ruler and close-ups, and one with a full turn:
+
+```powershell
+node --conditions=bezelcraft-source scripts/views.mjs my-device
 ```
 
 Then run the tests. They check that the four corners of a test image land on the four corners of your screen, within three quarters of a pixel.

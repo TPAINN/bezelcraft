@@ -6,14 +6,18 @@ This project follows [semantic versioning](https://semver.org). Devices and pres
 
 Devices
 
+- Every physical device is now measured. It has the size of a published product of its class: phones, tablets, watches and the e-reader within 0.1 mm, laptops, monitors and the television within 0.5 mm. The designs stay original. [Accuracy](docs/accuracy.md) shows the results and what is not known
+- New: a standard phone between the slim and the compact one
 - New: all-in-one desktop with a keyboard and mouse, and a convertible laptop that also stands like a tent
 - New poses: the clamshell half open on a table, the book foldable standing half open. They exist in 3D only
-- All 17 earlier 3D devices redrawn at version 1.1.0, so that they differ in more than size: camera layouts, hinges, keyboards, stands, straps, edges and thickness
+- All 17 earlier 3D devices redrawn. They are now version 2.0.0, because sizes and screenshot sizes changed. They differ in more than size: camera layouts, hinges, keyboards, stands, straps, edges and thickness
 - Six new studio scenes: foldables, a desk with a computer, tablet and phone, a phone on its side, a tall phone picture for stories, a tent, and two watches
+- A flat scene with a laptop and a phone, `laptop-phone`. In our tests one coding agent could not make that picture and another had to glue two together
 - Silver and white devices keep their shading in the 3D camera instead of turning flat white
 
 Command line and library
 
+- `list` finds devices by pose and by the size of a screenshot, and also answers to `search`
 - `batch` renders a folder of screenshots on one or more devices
 - `describe` explains a device or a scene and prints the command to use
 - `--orientation landscape` for `capture` and `live`
@@ -24,6 +28,7 @@ Command line and library
 
 MCP server
 
+- `search_assets` finds devices by screen ratio, pose and accuracy. It gives the same answers as the command line, which is tested
 - A tool call that takes longer than two minutes stops with `E_TIMEOUT`. Change it with `--timeout`
 
 Gallery
@@ -31,10 +36,11 @@ Gallery
 - Category buttons with counts, a filter for folding devices, light, dark and transparent backgrounds, and a full-size view
 - A copied command makes the view on screen, including the 3D angle
 - The HTML example on each device page puts the screenshot exactly into the frame
-- Each device page says who made it, how, and under which licence
+- Each device page says who made it, how, and under which licence, how close it is to real hardware, and shows every side
 
 Build
 
+- `scripts/measure.mjs` measures the finished 3D models and the Blender sources, and `scripts/views.mjs` draws them from every side
 - The tests run on Node.js 22.18, the oldest version the packages support
 - Fixed versions of `css-what`, `css-select` and `domutils` for the site build. `npm audit` reports no known problem
 

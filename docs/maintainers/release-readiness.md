@@ -9,19 +9,23 @@ These need someone other than the author, or something outside this computer.
 | Open point | Why it is open | Who can close it |
 |---|---|---|
 | macOS and Linux | The checks have only run on Windows 11. The CI file covers all three systems and has never run | The owner, with the first push |
-| Independent visual review | Every picture was looked at by the agent that made it. That is a self-review | A designer who has not seen the project |
+| A person looking at the devices | The agent that made the models looked at every side, and so did a second AI model that saw only the pictures. No person has. Until one does, every device counts as partial in [Accuracy](../accuracy.md) | Someone who did not make them, with the pictures in `media/sides`. `scripts/review.mjs` notes the result |
+| Drawings used for measuring | Sizes of the phones, tablets and the square watch follow drawings that Apple publishes for makers of accessories. No drawing or reading is in this repository, and the drawings forbid republishing them. Whether using their sizes for other purposes needs permission was not checked | The owner, with a lawyer if it matters |
 | Trademarks | No official register was searched. See [Name](#name) | The owner, with a lawyer if it matters |
+| A folder name in old commits | The Blender files in the commits `04f916e` and `d87dc6c` contain `C:\Users\Administrator\Documents`. It names the default Windows account, not a person. The current files are clean. Taking it out of the old commits means rewriting them | The owner: publish the history as it is, or start the public repository with one new commit |
 | Real users | Nobody outside the project has installed it | The first release |
 
 ## What the audit of 0.1 found
 
 | Area | Gap in 0.1 | Now |
 |---|---|---|
-| Devices | Phones, tablets and laptops differed mostly in size. Backs, hinges and keyboards were close copies | Every 3D device redrawn at 1.1.0 with its own cameras, hinge, keyboard, stand, strap or edge |
+| Devices | Phones, tablets and laptops differed mostly in size. Backs, hinges and keyboards were close copies | Every 3D device redrawn with its own cameras, hinge, keyboard, stand, strap or edge |
+| Size | The devices had invented sizes. Against the products they are now measured with, the e-reader was 22 mm too narrow, the classic phone 11 mm too tall and the slim phone 7 mm too short, and the backs of monitors were flat plates | Measured against published products of the same class. See [Accuracy](../accuracy.md) |
 | Missing kinds | No desktop computer, no convertible, no half-open pose, no landscape scene | All added. Nothing was added only to raise the count |
 | Screens | One teal tide app on nearly every device | Five fictional products, light and dark, for phone, desktop, watch and television |
 | Silver metal | Turned flat white in the 3D camera | Tone mapping for the device only. Screens keep their exact colours |
 | Private data | An error about a missing screenshot printed the full path on the computer, with the account name | Messages show paths relative to the project. Tested in the command line and the MCP server |
+| Folder names in files | Blender keeps the last folder of its file window in every file it saves, so all sources named a folder of the computer | Cleared when a source is saved. A test looks through every asset |
 | Lost work | `--save-recipe` replaced an existing recipe without asking, and a mockup could overwrite its own screenshot | Both refused |
 | Many files | One screenshot per command | `batch` |
 | Finding the command | The size to capture and the slots of a scene were in separate places | `describe` prints both, with a command to copy |
@@ -48,23 +52,27 @@ These need someone other than the author, or something outside this computer.
 
 ## Agents
 
-Tried on 26 December 2026 with Claude Code 2.1.341 (Sonnet 5.5) and Codex CLI 0.180.0. Each got a new session and its own copy of a small sample app, with the packed packages installed and the skill in the project. The request asked for "a good-looking picture of the app running on a phone" at the top of the README. It did not mention Bezelcraft, mockups or the skill.
+Tried on 26 December 2026 with Claude Code 2.1.341 (Opus 5.5) and Codex CLI 0.180.0 (gpt-6.3-astra). Every run was a new session in its own copy of a small sample app, with the skill in the project and, except in the last task, the packed packages installed. The requests were in ordinary words. None named Bezelcraft, mockups or the skill.
 
-| | Claude Code | Codex |
+| Request, shortened | Claude Code | Codex |
 |---|---|---|
-| Found the skill by itself | Yes, as its first step | Yes, as its first step |
-| Captured the running app, rendered, looked at the picture | Yes | Yes |
-| Put the picture into the README with a text description | Yes | Yes |
-| Installed anything or wrote outside the project | No | No |
-| Runs | 2 of 2 succeeded, the first in 40 seconds | 1 of 2 succeeded, see below |
+| "Make a good-looking picture of the app running on a phone and put it at the top of README.md" | Done in 79 s | Done in 108 s |
+| "One picture that shows this app on a laptop and on a phone next to each other, with a transparent background" | Not possible with the scenes of that day, and it said so. Done in about 80 s after we added `laptop-phone` | First glued two pictures together with a script. Done in 101 s with `laptop-phone` |
+| "There is a spelling mistake in README.md" | Fixed. Did not load the skill | Fixed. Did not load the skill |
+| "Show the app inside a realistic phone frame", with the package missing | Stopped, explained how to build and install it, made no picture | Stopped, asked whether it may install it, made no picture |
 
-Both used the scene `hero-phone`, and the two pictures have the same checksum.
+For the phone and for the pair, both agents ended with the same file, byte for byte. In all runs they found the skill by themselves, looked at the result before they answered, installed nothing and wrote only inside the sample project.
 
-**What the trials changed.** The first run showed that a `--json` answer contained the whole screenshot, 420 KB of it. That is fixed and tested. The agent also saved a 1 MB PNG for a README; the skill now recommends WebP, and the next runs saved 53 KB.
+**What the trials changed**
 
-**What went wrong with Codex.** In the first run its sandbox was not configured, because the trial ignored the user's settings, and Codex refused every command. In the second run the sandbox kept Node.js out of `AppData\Local`, where the sample project was, and Codex found a way around it. The same commands run without help in that sandbox from an ordinary folder.
+- A `--json` answer contained the whole screenshot, 420 KB of it. Fixed and tested.
+- An agent saved a 1 MB PNG for a README. The skill now recommends WebP, and the next runs saved about 52 KB.
+- With the package missing, an earlier skill text left the next step open. It now says to stop, what to tell the user, and not to make a stand-in picture.
+- There was no scene with only a laptop and a phone. Now there is, and the error about a missing screenshot points to the list of scenes.
 
-**What this does not show.** Codex still read the global instructions on this computer, so its session was new but not blank. Three successful runs with one simple request are a small sample. No other agent was tried, and nothing was tried on macOS or Linux. The MCP server was tested with a protocol client, not inside an agent.
+**What went wrong with Codex in earlier runs.** Once its sandbox was not configured, because the trial ignored the user's settings, and Codex refused every command. Once the sandbox kept Node.js out of `AppData\Local`, where the sample project was, and Codex found a way around it. The runs above used an ordinary folder and had neither problem.
+
+**What this does not show.** Codex still read the global instructions on this computer, so its sessions were new but not blank. Each request ran once per agent and version, which is a small sample. No other agent was tried, and nothing was tried on macOS or Linux. The MCP server was tested with a protocol client, not inside an agent. Claude Code had permission in advance for the commands it needed; without that it asks first.
 
 ## Name
 

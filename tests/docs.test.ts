@@ -4,6 +4,7 @@ import { execFile } from 'node:child_process';
 import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { describe, test } from 'node:test';
+import { zstdDecompressSync } from 'node:zlib';
 import { launch } from '../packages/live/src/browser.ts';
 import { cleaned, repo } from './helpers.ts';
 import { serve } from './static-server.ts';
@@ -121,4 +122,19 @@ test('links between documents lead somewhere', async () => {
     }
   }
   assert.deepEqual(broken, []);
+});
+
+test('no file names a folder of the computer it was made on', async () => {
+  const found: string[] = [];
+  for (const dir of ['assets', 'catalog', 'examples', 'media', 'references', 'schemas']) {
+    for (const name of await readdir(path.join(repo, dir), { recursive: true })) {
+      const file = path.join(repo, dir, name);
+      if (name.startsWith('private') || !(await stat(file)).isFile()) continue;
+      const bytes = await readFile(file);
+      // Blender packs its files, and keeps the last folder of its file window in them.
+      const text = (name.endsWith('.blend') ? zstdDecompressSync(bytes) : bytes).toString('latin1');
+      if (/[A-Z]:[\\/]Users[\\/]\w|\/(?:Users|home)\/\w+\/|AppData[\\/]/.test(text)) found.push(`${dir}/${name}`);
+    }
+  }
+  assert.deepEqual(found, []);
 });

@@ -14,7 +14,9 @@ To the extent possible under law, the contributors have waived all copyright and
 
 ## How each asset is recorded
 
-Every device file has a `provenance` section with its author, method, date, licence and the basis for its dimensions. All 20 devices in this release were drawn for this project from their own measurements, without tracing or importing anyone's artwork, model or CAD file. `bezelcraft credits <device>` prints the record.
+Every device file has a `provenance` section with its author, method, date, licence and the basis for its dimensions. All 21 devices in this release were drawn for this project. No artwork, model or CAD file of anyone else was imported or traced.
+
+The physical devices have the size of published products of their class. Those sizes come from data sheets, and for nine devices also from dimensional drawings: body, screen, outline, edge, buttons, port and lens diameter. The drawings are not in this repository. [`references`](references/README.md) names the source of every published number. Those records are facts about products of others and are not covered by CC0. `bezelcraft credits <device>` prints the record.
 
 An asset that requires credit must state the exact credit line, and a render that uses it writes a credit file next to the picture. No asset in this release needs one.
 
@@ -24,7 +26,7 @@ The Bezelcraft name and logo identify this project. You may use them to refer to
 
 ## Manufacturers
 
-The devices are generic. They are not copies of products and carry no brand. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer. CC0 covers rights the contributors hold; it does not grant trademark, design or patent rights that belong to others.
+The devices are original designs. They are not copies of products and carry no brand. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer. CC0 covers rights the contributors hold; it does not grant trademark, design or patent rights that belong to others.
 
 ## Report a problem
 

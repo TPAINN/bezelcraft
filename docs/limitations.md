@@ -1,12 +1,13 @@
 ---
 title: Known limits
 description: What Bezelcraft does not do, and where results can differ.
-order: 9
+order: 10
 ---
 
 # Known limits
 
-- **No named products.** All devices are generic. If a client needs a specific phone, use that manufacturer's own resources under its terms.
+- **No named products.** The devices have the size of real hardware, but their cameras, housings and stands are our own. If a client needs a specific phone, use that manufacturer's own resources under its terms.
+- **Accuracy has gaps.** Some screen sizes are only known from a rounded diagonal, and many details follow photos by eye. [Accuracy](accuracy.md) lists them per device.
 - **Folded poses are 3D only.** The half-open clamshell, the standing book foldable and the laptop as a tent need the 3D camera or a studio scene. Their screens are bent or turned away, so there is no SVG frame for them.
 - **Studio scenes have a fixed camera and fixed devices.** Use a flat scene for another device, or the 3D camera for another angle.
 - **Studio scenes are 3200 pixels wide.** A larger output is enlarged and gets softer. Flat scenes stay sharp up to 8192 pixels a side and 36 megapixels.

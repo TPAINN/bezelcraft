@@ -23,12 +23,20 @@
 
 ## Try it
 
-You need Node.js 22.18 or newer. Bezelcraft is not on npm yet, so clone this repository and run:
+You need Node.js 22.18 or newer. Bezelcraft is not on npm yet.
 
-```sh
-npm install
-npm run bezelcraft -- render --preset hero-phone --screen examples/screens/phone-slim.png --out mockup.png
-```
+1. Clone this repository and open a terminal in it.
+2. Install what it needs:
+
+   ```sh
+   npm install
+   ```
+
+3. Make a picture:
+
+   ```sh
+   npm run bezelcraft -- render --preset hero-phone --screen examples/screens/phone-slim.png --out mockup.png
+   ```
 
 `mockup.png` is ready in about three seconds. No account, no browser and no upload. See the [measurements](docs/benchmarks.md).
 
@@ -54,6 +62,7 @@ To use it in your own project, see [Get started](docs/getting-started.md).
 <a href="catalog/README.md#compact-phone"><img src="media/readme/devices/phone-compact.webp" width="132" alt="Compact phone"></a>
 <a href="catalog/README.md#large-phone"><img src="media/readme/devices/phone-max.webp" width="132" alt="Large phone"></a>
 <a href="catalog/README.md#slim-phone"><img src="media/readme/devices/phone-slim.webp" width="132" alt="Slim phone"></a>
+<a href="catalog/README.md#standard-phone"><img src="media/readme/devices/phone-standard.webp" width="132" alt="Standard phone"></a>
 <a href="catalog/README.md#clamshell-foldable"><img src="media/readme/devices/phone-flip.webp" width="132" alt="Clamshell foldable"></a>
 <a href="catalog/README.md#book-foldable"><img src="media/readme/devices/phone-fold.webp" width="132" alt="Book foldable"></a>
 
@@ -84,6 +93,14 @@ To use it in your own project, see [Get started](docs/getting-started.md).
 
 Every device is one JSON file in millimetres. Its SVG frame, screen mask and 3D model are generated from that file, so they always agree. All are CC0: use them in client work, change them, sell what you make, no credit needed.
 
+### Drawn to real size
+
+The devices are our own designs, but their size is not made up. Each one except the browser window is measured against a published product of its class: phones, tablets, watches and the e-reader to 0.1 mm, laptops, monitors and the television to 0.5 mm. A script measures the finished 3D files again in every test run.
+
+![The standard phone from the front, back, left, right, top and bottom at one scale with a ruler, two angled views and four close-ups](media/sides/phone-standard.webp)
+
+That does not make them models of those products. Cameras, housings and stands are ours, and some details are only known from photos. [Accuracy](docs/accuracy.md) shows what was checked for each device, and what is still open.
+
 ## What you can make
 
 **A clean cut-out** for a web page or a slide, with a transparent background:
@@ -92,10 +109,10 @@ Every device is one JSON file in millimetres. Its SVG frame, screen mask and 3D 
 bezelcraft render --device phone-slim --screen shots/home.png --preset isolated --out mockups/home.png
 ```
 
-**A responsive set** from three screenshots:
+**A laptop and a phone** side by side:
 
 ```sh
-bezelcraft render --preset responsive --screen laptop=shots/desktop.png --screen tablet=shots/tablet.png --screen phone=shots/phone.png --out mockups/responsive.png
+bezelcraft render --preset laptop-phone --screen laptop=shots/desktop.png --screen phone=shots/phone.png --out mockups/pair.png
 ```
 
 **A whole folder**, one picture for each screenshot and device:
@@ -134,7 +151,7 @@ bezelcraft fetch phone-slim --format glb --out assets
 </tr>
 </table>
 
-All 21 scenes, with a recipe for each, are in [`examples/recipes`](examples/recipes).
+All 22 scenes, with a recipe for each, are in [`examples/recipes`](examples/recipes).
 
 ## Look around first
 
@@ -158,7 +175,7 @@ The skill teaches the agent to pick a device, capture at the right size, render,
 
 | | Flat scenes | Studio scenes | Free 3D camera |
 |---|---|---|---|
-| Devices | All 20 | Set by the scene | 19, all but the browser window |
+| Devices | All 21 | Set by the scene | 20, all but the browser window |
 | Folded and tent poses | No | Yes | Yes |
 | Output | PNG, WebP, JPEG, SVG | PNG, WebP, JPEG | PNG, WebP, JPEG |
 | Transparent background | Yes | Yes | Yes |
@@ -182,4 +199,4 @@ A new device starts with one JSON file. [Add a device](docs/add-a-device.md) tak
 
 Code is [MIT](LICENSE). Devices, scenes and example pictures are [CC0 1.0](ASSET-LICENSES.md). Bundled fonts are under the SIL Open Font License; see [third-party notices](THIRD-PARTY-NOTICES.md).
 
-The devices are generic and are not copies of products. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer.
+The devices are original designs, not copies of products. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer.

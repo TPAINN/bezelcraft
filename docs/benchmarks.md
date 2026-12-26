@@ -14,13 +14,15 @@ The median of five runs after one warm-up. Every run starts a new process and re
 
 | Task | Time | Slowest | Peak memory |
 |---|---|---|---|
-| List the devices | 0.2 s | 0.2 s | 89 MB |
-| One phone, flat, PNG 1600 wide | 0.8 s | 0.9 s | 148 MB |
-| One phone, flat, SVG | 0.3 s | 0.3 s | 91 MB |
-| Laptop, tablet and phone, flat | 1.3 s | 1.4 s | 189 MB |
-| One phone, studio, 1600 wide | 1.6 s | 1.7 s | 172 MB |
-| Laptop, tablet and phone, studio | 2.9 s | 6.7 s | 190 MB |
-| One phone, studio, 3200 wide | 4.5 s | 5.1 s | 343 MB |
+| List the devices | 0.2 s | 0.2 s | 93 MB |
+| One phone, flat, PNG 1600 wide | 0.8 s | 0.9 s | 152 MB |
+| One phone, flat, SVG | 0.3 s | 0.3 s | 94 MB |
+| Laptop, tablet and phone, flat | 1.3 s | 1.3 s | 193 MB |
+| One phone, studio, 1600 wide | 1.4 s | 1.4 s | 175 MB |
+| Laptop, tablet and phone, studio | 1.8 s | 1.9 s | 190 MB |
+| One phone, studio, 3200 wide | 4.3 s | 4.3 s | 351 MB |
+
+These are from a cool computer. After a long job the same laptop slows itself down, and the last line then took 6.5 s.
 
 Repeat it with `npm run build` and then `npm run benchmark`. The 3D camera is not in the table because its time depends mostly on how fast Chrome starts.
 
@@ -28,19 +30,19 @@ Repeat it with `npm run build` and then `npm run benchmark`. The 3D camera is no
 
 | What | Size |
 |---|---|
-| `bezelcraft` package | 9.8 MB packed, with every device and scene. 0.1 was 5.4 MB, with five studio scenes instead of eleven |
+| `bezelcraft` package | 10.8 MB packed, with every device and scene. 0.1 was 5.4 MB, with five studio scenes instead of eleven. About half of it is the pictures for the studio scenes, most of the rest the 3D models |
 | `bezelcraft-live` and `bezelcraft-mcp` | 14 KB and 6 KB, without their dependencies |
-| 3D model, full detail | 121 to 605 KB |
-| 3D model, low detail | 22 to 136 KB |
-| 3D model, compressed for the web | 33 to 160 KB |
+| 3D model, full detail | 196 to 556 KB |
+| 3D model, low detail | 28 to 128 KB |
+| 3D model, compressed for the web | 52 to 147 KB |
 | Studio picture, 1600 by 1200 | About 50 KB as WebP, 1 MB as PNG |
 
 ## What an agent has to read
 
 | What | Size |
 |---|---|
-| The skill's main file | 4,658 characters |
-| All eight MCP tool descriptions | 11,702 characters of formatted JSON |
+| The skill's main file | 5,145 characters |
+| All eight MCP tool descriptions | 12,216 characters of formatted JSON |
 | The answer to one render | About 800 characters for one screen, 1,800 for three |
 
 ## The gallery
