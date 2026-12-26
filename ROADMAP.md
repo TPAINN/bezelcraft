@@ -2,23 +2,23 @@
 
 There are no dates. A milestone is done when everything in it is true.
 
-## 0.1: make it dependable
+## 0.2: ready to publish
 
-- [x] 18 devices, 15 presets, command line, skill, MCP server and gallery
+- [x] 20 devices and 21 scenes, each device recognisable by more than its size
+- [x] Poses for folding phones and a convertible laptop
+- [x] Rendering a folder, and commands that explain themselves
 - [ ] All checks pass on macOS and Linux
 - [ ] Packages on npm, so `npx bezelcraft` works
 - [ ] Gallery online
 
-## 0.2: more to show
+## Next: more to show
 
-- [ ] Phone with curved screen edges
 - [ ] Handheld console
 - [ ] Tablet with keyboard cover
-- [ ] All-in-one desktop
-- [ ] Six more studio scenes, including two vertical ones for social posts
+- [ ] Phone with curved screen edges
 - [ ] A second font for headlines in Greek and Cyrillic
 
-## 0.3: motion
+## After that: motion
 
 - [ ] Short turntable and scroll animations as GIF and WebM, without a system-wide ffmpeg
 - [ ] Animated hinge for foldables and laptops

@@ -6,7 +6,7 @@ order: 11
 
 # Measurements
 
-Measured on 25 December 2026 on one laptop: Intel Core i5-9300H, 16 GB of memory, Windows 11, Node.js 26.15. Your computer will give other numbers.
+Version 0.2.0, measured on 26 December 2026 on one laptop: Intel Core i5-9300H, 16 GB of memory, Windows 11, Node.js 26.15. Your computer will give other numbers.
 
 ## Rendering
 
@@ -14,13 +14,13 @@ The median of five runs after one warm-up. Every run starts a new process and re
 
 | Task | Time | Slowest | Peak memory |
 |---|---|---|---|
-| List the devices | 0.3 s | 0.4 s | 86 MB |
-| One phone, flat, PNG 1600 wide | 1.0 s | 1.1 s | 146 MB |
-| One phone, flat, SVG | 0.3 s | 0.5 s | 88 MB |
-| Laptop, tablet and phone, flat | 1.3 s | 1.5 s | 186 MB |
-| One phone, studio, 1600 wide | 1.7 s | 2.1 s | 169 MB |
-| Laptop, tablet and phone, studio | 2.7 s | 3.1 s | 187 MB |
-| One phone, studio, 3200 wide | 4.9 s | 5.1 s | 338 MB |
+| List the devices | 0.2 s | 0.2 s | 89 MB |
+| One phone, flat, PNG 1600 wide | 0.8 s | 0.9 s | 148 MB |
+| One phone, flat, SVG | 0.3 s | 0.3 s | 91 MB |
+| Laptop, tablet and phone, flat | 1.3 s | 1.4 s | 189 MB |
+| One phone, studio, 1600 wide | 1.6 s | 1.7 s | 172 MB |
+| Laptop, tablet and phone, studio | 2.9 s | 6.7 s | 190 MB |
+| One phone, studio, 3200 wide | 4.5 s | 5.1 s | 343 MB |
 
 Repeat it with `npm run build` and then `npm run benchmark`. The 3D camera is not in the table because its time depends mostly on how fast Chrome starts.
 
@@ -28,27 +28,33 @@ Repeat it with `npm run build` and then `npm run benchmark`. The 3D camera is no
 
 | What | Size |
 |---|---|
-| `bezelcraft` package | 5.4 MB packed, with every device and scene |
-| `bezelcraft-live` and `bezelcraft-mcp` | About 10 KB each, without their dependencies |
-| 3D model, full detail | 94 to 412 KB |
-| 3D model, low detail | 22 to 117 KB |
-| 3D model, compressed for the web | 26 to 118 KB |
+| `bezelcraft` package | 9.8 MB packed, with every device and scene. 0.1 was 5.4 MB, with five studio scenes instead of eleven |
+| `bezelcraft-live` and `bezelcraft-mcp` | 14 KB and 6 KB, without their dependencies |
+| 3D model, full detail | 121 to 605 KB |
+| 3D model, low detail | 22 to 136 KB |
+| 3D model, compressed for the web | 33 to 160 KB |
+| Studio picture, 1600 by 1200 | About 50 KB as WebP, 1 MB as PNG |
 
 ## What an agent has to read
 
 | What | Size |
 |---|---|
-| The skill's main file | 4,086 characters |
-| All eight MCP tool descriptions | 12,381 characters of formatted JSON |
+| The skill's main file | 4,658 characters |
+| All eight MCP tool descriptions | 11,702 characters of formatted JSON |
+| The answer to one render | About 800 characters for one screen, 1,800 for three |
 
 ## The gallery
 
-Median of three first visits on an emulated phone: Chrome, 390 pixels wide, processor slowed four times, 1.6 Mbit/s with 150 ms delay, served from the same computer.
+Lighthouse 13.9.1 in Chrome 159, served from the same computer. The phone figures are the median of three runs with Lighthouse's own phone settings, which imitate a mid-range phone on slow 4G. Each desktop page was run once.
 
-| Page | Largest content visible | Layout shift | Blocked time | Downloaded before scrolling |
-|---|---|---|---|---|
-| Home | 1.5 s | 0 | 69 ms | 230 KB |
-| Device | 1.6 s | 0 | 59 ms | 129 KB |
-| Documentation | 0.9 s | 0 | 213 ms | 72 KB |
+| Page | Speed score, phone | Largest content visible | Layout shift | Blocked time | Downloaded | Speed score, desktop |
+|---|---|---|---|---|---|---|
+| Home | 99 | 2.0 s | 0 | 0 ms | 422 KB | 100 |
+| Devices | 100 | 0.9 s | 0 | 0 ms | 202 KB | 100 |
+| One device | 99 | 1.7 s | 0 | 58 ms | 151 KB | 100 |
+| Scenes | 100 | 1.1 s | 0 | 1 ms | 287 KB | 100 |
+| Documentation | 100 | 0.8 s | 0 | 0 ms | 70 KB | not run |
 
-The 3D viewer is another 657 KB of script before compression. It loads only when a visitor asks for it. These are laboratory numbers, and a real host will differ.
+Accessibility, best practices and search all scored 100 on every page. An automatic score finds only part of the problems a person would.
+
+The 3D viewer is another 657 KB of script before compression. It loads only when a visitor asks for it. These are laboratory numbers from version 0.2.0, and a real host will differ. The method is not the one used for 0.1, so the two cannot be compared.

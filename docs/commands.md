@@ -29,8 +29,24 @@ Usage: bezelcraft render --screen <image> [--device <id>] [--preset <id>] --out 
   --text <headline>                     Headline drawn with a bundled font; \n starts a new line
   --recipe <file>                       Render a saved recipe exactly
   --save-recipe <file>                  Save this render as a recipe with pinned versions
-  --overwrite                           Replace the output if it exists
+  --overwrite                           Replace the output and the saved recipe if they exist
   --blank                               Allow screens without a screenshot
+```
+
+## batch
+
+```text
+Render a folder of screenshots, one picture each
+
+Usage: bezelcraft batch --screens <folder> --out-dir <folder> [--device <id>]...
+
+  --screens <folder>               Folder with PNG, JPEG or WebP screenshots; subfolders are not read
+  --out-dir <folder>               Where the pictures go. They keep the screenshot’s name
+  --device <id>                    Repeat it to render every screenshot on several devices
+  --format png|webp|jpg|svg        File type (default: png)
+  --preset <id>                    A scene with one screen (default: front)
+  --fit, --focus, --bg, --size, …  The look options of `render`
+  --overwrite                      Replace pictures that exist
 ```
 
 ## list
@@ -62,9 +78,10 @@ Usage: bezelcraft presets [id]
 ## inspect
 
 ```text
-Show one device: screens, capture size, files, licence
+Show one device or scene: screens, capture size, files, licence
 
-Usage: bezelcraft inspect <device>
+Usage: bezelcraft inspect <device or preset>
+       bezelcraft describe <device or preset>
 ```
 
 ## fetch
@@ -108,6 +125,7 @@ Usage: bezelcraft capture --url http://localhost:3000 --device phone-slim --out 
 
   --url <url>                http(s) page. Only this computer unless --allow-origin names the site
   --device <id>              Use this device’s capture size
+  --pose, --orientation      For foldables, or for a phone or tablet on its side
   --color-scheme light|dark  Ask the page for this theme
   --wait <ms>                Extra time after load, up to 10000
   --allow-origin <origin>    Permit one non-local site, such as https://example.com
@@ -121,12 +139,13 @@ Render a device from any angle with WebGL (needs bezelcraft-live)
 
 Usage: bezelcraft live --device phone-slim --screen <image> --yaw -30 --pitch 12 --out <file.png>
 
-  --yaw, --pitch, --roll <degrees>        Camera angle around the device
-  --focal <mm>                            Lens length; higher is flatter (default 85)
-  --fill 0.1..1.5                         How much of the image the device fills (default 0.8)
-  --lod 0|1                               Model detail (default 0)
-  --bg, --size, --finish, --fit, --focus  As in `render`
-  --overwrite                             Replace an existing file
+  --yaw, --pitch, --roll <degrees>                Camera angle around the device
+  --focal <mm>                                    Lens length; higher is flatter (default 85)
+  --fill 0.1..1.5                                 How much of the image the device fills (default 0.8)
+  --lod 0|1                                       Model detail (default 0)
+  --orientation landscape                         Turn a phone or tablet on its side
+  --bg, --size, --finish, --pose, --fit, --focus  As in `render`
+  --overwrite                                     Replace an existing file
 ```
 
 ## doctor

@@ -17,6 +17,7 @@ Checked on 25 December 2026 from public pages, repositories and licence files. S
 
 | Library | Licence | Note |
 |---|---|---|
+| [bezelkit](https://github.com/knileshh/bezelkit) | MIT, new in September 2026 | One HTML tag with 41 named devices and careful fitting of the screenshot. Best choice for live content inside a page. It draws in the browser and does not write picture files or 3D models |
 | [devices.css](https://github.com/picturepan2/devices.css) | MIT, 2,432 stars | Pure CSS and easy to add. Last change December 2023 |
 | [react-mockframe](https://github.com/mbdev3/react-mockframe) | MIT, 13 stars | 12 named devices in about 21 KB, for React |
 | [PommePlate](https://github.com/ephread/PommePlate) | CC0 | Vector templates. Archived in 2020 |
@@ -60,4 +61,4 @@ Apple's design resources are the usual source of accurate frames. Their licence 
 
 ## The name
 
-On 25 December 2026, `bezelcraft` was unused on npm and as a GitHub account, and no GitHub repository had the name. The domain bezelcraft.com is registered by someone else. Nothing has been reserved. Check again, including for trademarks, before publishing.
+Bezelcraft is a working title. The name is free on npm and GitHub, but "Bezel" is crowded in exactly this field. The findings, the open questions and the alternatives are in [Release readiness](docs/maintainers/release-readiness.md#name). Nothing has been reserved.

@@ -24,6 +24,16 @@ console.log(result.output.width, result.output.sha256, result.warnings);
 
 `render` takes any [recipe](recipes.md) object, so you can also write one by hand. `root` sets the project folder that paths may not leave. It defaults to the current folder. `signal` accepts an `AbortSignal`.
 
+`renderBatch` does the same for a folder. A file that cannot be read is reported and the rest are still made:
+
+```js
+import { Catalog, renderBatch } from 'bezelcraft';
+
+const catalog = await Catalog.open();
+const { made, failed } = await renderBatch({ catalog, screens: 'shots', devices: ['phone-slim'], outDir: 'mockups/all', size: '800' });
+console.log(made, failed);
+```
+
 Errors are instances of `BezelError` with `code`, `message` and usually `hint`.
 
 ## Frames in your own page

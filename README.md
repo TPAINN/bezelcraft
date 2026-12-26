@@ -17,7 +17,7 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-![A laptop, a tablet and a phone showing a tide app, standing in a pale photo studio](media/readme/banner.webp)
+![A laptop, a tablet and a phone showing a greengrocer's website, standing in a pale photo studio](media/readme/banner.webp)
 
 <p align="center"><sub>Made with <code>bezelcraft render --preset trio</code> and three screenshots.</sub></p>
 
@@ -61,7 +61,20 @@ To use it in your own project, see [Get started](docs/getting-started.md).
 </tr>
 </table>
 
-**Tablets, e-readers and watches**
+**Laptops and desktops**
+
+<table>
+<tr>
+<td align="center"><a href="catalog/README.md#convertible-laptop"><img src="media/readme/devices/laptop-convertible.webp" width="112" alt=""><br><sub>Convertible laptop</sub></a></td>
+<td align="center"><a href="catalog/README.md#16-inch-laptop"><img src="media/readme/devices/laptop-studio.webp" width="112" alt=""><br><sub>16-inch laptop</sub></a></td>
+<td align="center"><a href="catalog/README.md#thin-laptop"><img src="media/readme/devices/laptop-thin.webp" width="112" alt=""><br><sub>Thin laptop</sub></a></td>
+<td align="center"><a href="catalog/README.md#all-in-one-desktop"><img src="media/readme/devices/desktop-aio.webp" width="112" alt=""><br><sub>All-in-one desktop</sub></a></td>
+<td align="center"><a href="catalog/README.md#27-inch-monitor"><img src="media/readme/devices/monitor-27.webp" width="112" alt=""><br><sub>27-inch monitor</sub></a></td>
+<td align="center"><a href="catalog/README.md#ultrawide-monitor"><img src="media/readme/devices/monitor-ultrawide.webp" width="112" alt=""><br><sub>Ultrawide monitor</sub></a></td>
+</tr>
+</table>
+
+**Tablets and e-readers**
 
 <table>
 <tr>
@@ -69,19 +82,15 @@ To use it in your own project, see [Get started](docs/getting-started.md).
 <td align="center"><a href="catalog/README.md#13-inch-tablet"><img src="media/readme/devices/tablet-13.webp" width="112" alt=""><br><sub>13-inch tablet</sub></a></td>
 <td align="center"><a href="catalog/README.md#small-tablet"><img src="media/readme/devices/tablet-mini.webp" width="112" alt=""><br><sub>Small tablet</sub></a></td>
 <td align="center"><a href="catalog/README.md#e-reader"><img src="media/readme/devices/ereader.webp" width="112" alt=""><br><sub>E-reader</sub></a></td>
-<td align="center"><a href="catalog/README.md#round-watch"><img src="media/readme/devices/watch-round.webp" width="112" alt=""><br><sub>Round watch</sub></a></td>
-<td align="center"><a href="catalog/README.md#square-watch"><img src="media/readme/devices/watch-square.webp" width="112" alt=""><br><sub>Square watch</sub></a></td>
 </tr>
 </table>
 
-**Laptops, monitors, TVs and browser windows**
+**Watches, TVs and browser windows**
 
 <table>
 <tr>
-<td align="center"><a href="catalog/README.md#16-inch-laptop"><img src="media/readme/devices/laptop-studio.webp" width="112" alt=""><br><sub>16-inch laptop</sub></a></td>
-<td align="center"><a href="catalog/README.md#thin-laptop"><img src="media/readme/devices/laptop-thin.webp" width="112" alt=""><br><sub>Thin laptop</sub></a></td>
-<td align="center"><a href="catalog/README.md#27-inch-monitor"><img src="media/readme/devices/monitor-27.webp" width="112" alt=""><br><sub>27-inch monitor</sub></a></td>
-<td align="center"><a href="catalog/README.md#ultrawide-monitor"><img src="media/readme/devices/monitor-ultrawide.webp" width="112" alt=""><br><sub>Ultrawide monitor</sub></a></td>
+<td align="center"><a href="catalog/README.md#round-watch"><img src="media/readme/devices/watch-round.webp" width="112" alt=""><br><sub>Round watch</sub></a></td>
+<td align="center"><a href="catalog/README.md#square-watch"><img src="media/readme/devices/watch-square.webp" width="112" alt=""><br><sub>Square watch</sub></a></td>
 <td align="center"><a href="catalog/README.md#55-inch-television"><img src="media/readme/devices/tv-55.webp" width="112" alt=""><br><sub>55-inch television</sub></a></td>
 <td align="center"><a href="catalog/README.md#browser-window"><img src="media/readme/devices/browser-window.webp" width="112" alt=""><br><sub>Browser window</sub></a></td>
 </tr>
@@ -105,6 +114,12 @@ bezelcraft render --device phone-slim --screen shots/home.png --preset isolated 
 bezelcraft render --preset responsive --screen laptop=shots/desktop.png --screen tablet=shots/tablet.png --screen phone=shots/phone.png --out mockups/responsive.png
 ```
 
+**A whole folder**, one picture for each screenshot and device:
+
+```sh
+bezelcraft batch --screens shots --device phone-slim --device tablet-11 --out-dir mockups/all
+```
+
 **Any angle**, from the 3D model:
 
 ```sh
@@ -119,22 +134,27 @@ bezelcraft fetch phone-slim --format glb --out assets
 
 <table>
 <tr>
-<td width="33%"><img src="media/scenes/phone-row.webp" alt="Three phones in a row, the middle one in front"></td>
-<td width="33%"><img src="media/scenes/overhead.webp" alt="A tablet and a phone lying on a warm surface, seen from above"></td>
-<td width="33%"><img src="media/scenes/browser-hero.webp" alt="A browser window below a headline"></td>
+<td width="33%"><img src="media/scenes/foldables.webp" alt="A clamshell phone standing half open next to a book-style foldable"></td>
+<td width="33%"><img src="media/scenes/workspace.webp" alt="A desktop computer, a tablet and a phone showing a dark dashboard"></td>
+<td width="33%"><img src="media/scenes/desk.webp" alt="A laptop on a round plinth showing a greengrocer's website"></td>
 </tr>
 <tr>
-<td><img src="media/scenes/desk.webp" alt="A laptop on a round plinth"></td>
-<td><img src="media/scenes/graphite.webp" alt="A phone on a dark background"></td>
-<td><img src="media/scenes/duo.webp" alt="A phone and a tablet standing side by side"></td>
+<td><img src="media/scenes/overhead.webp" alt="A tablet and a phone lying on a warm surface, seen from above"></td>
+<td><img src="media/scenes/watches.webp" alt="A round and a square watch side by side"></td>
+<td><img src="media/scenes/duo.webp" alt="A phone and a tablet with dark screens standing side by side"></td>
+</tr>
+<tr>
+<td><img src="media/scenes/landscape-phone.webp" alt="A phone standing on its long edge showing a music app"></td>
+<td><img src="media/scenes/tent.webp" alt="A convertible laptop standing like a tent"></td>
+<td><img src="media/scenes/browser-hero.webp" alt="A browser window below a headline"></td>
 </tr>
 </table>
 
-All 15 scenes, with a recipe for each, are in [`examples/recipes`](examples/recipes).
+All 21 scenes, with a recipe for each, are in [`examples/recipes`](examples/recipes).
 
 ## Look around first
 
-The gallery shows every device from three sides, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. It is not online yet. To open it on your computer:
+The gallery filters the devices by kind and features, shows each one from several sides on light, dark or no background, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. The command it copies makes the view you see. It is not online yet. To open it on your computer:
 
 ```sh
 npm run gallery
@@ -144,17 +164,18 @@ npm run gallery
 
 ## With a coding agent
 
-Copy the [skill](skills/bezelcraft) into your project, for example to `.claude/skills/bezelcraft`, and ask:
+Copy the [skill](skills/bezelcraft) into your project, to `.claude/skills/bezelcraft` for Claude Code or `.agents/skills/bezelcraft` for Codex, and ask:
 
 > Capture our home page on a phone and a laptop, and make a hero image for the README.
 
-The skill teaches the agent to pick a device, capture at the right size, render, look at the result and save a recipe so the picture can be made again. If your agent works through MCP, there is a [local server](docs/agents.md#the-mcp-server) with the same abilities, limited to one folder. Every command has a `--json` mode with stable error codes and never asks a question.
+The skill teaches the agent to pick a device, capture at the right size, render, look at the result and save a recipe so the picture can be made again. If your agent works through MCP, there is a [local server](docs/agents.md#the-mcp-server) with the same abilities, limited to one folder. Every command has a `--json` mode with stable error codes and never asks a question. We [tried it](docs/maintainers/release-readiness.md#agents) with Claude Code and Codex on Windows.
 
 ## What works today
 
 | | Flat scenes | Studio scenes | Free 3D camera |
 |---|---|---|---|
-| Devices | All 18 | Set by the scene | 17, all but the browser window |
+| Devices | All 20 | Set by the scene | 19, all but the browser window |
+| Folded and tent poses | No | Yes | Yes |
 | Output | PNG, WebP, JPEG, SVG | PNG, WebP, JPEG | PNG, WebP, JPEG |
 | Transparent background | Yes | Yes | Yes |
 | Same file from the same recipe | Yes | Yes | Close, but depends on the graphics driver |
@@ -163,7 +184,7 @@ The skill teaches the agent to pick a device, capture at the right size, render,
 
 Tested on Windows 11. The automated checks are written for Windows, macOS and Linux but have not run on macOS or Linux yet.
 
-Planned, not working yet: npm packages, a hosted gallery, short animations and more devices. See the [roadmap](ROADMAP.md) and the [known limits](docs/limitations.md).
+Planned, not working yet: npm packages, a hosted gallery and short animations. See the [roadmap](ROADMAP.md) and the [known limits](docs/limitations.md).
 
 ## Why another mockup tool
 

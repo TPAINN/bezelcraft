@@ -12,13 +12,21 @@ Bezelcraft never edits your agent's settings. You add these yourself.
 
 ## The skill
 
-[`skills/bezelcraft`](../skills/bezelcraft/SKILL.md) follows the open [Agent Skills](https://agentskills.io) format. Copy the folder to where your agent looks for project skills. For Claude Code that is `.claude/skills`:
+[`skills/bezelcraft`](../skills/bezelcraft/SKILL.md) follows the open [Agent Skills](https://agentskills.io) format. Run this in your own project, and adjust the path if the clone is not next to it. Claude Code reads `.claude/skills`:
 
 ```powershell
-Copy-Item -Recurse skills/bezelcraft .claude/skills/bezelcraft
+Copy-Item -Recurse ../bezelcraft/skills/bezelcraft .claude/skills/bezelcraft
+```
+
+Codex reads `.agents/skills`:
+
+```powershell
+Copy-Item -Recurse ../bezelcraft/skills/bezelcraft .agents/skills/bezelcraft
 ```
 
 Then ask for what you want, for example: "Capture the home page on a phone and a laptop and make a hero image for the README."
+
+On Windows, keep the project in an ordinary folder. Codex's sandbox does not let Node.js read projects under `AppData`.
 
 The skill tells the agent to look at the picture before reporting, to keep private data out of screenshots, and to ask before capturing a site that is not on your computer.
 
@@ -37,7 +45,7 @@ The server speaks MCP over standard input and output. It opens no port. Until th
 }
 ```
 
-Run `npm run build` in the clone first. `--root` is the only folder the tools can read or write. The server refuses to use your home folder or a drive root.
+Run `npm run build` in the clone first. `--root` is the only folder the tools can read or write. The server refuses to use your home folder or a drive root. A tool call that runs longer than two minutes stops with `E_TIMEOUT`; add `"--timeout", "300"` to allow five.
 
 | Tool | What it does |
 |---|---|

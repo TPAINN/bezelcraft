@@ -47,13 +47,14 @@ const targets = { 'skills/bezelcraft/references/commands.md': body, 'docs/comman
 
 // The catalogue page and the README's device grid come from the registry.
 const { devices, presets } = JSON.parse(await readFile(path.join(root, 'catalog/registry.json'), 'utf8'));
-const GROUPS = [['Phones', 'phone'], ['Foldables', 'foldable'], ['Tablets and e-readers', 'tablet', 'ereader'], ['Laptops', 'laptop'], ['Monitors and TVs', 'desktop', 'tv'], ['Watches', 'watch'], ['Browser windows', 'browser']];
+const GROUPS = [['Phones', 'phone'], ['Foldables', 'foldable'], ['Tablets and e-readers', 'tablet', 'ereader'], ['Laptops', 'laptop'], ['Desktops, monitors and TVs', 'desktop', 'tv'], ['Watches', 'watch'], ['Browser windows', 'browser']];
 const anchor = (d) => d.name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-');
 const size = (b) => (b < 1024 ? `${b} B` : `${Math.round(b / 1024)} KB`);
 const groups = GROUPS.map(([title, ...cats]) => [title, devices.filter((d) => cats.includes(d.category))]).filter(([, list]) => list.length);
 if (groups.flatMap(([, l]) => l).length !== devices.length) throw new Error('A device category is missing from GROUPS in scripts/docs.mjs');
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
-const WALL = [['Phones and foldables', 'phone', 'foldable'], ['Tablets, e-readers and watches', 'tablet', 'ereader', 'watch'], ['Laptops, monitors, TVs and browser windows', 'laptop', 'desktop', 'tv', 'browser']];
+const WALL = [['Phones and foldables', 'phone', 'foldable'], ['Laptops and desktops', 'laptop', 'desktop'], ['Tablets and e-readers', 'tablet', 'ereader'], ['Watches, TVs and browser windows', 'watch', 'tv', 'browser']];
+if (WALL.flatMap(([, ...cats]) => devices.filter((d) => cats.includes(d.category))).length !== devices.length) throw new Error('A device category is missing from WALL in scripts/docs.mjs');
 const PER_ROW = 6;
 const grid = WALL.map(([title, ...cats]) => {
   const list = cats.flatMap((c) => devices.filter((d) => d.category === c));
@@ -84,7 +85,7 @@ ${d.summary}
 | Id | \`${d.id}@${d.version}\` |
 | Screen | ${d.screens.map((s) => s.aspectLabel).join(' and ')} |
 | Finishes | ${d.finishes.join(', ')} |
-| Poses | ${d.poses.join(', ')} |
+| Poses | ${d.poses.map((p) => (d.only3d?.includes(p) ? `${p} (3D camera only)` : p)).join(', ')} |
 | Works with | ${d.renderers.map((r) => ({ flat: 'flat scenes', studio: 'studio scenes', live: '3D camera' })[r]).join(', ')} |
 | Files | [SVG frames and masks${models.length ? ', GLB models' : ''}](${folder})${web.length ? `. For the web: ${web.map((f) => `${size(f.bytes)}`).join(' and ')}` : ''} |
 | Licence | ${d.license}, ${d.attributionRequired ? 'credit required' : 'no credit needed'} |

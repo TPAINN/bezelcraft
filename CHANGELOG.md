@@ -2,7 +2,43 @@
 
 This project follows [semantic versioning](https://semver.org). Devices and presets have their own versions, and a published version of either never changes.
 
-## 0.1.0, not released yet
+## 0.2.0, not released yet
+
+Devices
+
+- New: all-in-one desktop with a keyboard and mouse, and a convertible laptop that also stands like a tent
+- New poses: the clamshell half open on a table, the book foldable standing half open. They exist in 3D only
+- All 17 earlier 3D devices redrawn at version 1.1.0, so that they differ in more than size: camera layouts, hinges, keyboards, stands, straps, edges and thickness
+- Six new studio scenes: foldables, a desk with a computer, tablet and phone, a phone on its side, a tall phone picture for stories, a tent, and two watches
+- Silver and white devices keep their shading in the 3D camera instead of turning flat white
+
+Command line and library
+
+- `batch` renders a folder of screenshots on one or more devices
+- `describe` explains a device or a scene and prints the command to use
+- `--orientation landscape` for `capture` and `live`
+- An existing recipe is no longer replaced by `--save-recipe` unless you add `--overwrite`
+- A mockup can no longer be written over its own screenshot
+- `--json` answers and MCP results no longer contain the bytes of the screenshot. One answer was 420 KB long and is now under 1 KB
+- Error messages name files relative to the project. Before, a missing screenshot showed the full path on your computer
+
+MCP server
+
+- A tool call that takes longer than two minutes stops with `E_TIMEOUT`. Change it with `--timeout`
+
+Gallery
+
+- Category buttons with counts, a filter for folding devices, light, dark and transparent backgrounds, and a full-size view
+- A copied command makes the view on screen, including the 3D angle
+- The HTML example on each device page puts the screenshot exactly into the frame
+- Each device page says who made it, how, and under which licence
+
+Build
+
+- The tests run on Node.js 22.18, the oldest version the packages support
+- Fixed versions of `css-what`, `css-select` and `domutils` for the site build. `npm audit` reports no known problem
+
+## 0.1.0, not published
 
 First version.
 

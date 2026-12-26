@@ -4,7 +4,7 @@ description: Put screenshots of an app or website into realistic device mockups 
 license: MIT
 compatibility: Needs Node.js 22.18 or newer. The optional 3D camera and page capture also need Chrome or Edge. Works offline once installed.
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Bezelcraft
@@ -28,7 +28,7 @@ Add `--json` to any command for one JSON object on stdout. On failure `ok` is `f
 1. **Get a screenshot at the right size.** Ask which device the user wants, or pick one that fits the product. See its viewport:
 
    ```
-   bezelcraft inspect phone-slim --json
+   bezelcraft describe phone-slim --json
    ```
 
    Use `poses[].screens[].capture`. If the user already has a screenshot, use that. For a page running on this computer (needs `bezelcraft-live`):
@@ -37,17 +37,21 @@ Add `--json` to any command for one JSON object on stdout. On failure `ok` is `f
    bezelcraft capture --url http://localhost:3000 --device phone-slim --out shots/home.png
    ```
 
-2. **Choose a scene.** `bezelcraft presets` lists them with their screen slots.
+2. **Choose a scene.** `bezelcraft presets` lists them. `bezelcraft describe <scene>` shows its screens, the size each one wants and the exact command.
    - `flat` scenes are vector drawings. They take many devices, any size, and can export SVG.
    - `studio` scenes are 3D models rendered in advance with real light and shadow. Camera and devices are fixed.
 
 3. **Render, and save a recipe** so the image can be made again after the app changes:
 
    ```
-   bezelcraft render --preset graphite --device phone-slim --screen shots/home.png --out mockups/home.png --save-recipe mockups/home.recipe.json --json
+   bezelcraft render --preset graphite --device phone-slim --screen shots/home.png --out mockups/home.webp --save-recipe mockups/home.recipe.json --json
    ```
 
+   Use `.webp` for a README or a web page: a studio picture is about 50 KB, and 1 MB as `.png`.
+
    For several screens, name each slot: `--screen laptop=a.png --screen tablet=b.png --screen phone=c.png`.
+
+   For a folder of screenshots, one picture each: `bezelcraft batch --screens shots --device phone-slim --out-dir mockups`. Repeat `--device` to get every screenshot on each device.
 
 4. **Look at the image.** Open the file and check it. Read `warnings` in the result: they report heavy cropping and enlarged screenshots.
 
@@ -58,10 +62,12 @@ Add `--json` to any command for one JSON object on stdout. On failure `ok` is `f
 | The user wants | Use |
 |---|---|
 | One phone on a plain page | `--preset front` or `isolated` (transparent) |
-| A README or landing page hero | `--preset trio` (laptop, tablet, phone) or `browser-hero --text "..."` |
-| A phone at an angle | `--preset hero-phone` |
+| A README or landing page hero | `--preset trio` (laptop, tablet, phone), `workspace` (desktop computer, tablet, phone) or `browser-hero --text "..."` |
+| A phone at an angle | `--preset hero-phone`, or `landscape-phone` on its side |
+| Folding phones | `--preset foldables`, or `live --device phone-fold --pose book` |
+| A watch app | `--preset watches` |
 | A dark interface | `--preset graphite`, or `--finish silver` on a dark background |
-| A social post | `--preset social-card --text "..."` or `--size story` |
+| A social post | `--preset story-phone`, `social-card --text "..."` or `--size story` |
 | A diagram-ready or editable file | `--out file.svg` with a flat scene |
 | An angle no preset has | `bezelcraft live --yaw -30 --pitch 12` |
 | A file for their own 3D scene | `bezelcraft fetch phone-slim --format glb --out assets` |

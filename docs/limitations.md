@@ -7,6 +7,7 @@ order: 9
 # Known limits
 
 - **No named products.** All devices are generic. If a client needs a specific phone, use that manufacturer's own resources under its terms.
+- **Folded poses are 3D only.** The half-open clamshell, the standing book foldable and the laptop as a tent need the 3D camera or a studio scene. Their screens are bent or turned away, so there is no SVG frame for them.
 - **Studio scenes have a fixed camera and fixed devices.** Use a flat scene for another device, or the 3D camera for another angle.
 - **Studio scenes are 3200 pixels wide.** A larger output is enlarged and gets softer. Flat scenes stay sharp up to 8192 pixels a side and 36 megapixels.
 - **The 3D camera depends on your graphics driver.** Pixels can differ slightly between computers, so tests compare it with a tolerance. Its shadow is a soft contact shadow, not a full light simulation.
