@@ -29,14 +29,14 @@
         "radius": 3,
         "rim": 1.2,
         "panel": 9.5,
-        "housing": "shell",
+        "housing": "dome",
         "mount": [
           100,
           100
         ],
         "stand": {
-          "type": "blade",
-          "neck": 78,
+          "type": "column",
+          "neck": 37,
           "drop": 125,
           "footWidth": 272.8,
           "footDepth": 189
@@ -89,8 +89,42 @@
             "side": "bottom",
             "type": "power",
             "at": 394
+          },
+          {
+            "side": "back",
+            "type": "button",
+            "at": 42,
+            "up": 34,
+            "size": 11
+          },
+          {
+            "side": "back",
+            "type": "button",
+            "at": 66,
+            "up": 34,
+            "size": 10
+          },
+          {
+            "side": "bottom",
+            "type": "lock",
+            "at": 428
+          },
+          {
+            "side": "bottom",
+            "type": "tray",
+            "at": 90,
+            "size": 56,
+            "tall": 5,
+            "depth": 5.4
           }
-        ]
+        ],
+        "bay": {
+          "x": 129,
+          "w": 353,
+          "h": 102,
+          "depth": 36
+        },
+        "blackFrame": true
       },
       "screens": [
         {
@@ -164,6 +198,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-27.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-27.json in the source repository. It is not a model of that product."
   }
 }

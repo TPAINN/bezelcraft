@@ -63,6 +63,12 @@ Tried on 26 December 2026 with Claude Code 2.1.341 (Opus 5.5) and Codex CLI 0.18
 
 For the phone and for the pair, both agents ended with the same file, byte for byte. In all runs they found the skill by themselves, looked at the result before they answered, installed nothing and wrote only inside the sample project.
 
+**The plugin.** Tried the same day with Claude Code 2.1.341 (Haiku 5.5), loaded from a local folder, on a computer with 379 other skills. The request was "Make a good-looking picture of screenshot.png shown on a phone and put it at the top of README.md".
+
+- As long as the skill was called `bezelcraft`, two of two runs missed it and drew or planned a phone frame of their own. Claude Code showed only its name, without the description.
+- Renamed to `device-mockups`, one run finished in 58 s with a studio picture, a recipe and an edited README. The other, without the dependencies, stopped after 31 s, showed the setup command and asked.
+- Codex 0.180.0 installs the plugin from a local folder and lists it. No task was tried with it there, and nothing was installed from GitHub yet.
+
 **What the trials changed**
 
 - A `--json` answer contained the whole screenshot, 420 KB of it. Fixed and tested.

@@ -33,7 +33,7 @@ Tests that use a browser need Chrome or Edge and are skipped without one. Blende
 | `packages/bezelcraft` | Library and command line. `src/core` runs anywhere, `src/node` uses files |
 | `packages/live` | The 3D camera and page capture |
 | `packages/mcp` | The MCP server |
-| `skills/bezelcraft` | The agent skill |
+| `skills/device-mockups` | The agent skill |
 | `apps/gallery` | The website |
 | `scripts/asset-pipeline` | Blender models and studio scenes |
 

@@ -3,19 +3,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "3fbac122d95ff7c026433669e89cca3e338bdbee1697d57607b4447f8ce8b8a9"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "3fbac122d95ff7c026433669e89cca3e338bdbee1697d57607b4447f8ce8b8a9"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "9950b34bd075a730d8fbe4d616e57917aaba71d5e1032e3492f866968d14a70a"
     }
    ]
   },
@@ -33,7 +25,7 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
      "sha256": "7e78ad37217733498afbca8793fa0aabba5f3cbc24878117de1e961ece8c2181"
     }
    ]
@@ -52,8 +44,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "2201f6fd39fdc261757387af28dda49a26f3c01def0535961e86325c8b52dabf"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "9bc5403dd1280709ed90f2e063aaa0f1f0ebf0ce0bc1b7ad23e10705e6a4a63c"
     }
    ],
    "tent": [
@@ -61,8 +53,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "ba2c487ba20b4cafd15f2cce626996abfb612c6888c2e523472c6c35608fb947"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "870755a930f20e07ba5d238adf2b4fe1b54ff9705bb9f496d0ed2169af242564"
     }
    ]
   },
@@ -77,19 +69,11 @@
   "poses": {
    "open": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "7a957155165cac041336ae5704e28030f0ef8c075d5cef51148b95675323eded"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "7a957155165cac041336ae5704e28030f0ef8c075d5cef51148b95675323eded"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "147a1c2c53fbc32770dad8cfe1b955c04da4660fa97f4127000b056ee93cc826"
     }
    ]
   },
@@ -104,19 +88,11 @@
   "poses": {
    "open": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "f90ec4cf7a3117531da731e02c3f68db44db6835220b41245c54fe10a1f7dd76"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "f90ec4cf7a3117531da731e02c3f68db44db6835220b41245c54fe10a1f7dd76"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "8da3695020257e62ccc48c2fc9ca19df5d6c7977873ae2a2c53e48e6bfaab499"
     }
    ]
   },
@@ -134,8 +110,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "d3067642031e175b80886dc7fce35835cb0d469efdeb4987b4b021cad6b856e8"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "b307430024b7a44c2770f4af5aea1900aa407a64430e4b0591553e6427d66273"
     }
    ]
   },
@@ -153,8 +129,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "c8dbd1e47b795fd92a67a9d6d2df5c3c17cbf32e3acadc5a07972339a52b42b8"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "52a433b50fd278833330d1afc8bfb4603a65b8fbb772a7ed7918300a60403d9a"
     }
    ]
   },
@@ -169,19 +145,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "40cfcdd299308774a184877d8ad64888de063134503fb12f40b700e38490ecec"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "40cfcdd299308774a184877d8ad64888de063134503fb12f40b700e38490ecec"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "da66ee3d716a20baacdc49ab11bd5990e99f262904e3e1659fab3a1ae94e5a1b"
     }
    ]
   },
@@ -196,19 +164,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "19daa0a5c071160a8257c67a792ce5ef115833fa9ee9b64f45d821cb60f6c033"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "19daa0a5c071160a8257c67a792ce5ef115833fa9ee9b64f45d821cb60f6c033"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "e8f3e9457c0f24bd7c8ef1a867a66e6ea5fba71d57c8917d45ab87fc6c43384e"
     }
    ]
   },
@@ -226,8 +186,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "24fd20765cb6eaef66d0ccdabd061748364427d9dca3d2d67cdb91054859769b"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "bbf14b25848a909d29c18bf6cef28d4e3075cd06a4f59766786be00b793a8cfe"
     }
    ],
    "closed": [
@@ -235,8 +195,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "d06ef5dabc9d72c6339343a9c6d171a7e94cccac9f69aca00362af9d12dca521"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "336dffd723f2b8bd5b2f0c6f0eabb755daa21d240442f198538193b72dc86208"
     }
    ],
    "half": [
@@ -244,8 +204,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "8c16a34b9db7f07ee8006a423b00d4cd9ec327d7614c1084b6aa9aaaa82b622d"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "9289b882386697c91f777bc75969392fa8e93b451fc85af6725fa3bc2db04ca2"
     }
    ]
   },
@@ -263,8 +223,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "04f24a2b7fc21951afcb14bb86b061771c144805316a9e7998e3f53e9e44e299"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "681e4700d6485cf1ae35a19de37618bc95d5a0dd9c826059991630b5f5d048c4"
     }
    ],
    "closed": [
@@ -272,8 +232,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "668f27479f6afe568d22423d3befdaa24a281af18da2b9faf2f6d6e67280182a"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "d27be741112ee4ebb22b86a97d796ed15aac21ae104fc97a523741ff5502b3e1"
     }
    ],
    "book": [
@@ -281,8 +241,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "4abe27500f36c6a955a6b3a463002440984c75cf6eea24a367487343b7eefd58"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "ab224d16c6bee0d048136e6b4ab4c08051999de5c957855b03c0865ce1a05049"
     }
    ]
   },
@@ -297,19 +257,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "5809d11f3fc880e8b845d64d6561f93029e44f695c8287758d52d55b22616892"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "5809d11f3fc880e8b845d64d6561f93029e44f695c8287758d52d55b22616892"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "1f4b3ad1370464593cf3982772be71a1b267717fa59d7607b5a7d9dcb43971ba"
     }
    ]
   },
@@ -324,19 +276,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "dee4285d9ce156924dbec95bf55057c09b860ce6c14998edb604692b07c8228c"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "dee4285d9ce156924dbec95bf55057c09b860ce6c14998edb604692b07c8228c"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "e3fa1f2a14304fc2b868027816bb6a75f3b7a5d3bb5ddac8ae05646c7f509fa1"
     }
    ]
   },
@@ -351,19 +295,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "9301eadbfd1f48f5effe07944035e406878cbdaff0e0ade0b328cebffcec104e"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "9301eadbfd1f48f5effe07944035e406878cbdaff0e0ade0b328cebffcec104e"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "cf92be91823c5741a2f662e0afebe490270addb0658bbb4ee495ad88c9696ba7"
     }
    ]
   },
@@ -378,19 +314,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "5887c134d48181443615bd906e1e08ca38106e506dd2168052bcc8af350bc4c7"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "5887c134d48181443615bd906e1e08ca38106e506dd2168052bcc8af350bc4c7"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "f403c3c2efb71f93f41b24d9edb3cbd922ae90313439219b50176188daf14642"
     }
    ]
   },
@@ -405,19 +333,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "f92229f2d55e410fe8726a60c189d73e9a02a565d81200819443499afa48e92d"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "f92229f2d55e410fe8726a60c189d73e9a02a565d81200819443499afa48e92d"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "2441e5f4c42a4ae8aec1bf6d316c27a935f8407fc38dbec4039f418132d58086"
     }
    ]
   },
@@ -435,8 +355,8 @@
      "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of the sheet with every side after ports or buttons were moved. The full turn was not looked at again. An earlier separate AI review was of the file before this change",
-     "sha256": "ba7ddfad9f31c0afd8503b88e24b9869b8f7eddacfe1a373c71a61539947bd99"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "85057ab7055106c2d9cc8fd46d291d21c18283670c9d4df8f4eafbcd7a848fb7"
     }
    ]
   },
@@ -464,6 +384,13 @@
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
      "sha256": "8ef52440391233fb640f943b83618ef556116ef79b80fc5127a024676aa0a953"
+    },
+    {
+     "by": "Claude Code with Opus 5.6, made the changes",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "8ef52440391233fb640f943b83618ef556116ef79b80fc5127a024676aa0a953"
     }
    ]
   },
@@ -478,19 +405,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review beside photos of real devices of the same class",
-     "sha256": "e6ff7c1674b0cd4147b648f4505239115feb5e45c6928b5c37a92ad79ea33367"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "e6ff7c1674b0cd4147b648f4505239115feb5e45c6928b5c37a92ad79ea33367"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "6144810895f8f4c3252a86a0751d64f70dbff6552d700402c40e3fcc669d49ed"
     }
    ]
   },
@@ -505,19 +424,11 @@
   "poses": {
    "front": [
     {
-     "by": "Claude Code with Opus 5.6, made the models",
+     "by": "Claude Code with Opus 5.6, made the changes",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "f72d1a4f4895cf9ea87d3b53eb3133dc4f6e4edfd8aa4fa38f5c6db19d31b430"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "f72d1a4f4895cf9ea87d3b53eb3133dc4f6e4edfd8aa4fa38f5c6db19d31b430"
+     "note": "Self-review of the sheet with every side after the parts of real hardware were added. The full turn was rendered but not studied",
+     "sha256": "e8395143e44b84cb92ab561054e9197be960015f597855411f62a6a6aa7587e3"
     }
    ]
   },

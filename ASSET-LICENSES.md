@@ -26,7 +26,7 @@ The Bezelcraft name and logo identify this project. You may use them to refer to
 
 ## Manufacturers
 
-The devices are original designs. They are not copies of products and carry no brand. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer. CC0 covers rights the contributors hold; it does not grant trademark, design or patent rights that belong to others.
+The devices are drawn from scratch and carry no brand. They follow the size and layout of real hardware, and no file from a manufacturer is part of them. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer. CC0 covers rights the contributors hold; it does not grant trademark, design or patent rights that belong to others.
 
 ## Report a problem
 

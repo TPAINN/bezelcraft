@@ -76,8 +76,7 @@
       "shows": "One camera in the upper corner, with a microphone hole and a flash below it.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The flash sits beside the camera. The microphone hole is left out."
+      ]
     },
     "left": {
       "status": "confirmed",
@@ -91,8 +90,7 @@
       "shows": "A charging area for a pencil in the middle.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The pencil area is left out."
+      ]
     },
     "top": {
       "status": "confirmed",
@@ -113,7 +111,6 @@
     "The lit area in the drawing and the proportion of the pixels differ by about 0.3 percent. Our screen has the proportion of the pixels and stays within 0.1 mm of the drawing."
   ],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

@@ -47,7 +47,7 @@ try {
     for (let i = 0; i < RUNS; i++) runs.push(await once(args));
     console.log(`| ${name} | ${median(runs.map((r) => r.s)).toFixed(1)} s | ${Math.max(...runs.map((r) => r.s)).toFixed(1)} s | ${Math.round(median(runs.map((r) => r.mb)))} MB |`);
   }
-  const skill = await readFile(path.join(root, 'skills/bezelcraft/SKILL.md'), 'utf8');
+  const skill = await readFile(path.join(root, 'skills/device-mockups/SKILL.md'), 'utf8');
   console.log(`\nSKILL.md is ${skill.length} characters.`);
 } finally {
   await rm(dir, { recursive: true, force: true });

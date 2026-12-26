@@ -22,9 +22,11 @@ The strongest alternative was live 3D for everything, as other tools do. It woul
 
 The glass only adds light on top of a screenshot, and tone mapping is off. Tests fail if a flat colour moves by more than a few levels. Renderers tuned for drama usually wash out the interface that the picture is meant to show.
 
-## Generic devices only
+## Close to the real thing, without its name
 
-Named devices would attract more people. Manufacturers' own resources forbid redistribution inside a tool, and tracing a product carries trademark and design risk. The registry has fields for licensed exact models, so one can be added when its rights are clear.
+People want mockups that look like the hardware they know, so size, camera layout, ports and buttons follow published products. Names, logos, colour names, regulatory text and manufacturers' own artwork stay out, and no file from a manufacturer is redistributed.
+
+The cost is risk. The shape of a product can be protected as a design even without its logo, and the closer a device comes, the more that matters. The strongest alternative was to keep visibly different camera layouts and housings, which is safer and looks less real. A complaint from a rights holder or legal advice would change this decision. The registry has fields for licensed exact models, so one can be added when its rights are clear.
 
 ## The page never uploads
 

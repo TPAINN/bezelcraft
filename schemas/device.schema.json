@@ -225,7 +225,7 @@
                   },
                   "openings": {
                     "default": [],
-                    "maxItems": 12,
+                    "maxItems": 24,
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -254,7 +254,14 @@
                             "slot",
                             "screw",
                             "power",
-                            "network"
+                            "network",
+                            "lightning",
+                            "tray",
+                            "pad",
+                            "button",
+                            "light",
+                            "contact",
+                            "lock"
                           ]
                         },
                         "at": {
@@ -374,6 +381,259 @@
                     ],
                     "additionalProperties": false
                   },
+                  "rearLayout": {
+                    "type": "object",
+                    "properties": {
+                      "islands": {
+                        "default": [],
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "w": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "h": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "r": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "rise": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "base": {
+                              "type": "object",
+                              "properties": {
+                                "x": {
+                                  "type": "number"
+                                },
+                                "y": {
+                                  "type": "number"
+                                },
+                                "w": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 5000
+                                },
+                                "h": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 5000
+                                },
+                                "r": {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0,
+                                  "maximum": 5000
+                                }
+                              },
+                              "required": [
+                                "x",
+                                "y",
+                                "w",
+                                "h",
+                                "r"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "side": {
+                              "default": "metal",
+                              "type": "string",
+                              "enum": [
+                                "metal",
+                                "glass"
+                              ]
+                            },
+                            "top": {
+                              "default": "metal",
+                              "type": "string",
+                              "enum": [
+                                "metal",
+                                "glass"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "w",
+                            "h",
+                            "r",
+                            "rise"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "lenses": {
+                        "default": [],
+                        "maxItems": 5,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "r": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "rise": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "r",
+                            "rise"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "flash": {
+                        "type": "object",
+                        "properties": {
+                          "x": {
+                            "type": "number"
+                          },
+                          "y": {
+                            "type": "number"
+                          },
+                          "r": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 5000
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "r"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "dots": {
+                        "default": [],
+                        "maxItems": 8,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "r": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "mic",
+                                "sensor",
+                                "contact"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "r",
+                            "type"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "frontDots": {
+                    "default": [],
+                    "maxItems": 8,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number"
+                        },
+                        "y": {
+                          "type": "number"
+                        },
+                        "r": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "r"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "backPanel": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "y": {
+                        "type": "number"
+                      },
+                      "w": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "h": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "r": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "w",
+                      "h",
+                      "r"
+                    ],
+                    "additionalProperties": false
+                  },
                   "front": {
                     "default": "glass",
                     "type": "string",
@@ -448,6 +708,11 @@
                         "maximum": 5000
                       },
                       "h": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "y": {
                         "type": "number",
                         "exclusiveMinimum": 0,
                         "maximum": 5000
@@ -592,7 +857,7 @@
                   },
                   "openings": {
                     "default": [],
-                    "maxItems": 12,
+                    "maxItems": 24,
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -621,7 +886,14 @@
                             "slot",
                             "screw",
                             "power",
-                            "network"
+                            "network",
+                            "lightning",
+                            "tray",
+                            "pad",
+                            "button",
+                            "light",
+                            "contact",
+                            "lock"
                           ]
                         },
                         "at": {
@@ -699,6 +971,24 @@
                     "default": false,
                     "type": "boolean"
                   },
+                  "footShape": {
+                    "default": "long",
+                    "type": "string",
+                    "enum": [
+                      "long",
+                      "round"
+                    ]
+                  },
+                  "functionRow": {
+                    "default": 0.62,
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 1
+                  },
+                  "fingerprint": {
+                    "default": false,
+                    "type": "boolean"
+                  },
                   "feet": {
                     "type": "number",
                     "minimum": 0,
@@ -769,9 +1059,52 @@
                     "enum": [
                       "box",
                       "shell",
+                      "dome",
                       "lower",
                       "none"
                     ]
+                  },
+                  "bay": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number"
+                      },
+                      "w": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "h": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "depth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "w",
+                      "h",
+                      "depth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "blackFrame": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "chin": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "camera": {
+                    "default": false,
+                    "type": "boolean"
                   },
                   "mount": {
                     "type": "array",
@@ -793,7 +1126,7 @@
                   },
                   "openings": {
                     "default": [],
-                    "maxItems": 12,
+                    "maxItems": 24,
                     "type": "array",
                     "items": {
                       "type": "object",
@@ -822,7 +1155,14 @@
                             "slot",
                             "screw",
                             "power",
-                            "network"
+                            "network",
+                            "lightning",
+                            "tray",
+                            "pad",
+                            "button",
+                            "light",
+                            "contact",
+                            "lock"
                           ]
                         },
                         "at": {
@@ -878,9 +1218,11 @@
                         "type": "string",
                         "enum": [
                           "blade",
+                          "column",
                           "feet",
                           "loop",
-                          "plate"
+                          "plate",
+                          "sheet"
                         ]
                       },
                       "neck": {
@@ -1072,6 +1414,106 @@
                       "height"
                     ],
                     "additionalProperties": false
+                  },
+                  "sensors": {
+                    "default": "none",
+                    "type": "string",
+                    "enum": [
+                      "none",
+                      "windows",
+                      "lights"
+                    ]
+                  },
+                  "release": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "openings": {
+                    "default": [],
+                    "maxItems": 24,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "top",
+                            "bottom",
+                            "back"
+                          ]
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "usb-c",
+                            "usb-a",
+                            "hdmi",
+                            "displayport",
+                            "jack",
+                            "card",
+                            "magnetic",
+                            "hole",
+                            "slot",
+                            "screw",
+                            "power",
+                            "network",
+                            "lightning",
+                            "tray",
+                            "pad",
+                            "button",
+                            "light",
+                            "contact",
+                            "lock"
+                          ]
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "up": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "upright": {
+                          "type": "boolean"
+                        },
+                        "count": {
+                          "default": 1,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 40
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "tall": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "depth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        }
+                      },
+                      "required": [
+                        "side",
+                        "type",
+                        "at"
+                      ],
+                      "additionalProperties": false
+                    }
                   },
                   "crystal": {
                     "type": "number",
@@ -1270,6 +1712,49 @@
                           "cy",
                           "w",
                           "h"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "const": "notch"
+                          },
+                          "cx": {
+                            "type": "number"
+                          },
+                          "cy": {
+                            "type": "number"
+                          },
+                          "w": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 5000
+                          },
+                          "h": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 5000
+                          },
+                          "r": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 5000
+                          },
+                          "camera": {
+                            "default": 0,
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "type",
+                          "cx",
+                          "cy",
+                          "w",
+                          "h",
+                          "r"
                         ],
                         "additionalProperties": false
                       }

@@ -72,23 +72,21 @@
       "sources": [
         "drawing"
       ],
-      "ours": "A plain dark dome. The windows, metal areas and strap releases are left out."
+      "ours": "Sizes and places in the dome are our estimate."
     },
     "left": {
       "status": "confirmed",
       "shows": "Two groups of small speaker openings, one above the other.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The openings are left out."
+      ]
     },
     "right": {
       "status": "confirmed",
       "shows": "A crown on the upper half, a long flat button on the lower half, and a microphone hole between them.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The microphone hole is left out."
+      ]
     },
     "top": {
       "status": "confirmed",
@@ -111,6 +109,7 @@
   "different": [
     "Strap, buckle and crown texture are our own.",
     "The published width of 39 mm is rounded; the drawing gives the exact case width used here.",
+    "The parts in the sensor dome follow photos, not a drawing.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

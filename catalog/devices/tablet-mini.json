@@ -99,6 +99,13 @@
             "count": 8,
             "pitch": 2.566,
             "size": 1.76
+          },
+          {
+            "side": "right",
+            "type": "pad",
+            "at": 97.715,
+            "size": 25.53,
+            "tall": 2.93
           }
         ],
         "rearCamera": "single",
@@ -108,7 +115,30 @@
           "rise": 1.7,
           "inset": 5.2
         },
-        "front": "glass"
+        "front": "glass",
+        "rearLayout": {
+          "lenses": [
+            {
+              "x": 12.695,
+              "y": 12.695,
+              "r": 5.27,
+              "rise": 1.7
+            }
+          ],
+          "flash": {
+            "x": 12.695,
+            "y": 27.615,
+            "r": 1.875
+          },
+          "dots": [
+            {
+              "x": 12.695,
+              "y": 22.385,
+              "r": 0.4,
+              "type": "mic"
+            }
+          ]
+        }
       },
       "screens": [
         {
@@ -200,6 +230,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/tablet-mini.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/tablet-mini.json in the source repository. It is not a model of that product."
   }
 }

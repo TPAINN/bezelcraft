@@ -1,5 +1,5 @@
 ---
-name: bezelcraft
+name: device-mockups
 description: Put screenshots of an app or website into realistic device mockups (phone, foldable, tablet, laptop, monitor, browser window, watch, e-reader, TV) and save them as PNG, WebP, JPEG, SVG or GLB, rendered on this computer. Use when someone asks for a device mockup, device frame, README hero, app store style shot, social card, or a product image made from a screenshot or a local page.
 license: MIT
 compatibility: Needs Node.js 22.18 or newer. The optional 3D camera and page capture also need Chrome or Edge. Works offline once installed.
@@ -13,13 +13,15 @@ Bezelcraft is a command-line tool. It works on local files and uploads nothing.
 
 ## Before you start
 
-Check that it runs:
+This skill has a launcher that finds the tool in the user's project or in the plugin. Run it from the user's project folder. `<skill>` is the folder of this file:
 
 ```
-npx --no-install bezelcraft --version
+node "<skill>/scripts/bezelcraft.mjs" --version
 ```
 
-If that fails, stop and tell the user that the project needs the `bezelcraft` package. Ask before you install it. It is not on npm yet, so it has to come from a clone of the Bezelcraft repository: `npm run build` there, then `npm install --save-dev <clone>/packages/bezelcraft <clone>/packages/live` here. Do not make a stand-in picture some other way. Inside the clone itself, use `npm run bezelcraft -- <command>`.
+Every command below is written as `bezelcraft ...`. Run each one through the launcher.
+
+If it answers `E_SETUP`, the dependencies are missing. The hint holds the one command that fetches them. Show it to the user and ask before you run it. Do not make a stand-in picture some other way.
 
 Add `--json` to any command for one JSON object on stdout. On failure `ok` is `false` and `error` has `code`, `message` and usually `hint`. Follow the hint.
 
@@ -79,7 +81,7 @@ More detail: [commands and options](references/commands.md), [recipes](reference
 
 - Never stretch a screenshot. If the ratio is wrong, capture again at the right viewport, or use `--fit contain`. `--fit exact` fails instead of cropping.
 - Do not put real customer data, names, email addresses or keys in a mockup. If a screenshot shows any, tell the user and suggest demo data.
-- Devices are original and unbranded. They have the size of real hardware and are not models of a product. Do not call one an iPhone, Galaxy or MacBook, and do not add a logo to it.
+- Devices are unbranded. Their size, layout and ports follow real hardware closely, and they are not official models of any product. Do not call one an iPhone, Galaxy or MacBook, and do not add a logo to it.
 - Keep every path inside the project. The tool refuses paths outside it; do not widen `--root` to get around that without asking.
 - Existing files are kept. Use `--overwrite` only when replacing the user's earlier output is what they asked for.
 - Capturing a site that is not on this computer needs `--allow-origin <origin>`. Ask first.

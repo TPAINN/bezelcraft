@@ -4,7 +4,7 @@
   "lod": 0,
   "pose": "open",
   "compression": "none",
-  "triangles": 13592,
+  "triangles": 13748,
   "materials": 11,
   "textures": 0
  },
@@ -22,7 +22,7 @@
   "lod": 0,
   "pose": "open",
   "compression": "meshopt",
-  "triangles": 13592,
+  "triangles": 13748,
   "materials": 11,
   "textures": 0
  },
@@ -31,7 +31,7 @@
   "lod": 0,
   "pose": "closed",
   "compression": "none",
-  "triangles": 13096,
+  "triangles": 13252,
   "materials": 11,
   "textures": 0
  },
@@ -49,7 +49,7 @@
   "lod": 0,
   "pose": "closed",
   "compression": "meshopt",
-  "triangles": 13096,
+  "triangles": 13252,
   "materials": 11,
   "textures": 0
  },
@@ -58,7 +58,7 @@
   "lod": 0,
   "pose": "half",
   "compression": "none",
-  "triangles": 14374,
+  "triangles": 14530,
   "materials": 11,
   "textures": 0
  },
@@ -68,7 +68,7 @@
   "pose": "half",
   "compression": "none",
   "triangles": 1842,
-  "materials": 9,
+  "materials": 8,
   "textures": 0
  },
  {
@@ -76,7 +76,7 @@
   "lod": 0,
   "pose": "half",
   "compression": "meshopt",
-  "triangles": 14374,
+  "triangles": 14530,
   "materials": 11,
   "textures": 0
  }

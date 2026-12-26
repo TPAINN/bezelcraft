@@ -1,36 +1,57 @@
 ---
 title: Use with agents
-description: Give Claude Code, Codex and other agents the Bezelcraft skill or MCP server.
+description: Install the Bezelcraft plugin in Claude Code or Codex, or use its skill or MCP server in other agents.
 order: 2
 ---
 
 # Use with agents
 
-There are two ways, and they do the same work. Use the skill if your agent can run commands. Use the MCP server if it cannot, or if you want its file access limited to one folder.
+The plugin is the short way for Claude Code and Codex. It contains one skill, which teaches the agent to capture, render and check a mockup. Other agents can use the same skill as a folder, or the MCP server.
 
-Bezelcraft never edits your agent's settings. You add these yourself.
+## The plugin
 
-## The skill
+Claude Code, in a terminal:
 
-[`skills/bezelcraft`](../skills/bezelcraft/SKILL.md) follows the open [Agent Skills](https://agentskills.io) format. Run this in your own project, and adjust the path if the clone is not next to it. Claude Code reads `.claude/skills`:
+```text
+claude plugin install bezelcraft --marketplace TPAINN/bezelcraft
+```
+
+Codex, in a terminal:
+
+```text
+codex plugin marketplace add TPAINN/bezelcraft
+codex plugin add bezelcraft@bezelcraft
+```
+
+To try a clone on your computer instead, give its folder in place of `TPAINN/bezelcraft`.
+
+Then ask for what you want, for example: "Capture the home page on a phone and a laptop and make a hero image for the README."
+
+The first time, the agent asks to download the tool's dependencies into the plugin's own folder. Nothing is added to your project. An update of the plugin starts with a fresh folder, so it asks once more.
+
+## The skill alone
+
+[`skills/device-mockups`](../skills/device-mockups/SKILL.md) follows the open [Agent Skills](https://agentskills.io) format. Run this in your own project, and adjust the path if the clone is not next to it. Claude Code reads `.claude/skills`:
 
 ```powershell
-Copy-Item -Recurse ../bezelcraft/skills/bezelcraft .claude/skills/bezelcraft
+Copy-Item -Recurse ../bezelcraft/skills/device-mockups .claude/skills/device-mockups
 ```
 
 Codex reads `.agents/skills`:
 
 ```powershell
-Copy-Item -Recurse ../bezelcraft/skills/bezelcraft .agents/skills/bezelcraft
+Copy-Item -Recurse ../bezelcraft/skills/device-mockups .agents/skills/device-mockups
 ```
 
-Then ask for what you want, for example: "Capture the home page on a phone and a laptop and make a hero image for the README."
+A copied skill uses the `bezelcraft` package of your project. Without one, set `BEZELCRAFT_HOME` to the folder of a clone in which you ran `npm ci`.
 
 On Windows, keep the project in an ordinary folder. Codex's sandbox does not let Node.js read projects under `AppData`.
 
 The skill tells the agent to look at the picture before reporting, to keep private data out of screenshots, and to ask before capturing a site that is not on your computer.
 
 ## The MCP server
+
+Use it if your agent cannot run commands, or if you want its file access limited to one folder. Bezelcraft never edits your agent's settings; you add this yourself.
 
 The server speaks MCP over standard input and output. It opens no port. Until the packages are published, point your client at a clone:
 

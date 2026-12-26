@@ -31,14 +31,14 @@
         "rim": 1.2,
         "curve": 1900,
         "panel": 9.5,
-        "housing": "shell",
+        "housing": "dome",
         "mount": [
           100,
           100
         ],
         "stand": {
-          "type": "blade",
-          "neck": 84,
+          "type": "column",
+          "neck": 37,
           "drop": 118,
           "footWidth": 363,
           "footDepth": 240.43
@@ -89,8 +89,50 @@
             "side": "bottom",
             "type": "power",
             "at": 494
+          },
+          {
+            "side": "back",
+            "type": "button",
+            "at": 39,
+            "up": 37,
+            "size": 11
+          },
+          {
+            "side": "back",
+            "type": "button",
+            "at": 63,
+            "up": 37,
+            "size": 10
+          },
+          {
+            "side": "bottom",
+            "type": "lock",
+            "at": 526
+          },
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 183,
+            "count": 2,
+            "pitch": 26,
+            "depth": 5.4,
+            "tall": 2.9
+          },
+          {
+            "side": "bottom",
+            "type": "usb-a",
+            "at": 236,
+            "depth": 5.2,
+            "tall": 5
           }
-        ]
+        ],
+        "bay": {
+          "x": 259.5,
+          "w": 298,
+          "h": 106,
+          "depth": 38
+        },
+        "blackFrame": true
       },
       "screens": [
         {
@@ -164,6 +206,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-ultrawide.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-ultrawide.json in the source repository. It is not a model of that product."
   }
 }

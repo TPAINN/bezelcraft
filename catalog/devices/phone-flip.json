@@ -74,6 +74,37 @@
             "at": 25,
             "count": 1,
             "size": 1.1
+          },
+          {
+            "side": "left",
+            "type": "tray",
+            "at": 41.35,
+            "size": 15,
+            "tall": 2.1
+          },
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 46.6,
+            "size": 0.7
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 28,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 22,
+            "size": 1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 21.4,
+            "size": 0.8
           }
         ],
         "rearCamera": "none",
@@ -185,6 +216,42 @@
             "at": 25,
             "count": 1,
             "size": 1.1,
+            "depth": 10.45
+          },
+          {
+            "side": "left",
+            "type": "tray",
+            "at": 42,
+            "size": 15,
+            "tall": 2.1,
+            "depth": 3.25
+          },
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 36.6,
+            "size": 0.7,
+            "depth": 3.25
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 28,
+            "size": 0.8,
+            "depth": 3.25
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 22,
+            "size": 1,
+            "depth": 3.25
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 21.4,
+            "size": 0.8,
             "depth": 10.45
           }
         ],
@@ -307,6 +374,37 @@
             "at": 25,
             "count": 1,
             "size": 1.1
+          },
+          {
+            "side": "left",
+            "type": "tray",
+            "at": 41.35,
+            "size": 15,
+            "tall": 2.1
+          },
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 46.6,
+            "size": 0.7
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 28,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 22,
+            "size": 1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 21.4,
+            "size": 0.8
           }
         ],
         "rearCamera": "none",
@@ -407,6 +505,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-flip.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-flip.json in the source repository. It is not a model of that product."
   }
 }

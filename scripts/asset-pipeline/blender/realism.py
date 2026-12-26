@@ -1,0 +1,69 @@
+"""Surface detail for rendered pictures: grain, coatings and tiny unevenness that a small web model cannot carry.
+
+The exported models keep their plain materials. Only the plates and the photographs use this.
+"""
+import bpy
+
+
+def _grain(mat, size_mm, bump, rough=0.0, stretch=None):
+    """Fine noise on the surface. `size_mm` is the size of a grain, `rough` how much the shine varies."""
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    p = nodes["Principled BSDF"]
+    if p.inputs["Normal"].is_linked:
+        return
+    where = nodes.new("ShaderNodeTexCoord")
+    noise = nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 1000 / size_mm
+    noise.inputs["Detail"].default_value = 2
+    source = where.outputs["Object"]
+    if stretch:
+        mapping = nodes.new("ShaderNodeMapping")
+        mapping.inputs["Scale"].default_value = stretch
+        links.new(source, mapping.inputs["Vector"])
+        source = mapping.outputs["Vector"]
+    links.new(source, noise.inputs["Vector"])
+    b = nodes.new("ShaderNodeBump")
+    b.inputs["Strength"].default_value = bump
+    b.inputs["Distance"].default_value = size_mm * 0.0002
+    links.new(noise.outputs["Fac"], b.inputs["Height"])
+    links.new(b.outputs["Normal"], p.inputs["Normal"])
+    if rough:
+        r = p.inputs["Roughness"].default_value
+        spread = nodes.new("ShaderNodeMapRange")
+        spread.inputs["To Min"].default_value, spread.inputs["To Max"].default_value = max(0.02, r - rough), r + rough
+        wide = nodes.new("ShaderNodeTexNoise")
+        wide.inputs["Scale"].default_value = 1000 / (size_mm * 60)
+        links.new(where.outputs["Object"], wide.inputs["Vector"])
+        links.new(wide.outputs["Fac"], spread.inputs["Value"])
+        links.new(spread.outputs["Result"], p.inputs["Roughness"])
+
+
+def enrich():
+    """Refine every device material in the scene by its name."""
+    for mat in bpy.data.materials:
+        if not mat.use_nodes or "Principled BSDF" not in mat.node_tree.nodes or mat.get("bz_rich"):
+            continue
+        p = mat.node_tree.nodes["Principled BSDF"].inputs
+        kind = mat.name.split("_")[1] if mat.name.startswith("BZ_") else None
+        if kind in ("Body", "Chassis", "Trackpad"):
+            _grain(mat, 0.12, 0.22, 0.03)
+        elif kind == "Edge":
+            _grain(mat, 0.2, 0.05, 0.02)
+        elif kind == "Back":
+            # Etched glass: a soft surface with a clear layer deep below it.
+            _grain(mat, 0.08, 0.12, 0.02)
+        elif kind in ("Key", "KeyLight", "Grille", "Dark"):
+            _grain(mat, 0.1, 0.25)
+        elif kind == "Strap":
+            _grain(mat, 0.3, 0.2, 0.05)
+            p["Sheen Weight"].default_value, p["Sheen Roughness"].default_value = 0.08, 0.4
+        elif kind in ("Lens", "Coating"):
+            # The anti-reflection layer of a camera lens leaves a faint violet to green shine.
+            p["Thin Film Thickness"].default_value = 105 if kind == "Lens" else 210
+            p["Thin Film IOR"].default_value = 1.36
+            p["IOR"].default_value = 1.6
+        elif kind == "Cut" or kind == "Glass":
+            p["Coat Weight"].default_value, p["Coat Roughness"].default_value = 0.4, 0.02
+        else:
+            continue
+        mat["bz_rich"] = True

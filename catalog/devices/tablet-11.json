@@ -100,6 +100,25 @@
             "count": 7,
             "pitch": 5.07,
             "size": 1.6
+          },
+          {
+            "side": "right",
+            "type": "pad",
+            "at": 124.86,
+            "size": 25.51,
+            "tall": 2.4
+          },
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 225.34,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 88.76,
+            "size": 0.8
           }
         ],
         "rearCamera": "single",
@@ -109,7 +128,105 @@
           "rise": 1.95,
           "inset": 5.9
         },
-        "front": "glass"
+        "front": "glass",
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 6.63,
+              "y": 6.63,
+              "w": 26.81,
+              "h": 26.81,
+              "r": 8.2,
+              "rise": 0.95,
+              "base": {
+                "x": 4.35,
+                "y": 4.35,
+                "w": 31.37,
+                "h": 31.37,
+                "r": 10.2
+              },
+              "top": "glass"
+            }
+          ],
+          "lenses": [
+            {
+              "x": 14.03,
+              "y": 14.03,
+              "r": 5.415,
+              "rise": 1.95
+            }
+          ],
+          "flash": {
+            "x": 26.82,
+            "y": 20.04,
+            "r": 3.35
+          },
+          "dots": [
+            {
+              "x": 14.03,
+              "y": 27,
+              "r": 4.2,
+              "type": "sensor"
+            },
+            {
+              "x": 26.82,
+              "y": 11.93,
+              "r": 1.8,
+              "type": "sensor"
+            },
+            {
+              "x": 26.82,
+              "y": 27.98,
+              "r": 0.86,
+              "type": "mic"
+            },
+            {
+              "x": 83.485,
+              "y": 237.7,
+              "r": 1.7,
+              "type": "contact"
+            },
+            {
+              "x": 88.755,
+              "y": 237.7,
+              "r": 1.7,
+              "type": "contact"
+            },
+            {
+              "x": 94.025,
+              "y": 237.7,
+              "r": 1.7,
+              "type": "contact"
+            }
+          ]
+        },
+        "frontDots": [
+          {
+            "x": 172.8,
+            "y": 103.55,
+            "r": 1.2
+          },
+          {
+            "x": 172.8,
+            "y": 110.8,
+            "r": 1.2
+          },
+          {
+            "x": 172.8,
+            "y": 123.75,
+            "r": 0.5
+          },
+          {
+            "x": 172.8,
+            "y": 133.5,
+            "r": 1.2
+          },
+          {
+            "x": 172.8,
+            "y": 140.3,
+            "r": 1.2
+          }
+        ]
       },
       "screens": [
         {
@@ -191,6 +308,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/tablet-11.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/tablet-11.json in the source repository. It is not a model of that product."
   }
 }

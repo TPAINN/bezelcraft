@@ -59,7 +59,10 @@
             "type": "jack",
             "at": 20
           }
-        ]
+        ],
+        "footShape": "round",
+        "functionRow": 0.92,
+        "fingerprint": true
       },
       "screens": [
         {
@@ -72,9 +75,19 @@
             "h": 188.69
           },
           "radius": 2.6,
-          "cutouts": [],
+          "cutouts": [
+            {
+              "type": "notch",
+              "cx": 152.05,
+              "cy": 11.5,
+              "w": 37,
+              "h": 6.6,
+              "r": 1.9,
+              "camera": 0
+            }
+          ],
           "safeArea": {
-            "top": 0,
+            "top": 7.4,
             "right": 0,
             "bottom": 0,
             "left": 0
@@ -133,6 +146,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-thin.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-thin.json in the source repository. It is not a model of that product."
   }
 }

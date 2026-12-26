@@ -84,7 +84,7 @@
       "sources": [
         "tour"
       ],
-      "ours": "The camera sits in the border, not in a notch."
+      "ours": "The size of the notch is our estimate."
     },
     "back": {
       "status": "unknown",
@@ -97,7 +97,6 @@
       "sources": [
         "tour"
       ],
-      "ours": "The air slot along the lower part of the edge is left out. It is in the drawing of the newer revision.",
       "unknown": "The distances along the edge are not published."
     },
     "right": {
@@ -106,7 +105,6 @@
       "sources": [
         "tour"
       ],
-      "ours": "The air slot along the lower part of the edge is left out. It is in the drawing of the newer revision.",
       "unknown": "The distances along the edge are not published."
     },
     "top": {
@@ -114,8 +112,7 @@
       "shows": "The keyboard between two speaker fields, with a fingerprint key in its upper corner and a large trackpad below.",
       "sources": [
         "tour"
-      ],
-      "ours": "The fingerprint key looks like the other keys."
+      ]
     },
     "bottom": {
       "status": "estimated",
@@ -123,7 +120,7 @@
       "sources": [
         "newer"
       ],
-      "ours": "Long feet and a row of air slots of our own, without screws.",
+      "ours": "Four round feet, and a row of air slots of our own. The screws are left out.",
       "unknown": "Whether the underside of this revision is the same."
     }
   },
@@ -131,8 +128,8 @@
     "The split of the thickness between lid, base and feet, the bezel widths and the port positions are not published for this revision. They follow the photos."
   ],
   "different": [
-    "No notch: the camera sits in the bezel.",
-    "The hinge, keys and speaker openings are our own.",
+    "The hinge and the lettering of the keys are our own.",
+    "The size of the notch is estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

@@ -6,7 +6,7 @@ This project follows [semantic versioning](https://semver.org). Devices and pres
 
 Devices
 
-- Every physical device is now measured. It has the size of a published product of its class: phones, tablets, watches and the e-reader within 0.1 mm, laptops, monitors and the television within 0.5 mm. The designs stay original. [Accuracy](docs/accuracy.md) shows the results and what is not known
+- Every physical device is now measured. It has the size of a published product of its class: phones, tablets, watches and the e-reader within 0.1 mm, laptops, monitors and the television within 0.5 mm. [Accuracy](docs/accuracy.md) shows the results and what is not known
 - New: a standard phone between the slim and the compact one
 - New: all-in-one desktop with a keyboard and mouse, and a convertible laptop that also stands like a tent
 - New poses: the clamshell half open on a table, the book foldable standing half open. They exist in 3D only
@@ -23,6 +23,8 @@ Devices
 - Silver and white devices keep their shading in the 3D camera instead of turning flat white
 - Each of the six sides of every physical device now has a record of what official pages and reviews show, with links, and says whether that is confirmed, estimated or unknown. [Accuracy](docs/accuracy.md) lists what is not known
 - Parts that contradicted those sources moved. Small tablet: the buttons and speakers on the upper edge were mirrored. Convertible laptop: order and side of the ports. Both monitors: number, order and direction of the ports. Ultrawide monitor: a wider foot, and the borders above and below the screen. Book foldable: the speaker is on the other half. Clamshell foldable: both buttons sit higher. E-reader: the USB-C port is on the side with the page keys, not at the bottom
+- Every device looks much closer to real hardware from every side. Phones: camera housings, flash, microphone and sensors in their real places, a notch or pill in the screen, SIM trays, screws and the right port. Tablets: camera housing, contacts and the charging area for a pencil. Laptops: a notch, round feet, a fingerprint key and air slots. Monitors: a domed back with its ports in a recess, and a column stand. Desktop computer: a sheet-metal stand and a plain area below the screen. Watches: sensors in the back and openings in the case
+- Glass, metal and lenses in the studio scenes have fine grain, small differences in gloss and a real lens coating
 
 Command line and library
 
@@ -35,6 +37,11 @@ Command line and library
 - A mockup can no longer be written over its own screenshot
 - `--json` answers and MCP results no longer contain the bytes of the screenshot. One answer was 420 KB long and is now under 1 KB
 - Error messages name files relative to the project. Before, a missing screenshot showed the full path on your computer
+
+Agents
+
+- A plugin for Claude Code and Codex, with the skill inside. It finds the tool in your project or in the plugin, and says what to run when something is missing
+- The skill is now called `device-mockups`. With many skills installed, an agent sees only their names, and "bezelcraft" did not say what it does
 
 MCP server
 

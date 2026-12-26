@@ -2,7 +2,7 @@
  * Makes the README pictures, the demo GIF, the social preview and the launch picture.
  * `gallery` needs a built site.
  * Every device in them is a file the toolkit rendered; Chrome only sets the type around it.
- *   npm run media:readme -- [banner] [demo] [tiles] [social] [launch] [phones] [gallery] [gif]
+ *   npm run media:readme -- [demo] [tiles] [social] [launch] [phones] [gallery] [gif]
  */
 import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, rm, stat } from 'node:fs/promises';
@@ -54,12 +54,6 @@ const cutout = async (id, MM, { finish, back } = {}) => {
   return { w: box.w * MM, h: box.h * MM, src: `data:image/png;base64,${png.toString('base64')}` };
 };
 
-if (want('banner')) {
-  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin-crate.png', 'tablet=examples/screens/tablet-11-crate.png', 'phone=examples/screens/phone-standard.png'], size: '2400x1350' });
-  await render({ recipe, out: '.cache/media/banner.png', root, catalog, overwrite: true });
-  await sharp(at('.cache/media/banner.png')).resize(2000).webp({ quality: 84, effort: 6 }).toFile(at('media/readme/banner.webp'));
-  await report('media/readme/banner.webp');
-}
 if (want('demo')) {
   await sharp(at('examples/screens/phone-slim.png')).resize({ height: 900 }).webp({ quality: 88 }).toFile(at('media/readme/before.webp'));
   await sharp(at('media/scenes/hero-phone.webp')).resize({ height: 900 }).webp({ quality: 86 }).toFile(at('media/readme/after.webp'));
@@ -84,11 +78,11 @@ if (want('social')) {
   const browser = await launch();
   const p = await page(browser, 1280, 640, `<style>${await styles()}
     main { position: relative; width: 1280px; height: 640px; }
-    img.mark { position: absolute; left: 64px; top: 52px; height: 46px; }
-    h1 { position: absolute; left: 62px; top: 140px; font: 650 62px/1.02 A; font-stretch: 112%; letter-spacing: -0.035em; width: 520px; }
-    p { position: absolute; left: 64px; top: 366px; width: 360px; font-size: 23px; line-height: 1.42; color: #3d4247; }
-    img.hero { position: absolute; right: -150px; top: 88px; width: 1010px; mask-image: linear-gradient(#000 84%, transparent 99%), linear-gradient(90deg, transparent, #000 6%); mask-composite: intersect; }
-  </style><main><img class="hero" src="${await data('media/site/hero-2000.webp', 'image/webp')}"><img class="mark" src="${await data('media/brand/wordmark-light.svg', 'image/svg+xml')}"><h1>Device mockups from one command</h1><p>Open devices. Renders on your computer. Works with coding agents.</p></main>`);
+    img.mark { position: absolute; right: 64px; top: 56px; height: 42px; }
+    h1 { position: absolute; left: 62px; top: 50px; font: 650 44px/1.1 A; font-stretch: 112%; letter-spacing: -0.035em; }
+    p { position: absolute; left: 64px; top: 112px; font-size: 24px; line-height: 1.4; color: #3d4247; }
+    body { background: #f2f2ef; } img.hero { position: absolute; left: 0; top: 92px; width: 1280px; mask-image: linear-gradient(transparent 2%, #000 12%); } main > :not(.hero) { z-index: 1; }
+  </style><main><img class="hero" src="${await data('media/brand/hero.webp', 'image/webp')}"><img class="mark" src="${await data('media/brand/wordmark-light.svg', 'image/svg+xml')}"><h1>Device mockups from one command</h1><p>Your screenshot in, a realistic picture out. Nothing is uploaded.</p></main>`);
   await p.screenshot({ path: at('media/brand/social-preview.png') });
   await sharp(at('media/brand/social-preview.png')).jpeg({ quality: 90, mozjpeg: true }).toFile(at('media/brand/social-preview.jpg'));
   await rm(at('media/brand/social-preview.png'));
@@ -126,15 +120,15 @@ if (want('launch')) {
   await browser.close();
 }
 if (want('phones')) {
-  // The phones people use now, at one scale: two with a pill-shaped camera area, two with a round hole.
+  // The phones people use now, at one scale: three with a pill-shaped camera area, one with a notch.
   const MM = 3.5;
   const row = [];
   for (const [id, options, name, note] of [
     ['phone-max', { finish: 'orange', back: true }, 'Large phone', 'Back, in orange'],
     ['phone-max', { finish: 'orange' }, 'Large phone', 'Pill camera area'],
     ['phone-standard', { finish: 'silver' }, 'Standard phone', 'Pill camera area'],
-    ['phone-slim', { finish: 'graphite' }, 'Slim phone', 'Round camera hole'],
-    ['phone-compact', { finish: 'sage' }, 'Compact phone', 'Round camera hole'],
+    ['phone-slim', { finish: 'graphite' }, 'Slim phone', 'Pill camera area'],
+    ['phone-compact', { finish: 'sage' }, 'Compact phone', 'Notch'],
   ]) {
     const c = await cutout(id, MM, options);
     row.push(`<figure style="width:${c.w}px"><img src="${c.src}" style="width:${c.w}px"><figcaption><b>${name}</b><br>${note}</figcaption></figure>`);

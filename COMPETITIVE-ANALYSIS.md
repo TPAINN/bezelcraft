@@ -47,7 +47,7 @@ Apple's design resources are the usual source of accurate frames. Their licence 
 | Gap | Answer |
 |---|---|
 | Devices as a library | One JSON file per device, in millimetres. Frame, mask, model and page size come from it |
-| Clear terms | Original generic devices only, CC0, with a provenance record for each |
+| Clear terms | Unbranded devices drawn from scratch, CC0, with a provenance record for each |
 | No graphics card | Flat scenes in pure Node.js, and studio scenes lit in advance in Blender |
 | Repeatability | Recipes with pinned versions, and checksums for every file |
 | Agents | One skill first, an MCP server second, both on the same commands |

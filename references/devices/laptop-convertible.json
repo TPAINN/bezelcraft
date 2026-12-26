@@ -133,7 +133,6 @@
         "sheet",
         "guide"
       ],
-      "ours": "The light is left out.",
       "unknown": "The distances along the edge were read from the picture, not from a published size."
     },
     "right": {
@@ -143,7 +142,6 @@
         "sheet",
         "guide"
       ],
-      "ours": "The power button and its light are left out.",
       "unknown": "The distances along the edge were read from the picture, not from a published size."
     },
     "top": {

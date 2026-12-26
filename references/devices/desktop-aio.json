@@ -82,8 +82,7 @@
       "shows": "A screen with a wide area below it, and a camera in the upper border.",
       "sources": [
         "tour"
-      ],
-      "ours": "The camera is left out. The bar of speaker holes is our own."
+      ]
     },
     "back": {
       "status": "confirmed",
@@ -91,7 +90,6 @@
       "sources": [
         "tour"
       ],
-      "ours": "The power inlet is left out.",
       "unknown": "The distances are not published."
     },
     "left": {
@@ -99,8 +97,7 @@
       "shows": "A headphone jack near the lower end.",
       "sources": [
         "tour"
-      ],
-      "ours": "The jack is left out."
+      ]
     },
     "right": {
       "status": "unknown",
@@ -118,7 +115,7 @@
       "sources": [
         "tour"
       ],
-      "ours": "The edge is plain. Our speaker bar is on the front.",
+      "ours": "Two rows of small holes for the speakers. Their number is our own.",
       "unknown": "The lower edge is not pictured, so number and shape of the openings are open."
     }
   },
@@ -126,7 +123,7 @@
     "Height and thickness of the housing, the bezel widths and the depth of the chin are not published. 383 mm and 11.5 mm are our estimates from the side view."
   ],
   "different": [
-    "A round-bar stand, a speaker bar in the chin, and our own keyboard and mouse.",
+    "Our own keyboard and mouse.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

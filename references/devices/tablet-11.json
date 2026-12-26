@@ -69,16 +69,14 @@
       "shows": "A screen with an even border. The camera and its sensors sit in the middle of the right long side.",
       "sources": [
         "drawing"
-      ],
-      "ours": "One camera, without the sensors beside it."
+      ]
     },
     "back": {
       "status": "confirmed",
       "shows": "A square housing in the upper corner with a camera, a flash and sensors, and three round contacts near the lower edge.",
       "sources": [
         "drawing"
-      ],
-      "ours": "One camera without a housing. The contacts are left out."
+      ]
     },
     "left": {
       "status": "confirmed",
@@ -92,16 +90,14 @@
       "shows": "Two volume buttons near the top, a charging area for a pencil in the middle, and a microphone hole lower down.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The pencil area and the microphone hole are left out."
+      ]
     },
     "top": {
       "status": "confirmed",
       "shows": "A row of speaker holes on each side, a microphone hole in the middle, and the top button at the right end.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The microphone hole is left out."
+      ]
     },
     "bottom": {
       "status": "confirmed",
@@ -113,8 +109,6 @@
   },
   "unknown": [],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
-    "No contacts on the back.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

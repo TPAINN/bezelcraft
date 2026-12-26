@@ -16,7 +16,7 @@ export interface ServerOptions {
 }
 
 const INSTRUCTIONS = `Bezelcraft puts the user's screenshots into device mockups on this computer. Nothing is uploaded.
-Typical flow: search_assets or list_presets, then render_mockup with a screenshot path inside the project. To get a screenshot at the right size, read the "capture" viewport from inspect_asset. Pass save_recipe so the user can render the same image again. Read "warnings" in every render result. Devices are original and unbranded; do not present them as a manufacturer's product.`;
+Typical flow: search_assets or list_presets, then render_mockup with a screenshot path inside the project. To get a screenshot at the right size, read the "capture" viewport from inspect_asset. Pass save_recipe so the user can render the same image again. Read "warnings" in every render result. Devices are unbranded; do not present them as a manufacturer's product.`;
 
 const file = (what: string) => z.string().min(1).max(500).describe(`${what}, relative to the project folder`);
 const READ = { readOnlyHint: true, idempotentHint: true, openWorldHint: false };

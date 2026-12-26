@@ -1,6 +1,6 @@
 # Device catalogue
 
-Generated from [`registry.json`](registry.json) by `npm run docs`. 21 devices and 22 presets, all original and unbranded.
+Generated from [`registry.json`](registry.json) by `npm run docs`. 21 devices and 22 presets, all unbranded.
 
 ## Phones
 
@@ -17,7 +17,7 @@ Generated from [`registry.json`](registry.json) by `npm run docs`. 21 devices an
 | Finishes | graphite, silver, brick |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-classic/2.0.0). For the web: 80 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-classic/2.0.0). For the web: 83 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-classic.json) |
 
@@ -34,7 +34,7 @@ Small 5.4-inch phone with straight sides and an offset camera. Shows that an int
 | Finishes | graphite, silver, sage |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-compact/2.0.0). For the web: 90 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-compact/2.0.0). For the web: 102 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-compact.json) |
 
@@ -51,7 +51,7 @@ Large 6.9-inch phone with rounded corners, a pill-shaped camera area and a camer
 | Finishes | graphite, silver, ink, orange |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-max/2.1.0). For the web: 117 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-max/2.1.0). For the web: 124 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-max.json) |
 
@@ -68,7 +68,7 @@ Very thin 6.5-inch phone with flat sides, even narrow bezels and a centred camer
 | Finishes | graphite, silver, sand |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-slim/2.0.0). For the web: 94 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-slim/2.0.0). For the web: 98 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-slim.json) |
 
@@ -85,7 +85,7 @@ Very thin 6.5-inch phone with flat sides, even narrow bezels and a centred camer
 | Finishes | graphite, silver, sand |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-standard/1.0.0). For the web: 104 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-standard/1.0.0). For the web: 108 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-standard.json) |
 
@@ -104,7 +104,7 @@ Tall 21:9 phone that folds in half, with a cover screen from edge to edge around
 | Finishes | graphite, silver, sand |
 | Poses | open, closed, half (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-flip/2.0.0). For the web: 85 KB and 86 KB and 102 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-flip/2.0.0). For the web: 87 KB and 88 KB and 104 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-flip.json) |
 
@@ -121,7 +121,7 @@ Foldable that opens like a book: an almost square 8-inch inner screen and a 6.5-
 | Finishes | graphite, silver |
 | Poses | open, closed, book (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-fold/2.0.0). For the web: 82 KB and 84 KB and 97 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-fold/2.0.0). For the web: 95 KB and 97 KB and 113 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-fold.json) |
 
@@ -140,7 +140,7 @@ Very thin 11-inch tablet with an even bezel and the camera on its long edge. Wor
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-11/2.0.0). For the web: 84 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-11/2.0.0). For the web: 107 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tablet-11.json) |
 
@@ -157,7 +157,7 @@ Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side 
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-13/2.0.0). For the web: 93 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-13/2.0.0). For the web: 107 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tablet-13.json) |
 
@@ -174,7 +174,7 @@ Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side 
 | Finishes | graphite, silver, sage |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-mini/2.0.0). For the web: 85 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-mini/2.0.0). For the web: 87 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tablet-mini.json) |
 
@@ -210,7 +210,7 @@ Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side 
 | Finishes | ink, silver, graphite |
 | Poses | laptop, tent (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-convertible/2.0.0). For the web: 123 KB and 137 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-convertible/2.0.0). For the web: 137 KB and 156 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-convertible.json) |
 
@@ -227,7 +227,7 @@ Large 16.2-inch laptop with a deeper base, speakers beside the keys and more por
 | Finishes | graphite, silver |
 | Poses | open |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-studio/2.0.0). For the web: 130 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-studio/2.0.0). For the web: 154 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-studio.json) |
 
@@ -244,7 +244,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | silver, graphite |
 | Poses | open |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-thin/2.0.0). For the web: 119 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-thin/2.0.0). For the web: 143 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-thin.json) |
 
@@ -263,7 +263,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | silver, graphite, sage |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/desktop-aio/2.0.0). For the web: 147 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/desktop-aio/2.0.0). For the web: 156 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/desktop-aio.json) |
 
@@ -280,7 +280,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | silver, graphite |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-27/2.0.0). For the web: 62 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-27/2.0.0). For the web: 81 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/monitor-27.json) |
 
@@ -297,7 +297,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | silver, graphite |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-ultrawide/2.0.0). For the web: 90 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-ultrawide/2.0.0). For the web: 101 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/monitor-ultrawide.json) |
 
@@ -333,7 +333,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/watch-round/2.0.0). For the web: 93 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/watch-round/2.0.0). For the web: 105 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/watch-round.json) |
 
@@ -350,7 +350,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/watch-square/2.0.0). For the web: 98 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/watch-square/2.0.0). For the web: 106 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/watch-square.json) |
 

@@ -6,7 +6,7 @@ order: 9
 
 # Accuracy
 
-Each physical device is an original, unbranded design with the measured size of a published product of its class. It is **not a model of that product**: camera layouts, housings, stands, textures and colours are our own.
+Each physical device is unbranded and has the measured size of a published product of its class. Camera layout, ports, buttons and openings follow the same product, as far as public sources show them. It is **not an official or exact model**: no manufacturer made, checked or approved it, and what we could not confirm is listed below.
 
 In a device file this is `fidelity: measured`. The browser window is `generic`. No device is `licensed-exact`.
 
@@ -31,24 +31,24 @@ Measurements within tolerance: 468 of 468. Physical devices with all four checks
 
 | Device | Measurements within tolerance | Largest difference from a published size | Allowed | Screen | Every side | Overall |
 |---|---|---|---|---|---|---|
-| [Classic phone](../references/README.md#classic-phone) | 39 of 39 | 0.04 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
-| [Compact phone](../references/README.md#compact-phone) | 39 of 39 | 0.01 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
-| [Large phone](../references/README.md#large-phone) | 39 of 39 | 0.03 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
-| [Slim phone](../references/README.md#slim-phone) | 39 of 39 | 0.02 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
-| [Standard phone](../references/README.md#standard-phone) | 39 of 39 | 0.05 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
+| [Classic phone](../references/README.md#classic-phone) | 39 of 39 | 0.04 mm | 0.1 mm | Size and shape | Self-review only | Partial |
+| [Compact phone](../references/README.md#compact-phone) | 39 of 39 | 0.01 mm | 0.1 mm | Size and shape | Self-review only | Partial |
+| [Large phone](../references/README.md#large-phone) | 39 of 39 | 0.03 mm | 0.1 mm | Size and shape | Self-review only | Partial |
+| [Slim phone](../references/README.md#slim-phone) | 39 of 39 | 0.02 mm | 0.1 mm | Size and shape | Self-review only | Partial |
+| [Standard phone](../references/README.md#standard-phone) | 39 of 39 | 0.05 mm | 0.1 mm | Size and shape | Self-review only | Partial |
 | [Clamshell foldable](../references/README.md#clamshell-foldable) | 28 of 28 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
 | [Book foldable](../references/README.md#book-foldable) | 28 of 28 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
-| [11-inch tablet](../references/README.md#11-inch-tablet) | 30 of 30 | 0.01 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
-| [13-inch tablet](../references/README.md#13-inch-tablet) | 17 of 17 | 0.03 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
+| [11-inch tablet](../references/README.md#11-inch-tablet) | 30 of 30 | 0.01 mm | 0.1 mm | Size and shape | Self-review only | Partial |
+| [13-inch tablet](../references/README.md#13-inch-tablet) | 17 of 17 | 0.03 mm | 0.1 mm | Size and shape | Self-review only | Partial |
 | [Small tablet](../references/README.md#small-tablet) | 29 of 29 | 0.05 mm | 0.1 mm | Size and shape | Self-review only | Partial |
 | [Convertible laptop](../references/README.md#convertible-laptop) | 20 of 20 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
-| [16-inch laptop](../references/README.md#16-inch-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
-| [Thin laptop](../references/README.md#thin-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
-| [All-in-one desktop](../references/README.md#all-in-one-desktop) | 11 of 11 | 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
-| [27-inch monitor](../references/README.md#27-inch-monitor) | 15 of 15 | 0.02 mm | 0.5 mm | Size and shape | Self-review only | Partial |
+| [16-inch laptop](../references/README.md#16-inch-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
+| [Thin laptop](../references/README.md#thin-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
+| [All-in-one desktop](../references/README.md#all-in-one-desktop) | 11 of 11 | 0.50 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
+| [27-inch monitor](../references/README.md#27-inch-monitor) | 15 of 15 | under 0.01 mm | 0.5 mm | Size and shape | Self-review only | Partial |
 | [Ultrawide monitor](../references/README.md#ultrawide-monitor) | 18 of 18 | 0.20 mm | 0.5 mm | Size and shape | Self-review only | Partial |
-| [Round watch](../references/README.md#round-watch) | 7 of 7 | 0 mm | 0.1 mm | Estimated from photos | Passed by a separate AI, no person yet | Partial |
-| [Square watch](../references/README.md#square-watch) | 25 of 25 | under 0.01 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
+| [Round watch](../references/README.md#round-watch) | 7 of 7 | 0 mm | 0.1 mm | Estimated from photos | Self-review only | Partial |
+| [Square watch](../references/README.md#square-watch) | 25 of 25 | under 0.01 mm | 0.1 mm | Size and shape | Self-review only | Partial |
 | [E-reader](../references/README.md#e-reader) | 10 of 10 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
 | [55-inch television](../references/README.md#55-inch-television) | 15 of 15 | 0.20 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
 
@@ -93,7 +93,7 @@ Not known yet:
 
 - 16-inch laptop, back: no source used here shows the outside of the lid or the hinge edge of this revision. Ours is a plain lid with one long hinge.
 - Thin laptop, back: no source used here shows the outside of the lid or the hinge edge. Ours is a plain lid with one long hinge.
-- Thin laptop, bottom: the pictures show only that there are feet. Their number and shape, and any openings, are not visible. Ours are our own.
+- Thin laptop, bottom: the pictures show only that there are feet. Their number and shape, and any openings, are not visible.
 - All-in-one desktop, right: no source used here shows the right edge. Ours is plain.
 - All-in-one desktop, top: no source used here shows the upper edge. Ours is plain.
 - E-reader, left: no source used here shows the thin edge clearly. Ours is plain.

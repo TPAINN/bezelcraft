@@ -169,8 +169,7 @@
       "sources": [
         "manual",
         "guide"
-      ],
-      "ours": "The tray is left out."
+      ]
     },
     "right": {
       "status": "confirmed",
@@ -179,7 +178,6 @@
         "manual",
         "guide"
       ],
-      "ours": "The microphone hole is left out.",
       "unknown": "The heights of both buttons were read from pictures, not from a published size."
     },
     "top": {
@@ -188,8 +186,7 @@
       "sources": [
         "manual",
         "guide"
-      ],
-      "ours": "Both holes are left out."
+      ]
     },
     "bottom": {
       "status": "confirmed",
@@ -197,15 +194,14 @@
       "sources": [
         "manual",
         "guide"
-      ],
-      "ours": "A second small hole on the left is left out."
+      ]
     }
   },
   "unknown": [
     "Corner curve, button positions, lens diameters and hinge cover size are not published. The buttons follow the pictures in the user guides, the rest follows the photos."
   ],
   "different": [
-    "Hinge cover, camera rings and button shapes are our own.",
+    "The hinge cover and the camera rings follow photos, not a drawing.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

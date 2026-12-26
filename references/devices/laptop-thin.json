@@ -77,7 +77,7 @@
       "sources": [
         "tour"
       ],
-      "ours": "The camera sits in the border, not in a notch."
+      "ours": "The size of the notch is our estimate."
     },
     "back": {
       "status": "unknown",
@@ -105,21 +105,21 @@
       "shows": "The keyboard, with a fingerprint key in its upper corner and a large trackpad below.",
       "sources": [
         "tour"
-      ],
-      "ours": "The fingerprint key looks like the other keys."
+      ]
     },
     "bottom": {
       "status": "unknown",
       "sources": [],
-      "unknown": "The pictures show only that there are feet. Their number and shape, and any openings, are not visible. Ours are our own."
+      "ours": "Four round feet, as on the 16-inch model of the same maker.",
+      "unknown": "The pictures show only that there are feet. Their number and shape, and any openings, are not visible."
     }
   },
   "unknown": [
     "The split of the thickness between lid, base and feet, the bezel widths and the port positions are not published. They follow the photos."
   ],
   "different": [
-    "No notch: the camera sits in the bezel.",
-    "The hinge, keys and speaker openings are our own.",
+    "The hinge and the lettering of the keys are our own.",
+    "The size of the notch is estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

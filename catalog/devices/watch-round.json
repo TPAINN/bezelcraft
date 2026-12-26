@@ -48,9 +48,34 @@
           "buttonWidth": 2.4
         },
         "dome": {
-          "radius": 13,
+          "radius": 15.6,
           "height": 0.9
-        }
+        },
+        "sensors": "lights",
+        "openings": [
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 27.2,
+            "size": 1
+          },
+          {
+            "side": "left",
+            "type": "contact",
+            "at": 17.6,
+            "count": 2,
+            "pitch": 5.8,
+            "size": 1.6
+          },
+          {
+            "side": "left",
+            "type": "slot",
+            "at": 28.4,
+            "count": 1,
+            "size": 4.2,
+            "tall": 0.8
+          }
+        ]
       },
       "screens": [
         {
@@ -128,6 +153,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-round.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-round.json in the source repository. It is not a model of that product."
   }
 }

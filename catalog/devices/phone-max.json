@@ -60,13 +60,6 @@
             "proud": 0.45
           },
           {
-            "side": "left",
-            "at": 119.55,
-            "length": 16.1,
-            "width": 2.56,
-            "proud": 0
-          },
-          {
             "side": "right",
             "at": 46.68,
             "length": 17.7,
@@ -116,6 +109,13 @@
             "type": "screw",
             "at": 45.91,
             "size": 1.5
+          },
+          {
+            "side": "left",
+            "type": "tray",
+            "at": 127.6,
+            "size": 16.1,
+            "tall": 2.56
           }
         ],
         "speaker": {
@@ -131,7 +131,72 @@
           "inset": 5
         },
         "front": "glass",
-        "back": "metal"
+        "back": "metal",
+        "backPanel": {
+          "x": 4.6,
+          "y": 51,
+          "w": 68.78,
+          "h": 107.8,
+          "r": 9.6
+        },
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 5,
+              "y": 5,
+              "w": 67.98,
+              "h": 38,
+              "r": 10,
+              "rise": 2.55,
+              "base": {
+                "x": 1.9,
+                "y": 1.9,
+                "w": 74.18,
+                "h": 46.6,
+                "r": 12.4
+              }
+            }
+          ],
+          "lenses": [
+            {
+              "x": 14.37,
+              "y": 14.37,
+              "r": 8.1,
+              "rise": 4.43
+            },
+            {
+              "x": 14.37,
+              "y": 33.61,
+              "r": 8.1,
+              "rise": 4.43
+            },
+            {
+              "x": 32.36,
+              "y": 23.99,
+              "r": 8.1,
+              "rise": 4.43
+            }
+          ],
+          "flash": {
+            "x": 64.16,
+            "y": 13.82,
+            "r": 3.4
+          },
+          "dots": [
+            {
+              "x": 64.16,
+              "y": 23.99,
+              "r": 0.6,
+              "type": "mic"
+            },
+            {
+              "x": 64.16,
+              "y": 34.16,
+              "r": 3.325,
+              "type": "sensor"
+            }
+          ]
+        }
       },
       "screens": [
         {
@@ -235,6 +300,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-max.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-max.json in the source repository. It is not a model of that product."
   }
 }

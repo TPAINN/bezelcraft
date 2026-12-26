@@ -74,7 +74,7 @@
       "sources": [
         "handson"
       ],
-      "ours": "A plain dark dome without sensors or contacts."
+      "ours": "Sizes and places in the dome are our estimate."
     },
     "left": {
       "status": "confirmed",
@@ -83,7 +83,7 @@
         "handson",
         "review"
       ],
-      "ours": "The whole side is plain.",
+      "ours": "Sizes and places are our estimate.",
       "unknown": "What each opening is for."
     },
     "right": {
@@ -92,7 +92,6 @@
       "sources": [
         "handson"
       ],
-      "ours": "The hole is left out.",
       "unknown": "The sizes and distances are not published."
     },
     "top": {
@@ -119,6 +118,7 @@
     "Height of the glass dome, crown size and strap width are not published."
   ],
   "different": [
+    "Sizes and places of the parts in the sensor dome are estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

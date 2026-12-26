@@ -76,8 +76,7 @@
       "shows": "Two cameras one above the other in a pill-shaped housing, with a microphone hole between them and the flash beside it.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The arrangement is our own, without the microphone hole."
+      ]
     },
     "left": {
       "status": "confirmed",
@@ -112,7 +111,6 @@
   },
   "unknown": [],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

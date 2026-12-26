@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "bezelcraft",
+  "description": "Device mockups from screenshots.",
+  "owner": { "name": "Bezelcraft contributors" },
+  "plugins": [
+    {
+      "name": "bezelcraft",
+      "source": "./",
+      "description": "Put screenshots of an app or website into realistic phone, tablet, laptop, monitor and watch mockups, rendered on your computer.",
+      "category": "design"
+    }
+  ]
+}

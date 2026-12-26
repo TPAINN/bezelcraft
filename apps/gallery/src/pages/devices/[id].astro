@@ -141,7 +141,7 @@ const drawn = (pose: string) => {
     <section class="wrap close" aria-labelledby="close-title">
       <h2 id="close-title">Compared with real hardware</h2>
       <div>
-        <p>An original design with the measured size of a published product of its class. It is not a model of that product. <a href={url('docs/accuracy/')}>How we measure</a></p>
+        <p>Unbranded, with the measured size and the layout of a published product of its class. It is not an official model of that product. <a href={url('docs/accuracy/')}>How we measure</a></p>
         <dl>
           {close.facts.map(([name, value]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}
           {close.unknown.length > 0 && <div><dt>Not known</dt><dd>{close.unknown.join(' ')}</dd></div>}

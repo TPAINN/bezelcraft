@@ -124,7 +124,49 @@
           "rise": 2.65,
           "inset": 5.2
         },
-        "front": "glass"
+        "front": "glass",
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 4.77,
+              "y": 4.46,
+              "w": 65.23,
+              "h": 23.66,
+              "r": 11.8,
+              "rise": 3.03,
+              "base": {
+                "x": 2.2,
+                "y": 2.2,
+                "w": 70.3,
+                "h": 32,
+                "r": 13.5
+              },
+              "side": "glass",
+              "top": "glass"
+            }
+          ],
+          "lenses": [
+            {
+              "x": 16.29,
+              "y": 16.29,
+              "r": 7.91,
+              "rise": 5.68
+            }
+          ],
+          "flash": {
+            "x": 58.42,
+            "y": 16.29,
+            "r": 3.15
+          },
+          "dots": [
+            {
+              "x": 51.34,
+              "y": 16.29,
+              "r": 1.15,
+              "type": "mic"
+            }
+          ]
+        }
       },
       "screens": [
         {
@@ -140,14 +182,15 @@
           "smoothing": 0.748,
           "cutouts": [
             {
-              "type": "circle",
+              "type": "pill",
               "cx": 37.35,
-              "cy": 7.9,
-              "r": 1.8
+              "cy": 8.92,
+              "w": 20.76,
+              "h": 6.07
             }
           ],
           "safeArea": {
-            "top": 10.4,
+            "top": 10.5,
             "right": 0,
             "bottom": 5.8,
             "left": 0
@@ -216,6 +259,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-slim.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-slim.json in the source repository. It is not a model of that product."
   }
 }

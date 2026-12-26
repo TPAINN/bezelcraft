@@ -69,16 +69,14 @@
       "shows": "A screen up to the border, a notch with the camera and sensors, and a receiver slot at the upper edge.",
       "sources": [
         "drawing"
-      ],
-      "ours": "A round camera hole instead of the notch."
+      ]
     },
     "back": {
       "status": "confirmed",
       "shows": "Two cameras set diagonally in a square housing, with a flash and a microphone hole.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The arrangement is our own, without the microphone hole."
+      ]
     },
     "left": {
       "status": "confirmed",
@@ -107,14 +105,11 @@
       "sources": [
         "drawing",
         "specs"
-      ],
-      "ours": "The port has the shape of USB-C."
+      ]
     }
   },
   "unknown": [],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
-    "The camera in the screen is a round hole in the corner, not a notch.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

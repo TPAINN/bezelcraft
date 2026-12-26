@@ -3,7 +3,7 @@
   "file": "lod0.glb",
   "lod": 0,
   "compression": "none",
-  "triangles": 11612,
+  "triangles": 11796,
   "materials": 12,
   "textures": 0
  },
@@ -19,7 +19,7 @@
   "file": "lod0.web.glb",
   "lod": 0,
   "compression": "meshopt",
-  "triangles": 11612,
+  "triangles": 11796,
   "materials": 12,
   "textures": 0
  }

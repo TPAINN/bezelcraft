@@ -70,7 +70,9 @@ for (const entry of catalog.registry.devices) {
         const crossing = x + (redness(x) - 0.5) / (redness(x) - redness(x + 1)) + 0.5;
         assert.ok(Math.abs(crossing - cx) <= 0.75, `centre line is ${(crossing - cx).toFixed(2)} px off`);
         // Just inside each edge is screenshot; just outside is hardware.
-        for (const [a, b, u, v, name] of [[1, 0, 0, 0.3, 'tl'], [-1, 0, 1, 0.3, 'tr'], [0, -1, 0.3, 1, 'bl']] as const) {
+        // A notch covers the middle of its edge, so look closer to the corner there.
+        const q = screen.cutouts.some((c) => c.type === 'notch') ? 0.2 : 0.3;
+        for (const [a, b, u, v, name] of [[1, 0, 0, q, 'tl'], [-1, 0, 1, q, 'tr'], [0, -1, q, 1, 'bl']] as const) {
           const [x, y] = inside(quad, u, v);
           if (distance(image.at(x + a * 2, y + b * 2), QUADRANTS[name]) > 8 && entry.id !== 'watch-round') assert.fail(`${name} edge does not reach the screen border`);
           assert.ok(distance(image.at(x - a * 3, y - b * 3), QUADRANTS[name]) > 40, `${name} leaks past the screen border`);

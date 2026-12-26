@@ -156,7 +156,7 @@
         "manual",
         "guide"
       ],
-      "ours": "Two cameras instead of three, with the flash inside the housing."
+      "ours": "Size and place of the housing are our estimate."
     },
     "left": {
       "status": "confirmed",
@@ -180,8 +180,7 @@
       "sources": [
         "manual",
         "guide"
-      ],
-      "ours": "The whole edge is plain."
+      ]
     },
     "bottom": {
       "status": "confirmed",
@@ -190,7 +189,6 @@
         "manual",
         "guide"
       ],
-      "ours": "One small hole is left out.",
       "unknown": "The distances along the edge were read from pictures, not from a published size."
     }
   },
@@ -198,8 +196,7 @@
     "Corner curve, button positions, lens diameters and hinge cover size are not published. Speaker and microphone follow the pictures in the user guides, the rest follows the photos."
   ],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
-    "Two rear lenses instead of three.",
+    "Size and place of the rear cameras and of their housing are estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

@@ -21,4 +21,4 @@ await render({ recipe, catalog, out: 'mockups/home.png' });
 
 Add `bezelcraft-live` for free 3D angles and page capture, or `bezelcraft-mcp` for a local MCP server.
 
-Needs Node.js 22.18 or newer. Code is MIT. Devices and scenes are CC0 1.0. The devices are original designs with the size of real hardware, and the project is not affiliated with any manufacturer.
+Needs Node.js 22.18 or newer. Code is MIT. Devices and scenes are CC0 1.0. The devices are unbranded and follow the size and layout of real hardware. The project is not affiliated with any manufacturer.

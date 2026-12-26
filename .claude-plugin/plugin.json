@@ -1,0 +1,17 @@
+{
+  "name": "bezelcraft",
+  "version": "0.2.0",
+  "description": "Put screenshots of an app or website into realistic phone, tablet, laptop, monitor and watch mockups, rendered on your computer.",
+  "author": {
+    "name": "Bezelcraft contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mockup",
+    "device-frame",
+    "screenshot",
+    "readme",
+    "design"
+  ],
+  "icon": "./media/brand/avatar.png"
+}

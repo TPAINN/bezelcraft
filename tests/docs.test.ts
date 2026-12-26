@@ -97,7 +97,7 @@ test('numbers of devices and scenes in the text are the real ones', async () => 
   const wrong: string[] = [];
   for (const [file, body] of text) {
     if (file === 'CHANGELOG.md') continue;
-    for (const [phrase, n, what] of body.matchAll(/\b(\d+) (?:open |generic |CC0 |original, unbranded )?(device mockups|device frames|devices|presets|scenes)\b/g)) {
+    for (const [phrase, n, what] of body.matchAll(/\b(\d+) (?:open |generic |CC0 |unbranded )?(device mockups|device frames|devices|presets|scenes)\b/g)) {
       if (Number(n) !== (/^dev/.test(what!) ? devices : presets).length) wrong.push(`${file}: ${phrase}`);
     }
   }

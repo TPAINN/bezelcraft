@@ -69,16 +69,14 @@
       "shows": "A screen up to the border, a pill-shaped camera area, and a receiver slot at the upper edge.",
       "sources": [
         "drawing"
-      ],
-      "ours": "A round camera hole instead of the pill."
+      ]
     },
     "back": {
       "status": "confirmed",
       "shows": "A raised pill-shaped area across the width with one camera, a microphone hole and a flash.",
       "sources": [
         "drawing"
-      ],
-      "ours": "The microphone hole is left out."
+      ]
     },
     "left": {
       "status": "confirmed",
@@ -112,8 +110,6 @@
   },
   "unknown": [],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
-    "The camera in the screen is a round hole, not a pill.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

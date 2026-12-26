@@ -107,7 +107,7 @@
       "sources": [
         "photos"
       ],
-      "ours": "The three quick-access ports in the lower border are left out."
+      "ours": "The part of the lower border that holds three ports is closed."
     },
     "back": {
       "status": "confirmed",
@@ -116,7 +116,7 @@
         "service",
         "photos"
       ],
-      "ours": "The button and the joystick are left out. The shape of the back is our own."
+      "ours": "A plain cover hides the mounting holes."
     },
     "left": {
       "status": "confirmed",
@@ -138,7 +138,7 @@
       "sources": [
         "service"
       ],
-      "ours": "A shorter row of slots sits on the back. The sensor is left out."
+      "ours": "The light sensor is left out."
     },
     "bottom": {
       "status": "confirmed",
@@ -147,7 +147,7 @@
         "service",
         "photos"
       ],
-      "ours": "The lock slot and the three ports at the front edge are left out.",
+      "ours": "The part with the three ports at the front edge is closed, so they are not visible.",
       "unknown": "The distances between the ports were read from pictures, not from a published size."
     }
   },
@@ -155,7 +155,7 @@
     "The split of the vertical bezel, the exact port positions and the thickness of the panel edge are not published. The ports follow the service manual, the rest follows the photos."
   ],
   "different": [
-    "The shape of the back shell, column and foot is our own.",
+    "The curve of the back, the column and the foot follow photos, not a drawing.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }
