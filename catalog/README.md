@@ -1,6 +1,6 @@
 # Device catalogue
 
-Generated from [`registry.json`](registry.json) by `npm run docs`. 20 devices and 21 presets, all original and unbranded.
+Generated from [`registry.json`](registry.json) by `npm run docs`. 21 devices and 22 presets, all original and unbranded.
 
 ## Phones
 
@@ -8,16 +8,16 @@ Generated from [`registry.json`](registry.json) by `npm run docs`. 20 devices an
 
 <img src="../media/readme/devices/phone-classic.webp" width="240" alt="Classic phone">
 
-5.5-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.
+4.7-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.
 
 | | |
 |---|---|
-| Id | `phone-classic@1.1.0` |
+| Id | `phone-classic@2.0.0` |
 | Screen | 9:16 |
 | Finishes | graphite, silver, brick |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-classic/1.1.0). For the web: 55 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-classic/2.0.0). For the web: 71 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-classic.json) |
 
@@ -25,16 +25,16 @@ Generated from [`registry.json`](registry.json) by `npm run docs`. 20 devices an
 
 <img src="../media/readme/devices/phone-compact.webp" width="240" alt="Compact phone">
 
-Small 5.6-inch phone with rounded sides and an offset camera. Shows that an interface works on a narrow screen.
+Small 5.4-inch phone with straight sides and an offset camera. Shows that an interface works on a narrow screen.
 
 | | |
 |---|---|
-| Id | `phone-compact@1.1.0` |
-| Screen | 1:2.11 |
+| Id | `phone-compact@2.0.0` |
+| Screen | 9:19.5 |
 | Finishes | graphite, silver, sage |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-compact/1.1.0). For the web: 56 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-compact/2.0.0). For the web: 76 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-compact.json) |
 
@@ -42,16 +42,16 @@ Small 5.6-inch phone with rounded sides and an offset camera. Shows that an inte
 
 <img src="../media/readme/devices/phone-max.webp" width="240" alt="Large phone">
 
-Tall 6.9-inch 20:9 phone with squared corners and flat sides. Fits long screens and large text.
+Large 6.9-inch phone with rounded corners, a centred camera and three rear lenses. Fits long screens and large text.
 
 | | |
 |---|---|
-| Id | `phone-max@1.1.0` |
-| Screen | 9:20 |
+| Id | `phone-max@2.0.0` |
+| Screen | 9:19.5 |
 | Finishes | graphite, silver, ink |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-max/1.1.0). For the web: 71 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-max/2.0.0). For the web: 97 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-max.json) |
 
@@ -59,18 +59,35 @@ Tall 6.9-inch 20:9 phone with squared corners and flat sides. Fits long screens 
 
 <img src="../media/readme/devices/phone-slim.webp" width="240" alt="Slim phone">
 
-Very thin 6.3-inch slab with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.
+Very thin 6.5-inch phone with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.
 
 | | |
 |---|---|
-| Id | `phone-slim@1.1.0` |
+| Id | `phone-slim@2.0.0` |
 | Screen | 9:19.5 |
 | Finishes | graphite, silver, sand |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-slim/1.1.0). For the web: 64 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-slim/2.0.0). For the web: 84 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-slim.json) |
+
+### Standard phone
+
+<img src="../media/readme/devices/phone-standard.webp" width="240" alt="Standard phone">
+
+6.3-inch phone with softly rounded edges, a pill-shaped camera area and two rear lenses. Matches the most common size of current phones.
+
+| | |
+|---|---|
+| Id | `phone-standard@1.0.0` |
+| Screen | 9:19.5 |
+| Finishes | graphite, silver, sand |
+| Poses | front |
+| Works with | flat scenes, 3D camera |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-standard/1.0.0). For the web: 91 KB |
+| Licence | CC0-1.0, no credit needed |
+| Source | [Device file](devices/phone-standard.json) |
 
 ## Foldables
 
@@ -78,16 +95,16 @@ Very thin 6.3-inch slab with flat sides, even narrow bezels and a centred camera
 
 <img src="../media/readme/devices/phone-flip.webp" width="240" alt="Clamshell foldable">
 
-Tall 22:9 phone that folds in half, with a square cover screen above two cameras. Open, closed, or standing half open in 3D.
+Tall 21:9 phone that folds in half, with a cover screen from edge to edge around two cameras. Open, closed, or standing half open in 3D.
 
 | | |
 |---|---|
-| Id | `phone-flip@1.1.0` |
-| Screen | 9:22 and 1:1 and 9:22 |
+| Id | `phone-flip@2.0.0` |
+| Screen | 9:21 and 1:1.11 and 9:21 |
 | Finishes | graphite, silver, sand |
 | Poses | open, closed, half (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-flip/1.1.0). For the web: 61 KB and 48 KB and 72 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-flip/2.0.0). For the web: 74 KB and 75 KB and 89 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-flip.json) |
 
@@ -95,16 +112,16 @@ Tall 22:9 phone that folds in half, with a square cover screen above two cameras
 
 <img src="../media/readme/devices/phone-fold.webp" width="240" alt="Book foldable">
 
-Foldable that opens like a book: an almost square 8-inch inner screen and a tall outer screen. Open, closed, or standing half open in 3D.
+Foldable that opens like a book: an almost square 8-inch inner screen and a 6.5-inch outer screen. Open, closed, or standing half open in 3D.
 
 | | |
 |---|---|
-| Id | `phone-fold@1.1.0` |
-| Screen | 1:1.08 and 9:20 and 1:1.08 |
+| Id | `phone-fold@2.0.0` |
+| Screen | 1:1.11 and 9:21 and 1:1.11 |
 | Finishes | graphite, silver |
 | Poses | open, closed, book (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/phone-fold/1.1.0). For the web: 73 KB and 67 KB and 88 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/phone-fold/2.0.0). For the web: 68 KB and 70 KB and 81 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/phone-fold.json) |
 
@@ -114,16 +131,16 @@ Foldable that opens like a book: an almost square 8-inch inner screen and a tall
 
 <img src="../media/readme/devices/tablet-11.webp" width="240" alt="11-inch tablet">
 
-Thin 3:2 tablet with an even bezel and the camera on its long edge. Works upright or on its side.
+Very thin 11-inch tablet with an even bezel and the camera on its long edge. Works upright or on its side.
 
 | | |
 |---|---|
-| Id | `tablet-11@1.1.0` |
-| Screen | 2:3 |
+| Id | `tablet-11@2.0.0` |
+| Screen | 1:1.45 |
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-11/1.1.0). For the web: 53 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-11/2.0.0). For the web: 72 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tablet-11.json) |
 
@@ -131,16 +148,16 @@ Thin 3:2 tablet with an even bezel and the camera on its long edge. Works uprigh
 
 <img src="../media/readme/devices/tablet-13.webp" width="240" alt="13-inch tablet">
 
-Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by-side layouts.
+Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side layouts.
 
 | | |
 |---|---|
-| Id | `tablet-13@1.1.0` |
+| Id | `tablet-13@2.0.0` |
 | Screen | 3:4 |
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-13/1.1.0). For the web: 62 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-13/2.0.0). For the web: 81 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tablet-13.json) |
 
@@ -148,16 +165,16 @@ Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by
 
 <img src="../media/readme/devices/tablet-mini.webp" width="240" alt="Small tablet">
 
-8.4-inch 16:10 tablet for reading, field work and one-handed use. Works upright or on its side.
+8.3-inch tablet for reading, field work and one-handed use. Works upright or on its side.
 
 | | |
 |---|---|
-| Id | `tablet-mini@1.1.0` |
-| Screen | 10:16 |
+| Id | `tablet-mini@2.0.0` |
+| Screen | 1:1.52 |
 | Finishes | graphite, silver, sage |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-mini/1.1.0). For the web: 50 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tablet-mini/2.0.0). For the web: 73 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tablet-mini.json) |
 
@@ -165,16 +182,16 @@ Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by
 
 <img src="../media/readme/devices/ereader.webp" width="240" alt="E-reader">
 
-6.8-inch 4:3 reader with a matte frame and a deeper chin. Best with high-contrast, mostly white screens.
+7-inch reader with a wide grip on one side, two page keys and a matte frame. Best with high-contrast, mostly white screens.
 
 | | |
 |---|---|
-| Id | `ereader@1.1.0` |
+| Id | `ereader@2.0.0` |
 | Screen | 3:4 |
 | Finishes | charcoal, chalk |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/ereader/1.1.0). For the web: 34 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/ereader/2.0.0). For the web: 57 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/ereader.json) |
 
@@ -184,16 +201,16 @@ Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by
 
 <img src="../media/readme/devices/laptop-convertible.webp" width="240" alt="Convertible laptop">
 
-13.5-inch 3:2 touch laptop whose lid turns all the way round. As a laptop, or standing like a tent in 3D for kiosks and demos.
+14-inch 16:10 touch laptop whose lid turns all the way round. As a laptop, or standing like a tent in 3D for kiosks and demos.
 
 | | |
 |---|---|
-| Id | `laptop-convertible@1.0.0` |
-| Screen | 3:2 and 3:2 |
+| Id | `laptop-convertible@2.0.0` |
+| Screen | 16:10 and 16:10 |
 | Finishes | ink, silver, graphite |
 | Poses | laptop, tent (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-convertible/1.0.0). For the web: 123 KB and 136 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-convertible/2.0.0). For the web: 123 KB and 137 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-convertible.json) |
 
@@ -201,16 +218,16 @@ Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by
 
 <img src="../media/readme/devices/laptop-studio.webp" width="240" alt="16-inch laptop">
 
-Large 16-inch 16:10 laptop with a deeper base and speakers beside the keys. For editors, analytics and other dense interfaces.
+Large 16.2-inch laptop with a deeper base, speakers beside the keys and more ports. For editors, analytics and other dense interfaces.
 
 | | |
 |---|---|
-| Id | `laptop-studio@1.1.0` |
-| Screen | 16:10 |
+| Id | `laptop-studio@2.0.0` |
+| Screen | 1.55:1 |
 | Finishes | graphite, silver |
 | Poses | open |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-studio/1.1.0). For the web: 129 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-studio/2.0.0). For the web: 130 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-studio.json) |
 
@@ -218,16 +235,16 @@ Large 16-inch 16:10 laptop with a deeper base and speakers beside the keys. For 
 
 <img src="../media/readme/devices/laptop-thin.webp" width="240" alt="Thin laptop">
 
-Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web apps and dashboards.
+Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow bezels. Good for web apps and dashboards.
 
 | | |
 |---|---|
-| Id | `laptop-thin@1.1.0` |
-| Screen | 16:10 |
+| Id | `laptop-thin@2.0.0` |
+| Screen | 1.54:1 |
 | Finishes | silver, graphite |
 | Poses | open |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-thin/1.1.0). For the web: 122 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-thin/2.0.0). For the web: 119 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-thin.json) |
 
@@ -237,16 +254,16 @@ Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web
 
 <img src="../media/readme/devices/desktop-aio.webp" width="240" alt="All-in-one desktop">
 
-24-inch 16:9 desktop computer with a speaker bar under the screen and a round-bar stand. The 3D model includes a blank keyboard and mouse.
+24-inch 16:9 desktop computer, about 12 mm thin, with a speaker bar in a deep chin and a round-bar stand. The 3D model includes a blank keyboard and mouse.
 
 | | |
 |---|---|
-| Id | `desktop-aio@1.0.0` |
+| Id | `desktop-aio@2.0.0` |
 | Screen | 16:9 |
 | Finishes | silver, graphite, sage |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/desktop-aio/1.0.0). For the web: 160 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/desktop-aio/2.0.0). For the web: 147 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/desktop-aio.json) |
 
@@ -254,16 +271,16 @@ Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web
 
 <img src="../media/readme/devices/monitor-27.webp" width="240" alt="27-inch monitor">
 
-16:9 desktop monitor with thin even bezels on a single blade stand. For full-size desktop apps and sites.
+27-inch 16:9 monitor with thin bezels, a curved back with a mounting plate, and a height-adjustable column. For full-size desktop apps and sites.
 
 | | |
 |---|---|
-| Id | `monitor-27@1.1.0` |
+| Id | `monitor-27@2.0.0` |
 | Screen | 16:9 |
 | Finishes | silver, graphite |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-27/1.1.0). For the web: 49 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-27/2.0.0). For the web: 62 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/monitor-27.json) |
 
@@ -271,16 +288,16 @@ Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web
 
 <img src="../media/readme/devices/monitor-ultrawide.webp" width="240" alt="Ultrawide monitor">
 
-34-inch 21.5:9 monitor for timelines, dashboards and side-by-side windows.
+34-inch 21:9 monitor with a truly curved screen (radius 1.9 m) for timelines, dashboards and side-by-side windows.
 
 | | |
 |---|---|
-| Id | `monitor-ultrawide@1.1.0` |
+| Id | `monitor-ultrawide@2.0.0` |
 | Screen | 21.5:9 |
 | Finishes | silver, graphite |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-ultrawide/1.1.0). For the web: 49 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-ultrawide/2.0.0). For the web: 89 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/monitor-ultrawide.json) |
 
@@ -288,16 +305,16 @@ Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web
 
 <img src="../media/readme/devices/tv-55.webp" width="240" alt="55-inch television">
 
-Large 16:9 television on two feet, with a very thin bezel. For streaming apps, signage and presentations.
+55-inch 16:9 television with a very thin upper panel on a wide central stand. For streaming apps, signage and presentations.
 
 | | |
 |---|---|
-| Id | `tv-55@1.1.0` |
+| Id | `tv-55@2.0.0` |
 | Screen | 16:9 |
 | Finishes | graphite |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/tv-55/1.1.0). For the web: 33 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/tv-55/2.0.0). For the web: 52 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/tv-55.json) |
 
@@ -307,16 +324,16 @@ Large 16:9 television on two feet, with a very thin bezel. For streaming apps, s
 
 <img src="../media/readme/devices/watch-round.webp" width="240" alt="Round watch">
 
-44 mm round smartwatch with lugs, a crown and a stitched strap. Content must stay inside the circle.
+41 mm round smartwatch with domed glass, lugs, a crown and a stitched strap. Content must stay inside the circle.
 
 | | |
 |---|---|
-| Id | `watch-round@1.1.0` |
+| Id | `watch-round@2.0.0` |
 | Screen | 1:1 |
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/watch-round/1.1.0). For the web: 93 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/watch-round/2.0.0). For the web: 97 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/watch-round.json) |
 
@@ -324,16 +341,16 @@ Large 16:9 television on two feet, with a very thin bezel. For streaming apps, s
 
 <img src="../media/readme/devices/watch-square.webp" width="240" alt="Square watch">
 
-Rounded-square smartwatch with a crown and a smooth sport strap. Shows more text than a round face.
+46 mm rounded-square smartwatch with a crown, glass that curves at the edge and a smooth sport strap. Shows more text than a round face.
 
 | | |
 |---|---|
-| Id | `watch-square@1.1.0` |
-| Screen | 1:1.22 |
+| Id | `watch-square@2.0.0` |
+| Screen | 5:6 |
 | Finishes | graphite, silver |
 | Poses | front |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/watch-square/1.1.0). For the web: 87 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/watch-square/2.0.0). For the web: 98 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/watch-square.json) |
 
@@ -372,6 +389,7 @@ Plain browser window with neutral controls and an empty address field. Light and
 | [`hero-phone`](../examples/recipes/hero-phone.recipe.json) | studio | phone | A phone floating at an angle above a pale surface, with a long soft shadow. |
 | [`isolated`](../examples/recipes/isolated.recipe.json) | flat | device | One device on a transparent background with a soft shadow. Drop it into any page or slide. |
 | [`landscape-phone`](../examples/recipes/landscape-phone.recipe.json) | studio | phone | A large phone on its side, leaning back on a round plinth. For games, video, music and camera apps. |
+| [`laptop-phone`](../examples/recipes/laptop-phone.recipe.json) | flat | laptop, phone | A laptop with a phone standing in front of it. The usual pair for a launch post or a landing page. |
 | [`overhead`](../examples/recipes/overhead.recipe.json) | studio | tablet, phone | Tablet and phone lying flat under low light, photographed from directly above. |
 | [`phone-row`](../examples/recipes/phone-row.recipe.json) | flat | left, right, center | Three phones side by side with the middle one larger, for walking through a flow. |
 | [`responsive`](../examples/recipes/responsive.recipe.json) | flat | laptop, tablet, phone | Laptop, tablet and phone in one line-up, for showing the same product at three sizes. |

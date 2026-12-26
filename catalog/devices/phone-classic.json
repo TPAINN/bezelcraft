@@ -4,16 +4,17 @@
   "id": "phone-classic",
   "name": "Classic phone",
   "category": "phone",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "5.5-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.",
+  "fidelity": "measured",
+  "summary": "4.7-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.",
   "tags": [
     "classic",
     "16-9",
     "round-edge",
     "wide-bezel",
-    "front-key"
+    "front-key",
+    "4-7-inch"
   ],
   "orientations": [
     "portrait",
@@ -25,56 +26,126 @@
       "label": "Front",
       "body": {
         "kind": "slab",
-        "width": 75.3,
-        "height": 148.98,
-        "depth": 7.9,
-        "radius": 10.2,
-        "rim": 1.2,
+        "width": 67.27,
+        "height": 138.44,
+        "depth": 7.31,
+        "radius": 10.24,
+        "smoothing": 0.57,
+        "rim": 1.73,
         "edge": "round",
+        "edgeCurve": {
+          "inset": 3.8,
+          "depth": 3.655,
+          "power": 2.1
+        },
         "buttons": [
           {
+            "side": "left",
+            "at": 14.755,
+            "length": 5.61,
+            "width": 2.24,
+            "proud": 0.42
+          },
+          {
+            "side": "left",
+            "at": 29.25,
+            "length": 10.62,
+            "width": 2.48,
+            "proud": 0.4
+          },
+          {
+            "side": "left",
+            "at": 41.86,
+            "length": 10.62,
+            "width": 2.48,
+            "proud": 0.4
+          },
+          {
             "side": "right",
-            "at": 36,
-            "length": 11
+            "at": 29.33,
+            "length": 10.62,
+            "width": 2.48,
+            "proud": 0.4
           },
           {
-            "side": "left",
-            "at": 32,
-            "length": 9.5
+            "side": "right",
+            "at": 44.885,
+            "length": 15.67,
+            "width": 2.3,
+            "proud": 0
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 33.63,
+            "size": 8.7,
+            "tall": 2.95
           },
           {
-            "side": "left",
-            "at": 44.5,
-            "length": 9.5
+            "side": "bottom",
+            "type": "hole",
+            "at": 10.26,
+            "count": 6,
+            "pitch": 2.544,
+            "size": 1.45
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 44.29,
+            "count": 6,
+            "pitch": 2.544,
+            "size": 1.45
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 27.24,
+            "size": 1.6
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 40.03,
+            "size": 1.6
           }
         ],
         "speaker": {
-          "w": 11,
-          "h": 0.6
+          "w": 11.87,
+          "h": 1.2,
+          "y": 9.16
         },
         "rearCamera": "single",
-        "front": "glass",
+        "rearCameraSize": {
+          "lens": 4.285,
+          "housing": 0,
+          "rise": 0.87,
+          "inset": 4
+        },
         "key": {
-          "w": 15.5,
-          "h": 4.6
-        }
+          "w": 14,
+          "h": 5.4
+        },
+        "front": "glass"
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 3.4,
-            "y": 13.6,
-            "w": 68.5,
-            "h": 121.78
+            "x": 4.385,
+            "y": 17.19,
+            "w": 58.5,
+            "h": 104.05
           },
-          "radius": 0.4,
+          "radius": 0.2,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 21,
-              "cy": 7.6,
+              "cx": 22.99,
+              "cy": 9.16,
               "r": 1.5
             }
           ],
@@ -89,7 +160,7 @@
               "width": 375,
               "height": 667
             },
-            "deviceScaleFactor": 3,
+            "deviceScaleFactor": 2,
             "isMobile": true,
             "hasTouch": true
           },
@@ -143,10 +214,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): front key, flush rear lens, brick finish."
+      "1.1.0 (2026-12-26): front key, flush rear lens, brick finish.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-classic.json in the source repository. It is not a model of that product."
   }
 }

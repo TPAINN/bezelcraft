@@ -2,83 +2,83 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "overhead",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "width": 3200,
   "height": 2400,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 422568,
-      "sha256": "a2c1ad23ecf157132be4653a06ec97f958ac3bce2d2950f08135e257d6f66806"
+      "bytes": 386426,
+      "sha256": "e82128812ba646b1a87e3dce50a4ad86548be6c6f4b3ea5749ff5b797903ec80"
     },
     "silver": {
       "file": "silver.webp",
-      "bytes": 370990,
-      "sha256": "d15749db6406a8fc24fa30341a2a4c4765ffd28ba38e945581cbf5abe608f267"
+      "bytes": 358228,
+      "sha256": "7184a653ae22dc59c3fc0ef3e26ea25a62a3de708acb3e5fd244bead9bfaf6e1"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 21560,
-    "sha256": "90fe6e0e6797f55aa83bf3b86aeb9460d1d0344711e5b279984726b4c87208ef"
+    "bytes": 22194,
+    "sha256": "a555be17e7729679587fef97d7e5301606c097093d65edb6be2473bf50ad2042"
   },
   "screens": [
     {
       "slot": "tablet",
       "device": "tablet-11",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "r",
       "quad": [
         [
-          887.623,
-          242.848
+          873.006,
+          233.352
         ],
         [
-          1875.389,
-          489.126
+          1893.066,
+          487.682
         ],
         [
-          1505.961,
-          1970.866
+          1524.07,
+          1967.698
         ],
         [
-          518.079,
-          1724.559
+          503.889,
+          1713.338
         ]
       ],
-      "aspect": 0.66667
+      "aspect": 0.68926
     },
     {
       "slot": "phone",
       "device": "phone-slim",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "g",
       "quad": [
         [
-          2255.781,
-          840.958
+          2257.264,
+          797.238
         ],
         [
-          2681.768,
-          947.168
+          2700.704,
+          907.8
         ],
         [
-          2451.714,
-          1870.167
+          2460.681,
+          1870.796
         ],
         [
-          2025.696,
-          1763.949
+          2017.207,
+          1760.225
         ]
       ],
-      "aspect": 0.46155
+      "aspect": 0.4605
     }
   ],
   "camera": {

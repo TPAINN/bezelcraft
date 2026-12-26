@@ -4,14 +4,16 @@
   "id": "ereader",
   "name": "E-reader",
   "category": "ereader",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "6.8-inch 4:3 reader with a matte frame and a deeper chin. Best with high-contrast, mostly white screens.",
+  "fidelity": "measured",
+  "summary": "7-inch reader with a wide grip on one side, two page keys and a matte frame. Best with high-contrast, mostly white screens.",
   "tags": [
     "e-paper",
     "matte",
-    "4-3",
+    "grip",
+    "page-keys",
+    "7-inch",
     "reading"
   ],
   "orientations": [
@@ -24,33 +26,61 @@
       "label": "Front",
       "body": {
         "kind": "slab",
-        "width": 122.8,
-        "height": 165.23,
-        "depth": 8,
-        "radius": 8.5,
-        "rim": 1.1,
+        "width": 144.6,
+        "height": 161,
+        "depth": 8.3,
+        "radius": 9,
+        "smoothing": 0.3,
+        "rim": 1.2,
         "edge": "round",
-        "buttons": [
+        "edgeCurve": {
+          "inset": 1.9,
+          "depth": 2.3,
+          "power": 2
+        },
+        "back": "grained",
+        "buttons": [],
+        "openings": [
           {
             "side": "bottom",
-            "at": 74,
-            "length": 9
+            "type": "usb-c",
+            "at": 124,
+            "size": 8.9,
+            "tall": 3.1
           }
         ],
         "rearCamera": "none",
-        "front": "matte"
+        "front": "matte",
+        "grip": {
+          "width": 34,
+          "depth": 5.2,
+          "keys": [
+            {
+              "x": 123.4,
+              "y": 46.5,
+              "w": 7,
+              "h": 31
+            },
+            {
+              "x": 123.4,
+              "y": 83.5,
+              "w": 7,
+              "h": 31
+            }
+          ]
+        }
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 9.6,
-            "y": 9.6,
-            "w": 103.6,
-            "h": 138.13
+            "x": 6.2,
+            "y": 9.38,
+            "w": 107.02,
+            "h": 142.24
           },
-          "radius": 0.6,
+          "radius": 0.4,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -60,8 +90,8 @@
           },
           "capture": {
             "viewport": {
-              "width": 618,
-              "height": 824
+              "width": 632,
+              "height": 840
             },
             "deviceScaleFactor": 2,
             "isMobile": true,
@@ -107,10 +137,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): model rebuilt with the shared 1.1 parts."
+      "1.1.0 (2026-12-26): model rebuilt with the shared 1.1 parts.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/ereader.json in the source repository. It is not a model of that product."
   }
 }

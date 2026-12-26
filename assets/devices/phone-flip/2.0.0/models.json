@@ -1,0 +1,83 @@
+[
+ {
+  "file": "open.lod0.glb",
+  "lod": 0,
+  "pose": "open",
+  "compression": "none",
+  "triangles": 12248,
+  "materials": 9,
+  "textures": 0
+ },
+ {
+  "file": "open.lod1.glb",
+  "lod": 1,
+  "pose": "open",
+  "compression": "none",
+  "triangles": 1852,
+  "materials": 7,
+  "textures": 0
+ },
+ {
+  "file": "open.lod0.web.glb",
+  "lod": 0,
+  "pose": "open",
+  "compression": "meshopt",
+  "triangles": 12248,
+  "materials": 9,
+  "textures": 0
+ },
+ {
+  "file": "closed.lod0.glb",
+  "lod": 0,
+  "pose": "closed",
+  "compression": "none",
+  "triangles": 11752,
+  "materials": 9,
+  "textures": 0
+ },
+ {
+  "file": "closed.lod1.glb",
+  "lod": 1,
+  "pose": "closed",
+  "compression": "none",
+  "triangles": 1904,
+  "materials": 7,
+  "textures": 0
+ },
+ {
+  "file": "closed.lod0.web.glb",
+  "lod": 0,
+  "pose": "closed",
+  "compression": "meshopt",
+  "triangles": 11752,
+  "materials": 9,
+  "textures": 0
+ },
+ {
+  "file": "half.lod0.glb",
+  "lod": 0,
+  "pose": "half",
+  "compression": "none",
+  "triangles": 13030,
+  "materials": 9,
+  "textures": 0
+ },
+ {
+  "file": "half.lod1.glb",
+  "lod": 1,
+  "pose": "half",
+  "compression": "none",
+  "triangles": 2034,
+  "materials": 8,
+  "textures": 0
+ },
+ {
+  "file": "half.lod0.web.glb",
+  "lod": 0,
+  "pose": "half",
+  "compression": "meshopt",
+  "triangles": 13030,
+  "materials": 9,
+  "textures": 0
+ }
+]

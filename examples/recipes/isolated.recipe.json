@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "device",
-      "device": "phone-fold@1.1.0",
+      "device": "phone-fold@2.0.0",
       "pose": "open",
       "finish": "graphite",
       "orientation": "portrait",

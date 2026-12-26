@@ -4,16 +4,17 @@
   "id": "phone-slim",
   "name": "Slim phone",
   "category": "phone",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Very thin 6.3-inch slab with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.",
+  "fidelity": "measured",
+  "summary": "Very thin 6.5-inch phone with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.",
   "tags": [
     "modern",
     "thin",
     "flat-edge",
     "punch-hole",
-    "narrow-bezel"
+    "narrow-bezel",
+    "6-5-inch"
   ],
   "orientations": [
     "portrait",
@@ -25,34 +26,104 @@
       "label": "Front",
       "body": {
         "kind": "slab",
-        "width": 71.5,
-        "height": 149.43,
-        "depth": 5.7,
-        "radius": 11.4,
-        "rim": 0.95,
+        "width": 74.7,
+        "height": 156.18,
+        "depth": 5.64,
+        "radius": 13,
+        "smoothing": 0.6,
+        "rim": 1.14,
         "edge": "flat",
+        "edgeCurve": {
+          "inset": 3,
+          "depth": 2.44,
+          "power": 4.1
+        },
         "buttons": [
           {
+            "side": "left",
+            "at": 30.63,
+            "length": 6.9,
+            "width": 2.35,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 42.63,
+            "length": 11.2,
+            "width": 2.35,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 56.83,
+            "length": 11.2,
+            "width": 2.35,
+            "proud": 0.45
+          },
+          {
             "side": "right",
-            "at": 46,
-            "length": 17
+            "at": 46.43,
+            "length": 17.8,
+            "width": 2.35,
+            "proud": 0.45
           },
           {
-            "side": "left",
-            "at": 40,
-            "length": 10.5
+            "side": "right",
+            "at": 96.22,
+            "length": 17.1,
+            "width": 2.53,
+            "proud": 0
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 37.35,
+            "size": 8.6,
+            "tall": 2.7
           },
           {
-            "side": "left",
-            "at": 53.5,
-            "length": 10.5
+            "side": "bottom",
+            "type": "hole",
+            "at": 24.34,
+            "count": 2,
+            "pitch": 1.99,
+            "size": 1.1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 48.38,
+            "count": 2,
+            "pitch": 1.98,
+            "size": 1.1
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 30.01,
+            "size": 1.5
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 44.7,
+            "size": 1.5
           }
         ],
         "speaker": {
-          "w": 9,
-          "h": 0.42
+          "w": 14.02,
+          "h": 0.45,
+          "y": 1.6
         },
         "rearCamera": "pill",
+        "rearCameraSize": {
+          "lens": 7.91,
+          "housing": 3.03,
+          "rise": 2.65,
+          "inset": 5.2
+        },
         "front": "glass"
       },
       "screens": [
@@ -60,30 +131,31 @@
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 2.35,
-            "y": 2.35,
-            "w": 66.8,
-            "h": 144.73
+            "x": 2.575,
+            "y": 2.575,
+            "w": 69.55,
+            "h": 151.03
           },
-          "radius": 9.1,
+          "radius": 10.425,
+          "smoothing": 0.748,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 35.75,
-              "cy": 7.3,
-              "r": 1.75
+              "cx": 37.35,
+              "cy": 7.9,
+              "r": 1.8
             }
           ],
           "safeArea": {
-            "top": 9.6,
+            "top": 10.4,
             "right": 0,
             "bottom": 5.8,
             "left": 0
           },
           "capture": {
             "viewport": {
-              "width": 390,
-              "height": 845
+              "width": 420,
+              "height": 912
             },
             "deviceScaleFactor": 3,
             "isMobile": true,
@@ -139,10 +211,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): body 5.7 mm deep instead of 7.8 mm; new rear housing."
+      "1.1.0 (2026-12-26): body 5.7 mm deep instead of 7.8 mm; new rear housing.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-slim.json in the source repository. It is not a model of that product."
   }
 }

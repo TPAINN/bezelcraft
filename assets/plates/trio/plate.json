@@ -2,111 +2,111 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "trio",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "width": 3200,
   "height": 1800,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 153200,
-      "sha256": "e0e9ab69ab0300922caa9cbdfdb93e5354034c5af4d87727d5a6975dd0c0f885"
+      "bytes": 153628,
+      "sha256": "195805a394979c2166b6a52ea0e9a856490a4b1fc2abc8df5f8d6d29b36b19cb"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 150762,
-      "sha256": "2bd366da7e84bb3f40e1c5e7a0a1f896bd6e785e88c8697ec336ce3a926cef85"
+      "bytes": 155854,
+      "sha256": "063aad9e6c32cf0ac465148c020e9b5bf7eca7e0cdeb1d1824b4eea3e7b52c12"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 21784,
-    "sha256": "fa2b68efd59f4d34bc43a47fed898e1ef2d182198a26eabecae37a043f79df70"
+    "bytes": 22140,
+    "sha256": "c0b4cecb596e658db9a5a8b3f4241ff21491b4263593779a1c5cd097f941c20f"
   },
   "screens": [
     {
       "slot": "laptop",
       "device": "laptop-thin",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "open",
       "screen": "main",
       "orientation": "landscape",
       "channel": "r",
       "quad": [
         [
-          830.657,
-          382.637
+          854.054,
+          396.388
         ],
         [
-          2086.252,
-          382.637
+          2062.799,
+          396.388
         ],
         [
-          2094.957,
-          1160.634
+          2071.095,
+          1175.584
         ],
         [
-          816.883,
-          1160.634
+          840.682,
+          1175.584
         ]
       ],
-      "aspect": 1.6
+      "aspect": 1.53845
     },
     {
       "slot": "tablet",
       "device": "tablet-11",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "g",
       "quad": [
         [
-          2085.465,
-          312.7
+          2073.755,
+          308.451
         ],
         [
-          2845.566,
-          324.213
+          2858.749,
+          320.246
         ],
         [
-          2803.993,
-          1479.102
+          2817.295,
+          1474.223
         ],
         [
-          2039.894,
-          1441.766
+          2028.176,
+          1435.792
         ]
       ],
-      "aspect": 0.66667
+      "aspect": 0.68926
     },
     {
       "slot": "phone",
       "device": "phone-slim",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "b",
       "quad": [
         [
-          441.817,
-          804.046
+          372.409,
+          771.213
         ],
         [
-          780.096,
-          793.405
+          725.21,
+          760.504
         ],
         [
-          808.733,
-          1521.879
+          754.942,
+          1520.31
         ],
         [
-          469.924,
-          1540.403
+          401.561,
+          1539.58
         ]
       ],
-      "aspect": 0.46155
+      "aspect": 0.4605
     }
   ],
   "camera": {

@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "round",
-      "device": "watch-round@1.1.0",
+      "device": "watch-round@2.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",
@@ -18,7 +18,7 @@
     },
     {
       "slot": "square",
-      "device": "watch-square@1.1.0",
+      "device": "watch-square@2.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",

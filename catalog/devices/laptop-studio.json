@@ -4,15 +4,15 @@
   "id": "laptop-studio",
   "name": "16-inch laptop",
   "category": "laptop",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Large 16-inch 16:10 laptop with a deeper base and speakers beside the keys. For editors, analytics and other dense interfaces.",
+  "fidelity": "measured",
+  "summary": "Large 16.2-inch laptop with a deeper base, speakers beside the keys and more ports. For editors, analytics and other dense interfaces.",
   "tags": [
     "large",
     "aluminium",
-    "16-10",
-    "16-inch"
+    "speakers",
+    "16-2-inch"
   ],
   "orientations": [
     "landscape"
@@ -23,28 +23,72 @@
       "label": "Open",
       "body": {
         "kind": "laptop",
-        "width": 358.5,
-        "height": 237.86,
-        "lidDepth": 5,
-        "radius": 11.5,
+        "width": 355.7,
+        "height": 240.8,
+        "lidDepth": 4.5,
+        "radius": 9.44,
+        "smoothing": 0.56,
         "rim": 0.85,
-        "deck": 248,
-        "baseDepth": 15.6,
+        "deck": 248.1,
+        "baseDepth": 11.3,
+        "feet": 1,
         "hinge": 109,
         "camera": true,
-        "speakers": true
+        "speakers": true,
+        "vents": true,
+        "trackpad": {
+          "w": 160,
+          "h": 99
+        },
+        "openings": [
+          {
+            "side": "left",
+            "type": "magnetic",
+            "at": 21
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 42
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 57
+          },
+          {
+            "side": "left",
+            "type": "jack",
+            "at": 72
+          },
+          {
+            "side": "right",
+            "type": "hdmi",
+            "at": 24
+          },
+          {
+            "side": "right",
+            "type": "usb-c",
+            "at": 46
+          },
+          {
+            "side": "right",
+            "type": "card",
+            "at": 70
+          }
+        ]
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 4.8,
-            "y": 8.8,
-            "w": 348.9,
-            "h": 218.06
+            "x": 5.05,
+            "y": 7.2,
+            "w": 345.6,
+            "h": 223.4
           },
-          "radius": 3.4,
+          "radius": 3.2,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -55,7 +99,7 @@
           "capture": {
             "viewport": {
               "width": 1728,
-              "height": 1080
+              "height": 1117
             },
             "deviceScaleFactor": 2,
             "isMobile": false,
@@ -101,10 +145,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): speaker openings beside the keyboard, rubber feet."
+      "1.1.0 (2026-12-26): speaker openings beside the keyboard, rubber feet.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-studio.json in the source repository. It is not a model of that product."
   }
 }

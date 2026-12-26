@@ -1,0 +1,83 @@
+[
+ {
+  "file": "open.lod0.glb",
+  "lod": 0,
+  "pose": "open",
+  "compression": "none",
+  "triangles": 10108,
+  "materials": 10,
+  "textures": 0
+ },
+ {
+  "file": "open.lod1.glb",
+  "lod": 1,
+  "pose": "open",
+  "compression": "none",
+  "triangles": 1700,
+  "materials": 8,
+  "textures": 0
+ },
+ {
+  "file": "open.lod0.web.glb",
+  "lod": 0,
+  "pose": "open",
+  "compression": "meshopt",
+  "triangles": 10108,
+  "materials": 10,
+  "textures": 0
+ },
+ {
+  "file": "closed.lod0.glb",
+  "lod": 0,
+  "pose": "closed",
+  "compression": "none",
+  "triangles": 10178,
+  "materials": 10,
+  "textures": 0
+ },
+ {
+  "file": "closed.lod1.glb",
+  "lod": 1,
+  "pose": "closed",
+  "compression": "none",
+  "triangles": 1824,
+  "materials": 8,
+  "textures": 0
+ },
+ {
+  "file": "closed.lod0.web.glb",
+  "lod": 0,
+  "pose": "closed",
+  "compression": "meshopt",
+  "triangles": 10178,
+  "materials": 10,
+  "textures": 0
+ },
+ {
+  "file": "book.lod0.glb",
+  "lod": 0,
+  "pose": "book",
+  "compression": "none",
+  "triangles": 10506,
+  "materials": 10,
+  "textures": 0
+ },
+ {
+  "file": "book.lod1.glb",
+  "lod": 1,
+  "pose": "book",
+  "compression": "none",
+  "triangles": 1786,
+  "materials": 9,
+  "textures": 0
+ },
+ {
+  "file": "book.lod0.web.glb",
+  "lod": 0,
+  "pose": "book",
+  "compression": "meshopt",
+  "triangles": 10506,
+  "materials": 10,
+  "textures": 0
+ }
+]

@@ -4,15 +4,17 @@
   "id": "watch-round",
   "name": "Round watch",
   "category": "watch",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "44 mm round smartwatch with lugs, a crown and a stitched strap. Content must stay inside the circle.",
+  "fidelity": "measured",
+  "summary": "41 mm round smartwatch with domed glass, lugs, a crown and a stitched strap. Content must stay inside the circle.",
   "tags": [
     "round",
     "wearable",
     "crown",
-    "stitched-strap"
+    "domed-glass",
+    "stitched-strap",
+    "41-mm"
   ],
   "orientations": [
     "portrait"
@@ -23,40 +25,57 @@
       "label": "Front",
       "body": {
         "kind": "watch",
-        "width": 44,
-        "height": 44,
-        "depth": 11,
-        "radius": 22,
-        "rim": 1.7,
-        "strapWidth": 22,
+        "width": 41,
+        "height": 41,
+        "depth": 11.4,
+        "radius": 20.5,
+        "rim": 1.1,
+        "edgeCurve": {
+          "inset": 4.7,
+          "depth": 5.7,
+          "power": 2
+        },
+        "strapWidth": 20,
         "strapLength": 34,
         "crown": true,
-        "strap": "stitched"
+        "strap": "stitched",
+        "controls": {
+          "crownAt": 0,
+          "crownRadius": 3.4,
+          "crownProud": 2,
+          "buttonAt": 9.6,
+          "buttonLength": 6.5,
+          "buttonWidth": 2.4
+        },
+        "dome": {
+          "radius": 13,
+          "height": 0.9
+        }
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 4.1,
-            "y": 4.1,
-            "w": 35.8,
-            "h": 35.8
+            "x": 4.3,
+            "y": 4.3,
+            "w": 32.4,
+            "h": 32.4
           },
-          "radius": 17.9,
+          "radius": 16.2,
           "cutouts": [],
           "safeArea": {
-            "top": 5.2,
-            "right": 5.2,
-            "bottom": 5.2,
-            "left": 5.2
+            "top": 4.75,
+            "right": 4.75,
+            "bottom": 4.75,
+            "left": 4.75
           },
           "capture": {
             "viewport": {
-              "width": 225,
-              "height": 225
+              "width": 204,
+              "height": 204
             },
-            "deviceScaleFactor": 3,
+            "deviceScaleFactor": 2,
             "isMobile": true,
             "hasTouch": true
           },
@@ -104,10 +123,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): closed strap with lugs, stitching and buckle; sensor back; ridged crown."
+      "1.1.0 (2026-12-26): closed strap with lugs, stitching and buckle; sensor back; ridged crown.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-round.json in the source repository. It is not a model of that product."
   }
 }

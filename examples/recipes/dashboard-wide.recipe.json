@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "monitor",
-      "device": "monitor-27@1.1.0",
+      "device": "monitor-27@2.0.0",
       "pose": "front",
       "finish": "silver",
       "orientation": "landscape",

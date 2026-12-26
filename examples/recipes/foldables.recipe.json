@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "book",
-      "device": "phone-fold@1.1.0",
+      "device": "phone-fold@2.0.0",
       "pose": "book",
       "finish": "graphite",
       "orientation": "portrait",
@@ -18,7 +18,7 @@
     },
     {
       "slot": "flip",
-      "device": "phone-flip@1.1.0",
+      "device": "phone-flip@2.0.0",
       "pose": "half",
       "finish": "graphite",
       "orientation": "portrait",

@@ -4,15 +4,15 @@
   "id": "laptop-thin",
   "name": "Thin laptop",
   "category": "laptop",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web apps and dashboards.",
+  "fidelity": "measured",
+  "summary": "Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow bezels. Good for web apps and dashboards.",
   "tags": [
     "modern",
+    "thin",
     "aluminium",
-    "16-10",
-    "14-inch"
+    "13-6-inch"
   ],
   "orientations": [
     "landscape"
@@ -23,25 +23,53 @@
       "label": "Open",
       "body": {
         "kind": "laptop",
-        "width": 312,
-        "height": 206.1,
-        "lidDepth": 4.4,
-        "radius": 9.5,
+        "width": 304.1,
+        "height": 207.6,
+        "lidDepth": 3.6,
+        "radius": 9.44,
+        "smoothing": 0.56,
         "rim": 0.85,
-        "deck": 218,
-        "baseDepth": 11.4,
+        "deck": 215,
+        "baseDepth": 6.9,
+        "feet": 0.8,
         "hinge": 108,
-        "camera": true
+        "camera": true,
+        "trackpad": {
+          "w": 121,
+          "h": 77
+        },
+        "openings": [
+          {
+            "side": "left",
+            "type": "magnetic",
+            "at": 21
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 40
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 54
+          },
+          {
+            "side": "right",
+            "type": "jack",
+            "at": 20
+          }
+        ]
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 5.2,
+            "x": 6.905,
             "y": 8.2,
-            "w": 301.6,
-            "h": 188.5
+            "w": 290.29,
+            "h": 188.69
           },
           "radius": 2.6,
           "cutouts": [],
@@ -53,8 +81,8 @@
           },
           "capture": {
             "viewport": {
-              "width": 1440,
-              "height": 900
+              "width": 1280,
+              "height": 832
             },
             "deviceScaleFactor": 2,
             "isMobile": false,
@@ -100,10 +128,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): rubber feet and a second port side."
+      "1.1.0 (2026-12-26): rubber feet and a second port side.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-thin.json in the source repository. It is not a model of that product."
   }
 }

@@ -4,14 +4,16 @@
   "id": "monitor-ultrawide",
   "name": "Ultrawide monitor",
   "category": "desktop",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "34-inch 21.5:9 monitor for timelines, dashboards and side-by-side windows.",
+  "fidelity": "measured",
+  "summary": "34-inch 21:9 monitor with a truly curved screen (radius 1.9 m) for timelines, dashboards and side-by-side windows.",
   "tags": [
     "ultrawide",
+    "curved",
+    "21-9",
     "34-inch",
-    "blade-stand"
+    "column-stand"
   ],
   "orientations": [
     "landscape"
@@ -22,30 +24,78 @@
       "label": "Front",
       "body": {
         "kind": "display",
-        "width": 812,
-        "height": 352.2,
-        "depth": 42,
-        "radius": 5.5,
-        "rim": 1.4,
+        "width": 815.7,
+        "height": 359.15,
+        "depth": 61.48,
+        "radius": 3,
+        "rim": 1.2,
+        "curve": 1900,
+        "panel": 9.5,
+        "housing": "shell",
+        "mount": [
+          100,
+          100
+        ],
         "stand": {
           "type": "blade",
-          "neck": 76,
-          "drop": 104,
+          "neck": 84,
+          "drop": 118,
           "footWidth": 300,
-          "footDepth": 214
-        }
+          "footDepth": 240.43
+        },
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "power",
+            "at": 250
+          },
+          {
+            "side": "bottom",
+            "type": "hdmi",
+            "at": 290
+          },
+          {
+            "side": "bottom",
+            "type": "displayport",
+            "at": 316
+          },
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 340,
+            "count": 2,
+            "pitch": 15
+          },
+          {
+            "side": "bottom",
+            "type": "usb-a",
+            "at": 376,
+            "count": 4,
+            "pitch": 19
+          },
+          {
+            "side": "bottom",
+            "type": "network",
+            "at": 458
+          },
+          {
+            "side": "bottom",
+            "type": "jack",
+            "at": 476
+          }
+        ]
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 8,
-            "y": 8,
-            "w": 796,
-            "h": 333.2
+            "x": 7.95,
+            "y": 9,
+            "w": 799.8,
+            "h": 334.8
           },
-          "radius": 0.6,
+          "radius": 0.4,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -55,10 +105,10 @@
           },
           "capture": {
             "viewport": {
-              "width": 2560,
-              "height": 1072
+              "width": 2752,
+              "height": 1152
             },
-            "deviceScaleFactor": 1.5,
+            "deviceScaleFactor": 1.25,
             "isMobile": false,
             "hasTouch": false
           },
@@ -102,10 +152,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): stand neck no longer passes through the housing; rounded foot, mounting collar, vents and cable opening."
+      "1.1.0 (2026-12-26): stand neck no longer passes through the housing; rounded foot, mounting collar, vents and cable opening.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-ultrawide.json in the source repository. It is not a model of that product."
   }
 }

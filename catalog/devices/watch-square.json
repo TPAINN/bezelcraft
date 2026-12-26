@@ -4,15 +4,16 @@
   "id": "watch-square",
   "name": "Square watch",
   "category": "watch",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Rounded-square smartwatch with a crown and a smooth sport strap. Shows more text than a round face.",
+  "fidelity": "measured",
+  "summary": "46 mm rounded-square smartwatch with a crown, glass that curves at the edge and a smooth sport strap. Shows more text than a round face.",
   "tags": [
     "square",
     "wearable",
     "crown",
-    "sport-strap"
+    "sport-strap",
+    "46-mm"
   ],
   "orientations": [
     "portrait"
@@ -23,26 +24,45 @@
       "label": "Front",
       "body": {
         "kind": "watch",
-        "width": 39,
+        "width": 39.76,
         "height": 46,
-        "depth": 10.8,
-        "radius": 10.8,
-        "rim": 1.25,
+        "depth": 9.7,
+        "radius": 11.54,
+        "smoothing": 0.723,
+        "rim": 1.275,
+        "edgeCurve": {
+          "inset": 5.4,
+          "depth": 4.85,
+          "power": 2.1
+        },
         "strapWidth": 24,
         "strapLength": 34,
-        "crown": true
+        "crown": true,
+        "controls": {
+          "crownAt": 8.66,
+          "crownRadius": 3.625,
+          "crownProud": 1.87,
+          "buttonAt": -6.245,
+          "buttonLength": 12.43,
+          "buttonWidth": 4.26
+        },
+        "dome": {
+          "radius": 13.3,
+          "height": 2.44
+        }
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 3.7,
-            "y": 3.7,
-            "w": 31.6,
-            "h": 38.6
+            "x": 3.655,
+            "y": 3.655,
+            "w": 32.45,
+            "h": 38.69
           },
-          "radius": 7.6,
+          "radius": 7.91,
+          "smoothing": 0.81,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -52,10 +72,10 @@
           },
           "capture": {
             "viewport": {
-              "width": 198,
-              "height": 242
+              "width": 208,
+              "height": 248
             },
-            "deviceScaleFactor": 3,
+            "deviceScaleFactor": 2,
             "isMobile": true,
             "hasTouch": true
           },
@@ -101,10 +121,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): closed sport strap with buckle; sensor back; ridged crown."
+      "1.1.0 (2026-12-26): closed sport strap with buckle; sensor back; ridged crown.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-square.json in the source repository. It is not a model of that product."
   }
 }

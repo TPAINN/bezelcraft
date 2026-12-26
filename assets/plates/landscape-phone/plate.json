@@ -2,55 +2,55 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "landscape-phone",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "width": 3200,
   "height": 1800,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "ink": {
       "file": "ink.webp",
-      "bytes": 167578,
-      "sha256": "f23559e60c148ab9800d90a895d625013dc6e53de61d193a5db09efeb7e28461"
+      "bytes": 166826,
+      "sha256": "e0b0210e5e3900c7dfb8b78e5eeb0630d81ba53b815dd51d8ee08e332d8c6547"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 162774,
-      "sha256": "278cb1113935e885cf241c402b4667d616e5618981a269d0e045ae1407ad0030"
+      "bytes": 163198,
+      "sha256": "4a3cf4047bddff2962695882f970bba8cfbce4ea01b2dc8342878fa6a32d159b"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 12326,
-    "sha256": "6847614148720935e6d60d637d5f3dac1e534304e8777355372fdda9690cf76f"
+    "bytes": 11944,
+    "sha256": "8392e740f663b8fd38dd51f8e35ce684a9ea0206ad11302e64c56c8061f6f146"
   },
   "screens": [
     {
       "slot": "phone",
       "device": "phone-max",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "landscape",
       "channel": "r",
       "quad": [
         [
-          754.559,
-          486.285
+          760.836,
+          472.16
         ],
         [
-          2262.644,
-          403.593
+          2255.006,
+          391.215
         ],
         [
-          2340.771,
-          1096.754
+          2334.152,
+          1093.801
         ],
         [
-          827.657,
-          1234.236
+          834.934,
+          1229.746
         ]
       ],
-      "aspect": 2.22225
+      "aspect": 2.1728
     }
   ],
   "camera": {

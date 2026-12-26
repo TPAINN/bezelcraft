@@ -1,0 +1,218 @@
+{
+  "$schema": "../../schemas/device.schema.json",
+  "schemaVersion": 1,
+  "id": "phone-standard",
+  "name": "Standard phone",
+  "category": "phone",
+  "version": "1.0.0",
+  "status": "stable",
+  "fidelity": "measured",
+  "summary": "6.3-inch phone with softly rounded edges, a pill-shaped camera area and two rear lenses. Matches the most common size of current phones.",
+  "tags": [
+    "modern",
+    "soft-edge",
+    "pill-cutout",
+    "narrow-bezel",
+    "6-3-inch"
+  ],
+  "orientations": [
+    "portrait",
+    "landscape"
+  ],
+  "poses": [
+    {
+      "id": "front",
+      "label": "Front",
+      "body": {
+        "kind": "slab",
+        "width": 71.45,
+        "height": 149.61,
+        "depth": 7.95,
+        "radius": 12.89,
+        "smoothing": 0.57,
+        "rim": 1,
+        "edge": "flat",
+        "edgeCurve": {
+          "inset": 2.3,
+          "depth": 2.2,
+          "power": 3.5
+        },
+        "buttons": [
+          {
+            "side": "left",
+            "at": 30.63,
+            "length": 6.9,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 42.63,
+            "length": 11.2,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 56.83,
+            "length": 11.2,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "right",
+            "at": 46.47,
+            "length": 17.7,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "right",
+            "at": 89.65,
+            "length": 17.1,
+            "width": 3.03,
+            "proud": 0
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 35.725,
+            "size": 8.99,
+            "tall": 3.14
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 19.71,
+            "count": 3,
+            "pitch": 2.255,
+            "size": 1.35
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 47.23,
+            "count": 5,
+            "pitch": 2.255,
+            "size": 1.35
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 28.8,
+            "size": 1.5
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 42.65,
+            "size": 1.5
+          }
+        ],
+        "speaker": {
+          "w": 14.46,
+          "h": 0.45,
+          "y": 1.45
+        },
+        "rearCamera": "row",
+        "rearCameraSize": {
+          "lens": 8,
+          "housing": 1.78,
+          "rise": 1.67,
+          "inset": 4.6
+        },
+        "front": "glass"
+      },
+      "screens": [
+        {
+          "id": "main",
+          "label": "Display",
+          "rect": {
+            "x": 2.44,
+            "y": 2.41,
+            "w": 66.57,
+            "h": 144.79
+          },
+          "radius": 10.45,
+          "smoothing": 0.703,
+          "cutouts": [
+            {
+              "type": "pill",
+              "cx": 35.725,
+              "cy": 7.79,
+              "w": 20.74,
+              "h": 6.07
+            }
+          ],
+          "safeArea": {
+            "top": 10.2,
+            "right": 0,
+            "bottom": 5.7,
+            "left": 0
+          },
+          "capture": {
+            "viewport": {
+              "width": 402,
+              "height": 874
+            },
+            "deviceScaleFactor": 3,
+            "isMobile": true,
+            "hasTouch": true
+          },
+          "mesh": {
+            "node": "screen_main",
+            "material": "BZ_Screen_main",
+            "uv": "0-1-upright"
+          }
+        }
+      ]
+    }
+  ],
+  "finishes": [
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "body": "#4b4b4f",
+      "shade": "#1a1a1c",
+      "light": "#97979d",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.34
+    },
+    {
+      "id": "silver",
+      "name": "Silver",
+      "body": "#c6c7ca",
+      "shade": "#85868b",
+      "light": "#f8f8f9",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.3
+    },
+    {
+      "id": "sand",
+      "name": "Sand",
+      "body": "#c9b8a0",
+      "shade": "#8a7a64",
+      "light": "#f1e6d6",
+      "bezel": "#08080a",
+      "metallic": 1,
+      "roughness": 0.34
+    }
+  ],
+  "warnings": [],
+  "provenance": {
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "author": "Bezelcraft contributors",
+    "sourceUrl": "scripts/asset-pipeline",
+    "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
+    "created": "2026-12-25",
+    "modifications": [],
+    "upstream": [],
+    "attributionRequired": false,
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-standard.json in the source repository. It is not a model of that product."
+  }
+}

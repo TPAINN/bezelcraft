@@ -36,10 +36,17 @@ export const projectPath = z
   .refine((p) => !/^([\\/]|[^\\/]*:)/.test(p) && !p.includes('\0'), { message: 'must be a relative path to a file in the project' });
 
 export const CATEGORIES = ['phone', 'foldable', 'tablet', 'laptop', 'desktop', 'browser', 'watch', 'ereader', 'tv'] as const;
-export const FIDELITY = ['generic', 'approximate', 'licensed-exact'] as const;
+/**
+ * measured = an original, unbranded design whose size, screen and edges were checked
+ * against a published product. It is still not a model of that product.
+ */
+export const FIDELITY = ['generic', 'measured', 'approximate', 'licensed-exact'] as const;
 export const STATUS = ['stable', 'beta', 'deprecated'] as const;
 /** Asset licences this registry accepts. Anything else is rejected by validation. */
 export const ASSET_LICENSES = ['CC0-1.0', 'CC-BY-4.0', 'MIT', 'Apache-2.0', 'OFL-1.1'] as const;
+
+/** How gradually a corner turns: 0 is a plain arc, 1 spreads the turn over twice the radius. Most current hardware is near 0.6. */
+const smoothing = z.number().min(0).max(1).optional();
 
 export const cutoutSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('circle'), cx: mm, cy: mm, r: mmPos }),
@@ -53,6 +60,8 @@ export const screenSchema = z.strictObject({
   rect: z.strictObject({ x: mm, y: mm, w: mmPos, h: mmPos }),
   /** Corner radius of the active area in mm. */
   radius: z.number().min(0).max(1000),
+  /** See `smoothing` on the body. */
+  smoothing,
   /** Different radius for the two bottom corners, for browser windows. */
   radiusBottom: z.number().min(0).max(1000).optional(),
   /** Hardware that covers the active area. */
@@ -75,7 +84,34 @@ export const screenSchema = z.strictObject({
   mesh: z.strictObject({ node: z.string(), material: z.string(), uv: z.literal('0-1-upright') }).optional(),
 });
 
-const button = z.strictObject({ side: z.enum(['left', 'right', 'top', 'bottom']), at: mm, length: mmPos });
+const button = z.strictObject({
+  side: z.enum(['left', 'right', 'top', 'bottom']),
+  at: mm,
+  length: mmPos,
+  width: mmPos.optional(),
+  /** How far it stands out. 0 is a touch surface level with the side, in a shallow groove. */
+  proud: z.number().min(0).max(5).optional(),
+  /** Distance of the centre from the front, when it is not in the middle of the edge. */
+  depth: mmPos.optional(),
+});
+
+/** Openings along one edge. `at` is the centre of the first one, from the left or top; for a laptop base, from the hinge. */
+const opening = z.strictObject({
+  side: z.enum(['left', 'right', 'top', 'bottom', 'back']),
+  type: z.enum(['usb-c', 'usb-a', 'hdmi', 'displayport', 'jack', 'card', 'magnetic', 'hole', 'slot', 'screw', 'power', 'network']),
+  at: mm,
+  /** On the back of a display: height of the centre above the lower edge, and whether the opening stands upright. */
+  up: mmPos.optional(),
+  upright: z.boolean().optional(),
+  count: z.int().min(1).max(40).default(1),
+  pitch: mmPos.optional(),
+  /** Diameter of a hole or length of a slot, when it differs from the usual size. */
+  size: mmPos.optional(),
+  /** Height of a slot-shaped opening, when it differs from the usual size. */
+  tall: mmPos.optional(),
+  /** Distance of the centre from the front, when it is not in the middle of the edge. */
+  depth: mmPos.optional(),
+});
 
 /** Shape parameters by construction family. Each kind has one SVG and one Blender builder. */
 export const bodySchema = z.discriminatedUnion('kind', [
@@ -87,11 +123,24 @@ export const bodySchema = z.discriminatedUnion('kind', [
     radius: z.number().min(0),
     /** Visible metal rim, measured from the front. */
     rim: z.number().min(0),
+    smoothing,
     /** flat = straight sides with a chamfer, round = continuous curved sides. */
     edge: z.enum(['flat', 'round']),
+    /**
+     * Cross-section of the edge. The curve starts `depth` before the front or back
+     * face, ends `inset` in from the side, and is fuller with a higher `power` (2 is an ellipse).
+     */
+    edgeCurve: z.strictObject({ inset: mmPos, depth: mmPos, power: z.number().min(1.5).max(5).default(2) }).optional(),
+    /** Material of the back. */
+    back: z.enum(['glass', 'metal', 'grained']).default('glass'),
     buttons: z.array(button).max(8).default([]),
-    speaker: z.strictObject({ w: mmPos, h: mmPos }).optional(),
-    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'pill', 'stack']).default('none'),
+    openings: z.array(opening).max(12).default([]),
+    /** Earpiece. `y` is its centre, from the top; without it the slot sits just inside the rim. */
+    speaker: z.strictObject({ w: mmPos, h: mmPos, y: mmPos.optional() }).optional(),
+    /** Arrangement of the rear cameras. The arrangements are our own. */
+    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'row', 'pill', 'stack']).default('none'),
+    /** Their size: radius of the main lens ring, height of the housing and of the lens above it, distance from the edges. */
+    rearCameraSize: z.strictObject({ lens: mmPos, housing: z.number().min(0).max(10), rise: z.number().min(0).max(10), inset: mmPos }).optional(),
     /** Matte plastic front (e-readers) instead of glass. */
     front: z.enum(['glass', 'matte']).default('glass'),
     /**
@@ -103,9 +152,11 @@ export const bodySchema = z.discriminatedUnion('kind', [
     /** Closed foldables: a gap runs around the edge between the two halves. */
     seam: z.boolean().default(false),
     /** Closed foldables: hinge cover on one side, where the two corners are squarer. */
-    spine: z.strictObject({ side: z.enum(['left', 'top']), radius: z.number().min(0.5).max(20) }).optional(),
+    spine: z.strictObject({ side: z.enum(['left', 'top']), radius: z.number().min(0.5).max(20), out: mmPos.optional() }).optional(),
     /** Capsule key below the screen of a classic phone. */
     key: z.strictObject({ w: mmPos, h: mmPos }).optional(),
+    /** A thicker strip along the right side of an e-reader, with page keys on it. `depth` is the thickness of the rest. */
+    grip: z.strictObject({ width: mmPos, depth: mmPos, keys: z.array(z.strictObject({ x: mm, y: mm, w: mmPos, h: mmPos })).max(4).default([]) }).optional(),
   }),
   z.strictObject({
     kind: z.literal('laptop'),
@@ -124,6 +175,15 @@ export const bodySchema = z.discriminatedUnion('kind', [
     speakers: z.boolean().default(false),
     /** One long barrel, or two exposed ones that let the lid turn all the way round. */
     hinges: z.enum(['bar', 'pair']).default('bar'),
+    smoothing,
+    openings: z.array(opening).max(12).default([]),
+    trackpad: z.strictObject({ w: mmPos, h: mmPos }).optional(),
+    /** Width of the block of keys. */
+    keys: mmPos.optional(),
+    /** Air slots under the base. */
+    vents: z.boolean().default(false),
+    /** Height of the rubber feet. The closed computer is as thick as base, lid and feet together. */
+    feet: z.number().min(0).max(10).optional(),
   }),
   z.strictObject({
     kind: z.literal('display'),
@@ -132,12 +192,27 @@ export const bodySchema = z.discriminatedUnion('kind', [
     depth: mmPos,
     radius: z.number().min(0),
     rim: z.number().min(0),
+    smoothing,
+    /**
+     * Radius of a curved screen. Width and screen are then measured along the curve, so a
+     * screenshot keeps its proportions. The frame is drawn flat; the 3D model is bent.
+     */
+    curve: mmPos.optional(),
+    /** Thickness of the panel at its edge. The housing behind it takes up the rest of `depth`. */
+    panel: mmPos.optional(),
+    /** What is behind the panel: a shallow shell over the whole back, or a box over its lower part. */
+    housing: z.enum(['box', 'shell', 'lower', 'none']).default('box'),
+    /** Side of the square of mounting holes, or its width and height. */
+    mount: z.tuple([mmPos, mmPos]).optional(),
+    openings: z.array(opening).max(12).default([]),
     stand: z.strictObject({
-      type: z.enum(['blade', 'feet', 'loop']),
+      type: z.enum(['blade', 'feet', 'loop', 'plate']),
       neck: mmPos,
       drop: mmPos,
       footWidth: mmPos,
       footDepth: mmPos,
+      /** Height of the lower mounting holes above the bottom edge, when they are not in the middle. */
+      mountUp: mmPos.optional(),
     }),
     /** Speaker openings across the area below the screen. */
     grille: z.boolean().default(false),
@@ -154,6 +229,14 @@ export const bodySchema = z.discriminatedUnion('kind', [
     strapWidth: mmPos,
     strapLength: mmPos,
     crown: z.boolean().default(true),
+    /** Crown and side button: distance of the centre above the middle, radius or length, and how far the crown stands out. */
+    controls: z.strictObject({ crownAt: mm, crownRadius: mmPos, crownProud: mmPos, buttonAt: mm, buttonLength: mmPos, buttonWidth: mmPos }).optional(),
+    smoothing,
+    edgeCurve: z.strictObject({ inset: mmPos, depth: mmPos, power: z.number().min(1.5).max(5).default(2) }).optional(),
+    /** Sensor dome on the back. */
+    dome: z.strictObject({ radius: mmPos, height: mmPos }).optional(),
+    /** Flat glass, or a glass dome of this height over the whole front. */
+    crystal: z.number().min(0).max(8).optional(),
     strap: z.enum(['sport', 'stitched']).default('sport'),
   }),
   z.strictObject({

@@ -2,52 +2,52 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "watches",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "width": 3200,
   "height": 2400,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 308234,
-      "sha256": "1f746ba358deb7a01aa6c9a650cb4f2c961c3e4cdb69884d9d2cb02706bb18b9"
+      "bytes": 297022,
+      "sha256": "fdf6b7b10ce34e3de0cf8c835cd0e8f54746b459d0f6ae7ad84237f451a10038"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 314704,
-      "sha256": "1d4eb871abea84088ae60d2b1e7662941d9ef505240945d11e269d8dbdc08499"
+      "bytes": 334702,
+      "sha256": "c001e2e40852664698154bcc317a035b93f017196ad97823c42ff3b7c50e9233"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 14508,
-    "sha256": "a469b49c3f626a579c4b11d7f9bea28a2ad5ffab7315a10c466a63ff7d68c010"
+    "bytes": 13904,
+    "sha256": "28039c26af57b9b08b730f574af05ac13bc9cfb72f15140214fef20c22a478e4"
   },
   "screens": [
     {
       "slot": "round",
       "device": "watch-round",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "r",
       "quad": [
         [
-          571.066,
-          725.254
+          607.421,
+          806.851
         ],
         [
-          1253.115,
-          681.149
+          1223.566,
+          764.788
         ],
         [
-          1309.016,
-          1382.573
+          1274.208,
+          1399.394
         ],
         [
-          630.048,
-          1447.652
+          660.579,
+          1458.575
         ]
       ],
       "aspect": 1
@@ -55,30 +55,30 @@
     {
       "slot": "square",
       "device": "watch-square",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "g",
       "quad": [
         [
-          1951.619,
-          673.531
+          1950.775,
+          690.163
         ],
         [
-          2576.719,
-          709.065
+          2590.849,
+          726.964
         ],
         [
-          2518.51,
-          1506.691
+          2532.641,
+          1524.148
         ],
         [
-          1896.01,
-          1452.287
+          1895.228,
+          1468.047
         ]
       ],
-      "aspect": 0.81865
+      "aspect": 0.83872
     }
   ],
   "camera": {

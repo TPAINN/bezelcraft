@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "tablet",
-      "device": "tablet-11@1.1.0",
+      "device": "tablet-11@2.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",
@@ -18,7 +18,7 @@
     },
     {
       "slot": "phone",
-      "device": "phone-slim@1.1.0",
+      "device": "phone-slim@2.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",

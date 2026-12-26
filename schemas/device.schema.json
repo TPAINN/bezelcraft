@@ -50,6 +50,7 @@
       "type": "string",
       "enum": [
         "generic",
+        "measured",
         "approximate",
         "licensed-exact"
       ]
@@ -127,11 +128,51 @@
                     "type": "number",
                     "minimum": 0
                   },
+                  "smoothing": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
                   "edge": {
                     "type": "string",
                     "enum": [
                       "flat",
                       "round"
+                    ]
+                  },
+                  "edgeCurve": {
+                    "type": "object",
+                    "properties": {
+                      "inset": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "depth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "power": {
+                        "default": 2,
+                        "type": "number",
+                        "minimum": 1.5,
+                        "maximum": 5
+                      }
+                    },
+                    "required": [
+                      "inset",
+                      "depth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "back": {
+                    "default": "glass",
+                    "type": "string",
+                    "enum": [
+                      "glass",
+                      "metal",
+                      "grained"
                     ]
                   },
                   "buttons": {
@@ -157,12 +198,107 @@
                           "type": "number",
                           "exclusiveMinimum": 0,
                           "maximum": 5000
+                        },
+                        "width": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "proud": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 5
+                        },
+                        "depth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
                         }
                       },
                       "required": [
                         "side",
                         "at",
                         "length"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "openings": {
+                    "default": [],
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "top",
+                            "bottom",
+                            "back"
+                          ]
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "usb-c",
+                            "usb-a",
+                            "hdmi",
+                            "displayport",
+                            "jack",
+                            "card",
+                            "magnetic",
+                            "hole",
+                            "slot",
+                            "screw",
+                            "power",
+                            "network"
+                          ]
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "up": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "upright": {
+                          "type": "boolean"
+                        },
+                        "count": {
+                          "default": 1,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 40
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "tall": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "depth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        }
+                      },
+                      "required": [
+                        "side",
+                        "type",
+                        "at"
                       ],
                       "additionalProperties": false
                     }
@@ -176,6 +312,11 @@
                         "maximum": 5000
                       },
                       "h": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "y": {
                         "type": "number",
                         "exclusiveMinimum": 0,
                         "maximum": 5000
@@ -195,9 +336,42 @@
                       "single",
                       "pair",
                       "bar",
+                      "row",
                       "pill",
                       "stack"
                     ]
+                  },
+                  "rearCameraSize": {
+                    "type": "object",
+                    "properties": {
+                      "lens": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "housing": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10
+                      },
+                      "rise": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 10
+                      },
+                      "inset": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "lens",
+                      "housing",
+                      "rise",
+                      "inset"
+                    ],
+                    "additionalProperties": false
                   },
                   "front": {
                     "default": "glass",
@@ -251,6 +425,11 @@
                         "type": "number",
                         "minimum": 0.5,
                         "maximum": 20
+                      },
+                      "out": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
                       }
                     },
                     "required": [
@@ -276,6 +455,59 @@
                     "required": [
                       "w",
                       "h"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "grip": {
+                    "type": "object",
+                    "properties": {
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "depth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "keys": {
+                        "default": [],
+                        "maxItems": 4,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number"
+                            },
+                            "y": {
+                              "type": "number"
+                            },
+                            "w": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            },
+                            "h": {
+                              "type": "number",
+                              "exclusiveMinimum": 0,
+                              "maximum": 5000
+                            }
+                          },
+                          "required": [
+                            "x",
+                            "y",
+                            "w",
+                            "h"
+                          ],
+                          "additionalProperties": false
+                        }
+                      }
+                    },
+                    "required": [
+                      "width",
+                      "depth"
                     ],
                     "additionalProperties": false
                   }
@@ -351,6 +583,125 @@
                       "bar",
                       "pair"
                     ]
+                  },
+                  "smoothing": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "openings": {
+                    "default": [],
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "top",
+                            "bottom",
+                            "back"
+                          ]
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "usb-c",
+                            "usb-a",
+                            "hdmi",
+                            "displayport",
+                            "jack",
+                            "card",
+                            "magnetic",
+                            "hole",
+                            "slot",
+                            "screw",
+                            "power",
+                            "network"
+                          ]
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "up": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "upright": {
+                          "type": "boolean"
+                        },
+                        "count": {
+                          "default": 1,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 40
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "tall": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "depth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        }
+                      },
+                      "required": [
+                        "side",
+                        "type",
+                        "at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "trackpad": {
+                    "type": "object",
+                    "properties": {
+                      "w": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "h": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "w",
+                      "h"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "keys": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 5000
+                  },
+                  "vents": {
+                    "default": false,
+                    "type": "boolean"
+                  },
+                  "feet": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 10
                   }
                 },
                 "required": [
@@ -396,6 +747,129 @@
                     "type": "number",
                     "minimum": 0
                   },
+                  "smoothing": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "curve": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 5000
+                  },
+                  "panel": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 5000
+                  },
+                  "housing": {
+                    "default": "box",
+                    "type": "string",
+                    "enum": [
+                      "box",
+                      "shell",
+                      "lower",
+                      "none"
+                    ]
+                  },
+                  "mount": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "openings": {
+                    "default": [],
+                    "maxItems": 12,
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "side": {
+                          "type": "string",
+                          "enum": [
+                            "left",
+                            "right",
+                            "top",
+                            "bottom",
+                            "back"
+                          ]
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "usb-c",
+                            "usb-a",
+                            "hdmi",
+                            "displayport",
+                            "jack",
+                            "card",
+                            "magnetic",
+                            "hole",
+                            "slot",
+                            "screw",
+                            "power",
+                            "network"
+                          ]
+                        },
+                        "at": {
+                          "type": "number"
+                        },
+                        "up": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "upright": {
+                          "type": "boolean"
+                        },
+                        "count": {
+                          "default": 1,
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 40
+                        },
+                        "pitch": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "tall": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        },
+                        "depth": {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 5000
+                        }
+                      },
+                      "required": [
+                        "side",
+                        "type",
+                        "at"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
                   "stand": {
                     "type": "object",
                     "properties": {
@@ -404,7 +878,8 @@
                         "enum": [
                           "blade",
                           "feet",
-                          "loop"
+                          "loop",
+                          "plate"
                         ]
                       },
                       "neck": {
@@ -423,6 +898,11 @@
                         "maximum": 5000
                       },
                       "footDepth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "mountUp": {
                         "type": "number",
                         "exclusiveMinimum": 0,
                         "maximum": 5000
@@ -500,6 +980,102 @@
                   "crown": {
                     "default": true,
                     "type": "boolean"
+                  },
+                  "controls": {
+                    "type": "object",
+                    "properties": {
+                      "crownAt": {
+                        "type": "number"
+                      },
+                      "crownRadius": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "crownProud": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "buttonAt": {
+                        "type": "number"
+                      },
+                      "buttonLength": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "buttonWidth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "crownAt",
+                      "crownRadius",
+                      "crownProud",
+                      "buttonAt",
+                      "buttonLength",
+                      "buttonWidth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "smoothing": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "edgeCurve": {
+                    "type": "object",
+                    "properties": {
+                      "inset": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "depth": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "power": {
+                        "default": 2,
+                        "type": "number",
+                        "minimum": 1.5,
+                        "maximum": 5
+                      }
+                    },
+                    "required": [
+                      "inset",
+                      "depth"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "dome": {
+                    "type": "object",
+                    "properties": {
+                      "radius": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 5000
+                      }
+                    },
+                    "required": [
+                      "radius",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "crystal": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 8
                   },
                   "strap": {
                     "default": "sport",
@@ -618,6 +1194,11 @@
                   "type": "number",
                   "minimum": 0,
                   "maximum": 1000
+                },
+                "smoothing": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
                 },
                 "radiusBottom": {
                   "type": "number",

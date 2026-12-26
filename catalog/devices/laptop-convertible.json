@@ -4,16 +4,17 @@
   "id": "laptop-convertible",
   "name": "Convertible laptop",
   "category": "laptop",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "13.5-inch 3:2 touch laptop whose lid turns all the way round. As a laptop, or standing like a tent in 3D for kiosks and demos.",
+  "fidelity": "measured",
+  "summary": "14-inch 16:10 touch laptop whose lid turns all the way round. As a laptop, or standing like a tent in 3D for kiosks and demos.",
   "tags": [
     "convertible",
     "touch",
     "tent",
     "two-poses",
-    "3-2"
+    "16-10",
+    "14-inch"
   ],
   "orientations": [
     "landscape"
@@ -24,29 +25,70 @@
       "label": "Laptop",
       "body": {
         "kind": "laptop",
-        "width": 298,
-        "height": 208.4,
-        "lidDepth": 4.8,
-        "radius": 12.5,
-        "rim": 0.9,
-        "deck": 217,
-        "baseDepth": 10.6,
-        "hinge": 112,
+        "width": 317,
+        "height": 220.6,
+        "lidDepth": 5.1,
+        "radius": 11.5,
+        "smoothing": 0.4,
+        "rim": 2.4,
+        "deck": 228,
+        "baseDepth": 9.25,
+        "feet": 1.1,
         "camera": true,
         "speakers": false,
-        "hinges": "pair"
+        "vents": true,
+        "hinges": "pair",
+        "trackpad": {
+          "w": 120,
+          "h": 75
+        },
+        "openings": [
+          {
+            "side": "left",
+            "type": "hdmi",
+            "at": 26
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 47
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 62
+          },
+          {
+            "side": "right",
+            "type": "usb-a",
+            "at": 28
+          },
+          {
+            "side": "right",
+            "type": "jack",
+            "at": 46
+          },
+          {
+            "side": "right",
+            "type": "card",
+            "at": 62,
+            "size": 12.5,
+            "tall": 1.6
+          }
+        ],
+        "hinge": 112
       },
       "screens": [
         {
           "id": "main",
-          "label": "Touch display",
+          "label": "Display",
           "rect": {
-            "x": 6.4,
-            "y": 8.4,
-            "w": 285.2,
-            "h": 190.13
+            "x": 7.7,
+            "y": 9.4,
+            "w": 301.6,
+            "h": 188.5
           },
-          "radius": 3.6,
+          "radius": 1.2,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -57,7 +99,7 @@
           "capture": {
             "viewport": {
               "width": 1440,
-              "height": 960
+              "height": 900
             },
             "deviceScaleFactor": 2,
             "isMobile": false,
@@ -76,29 +118,70 @@
       "label": "Tent, screen facing out",
       "body": {
         "kind": "laptop",
-        "width": 298,
-        "height": 208.4,
-        "lidDepth": 4.8,
-        "radius": 12.5,
-        "rim": 0.9,
-        "deck": 217,
-        "baseDepth": 10.6,
-        "hinge": 306,
+        "width": 317,
+        "height": 220.6,
+        "lidDepth": 5.1,
+        "radius": 11.5,
+        "smoothing": 0.4,
+        "rim": 2.4,
+        "deck": 228,
+        "baseDepth": 9.25,
+        "feet": 1.1,
         "camera": true,
         "speakers": false,
-        "hinges": "pair"
+        "vents": true,
+        "hinges": "pair",
+        "trackpad": {
+          "w": 120,
+          "h": 75
+        },
+        "openings": [
+          {
+            "side": "left",
+            "type": "hdmi",
+            "at": 26
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 47
+          },
+          {
+            "side": "left",
+            "type": "usb-c",
+            "at": 62
+          },
+          {
+            "side": "right",
+            "type": "usb-a",
+            "at": 28
+          },
+          {
+            "side": "right",
+            "type": "jack",
+            "at": 46
+          },
+          {
+            "side": "right",
+            "type": "card",
+            "at": 62,
+            "size": 12.5,
+            "tall": 1.6
+          }
+        ],
+        "hinge": 306
       },
       "screens": [
         {
           "id": "main",
-          "label": "Touch display",
+          "label": "Display",
           "rect": {
-            "x": 6.4,
-            "y": 8.4,
-            "w": 285.2,
-            "h": 190.13
+            "x": 7.7,
+            "y": 9.4,
+            "w": 301.6,
+            "h": 188.5
           },
-          "radius": 3.6,
+          "radius": 1.2,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -109,7 +192,7 @@
           "capture": {
             "viewport": {
               "width": 1440,
-              "height": 960
+              "height": 900
             },
             "deviceScaleFactor": 2,
             "isMobile": false,
@@ -164,9 +247,11 @@
     "sourceUrl": "scripts/asset-pipeline",
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-26",
-    "modifications": [],
+    "modifications": [
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
+    ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-convertible.json in the source repository. It is not a model of that product."
   }
 }

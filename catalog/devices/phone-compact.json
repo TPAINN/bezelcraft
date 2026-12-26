@@ -4,14 +4,15 @@
   "id": "phone-compact",
   "name": "Compact phone",
   "category": "phone",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Small 5.6-inch phone with rounded sides and an offset camera. Shows that an interface works on a narrow screen.",
+  "fidelity": "measured",
+  "summary": "Small 5.4-inch phone with straight sides and an offset camera. Shows that an interface works on a narrow screen.",
   "tags": [
     "small",
-    "round-edge",
-    "punch-hole"
+    "flat-edge",
+    "punch-hole",
+    "5-4-inch"
   ],
   "orientations": [
     "portrait",
@@ -23,25 +24,104 @@
       "label": "Front",
       "body": {
         "kind": "slab",
-        "width": 67.2,
-        "height": 135.76,
-        "depth": 8.4,
-        "radius": 10.6,
-        "rim": 1.3,
-        "edge": "round",
+        "width": 64.21,
+        "height": 131.5,
+        "depth": 7.65,
+        "radius": 10.09,
+        "smoothing": 0.61,
+        "rim": 1.05,
+        "edge": "flat",
+        "edgeCurve": {
+          "inset": 1,
+          "depth": 1.12,
+          "power": 3.4
+        },
         "buttons": [
           {
-            "side": "right",
-            "at": 34,
-            "length": 18
+            "side": "left",
+            "at": 20.52,
+            "length": 5.7,
+            "width": 2.15,
+            "proud": 0.6
+          },
+          {
+            "side": "left",
+            "at": 30.86,
+            "length": 11.64,
+            "width": 3.11,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 44.86,
+            "length": 11.64,
+            "width": 3.11,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 89.815,
+            "length": 16.03,
+            "width": 2.36,
+            "proud": 0
           },
           {
             "side": "right",
-            "at": 58,
-            "length": 9.5
+            "at": 34.61,
+            "length": 18.14,
+            "width": 3.11,
+            "proud": 0.45
           }
         ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 32.105,
+            "size": 8.05,
+            "tall": 2.3
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 17.74,
+            "count": 2,
+            "pitch": 3.79,
+            "size": 1.53
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 43.45,
+            "count": 4,
+            "pitch": 2.257,
+            "size": 1.53
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 25.71,
+            "size": 1.5
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 38.5,
+            "size": 1.5
+          }
+        ],
+        "speaker": {
+          "w": 11.12,
+          "h": 0.6,
+          "y": 2.1
+        },
         "rearCamera": "pair",
+        "rearCameraSize": {
+          "lens": 6.845,
+          "housing": 0,
+          "rise": 2.51,
+          "inset": 2.6
+        },
         "front": "glass"
       },
       "screens": [
@@ -49,30 +129,31 @@
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 3.2,
-            "y": 3.6,
-            "w": 60.8,
-            "h": 128.36
+            "x": 3.27,
+            "y": 3.27,
+            "w": 57.67,
+            "h": 124.96
           },
-          "radius": 7.4,
+          "radius": 6.82,
+          "smoothing": 0.902,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 9.6,
-              "cy": 9.8,
-              "r": 1.9
+              "cx": 10.4,
+              "cy": 10.4,
+              "r": 2
             }
           ],
           "safeArea": {
-            "top": 9.4,
+            "top": 9.6,
             "right": 0,
-            "bottom": 5,
+            "bottom": 5.2,
             "left": 0
           },
           "capture": {
             "viewport": {
               "width": 360,
-              "height": 760
+              "height": 780
             },
             "deviceScaleFactor": 3,
             "isMobile": true,
@@ -128,10 +209,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): two separate rear lenses."
+      "1.1.0 (2026-12-26): two separate rear lenses.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-compact.json in the source repository. It is not a model of that product."
   }
 }

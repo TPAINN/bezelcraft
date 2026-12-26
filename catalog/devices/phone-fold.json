@@ -4,15 +4,16 @@
   "id": "phone-fold",
   "name": "Book foldable",
   "category": "foldable",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a tall outer screen. Open, closed, or standing half open in 3D.",
+  "fidelity": "measured",
+  "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a 6.5-inch outer screen. Open, closed, or standing half open in 3D.",
   "tags": [
     "foldable",
     "book",
     "crease",
-    "three-poses"
+    "three-poses",
+    "8-inch"
   ],
   "orientations": [
     "portrait",
@@ -24,29 +25,69 @@
       "label": "Open, inner screen",
       "body": {
         "kind": "slab",
-        "width": 144.3,
-        "height": 155.3,
-        "depth": 4.7,
-        "radius": 9.4,
-        "rim": 0.95,
+        "width": 143.2,
+        "height": 158.4,
+        "depth": 4.2,
+        "radius": 5.2,
+        "smoothing": 0.4,
+        "rim": 0.85,
         "edge": "flat",
+        "edgeCurve": {
+          "inset": 0.55,
+          "depth": 0.6,
+          "power": 2.4
+        },
         "buttons": [
           {
             "side": "right",
-            "at": 42,
-            "length": 14
+            "at": 37.5,
+            "length": 21,
+            "width": 1.9,
+            "proud": 0.45
           },
           {
             "side": "right",
-            "at": 62,
-            "length": 9
+            "at": 64.5,
+            "length": 13,
+            "width": 2.1,
+            "proud": 0.45
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 107.4,
+            "size": 8.9,
+            "tall": 2.6
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 120,
+            "count": 5,
+            "pitch": 2.2,
+            "size": 1.1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 95.5,
+            "count": 1,
+            "size": 1
           }
         ],
         "rearCamera": "bar",
+        "rearCameraSize": {
+          "lens": 5.6,
+          "housing": 1.7,
+          "rise": 1.2,
+          "inset": 4.2
+        },
         "front": "glass",
         "crease": {
           "axis": "vertical",
-          "at": 72.15
+          "at": 71.6
         }
       },
       "screens": [
@@ -54,30 +95,31 @@
           "id": "inner",
           "label": "Inner display",
           "rect": {
-            "x": 3.2,
-            "y": 3.19,
-            "w": 137.9,
-            "h": 148.93
+            "x": 3.685,
+            "y": 3.83,
+            "w": 135.83,
+            "h": 150.74
           },
-          "radius": 6.2,
+          "radius": 3,
+          "smoothing": 0.4,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 108,
-              "cy": 8.4,
-              "r": 1.6
+              "cx": 107.4,
+              "cy": 8.6,
+              "r": 1.7
             }
           ],
           "safeArea": {
-            "top": 7,
+            "top": 7.4,
             "right": 0,
             "bottom": 4,
             "left": 0
           },
           "capture": {
             "viewport": {
-              "width": 768,
-              "height": 829
+              "width": 787,
+              "height": 874
             },
             "deviceScaleFactor": 2.5,
             "isMobile": true,
@@ -96,30 +138,68 @@
       "label": "Closed, cover screen",
       "body": {
         "kind": "slab",
-        "width": 72.4,
-        "height": 155.3,
-        "depth": 10,
-        "radius": 8.6,
-        "rim": 0.95,
+        "width": 71.6,
+        "height": 158.4,
+        "depth": 8.9,
+        "radius": 5.2,
+        "smoothing": 0.4,
+        "rim": 0.85,
         "edge": "flat",
+        "edgeCurve": {
+          "inset": 0.55,
+          "depth": 0.6,
+          "power": 2.4
+        },
         "buttons": [
           {
             "side": "right",
-            "at": 42,
-            "length": 14
+            "at": 37.5,
+            "length": 21,
+            "width": 1.9,
+            "proud": 0.45,
+            "depth": 6.8
           },
           {
             "side": "right",
-            "at": 62,
-            "length": 9
+            "at": 64.5,
+            "length": 13,
+            "width": 2.1,
+            "proud": 0.45,
+            "depth": 6.8
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 35.8,
+            "size": 8.9,
+            "tall": 2.6,
+            "depth": 6.8
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 48.4,
+            "count": 5,
+            "pitch": 2.2,
+            "size": 1.1,
+            "depth": 6.8
           }
         ],
         "rearCamera": "bar",
+        "rearCameraSize": {
+          "lens": 5.6,
+          "housing": 1.7,
+          "rise": 1.2,
+          "inset": 4.2
+        },
         "front": "glass",
         "seam": true,
         "spine": {
           "side": "left",
-          "radius": 2.8
+          "radius": 1.6,
+          "out": 1.2
         }
       },
       "screens": [
@@ -127,18 +207,19 @@
           "id": "cover",
           "label": "Cover display",
           "rect": {
-            "x": 2.4,
-            "y": 2.54,
-            "w": 67.6,
-            "h": 150.22
+            "x": 3.7,
+            "y": 3.325,
+            "w": 65.04,
+            "h": 151.75
           },
-          "radius": 6,
+          "radius": 2.8,
+          "smoothing": 0.4,
           "cutouts": [
             {
               "type": "circle",
               "cx": 36.2,
-              "cy": 7.6,
-              "r": 1.6
+              "cy": 8,
+              "r": 1.7
             }
           ],
           "safeArea": {
@@ -149,10 +230,10 @@
           },
           "capture": {
             "viewport": {
-              "width": 392,
-              "height": 871
+              "width": 360,
+              "height": 840
             },
-            "deviceScaleFactor": 2.75,
+            "deviceScaleFactor": 3,
             "isMobile": true,
             "hasTouch": true
           },
@@ -169,29 +250,69 @@
       "label": "Standing half open, main screen",
       "body": {
         "kind": "slab",
-        "width": 144.3,
-        "height": 155.3,
-        "depth": 4.7,
-        "radius": 9.4,
-        "rim": 0.95,
+        "width": 143.2,
+        "height": 158.4,
+        "depth": 4.2,
+        "radius": 5.2,
+        "smoothing": 0.4,
+        "rim": 0.85,
         "edge": "flat",
+        "edgeCurve": {
+          "inset": 0.55,
+          "depth": 0.6,
+          "power": 2.4
+        },
         "buttons": [
           {
             "side": "right",
-            "at": 42,
-            "length": 14
+            "at": 37.5,
+            "length": 21,
+            "width": 1.9,
+            "proud": 0.45
           },
           {
             "side": "right",
-            "at": 62,
-            "length": 9
+            "at": 64.5,
+            "length": 13,
+            "width": 2.1,
+            "proud": 0.45
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 107.4,
+            "size": 8.9,
+            "tall": 2.6
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 120,
+            "count": 5,
+            "pitch": 2.2,
+            "size": 1.1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 95.5,
+            "count": 1,
+            "size": 1
           }
         ],
         "rearCamera": "bar",
+        "rearCameraSize": {
+          "lens": 5.6,
+          "housing": 1.7,
+          "rise": 1.2,
+          "inset": 4.2
+        },
         "front": "glass",
         "crease": {
           "axis": "vertical",
-          "at": 72.15,
+          "at": 71.6,
           "angle": 128
         }
       },
@@ -200,30 +321,31 @@
           "id": "inner",
           "label": "Inner display",
           "rect": {
-            "x": 3.2,
-            "y": 3.19,
-            "w": 137.9,
-            "h": 148.93
+            "x": 3.685,
+            "y": 3.83,
+            "w": 135.83,
+            "h": 150.74
           },
-          "radius": 6.2,
+          "radius": 3,
+          "smoothing": 0.4,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 108,
-              "cy": 8.4,
-              "r": 1.6
+              "cx": 107.4,
+              "cy": 8.6,
+              "r": 1.7
             }
           ],
           "safeArea": {
-            "top": 7,
+            "top": 7.4,
             "right": 0,
             "bottom": 4,
             "left": 0
           },
           "capture": {
             "viewport": {
-              "width": 768,
-              "height": 829
+              "width": 787,
+              "height": 874
             },
             "deviceScaleFactor": 2.5,
             "isMobile": true,
@@ -269,10 +391,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): book pose; hinge cover, crease, rear cameras and outer screen on the open model."
+      "1.1.0 (2026-12-26): book pose; hinge cover, crease, rear cameras and outer screen on the open model.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-fold.json in the source repository. It is not a model of that product."
   }
 }

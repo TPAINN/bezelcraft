@@ -6,16 +6,17 @@
    "id": "phone-classic",
    "name": "Classic phone",
    "category": "phone",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "5.5-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.",
+   "fidelity": "measured",
+   "summary": "4.7-inch 16:9 phone with a full forehead, a front key and a square-cornered screen. For older layouts and entry-level devices.",
    "tags": [
     "classic",
     "16-9",
     "round-edge",
     "wide-bezel",
-    "front-key"
+    "front-key",
+    "4-7-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -36,7 +37,7 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.5625,
+     "aspect": 0.5622,
      "aspectLabel": "9:16"
     }
    ],
@@ -50,9 +51,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/phone-classic/1.1.0/mask.svg",
-     "bytes": 179,
-     "sha256": "7daf51a9f7103f25a6cad5dcb966682f7d323a5568d1ff4a7d607575c599ce1d"
+     "path": "assets/devices/phone-classic/2.0.0/mask.svg",
+     "bytes": 185,
+     "sha256": "37bde9648f868bc560054d536efd1b75f8957800e80ef02c554afb2fde53bb81"
     },
     {
      "role": "frame",
@@ -60,9 +61,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-classic/1.1.0/frame-graphite.svg",
-     "bytes": 3613,
-     "sha256": "1644e6d4ac357d1e87f0a1f131fdaab681a3acf94d2607bc3f2cf69ae9fa97fe"
+     "path": "assets/devices/phone-classic/2.0.0/frame-graphite.svg",
+     "bytes": 5723,
+     "sha256": "bd8d514beba483bcbbdbefe8e92e518d7b68b86e7d1846d97794e6ae2e581659"
     },
     {
      "role": "frame",
@@ -70,9 +71,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-classic/1.1.0/frame-silver.svg",
-     "bytes": 3583,
-     "sha256": "b0c15fe4af8348f25e003c301090b9d59bc80be9ab5d9d85f1b9b29e7e571fee"
+     "path": "assets/devices/phone-classic/2.0.0/frame-silver.svg",
+     "bytes": 5691,
+     "sha256": "0c70b1680ea70eb3a1d331cb0b49d4764491eeb4bf0863a9a5cefd873552729e"
     },
     {
      "role": "frame",
@@ -80,52 +81,52 @@
      "pose": "front",
      "finish": "brick",
      "orientation": "portrait",
-     "path": "assets/devices/phone-classic/1.1.0/frame-brick.svg",
-     "bytes": 3568,
-     "sha256": "4a7c046b64349e293dba56a57e70f2c31541de56db88b101c12abfbe16f96e9b"
+     "path": "assets/devices/phone-classic/2.0.0/frame-brick.svg",
+     "bytes": 5675,
+     "sha256": "f601f67aad298a07f566d506dd31becb6a9b7eb72ccb926f37ab6158932c374d"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 8742,
-     "materials": 8,
+     "triangles": 11094,
+     "materials": 9,
      "textures": 0,
-     "path": "assets/devices/phone-classic/1.1.0/lod0.glb",
-     "bytes": 195992,
-     "sha256": "b5d33cfc74e3c1d296ca8184627d919b7eeff7248252850a4c2d7d1fc69ae2ae"
+     "path": "assets/devices/phone-classic/2.0.0/lod0.glb",
+     "bytes": 253092,
+     "sha256": "f89997bd00f1e3fc63d72ec62f03220e319d14f9dccd7393d358ec23bd625947"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1394,
+     "triangles": 1600,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/phone-classic/1.1.0/lod1.glb",
-     "bytes": 42940,
-     "sha256": "679ebf15b23aa0f9223936bb1eee3acdeac178387a9911c5a2db75e2593443e1"
+     "path": "assets/devices/phone-classic/2.0.0/lod1.glb",
+     "bytes": 45192,
+     "sha256": "9fbd922cd36162b0df5a9766311e0357b4083646036d084d7e8b95f9339441af"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 8742,
-     "materials": 8,
+     "triangles": 11094,
+     "materials": 9,
      "textures": 0,
-     "path": "assets/devices/phone-classic/1.1.0/lod0.web.glb",
-     "bytes": 55824,
-     "sha256": "9216be75b9d73eb9f4ea0b48b25785827c64508c1d3522429ee1b229204c0fc7"
+     "path": "assets/devices/phone-classic/2.0.0/lod0.web.glb",
+     "bytes": 73028,
+     "sha256": "ae7029e5867876b850803096a0fa1e035f906c2e81a807848bacfe2bec9b5350"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-classic/1.1.0/thumb.webp",
-     "bytes": 16490,
-     "sha256": "92cad2d51b864dfd4216ed7606ba4283ef5df42c0cb510d958fd8da813ae0b5c"
+     "path": "assets/devices/phone-classic/2.0.0/thumb.webp",
+     "bytes": 15954,
+     "sha256": "041a8c35adf40131e8d03cd7c855d995b05f0a79b721d74e2380abe97281c10e"
     }
    ]
   },
@@ -133,14 +134,15 @@
    "id": "phone-compact",
    "name": "Compact phone",
    "category": "phone",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Small 5.6-inch phone with rounded sides and an offset camera. Shows that an interface works on a narrow screen.",
+   "fidelity": "measured",
+   "summary": "Small 5.4-inch phone with straight sides and an offset camera. Shows that an interface works on a narrow screen.",
    "tags": [
     "small",
-    "round-edge",
-    "punch-hole"
+    "flat-edge",
+    "punch-hole",
+    "5-4-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -161,8 +163,8 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.4737,
-     "aspectLabel": "1:2.11"
+     "aspect": 0.4615,
+     "aspectLabel": "9:19.5"
     }
    ],
    "renderers": [
@@ -175,9 +177,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/phone-compact/1.1.0/mask.svg",
-     "bytes": 178,
-     "sha256": "0558fb94404106e289a71ba579338f4f01da87e53d4e9f1528828c0f1d3a21b1"
+     "path": "assets/devices/phone-compact/2.0.0/mask.svg",
+     "bytes": 570,
+     "sha256": "c19070c822f54fc00cc7c8ab05b832bb5a1eae45686fb0ea2ee761e2d314f887"
     },
     {
      "role": "frame",
@@ -185,9 +187,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-compact/1.1.0/frame-graphite.svg",
-     "bytes": 3272,
-     "sha256": "ef6f5ee63e2115623390f11f2642f8ab40a0aab601f9de8dc135d5ce66e6a4d2"
+     "path": "assets/devices/phone-compact/2.0.0/frame-graphite.svg",
+     "bytes": 6587,
+     "sha256": "9cecde1f17934fbe660d9f6f49ded6bf9ef73e5e9a4108b43ad57e6e3152bc10"
     },
     {
      "role": "frame",
@@ -195,9 +197,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-compact/1.1.0/frame-silver.svg",
-     "bytes": 3244,
-     "sha256": "973d675b7b7fbc4e419c23b3933f13c6f4e4c3084f6e7e963d30810d911c1084"
+     "path": "assets/devices/phone-compact/2.0.0/frame-silver.svg",
+     "bytes": 6555,
+     "sha256": "93e8d6ff2bc5d98149ffedde29d35694958a20fdbe8ea408988fc4e2633676cd"
     },
     {
      "role": "frame",
@@ -205,52 +207,52 @@
      "pose": "front",
      "finish": "sage",
      "orientation": "portrait",
-     "path": "assets/devices/phone-compact/1.1.0/frame-sage.svg",
-     "bytes": 3216,
-     "sha256": "2211b682fc62c1060db0463300a18eb1bf8f35bb9c30ba04bfeb8c090cca7720"
+     "path": "assets/devices/phone-compact/2.0.0/frame-sage.svg",
+     "bytes": 6523,
+     "sha256": "e9cc870bfdc0091bc8e004dd86556a47fa8ca1160cc096bdf3daacba2086c167"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 8790,
-     "materials": 8,
+     "triangles": 11894,
+     "materials": 10,
      "textures": 0,
-     "path": "assets/devices/phone-compact/1.1.0/lod0.glb",
-     "bytes": 195228,
-     "sha256": "8f5c48410ba75fc12382170974e6ae8aa1507fe84767d259ef11298fcacf1c8c"
+     "path": "assets/devices/phone-compact/2.0.0/lod0.glb",
+     "bytes": 272420,
+     "sha256": "d93958f44ca9f3439450defabacbbfdf93a8ec517ebf6596e27de40ad6a60897"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1460,
+     "triangles": 1744,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/phone-compact/1.1.0/lod1.glb",
-     "bytes": 43528,
-     "sha256": "9bc1c3521d56ac53f1c8c33bf5b742e4000bbfe621cb048b41014df8dd3136b9"
+     "path": "assets/devices/phone-compact/2.0.0/lod1.glb",
+     "bytes": 48128,
+     "sha256": "f789f2a174a1ffabeb02422e948d84a2d6c249ee8f2ff10a0869761a880f510f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 8790,
-     "materials": 8,
+     "triangles": 11894,
+     "materials": 10,
      "textures": 0,
-     "path": "assets/devices/phone-compact/1.1.0/lod0.web.glb",
-     "bytes": 57620,
-     "sha256": "be3ff4b566327a0f2154b3fb9f249146db4431f4ccd7eae84d768dcff509e023"
+     "path": "assets/devices/phone-compact/2.0.0/lod0.web.glb",
+     "bytes": 77904,
+     "sha256": "541aceace0c327add1bf0e16cb17adeca9578184577316d33445f65647b6c058"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-compact/1.1.0/thumb.webp",
-     "bytes": 13974,
-     "sha256": "d58c45a94346073a19c63cf7bb0bba138adb62ff5cc9857e9aa4b3d18c5a725c"
+     "path": "assets/devices/phone-compact/2.0.0/thumb.webp",
+     "bytes": 14610,
+     "sha256": "1337251d14cd09e8231b4ccc45b859d61671e7c4aa5b53943686b2f00eafa25d"
     }
    ]
   },
@@ -258,16 +260,16 @@
    "id": "phone-max",
    "name": "Large phone",
    "category": "phone",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Tall 6.9-inch 20:9 phone with squared corners and flat sides. Fits long screens and large text.",
+   "fidelity": "measured",
+   "summary": "Large 6.9-inch phone with rounded corners, a centred camera and three rear lenses. Fits long screens and large text.",
    "tags": [
     "large",
-    "flat-edge",
-    "square-corner",
+    "soft-edge",
     "punch-hole",
-    "20-9"
+    "three-cameras",
+    "6-9-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -288,8 +290,8 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.45,
-     "aspectLabel": "9:20"
+     "aspect": 0.4602,
+     "aspectLabel": "9:19.5"
     }
    ],
    "renderers": [
@@ -303,9 +305,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/1.1.0/mask.svg",
-     "bytes": 178,
-     "sha256": "d863f397c40982dcebe26e731e3f35c58e001f723151dbfebef79ba6fdae744d"
+     "path": "assets/devices/phone-max/2.0.0/mask.svg",
+     "bytes": 554,
+     "sha256": "da6faae8eab46f8cefcba6c76eefa4645ecf4a62e0a28e42973eb5db8680c4de"
     },
     {
      "role": "frame",
@@ -313,9 +315,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/1.1.0/frame-graphite.svg",
-     "bytes": 3579,
-     "sha256": "5a58c4a66d9b4ea6b744a762306adcbc0bfacb8f0fcebfb4ea8c25c6994525a4"
+     "path": "assets/devices/phone-max/2.0.0/frame-graphite.svg",
+     "bytes": 6558,
+     "sha256": "03dcf133c7d8a5e5fb422e3fd5bc1930bfebf08d8a3d8f9c51595febad69b903"
     },
     {
      "role": "frame",
@@ -323,9 +325,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/1.1.0/frame-silver.svg",
-     "bytes": 3551,
-     "sha256": "388c2b0e2f1d7f5e9bd074991de64299f8a88390d6c60a6b9d9d2ccb3102d5b8"
+     "path": "assets/devices/phone-max/2.0.0/frame-silver.svg",
+     "bytes": 6526,
+     "sha256": "0374d8dbe311f839e98008d817a61c738d7330c2554287b09a994980f85a521d"
     },
     {
      "role": "frame",
@@ -333,52 +335,52 @@
      "pose": "front",
      "finish": "ink",
      "orientation": "portrait",
-     "path": "assets/devices/phone-max/1.1.0/frame-ink.svg",
-     "bytes": 3509,
-     "sha256": "f5b3d98f2a37814bdeb84e7405dc89e7ff3156f2e34175173b7ea6e7644b0f97"
+     "path": "assets/devices/phone-max/2.0.0/frame-ink.svg",
+     "bytes": 6478,
+     "sha256": "ca334edd157e98f8edcc1f81883f4a3c6ff2ebecadde470b0e012152648b10a1"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 10264,
-     "materials": 9,
+     "triangles": 15028,
+     "materials": 10,
      "textures": 0,
-     "path": "assets/devices/phone-max/1.1.0/lod0.glb",
-     "bytes": 241448,
-     "sha256": "76f3ff50c15f31bf24c84028682dcda68c5d19eea9a941950c5c615daf95395b"
+     "path": "assets/devices/phone-max/2.0.0/lod0.glb",
+     "bytes": 346108,
+     "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1792,
+     "triangles": 2268,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/phone-max/1.1.0/lod1.glb",
-     "bytes": 53396,
-     "sha256": "a4e18413d4fa4e97a7ab922d09f0b5ff39e48ed6503d05bf3a1a78d493f6bf36"
+     "path": "assets/devices/phone-max/2.0.0/lod1.glb",
+     "bytes": 61640,
+     "sha256": "0e898b5758b2a4c5272276d93ca49faf872cde2f48ba9870eac8f154d9054f2c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 10264,
-     "materials": 9,
+     "triangles": 15028,
+     "materials": 10,
      "textures": 0,
-     "path": "assets/devices/phone-max/1.1.0/lod0.web.glb",
-     "bytes": 72680,
-     "sha256": "1bd4584e5d27c37296741668d4eac6cff110e1fc111987a7480fcd3f9973e60c"
+     "path": "assets/devices/phone-max/2.0.0/lod0.web.glb",
+     "bytes": 99396,
+     "sha256": "36ffbe19b4dbf57ee221d231f88115e060cdd6214759e26413d842c5e6df49ea"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-max/1.1.0/thumb.webp",
-     "bytes": 11290,
-     "sha256": "f30e2a5a614e7a699de34d5f64c6ee8869fdf2ee790e1b7699a736785ce88834"
+     "path": "assets/devices/phone-max/2.0.0/thumb.webp",
+     "bytes": 12874,
+     "sha256": "62b07f87058c8aa4e092e8b0ba3014e1050e3bd3a28d665d864fc88f3abcf121"
     }
    ]
   },
@@ -386,16 +388,17 @@
    "id": "phone-slim",
    "name": "Slim phone",
    "category": "phone",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Very thin 6.3-inch slab with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.",
+   "fidelity": "measured",
+   "summary": "Very thin 6.5-inch phone with flat sides, even narrow bezels and a centred camera. The default choice for app screenshots.",
    "tags": [
     "modern",
     "thin",
     "flat-edge",
     "punch-hole",
-    "narrow-bezel"
+    "narrow-bezel",
+    "6-5-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -416,7 +419,7 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.4615,
+     "aspect": 0.4605,
      "aspectLabel": "9:19.5"
     }
    ],
@@ -431,9 +434,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/phone-slim/1.1.0/mask.svg",
-     "bytes": 180,
-     "sha256": "091189854582402d577a174c070c21a3815b86a5c39898474183441003d6570b"
+     "path": "assets/devices/phone-slim/2.0.0/mask.svg",
+     "bytes": 592,
+     "sha256": "f0b158ac5e14d4ca65b58189c70c7451771b228c697b9281c45c70eb7fb3753f"
     },
     {
      "role": "frame",
@@ -441,9 +444,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-slim/1.1.0/frame-graphite.svg",
-     "bytes": 3705,
-     "sha256": "6d9d81160491038f90d9c2f05d8a7642e2ec50ef8687954a40c20c66600dc189"
+     "path": "assets/devices/phone-slim/2.0.0/frame-graphite.svg",
+     "bytes": 6533,
+     "sha256": "49c2ab59a9b442c918e392eceacb933fdb0279da5e981d930721651943d0aba9"
     },
     {
      "role": "frame",
@@ -451,9 +454,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-slim/1.1.0/frame-silver.svg",
-     "bytes": 3675,
-     "sha256": "d09711bd8dbc6505cb8434a1a31837ff9b4a70ae5fbcc9b4b7c789e61827a89e"
+     "path": "assets/devices/phone-slim/2.0.0/frame-silver.svg",
+     "bytes": 6501,
+     "sha256": "850653df60a72a5e07c2ac9d34cd99f07a7ef8e9882bee5a61f48cc9ea79d8fa"
     },
     {
      "role": "frame",
@@ -461,52 +464,179 @@
      "pose": "front",
      "finish": "sand",
      "orientation": "portrait",
-     "path": "assets/devices/phone-slim/1.1.0/frame-sand.svg",
-     "bytes": 3645,
-     "sha256": "bc89f7afed96f6d8db04d2fd7c54e3cd3b109cb672d76d00ca7b07c497dd4f32"
+     "path": "assets/devices/phone-slim/2.0.0/frame-sand.svg",
+     "bytes": 6469,
+     "sha256": "c5cd2fbae1bde6488e67c9d332028c70244fdde60d0cc5f7743fe18405a9cc88"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 9054,
-     "materials": 9,
+     "triangles": 13166,
+     "materials": 10,
      "textures": 0,
-     "path": "assets/devices/phone-slim/1.1.0/lod0.glb",
-     "bytes": 213368,
-     "sha256": "99988144eded0fb69538e8d8a4d2c099e8688a1a9aae02147dad3f45d6d7055e"
+     "path": "assets/devices/phone-slim/2.0.0/lod0.glb",
+     "bytes": 300124,
+     "sha256": "3fd0029b10243341538624bf5eb9a2dcc6abb42b9604df8e77326600858c541f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1394,
+     "triangles": 1792,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/phone-slim/1.1.0/lod1.glb",
-     "bytes": 44484,
-     "sha256": "93bf867d517823458126f45d61df0b976633b5d680af4924eb003132c418874d"
+     "path": "assets/devices/phone-slim/2.0.0/lod1.glb",
+     "bytes": 50284,
+     "sha256": "312a2f5c3663317312531cbe0670ff9fad88035699c6b42fc71b448a1e2af7f2"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 9054,
-     "materials": 9,
+     "triangles": 13166,
+     "materials": 10,
      "textures": 0,
-     "path": "assets/devices/phone-slim/1.1.0/lod0.web.glb",
-     "bytes": 65480,
-     "sha256": "242125911f7cf49dfb36f584cbe79e25a0ed5941cfb5286ee0e82d2e11c0cd35"
+     "path": "assets/devices/phone-slim/2.0.0/lod0.web.glb",
+     "bytes": 86388,
+     "sha256": "233974c8d7527387edb22f612f5da45ae3c5c51aca363f6522e43c0e3e09e3c7"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-slim/1.1.0/thumb.webp",
-     "bytes": 12158,
-     "sha256": "01a68a002d0d9feed087198a18a09df30091ac05e272c8b85961c92d93626c9c"
+     "path": "assets/devices/phone-slim/2.0.0/thumb.webp",
+     "bytes": 12912,
+     "sha256": "a58025910d686fdf86d19243913c3abf1393fda1d083621f3de55ed9b6ee2a5f"
+    }
+   ]
+  },
+  {
+   "id": "phone-standard",
+   "name": "Standard phone",
+   "category": "phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "fidelity": "measured",
+   "summary": "6.3-inch phone with softly rounded edges, a pill-shaped camera area and two rear lenses. Matches the most common size of current phones.",
+   "tags": [
+    "modern",
+    "soft-edge",
+    "pill-cutout",
+    "narrow-bezel",
+    "6-3-inch"
+   ],
+   "license": "CC0-1.0",
+   "attributionRequired": false,
+   "orientations": [
+    "portrait",
+    "landscape"
+   ],
+   "poses": [
+    "front"
+   ],
+   "only3d": [],
+   "finishes": [
+    "graphite",
+    "silver",
+    "sand"
+   ],
+   "screens": [
+    {
+     "pose": "front",
+     "id": "main",
+     "aspect": 0.4598,
+     "aspectLabel": "9:19.5"
+    }
+   ],
+   "renderers": [
+    "flat",
+    "live"
+   ],
+   "files": [
+    {
+     "role": "mask",
+     "format": "svg",
+     "pose": "front",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-standard/1.0.0/mask.svg",
+     "bytes": 586,
+     "sha256": "d8ce3fa64ed49f125b9569e3ed58e2a974110a6626174ad7116b80b5ce71ae6f"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "graphite",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-standard/1.0.0/frame-graphite.svg",
+     "bytes": 6694,
+     "sha256": "ffc00c2d8f9d03b5fbb6638f8f8145e74c7691505e498f4149c15bccb0b99dd4"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "silver",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-standard/1.0.0/frame-silver.svg",
+     "bytes": 6662,
+     "sha256": "ec7cb64247b7562cb5df5add8f0174a7931b689f7a3579e160946aa63213bf3c"
+    },
+    {
+     "role": "frame",
+     "format": "svg",
+     "pose": "front",
+     "finish": "sand",
+     "orientation": "portrait",
+     "path": "assets/devices/phone-standard/1.0.0/frame-sand.svg",
+     "bytes": 6630,
+     "sha256": "3965830e8109257b3983aafcd0b27624c2940292f3fc1273164d9c32df416a59"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "none",
+     "triangles": 14142,
+     "materials": 10,
+     "textures": 0,
+     "path": "assets/devices/phone-standard/1.0.0/lod0.glb",
+     "bytes": 324232,
+     "sha256": "7be15b366a840097e4fbf98eff151bf09c6a4ce4ebc2278649632fb5331a28b5"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 1,
+     "compression": "none",
+     "triangles": 2060,
+     "materials": 8,
+     "textures": 0,
+     "path": "assets/devices/phone-standard/1.0.0/lod1.glb",
+     "bytes": 56836,
+     "sha256": "42cbe5c83a44f31c3f99a4dd5cfdc424d84b2a5fec2bf0dae7cd6a7b8e785d13"
+    },
+    {
+     "role": "model",
+     "format": "glb",
+     "lod": 0,
+     "compression": "meshopt",
+     "triangles": 14142,
+     "materials": 10,
+     "textures": 0,
+     "path": "assets/devices/phone-standard/1.0.0/lod0.web.glb",
+     "bytes": 92784,
+     "sha256": "2792c90bcdec69bd22b267016314939652e33d07b5411d5edf971fbdf8d8ac36"
+    },
+    {
+     "role": "thumbnail",
+     "format": "webp",
+     "path": "assets/devices/phone-standard/1.0.0/thumb.webp",
+     "bytes": 18526,
+     "sha256": "93882d06f4462e755bd574c4dc1417aec9f7bb728d8f415847b8ec1d9286152f"
     }
    ]
   },
@@ -514,16 +644,16 @@
    "id": "phone-flip",
    "name": "Clamshell foldable",
    "category": "foldable",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Tall 22:9 phone that folds in half, with a square cover screen above two cameras. Open, closed, or standing half open in 3D.",
+   "fidelity": "measured",
+   "summary": "Tall 21:9 phone that folds in half, with a cover screen from edge to edge around two cameras. Open, closed, or standing half open in 3D.",
    "tags": [
     "foldable",
     "clamshell",
     "crease",
     "three-poses",
-    "22-9"
+    "21-9"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -547,20 +677,20 @@
     {
      "pose": "open",
      "id": "inner",
-     "aspect": 0.4091,
-     "aspectLabel": "9:22"
+     "aspect": 0.4286,
+     "aspectLabel": "9:21"
     },
     {
      "pose": "closed",
      "id": "cover",
-     "aspect": 1,
-     "aspectLabel": "1:1"
+     "aspect": 0.9046,
+     "aspectLabel": "1:1.11"
     },
     {
      "pose": "half",
      "id": "inner",
-     "aspect": 0.4091,
-     "aspectLabel": "9:22"
+     "aspect": 0.4286,
+     "aspectLabel": "9:21"
     }
    ],
    "renderers": [
@@ -574,9 +704,9 @@
      "format": "svg",
      "pose": "open",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/mask-open.svg",
-     "bytes": 178,
-     "sha256": "b9ba3d59e0d8afdb82307b10b580c5b01dce47086838f0e0859465d646e5849d"
+     "path": "assets/devices/phone-flip/2.0.0/mask-open.svg",
+     "bytes": 543,
+     "sha256": "5ff8fea860d3dbeafbe915158ebd0f314331ed9f4429c450dd0bfd878f7037f5"
     },
     {
      "role": "frame",
@@ -584,9 +714,9 @@
      "pose": "open",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/frame-open-graphite.svg",
-     "bytes": 3930,
-     "sha256": "1a81cbbbc9db586d73755f11e395cddd53ee142b934fffc602276fa03ef6ffa8"
+     "path": "assets/devices/phone-flip/2.0.0/frame-open-graphite.svg",
+     "bytes": 6441,
+     "sha256": "5fa6a0cb1cdd850180a1aeb793ceb708063ec0d14830622f1df936d8b1de9527"
     },
     {
      "role": "frame",
@@ -594,9 +724,9 @@
      "pose": "open",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/frame-open-silver.svg",
-     "bytes": 3898,
-     "sha256": "39eee0a4c9efb6c983ef4f8ca48c16361e110334e149d938d6dc2f9f5c4cb173"
+     "path": "assets/devices/phone-flip/2.0.0/frame-open-silver.svg",
+     "bytes": 6409,
+     "sha256": "aa374048b1e03cd7711b125ee002c297960e3cd9a8d4985ff80532a0e84d83ff"
     },
     {
      "role": "frame",
@@ -604,18 +734,18 @@
      "pose": "open",
      "finish": "sand",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/frame-open-sand.svg",
-     "bytes": 3866,
-     "sha256": "b312921e3ca8ac1f027a6bcf519b68bb1fd50598e42d7216cf56677331f6c969"
+     "path": "assets/devices/phone-flip/2.0.0/frame-open-sand.svg",
+     "bytes": 6377,
+     "sha256": "d08e46ff6f49582463ee44ebb26f24081797b0f535407fa5cb8fb2783d697aa5"
     },
     {
      "role": "mask",
      "format": "svg",
      "pose": "closed",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/mask-closed.svg",
-     "bytes": 170,
-     "sha256": "686243c24067b9d011eae7f4b5b61ed703a39bc2f3a9047e299f0ccbf744168c"
+     "path": "assets/devices/phone-flip/2.0.0/mask-closed.svg",
+     "bytes": 534,
+     "sha256": "4a2396809946ba3bdb4fe6e576fb8ad8c15b235093f1f290beb9e68c46171b69"
     },
     {
      "role": "frame",
@@ -623,9 +753,9 @@
      "pose": "closed",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/frame-closed-graphite.svg",
-     "bytes": 4183,
-     "sha256": "01f1a61dcda192d6af6183ce693639ae650b8a4c3ec19b677874576ed498d339"
+     "path": "assets/devices/phone-flip/2.0.0/frame-closed-graphite.svg",
+     "bytes": 6763,
+     "sha256": "1db6189b8db08bf724888df13039eaa4035c9dcfabd7727cf2fcec838ed25265"
     },
     {
      "role": "frame",
@@ -633,9 +763,9 @@
      "pose": "closed",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/frame-closed-silver.svg",
-     "bytes": 4153,
-     "sha256": "9c336f281990a73107e00ed36727fe95644921dba29feef4a17e3c9920e5da52"
+     "path": "assets/devices/phone-flip/2.0.0/frame-closed-silver.svg",
+     "bytes": 6727,
+     "sha256": "6f98e6c1f795a3153aecea2560d12d4c800de5df8560a05fdeb338b77343b008"
     },
     {
      "role": "frame",
@@ -643,133 +773,133 @@
      "pose": "closed",
      "finish": "sand",
      "orientation": "portrait",
-     "path": "assets/devices/phone-flip/1.1.0/frame-closed-sand.svg",
-     "bytes": 4123,
-     "sha256": "da2e1b0f8a5ccf6d38f42cd1c16de6b6cc06eac300938b0fca75f85474a49235"
+     "path": "assets/devices/phone-flip/2.0.0/frame-closed-sand.svg",
+     "bytes": 6691,
+     "sha256": "e9926d20c5d23db981f738e40083730c8bd19f8697b30ccc58548a0dcb59e776"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 8732,
-     "materials": 8,
+     "triangles": 12248,
+     "materials": 9,
      "textures": 0,
      "pose": "open",
-     "path": "assets/devices/phone-flip/1.1.0/open.lod0.glb",
-     "bytes": 210132,
-     "sha256": "fec886c683a1cb0f3ae54be4c1dae775de9b25515cc6981b38fdb43165dd3f45"
+     "path": "assets/devices/phone-flip/2.0.0/open.lod0.glb",
+     "bytes": 272744,
+     "sha256": "0a59b19ac1512e268bd8a7a0ace69493812830ac9a611a2949a0693ea55a0e4a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1510,
+     "triangles": 1852,
      "materials": 7,
      "textures": 0,
      "pose": "open",
-     "path": "assets/devices/phone-flip/1.1.0/open.lod1.glb",
-     "bytes": 47056,
-     "sha256": "ba7d2c7419943382def08d5dabc5438f6f20a14c591f67e4ef17c46b598d9961"
+     "path": "assets/devices/phone-flip/2.0.0/open.lod1.glb",
+     "bytes": 48908,
+     "sha256": "9a364d2230651a5e70b93f56bc0f11c99a377dbf79bb463b22a583cf47e0bb75"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 8732,
-     "materials": 8,
+     "triangles": 12248,
+     "materials": 9,
      "textures": 0,
      "pose": "open",
-     "path": "assets/devices/phone-flip/1.1.0/open.lod0.web.glb",
-     "bytes": 62568,
-     "sha256": "5615e970b9a2d5b66fe8281be0a0e49a390a4b21b6a71fa9f8110738c2da21f9"
+     "path": "assets/devices/phone-flip/2.0.0/open.lod0.web.glb",
+     "bytes": 75848,
+     "sha256": "b24017c39f712dc01519d7d92d117f4b58baec7212d0449c9a4374c5867dc598"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 6360,
-     "materials": 8,
+     "triangles": 11752,
+     "materials": 9,
      "textures": 0,
      "pose": "closed",
-     "path": "assets/devices/phone-flip/1.1.0/closed.lod0.glb",
-     "bytes": 152228,
-     "sha256": "42d9d37e1ab10a8523619acd20a598a2fc1e660e62fe98b07b3a92a5704710fb"
+     "path": "assets/devices/phone-flip/2.0.0/closed.lod0.glb",
+     "bytes": 274208,
+     "sha256": "f1bcf297705e4ec139f821c0681110820314fc1f6d1254193ff2e70a44b816fb"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1134,
+     "triangles": 1904,
      "materials": 7,
      "textures": 0,
      "pose": "closed",
-     "path": "assets/devices/phone-flip/1.1.0/closed.lod1.glb",
-     "bytes": 36452,
-     "sha256": "e4df2dd52c18a07965ab9b6af57d9a8e42b447d94f903c16df48ad6ca924613d"
+     "path": "assets/devices/phone-flip/2.0.0/closed.lod1.glb",
+     "bytes": 52784,
+     "sha256": "29aa8b954df6a0191dbd6b8c1baf6121b42cbf1f6227b3cdaf58a583b7d66e56"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 6360,
-     "materials": 8,
+     "triangles": 11752,
+     "materials": 9,
      "textures": 0,
      "pose": "closed",
-     "path": "assets/devices/phone-flip/1.1.0/closed.lod0.web.glb",
-     "bytes": 48896,
-     "sha256": "2a45d0394f9f839f128699c35d6ff0179fc1c3e54571342f9218488593df74aa"
+     "path": "assets/devices/phone-flip/2.0.0/closed.lod0.web.glb",
+     "bytes": 77032,
+     "sha256": "c912860aadef5dd50370dbc99e7ff18efafe4232bf4576900d66a80ea16c05c5"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 9202,
-     "materials": 8,
+     "triangles": 13030,
+     "materials": 9,
      "textures": 0,
      "pose": "half",
-     "path": "assets/devices/phone-flip/1.1.0/half.lod0.glb",
-     "bytes": 220844,
-     "sha256": "79c95f0631c12c904c1c12e11c7f887291046fbeb3ddd876b5ea68cfe8bf7614"
+     "path": "assets/devices/phone-flip/2.0.0/half.lod0.glb",
+     "bytes": 291144,
+     "sha256": "b56cd4961f16d5b8dfef940a047a20ae641c0c99cbc27560207436b84c457ccb"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1628,
+     "triangles": 2034,
      "materials": 8,
      "textures": 0,
      "pose": "half",
-     "path": "assets/devices/phone-flip/1.1.0/half.lod1.glb",
-     "bytes": 52332,
-     "sha256": "150c5432c16d4efc85e349855529bd9f0316a6472341b4489eb82f1d2ad1144e"
+     "path": "assets/devices/phone-flip/2.0.0/half.lod1.glb",
+     "bytes": 54728,
+     "sha256": "0ea5d22a29cb561bb7a80031c7ded5dfd5bdcf567de59a86b297bc4fe8c56e12"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 9202,
-     "materials": 8,
+     "triangles": 13030,
+     "materials": 9,
      "textures": 0,
      "pose": "half",
-     "path": "assets/devices/phone-flip/1.1.0/half.lod0.web.glb",
-     "bytes": 73452,
-     "sha256": "ee776f9d36a04970b6e60e0ee28379fa5192115e52ed5e2ae577d963964fc93a"
+     "path": "assets/devices/phone-flip/2.0.0/half.lod0.web.glb",
+     "bytes": 91476,
+     "sha256": "1fd13a86ded9f091c14aca336d265048c32fa4d75935b71d6af7f013aa23b015"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-flip/1.1.0/thumb.webp",
-     "bytes": 12724,
-     "sha256": "4dbedfef97a4906641c1f35ccd1ad087ef00fa2a3ba7f2e35cc20b6a6ca61a4d"
+     "path": "assets/devices/phone-flip/2.0.0/thumb.webp",
+     "bytes": 13548,
+     "sha256": "86d58af6dd0684f3e018e2ce13c056008d5b24f1b1d55570c581f28c23a41886"
     }
    ]
   },
@@ -777,15 +907,16 @@
    "id": "phone-fold",
    "name": "Book foldable",
    "category": "foldable",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a tall outer screen. Open, closed, or standing half open in 3D.",
+   "fidelity": "measured",
+   "summary": "Foldable that opens like a book: an almost square 8-inch inner screen and a 6.5-inch outer screen. Open, closed, or standing half open in 3D.",
    "tags": [
     "foldable",
     "book",
     "crease",
-    "three-poses"
+    "three-poses",
+    "8-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -809,20 +940,20 @@
     {
      "pose": "open",
      "id": "inner",
-     "aspect": 0.9259,
-     "aspectLabel": "1:1.08"
+     "aspect": 0.9011,
+     "aspectLabel": "1:1.11"
     },
     {
      "pose": "closed",
      "id": "cover",
-     "aspect": 0.45,
-     "aspectLabel": "9:20"
+     "aspect": 0.4286,
+     "aspectLabel": "9:21"
     },
     {
      "pose": "book",
      "id": "inner",
-     "aspect": 0.9259,
-     "aspectLabel": "1:1.08"
+     "aspect": 0.9011,
+     "aspectLabel": "1:1.11"
     }
    ],
    "renderers": [
@@ -836,9 +967,9 @@
      "format": "svg",
      "pose": "open",
      "orientation": "portrait",
-     "path": "assets/devices/phone-fold/1.1.0/mask-open.svg",
-     "bytes": 179,
-     "sha256": "b41bf29b6120a02e2b2fe84fbdb73842c4fd21e39269bd85229fcf6a618d7bcf"
+     "path": "assets/devices/phone-fold/2.0.0/mask-open.svg",
+     "bytes": 530,
+     "sha256": "869f7b5fe97b365482df040aa80660ac5f30ca529b99ee5750b89e8949077448"
     },
     {
      "role": "frame",
@@ -846,9 +977,9 @@
      "pose": "open",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-fold/1.1.0/frame-open-graphite.svg",
-     "bytes": 3943,
-     "sha256": "5debc2ec25b9c69e505ae6e56f6aa867b2a12a27fff3b54023afd510688a57e9"
+     "path": "assets/devices/phone-fold/2.0.0/frame-open-graphite.svg",
+     "bytes": 6541,
+     "sha256": "9e7ad7a2c5e94f763c79a3a28c9ce7f2f01aa7af7d57da13a513b9f23a6978e3"
     },
     {
      "role": "frame",
@@ -856,18 +987,18 @@
      "pose": "open",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-fold/1.1.0/frame-open-silver.svg",
-     "bytes": 3911,
-     "sha256": "2d4d8b14fcf0ec9f740c04cbc3bc43bf9e917e2dc255001a01715d2dfb7d21b0"
+     "path": "assets/devices/phone-fold/2.0.0/frame-open-silver.svg",
+     "bytes": 6509,
+     "sha256": "756f1b161c33590b2602ac36f57d0e200de4a4597cc88e88ebc57c1e86ba9331"
     },
     {
      "role": "mask",
      "format": "svg",
      "pose": "closed",
      "orientation": "portrait",
-     "path": "assets/devices/phone-fold/1.1.0/mask-closed.svg",
-     "bytes": 174,
-     "sha256": "67f38a8cd1b8b50ce126b161eb8f53345966368a10123bd58aa5cbe51e0a38a7"
+     "path": "assets/devices/phone-fold/2.0.0/mask-closed.svg",
+     "bytes": 544,
+     "sha256": "098d7b2e55591474acc3ec57cfd4e1ae5ae167b429625e395bc56120a255913b"
     },
     {
      "role": "frame",
@@ -875,9 +1006,9 @@
      "pose": "closed",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/phone-fold/1.1.0/frame-closed-graphite.svg",
-     "bytes": 4255,
-     "sha256": "e67204a89b0dcbe4d4e5577dd9998a2f73ba05829756c9beddf16a9d25fff85a"
+     "path": "assets/devices/phone-fold/2.0.0/frame-closed-graphite.svg",
+     "bytes": 6444,
+     "sha256": "ed112c9fa691f3764a5c3ebf8fc83277f07ec923639b967cfa5f9a9f2e6a7464"
     },
     {
      "role": "frame",
@@ -885,133 +1016,133 @@
      "pose": "closed",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/phone-fold/1.1.0/frame-closed-silver.svg",
-     "bytes": 4223,
-     "sha256": "a399b61dd35de2c7864cf4e165f204fe0f63a16126e9779c90559b7bd096cdb1"
+     "path": "assets/devices/phone-fold/2.0.0/frame-closed-silver.svg",
+     "bytes": 6412,
+     "sha256": "a6e77f47d461f78d97136cd1f459de6f406333e7de721c70dcae4c1397303d0b"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 10762,
-     "materials": 9,
+     "triangles": 10108,
+     "materials": 10,
      "textures": 0,
      "pose": "open",
-     "path": "assets/devices/phone-fold/1.1.0/open.lod0.glb",
-     "bytes": 254820,
-     "sha256": "ac58d04c9329de49af128083411756c1308d9a9655d26b39345f9414bfa10e98"
+     "path": "assets/devices/phone-fold/2.0.0/open.lod0.glb",
+     "bytes": 241160,
+     "sha256": "ffd0f781edbd73eb37cf8f0df109a4789bbcaa0a50369f63aab6eaa3dfc8c80e"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1852,
+     "triangles": 1700,
      "materials": 8,
      "textures": 0,
      "pose": "open",
-     "path": "assets/devices/phone-fold/1.1.0/open.lod1.glb",
-     "bytes": 56460,
-     "sha256": "389b1dbbb608615367786d8b2673034cd9ac5c3068d8bf142c8599366a8f1fd4"
+     "path": "assets/devices/phone-fold/2.0.0/open.lod1.glb",
+     "bytes": 52768,
+     "sha256": "a19c87c7cc6aa61de7b39cc518326817a3861d3f3b5e8f23253857992cb688a6"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 10762,
-     "materials": 9,
+     "triangles": 10108,
+     "materials": 10,
      "textures": 0,
      "pose": "open",
-     "path": "assets/devices/phone-fold/1.1.0/open.lod0.web.glb",
-     "bytes": 75016,
-     "sha256": "fd517858d2973d475285dc11e81399aeb2a48a23200d3feb575cd80ac577b71c"
+     "path": "assets/devices/phone-fold/2.0.0/open.lod0.web.glb",
+     "bytes": 69604,
+     "sha256": "9293a0c5c1c27420416bc8c625e16d54261fab07c4f647bee16fdc6ece383a16"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 9574,
-     "materials": 9,
+     "triangles": 10178,
+     "materials": 10,
      "textures": 0,
      "pose": "closed",
-     "path": "assets/devices/phone-fold/1.1.0/closed.lod0.glb",
-     "bytes": 226180,
-     "sha256": "e0080245af318d95dbe9950c1f93f00c11b1e30d325d1ad9d5397e220d0fe6cb"
+     "path": "assets/devices/phone-fold/2.0.0/closed.lod0.glb",
+     "bytes": 252776,
+     "sha256": "b3b23bdd6850a3c18d32540521b3251f66d80827ddffa1b1aba2582a1131c596"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1704,
+     "triangles": 1824,
      "materials": 8,
      "textures": 0,
      "pose": "closed",
-     "path": "assets/devices/phone-fold/1.1.0/closed.lod1.glb",
-     "bytes": 52396,
-     "sha256": "86aa97853ac18eeb065a1a3c4a50e598658eaf12bf33031ea8bd5ceb91a8bcec"
+     "path": "assets/devices/phone-fold/2.0.0/closed.lod1.glb",
+     "bytes": 57492,
+     "sha256": "684686207897b6a12be03fb4f1dfaa2c890053a9d7c096b0166e756e6468d5f2"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 9574,
-     "materials": 9,
+     "triangles": 10178,
+     "materials": 10,
      "textures": 0,
      "pose": "closed",
-     "path": "assets/devices/phone-fold/1.1.0/closed.lod0.web.glb",
-     "bytes": 68352,
-     "sha256": "daaaa60f2748eb8c01f4a3244beafa3422b35b5d80138523f11faeb359511366"
+     "path": "assets/devices/phone-fold/2.0.0/closed.lod0.web.glb",
+     "bytes": 71728,
+     "sha256": "aac9d9ce41b74f44ba4a93b57a305b3fb70a1d5db9a74735ff6a22129ec5013f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 11232,
-     "materials": 9,
+     "triangles": 10506,
+     "materials": 10,
      "textures": 0,
      "pose": "book",
-     "path": "assets/devices/phone-fold/1.1.0/book.lod0.glb",
-     "bytes": 265528,
-     "sha256": "5495dc4577a01ce0d1f6fd240a48f893242f1d3896eae31b8b302bd6dcc03d78"
+     "path": "assets/devices/phone-fold/2.0.0/book.lod0.glb",
+     "bytes": 250964,
+     "sha256": "3e9ae7ddf27421a00e830bba7ea7a48f44f1abbdc3283cdb2919a89a377106f0"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1970,
+     "triangles": 1786,
      "materials": 9,
      "textures": 0,
      "pose": "book",
-     "path": "assets/devices/phone-fold/1.1.0/book.lod1.glb",
-     "bytes": 61696,
-     "sha256": "6eccb1c6c107ba54fb12ca93af3fef7c735fc2a952e99f33473f43d3fabc7690"
+     "path": "assets/devices/phone-fold/2.0.0/book.lod1.glb",
+     "bytes": 56728,
+     "sha256": "7af2e130d4d22fcbf649c9fe94ac1924b66782ceaf0dd0aca2f93770ff79c401"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 11232,
-     "materials": 9,
+     "triangles": 10506,
+     "materials": 10,
      "textures": 0,
      "pose": "book",
-     "path": "assets/devices/phone-fold/1.1.0/book.lod0.web.glb",
-     "bytes": 89604,
-     "sha256": "8b575f06c22dd8c410deac6df51adff2134a9ac67399cd97faf8875994908057"
+     "path": "assets/devices/phone-fold/2.0.0/book.lod0.web.glb",
+     "bytes": 83412,
+     "sha256": "41d077d62a8e856d628d84a88c22134724c2f13a8f83153a9852da8f2345edab"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/phone-fold/1.1.0/thumb.webp",
-     "bytes": 22286,
-     "sha256": "a891921028c6adc09f82a4a70677b94b1f65fb06271824c8eb2b848ad6947872"
+     "path": "assets/devices/phone-fold/2.0.0/thumb.webp",
+     "bytes": 21106,
+     "sha256": "c6f096b445ed16899eb700121c36c128c1cf4792ce9df221c813c4b804cbc4de"
     }
    ]
   },
@@ -1019,15 +1150,16 @@
    "id": "tablet-11",
    "name": "11-inch tablet",
    "category": "tablet",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Thin 3:2 tablet with an even bezel and the camera on its long edge. Works upright or on its side.",
+   "fidelity": "measured",
+   "summary": "Very thin 11-inch tablet with an even bezel and the camera on its long edge. Works upright or on its side.",
    "tags": [
     "modern",
+    "thin",
     "flat-edge",
-    "3-2",
-    "even-bezel"
+    "even-bezel",
+    "11-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1047,8 +1179,8 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.6667,
-     "aspectLabel": "2:3"
+     "aspect": 0.6893,
+     "aspectLabel": "1:1.45"
     }
    ],
    "renderers": [
@@ -1062,9 +1194,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-11/1.1.0/mask.svg",
-     "bytes": 179,
-     "sha256": "2ea6079a310cec3ffaf9a5b78dd4aa10b169023ef75122af789886bc56ed5a82"
+     "path": "assets/devices/tablet-11/2.0.0/mask.svg",
+     "bytes": 541,
+     "sha256": "312547e91b779d9542ca3d084b63146d14a9447ec0255ec6a0aac66a4294ce76"
     },
     {
      "role": "frame",
@@ -1072,9 +1204,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-11/1.1.0/frame-graphite.svg",
-     "bytes": 3576,
-     "sha256": "6cdf2acc981e60bf35a9d4ef3d66470e0b36b7379226e0d29a53a68e2c229ca6"
+     "path": "assets/devices/tablet-11/2.0.0/frame-graphite.svg",
+     "bytes": 6293,
+     "sha256": "c991ef417a7fed46865f97a7ed71a8dff9b2f8d537b72f5ffe130afc788faaaf"
     },
     {
      "role": "frame",
@@ -1082,52 +1214,52 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-11/1.1.0/frame-silver.svg",
-     "bytes": 3546,
-     "sha256": "5bc410436d013f0dec1c26816253c1a8626c79d6be7fb61399ff61d90c18d932"
+     "path": "assets/devices/tablet-11/2.0.0/frame-silver.svg",
+     "bytes": 6263,
+     "sha256": "f2a7ab37b8876611aff0352d83bd5f38ebbb4ba1857dad6ec1928de07982d247"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 7210,
+     "triangles": 10316,
      "materials": 9,
      "textures": 0,
-     "path": "assets/devices/tablet-11/1.1.0/lod0.glb",
-     "bytes": 171860,
-     "sha256": "f5bda0d4ec03b43ef965782779c760eb59440eeae1749d067b31f87e83fb610b"
+     "path": "assets/devices/tablet-11/2.0.0/lod0.glb",
+     "bytes": 232924,
+     "sha256": "8ad8a09d7067dfee7b00b96be9ee7ec18cbfc85b92674b8a6e93d210e87d321c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1172,
-     "materials": 8,
+     "triangles": 1364,
+     "materials": 7,
      "textures": 0,
-     "path": "assets/devices/tablet-11/1.1.0/lod1.glb",
-     "bytes": 38532,
-     "sha256": "cb18befcfb93c9b9a8fb36e6f5a5d0de7cf5144cb6a37fd56bfba6a6d0b08fbe"
+     "path": "assets/devices/tablet-11/2.0.0/lod1.glb",
+     "bytes": 37412,
+     "sha256": "b89456c0c5a25fff0ee89374fa6602e7c43f926307de8092485a20dc781e674a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 7210,
+     "triangles": 10316,
      "materials": 9,
      "textures": 0,
-     "path": "assets/devices/tablet-11/1.1.0/lod0.web.glb",
-     "bytes": 54672,
-     "sha256": "aba43c9f0c57d7e8dc7767f98b992b41366d5e828b6fc4093fbf22688f34d375"
+     "path": "assets/devices/tablet-11/2.0.0/lod0.web.glb",
+     "bytes": 73768,
+     "sha256": "e7a2dca871d46dc07e58f8377c5e232089356e0c20c6c1defd78ff39d73df42f"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/tablet-11/1.1.0/thumb.webp",
-     "bytes": 14232,
-     "sha256": "5ee7eaaf4d40bd90d619ad523b09ab35c7906a014faf1e335bdfde2de016592b"
+     "path": "assets/devices/tablet-11/2.0.0/thumb.webp",
+     "bytes": 14394,
+     "sha256": "55047f7b8f7d1bacb12c4f0fa0de711b047dd83b4a666fcf534b1a4c99eae280"
     }
    ]
   },
@@ -1135,15 +1267,17 @@
    "id": "tablet-13",
    "name": "13-inch tablet",
    "category": "tablet",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by-side layouts.",
+   "fidelity": "measured",
+   "summary": "Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side layouts.",
    "tags": [
     "large",
+    "thin",
     "flat-edge",
     "4-3",
-    "even-bezel"
+    "even-bezel",
+    "13-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1163,7 +1297,7 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.75,
+     "aspect": 0.7509,
      "aspectLabel": "3:4"
     }
    ],
@@ -1178,9 +1312,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-13/1.1.0/mask.svg",
-     "bytes": 181,
-     "sha256": "a60971beef3a9aa50b6a714477d767219610245575ffc041202807c6e4618b87"
+     "path": "assets/devices/tablet-13/2.0.0/mask.svg",
+     "bytes": 550,
+     "sha256": "89b985435bd809172926e0c437278b7e5db2b90f89a9e72ba3608a7bbc39ba89"
     },
     {
      "role": "frame",
@@ -1188,9 +1322,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-13/1.1.0/frame-graphite.svg",
-     "bytes": 3584,
-     "sha256": "60044707d63db8bd2c2dea9680b5b5e5e2bf0d4e291429f57cc4b3250786ff42"
+     "path": "assets/devices/tablet-13/2.0.0/frame-graphite.svg",
+     "bytes": 6309,
+     "sha256": "aa32cb34fb5e50d0c63401b91baa36cdcb2991d0d08c36ed7dc4cad144bd3c73"
     },
     {
      "role": "frame",
@@ -1198,52 +1332,52 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-13/1.1.0/frame-silver.svg",
-     "bytes": 3554,
-     "sha256": "7fd88e45b66532a9851df2b530785239016ec1ed57483989afd8f40da232ae64"
+     "path": "assets/devices/tablet-13/2.0.0/frame-silver.svg",
+     "bytes": 6279,
+     "sha256": "e83aca2e6a2d5b909c7028f5dab0eb38c0fed8d16319aaaf4c8ae9d259ae8d46"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 8908,
+     "triangles": 12014,
      "materials": 9,
      "textures": 0,
-     "path": "assets/devices/tablet-13/1.1.0/lod0.glb",
-     "bytes": 208440,
-     "sha256": "4385c11223a28ec8e6d1628dd40b29514ecec4c7a58900f4a971b372aa8e07d4"
+     "path": "assets/devices/tablet-13/2.0.0/lod0.glb",
+     "bytes": 271864,
+     "sha256": "c12787efd40d7000d84b2e9a547af94166c95561fb79f04a37bd3b0e931a07a3"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1394,
-     "materials": 8,
+     "triangles": 1586,
+     "materials": 7,
      "textures": 0,
-     "path": "assets/devices/tablet-13/1.1.0/lod1.glb",
-     "bytes": 44468,
-     "sha256": "9929e20b3a69c1166ee0f21bfa30bb2f3d66564fcaaf0f8bdaf8ecedb5893d79"
+     "path": "assets/devices/tablet-13/2.0.0/lod1.glb",
+     "bytes": 44072,
+     "sha256": "a8029ba8d5c41720a5e3691a9247f5b1e96f04098ea8c96ca092d550c096e16f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 8908,
+     "triangles": 12014,
      "materials": 9,
      "textures": 0,
-     "path": "assets/devices/tablet-13/1.1.0/lod0.web.glb",
-     "bytes": 63540,
-     "sha256": "535c0122c2c7ed4593c5f2bd7e8f3acd26ee99c4527b07807414977145317e5e"
+     "path": "assets/devices/tablet-13/2.0.0/lod0.web.glb",
+     "bytes": 82988,
+     "sha256": "8e2e25342d0dd99e884694556e7afd3d3837a27719726c5c8bd05c74c061c2d4"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/tablet-13/1.1.0/thumb.webp",
-     "bytes": 13008,
-     "sha256": "81dc5ec039e0a6ba2b2d9b51339688fa59ecf69be7cac6c5c5986f2e3b186230"
+     "path": "assets/devices/tablet-13/2.0.0/thumb.webp",
+     "bytes": 12978,
+     "sha256": "5828d757c44b50c420c34a37c5178515a5a51b1982fd34639c722980d91856e3"
     }
    ]
   },
@@ -1251,14 +1385,15 @@
    "id": "tablet-mini",
    "name": "Small tablet",
    "category": "tablet",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "8.4-inch 16:10 tablet for reading, field work and one-handed use. Works upright or on its side.",
+   "fidelity": "measured",
+   "summary": "8.3-inch tablet for reading, field work and one-handed use. Works upright or on its side.",
    "tags": [
     "small",
-    "16-10",
-    "round-edge"
+    "flat-edge",
+    "even-bezel",
+    "8-3-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1279,8 +1414,8 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.625,
-     "aspectLabel": "10:16"
+     "aspect": 0.6577,
+     "aspectLabel": "1:1.52"
     }
    ],
    "renderers": [
@@ -1293,9 +1428,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-mini/1.1.0/mask.svg",
-     "bytes": 181,
-     "sha256": "3d3a27f2c3f63ea5d8ba615134c7d97b4e10f0ec4f6d09827cd356333740ade0"
+     "path": "assets/devices/tablet-mini/2.0.0/mask.svg",
+     "bytes": 543,
+     "sha256": "c7cf5d9351d3b812d3e6a10e23e64791c223e9b9d198b06e50a4fd357bad4d66"
     },
     {
      "role": "frame",
@@ -1303,9 +1438,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-mini/1.1.0/frame-graphite.svg",
-     "bytes": 3256,
-     "sha256": "2368c5a85e6e07090d680b8cb983635ced3b3e88cb00dad9617bdcd8fff23d83"
+     "path": "assets/devices/tablet-mini/2.0.0/frame-graphite.svg",
+     "bytes": 6321,
+     "sha256": "5ff65871dbac4ef95502f7dfb93661257962a1a85e1b3ed354f69270b4bc2b6d"
     },
     {
      "role": "frame",
@@ -1313,9 +1448,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-mini/1.1.0/frame-silver.svg",
-     "bytes": 3228,
-     "sha256": "0ae3db25b6f07c6ed9b56b52194ff9a3da5e68c3392adefffd6754d1e0a6f605"
+     "path": "assets/devices/tablet-mini/2.0.0/frame-silver.svg",
+     "bytes": 6291,
+     "sha256": "ccc9cd8c715af256a61c1bc76de093769b3498ca2d2b740565db0d8b1521582f"
     },
     {
      "role": "frame",
@@ -1323,52 +1458,52 @@
      "pose": "front",
      "finish": "sage",
      "orientation": "portrait",
-     "path": "assets/devices/tablet-mini/1.1.0/frame-sage.svg",
-     "bytes": 3200,
-     "sha256": "0230b2ff9ad05e7bb318dc07d1f1916245bdf88a36cb3e840b01e2a04c4276f7"
+     "path": "assets/devices/tablet-mini/2.0.0/frame-sage.svg",
+     "bytes": 6261,
+     "sha256": "88a3eafe52288149207c19a0a22b0bafae30a7842136d748e1fe74cc6cdf2375"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 7832,
-     "materials": 8,
+     "triangles": 10376,
+     "materials": 9,
      "textures": 0,
-     "path": "assets/devices/tablet-mini/1.1.0/lod0.glb",
-     "bytes": 170572,
-     "sha256": "8f32975bbfebdc28e208e25d7b9fb2b5309fe634f7c22729f009af8a5d7b82b4"
+     "path": "assets/devices/tablet-mini/2.0.0/lod0.glb",
+     "bytes": 235016,
+     "sha256": "9398c0a11a49ff51d97351e25751eff465bdb949d8f4be3251934c10ded9c4d9"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1222,
-     "materials": 8,
+     "triangles": 1364,
+     "materials": 7,
      "textures": 0,
-     "path": "assets/devices/tablet-mini/1.1.0/lod1.glb",
-     "bytes": 37684,
-     "sha256": "0ef663918207adcd8e43f5034f3bddb3f514c0de94b7aaaed15f013db6af641b"
+     "path": "assets/devices/tablet-mini/2.0.0/lod1.glb",
+     "bytes": 37412,
+     "sha256": "f29bd61c93eca954ce09b2d5013a5ddc2a0af50325306167cfaac386671a8ece"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 7832,
-     "materials": 8,
+     "triangles": 10376,
+     "materials": 9,
      "textures": 0,
-     "path": "assets/devices/tablet-mini/1.1.0/lod0.web.glb",
-     "bytes": 50852,
-     "sha256": "21a2866e27516ea1be69f2552ca73cc6f950822606244ae406c8d15b561dc7ed"
+     "path": "assets/devices/tablet-mini/2.0.0/lod0.web.glb",
+     "bytes": 74612,
+     "sha256": "ee8a8c2797c910919b2d5ad0f5ddc2cc613e902d8f02de5ea08d5a19522d23b7"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/tablet-mini/1.1.0/thumb.webp",
-     "bytes": 18468,
-     "sha256": "b1dea7e3d2e5f14186a11bff9c7083c8a6483c680f348a60f28333c4e10c734d"
+     "path": "assets/devices/tablet-mini/2.0.0/thumb.webp",
+     "bytes": 20460,
+     "sha256": "89e946162122a65fdba7985153acf8445f486cbb6dd0d2aa0a699bd46e1d7c58"
     }
    ]
   },
@@ -1376,16 +1511,17 @@
    "id": "laptop-convertible",
    "name": "Convertible laptop",
    "category": "laptop",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "13.5-inch 3:2 touch laptop whose lid turns all the way round. As a laptop, or standing like a tent in 3D for kiosks and demos.",
+   "fidelity": "measured",
+   "summary": "14-inch 16:10 touch laptop whose lid turns all the way round. As a laptop, or standing like a tent in 3D for kiosks and demos.",
    "tags": [
     "convertible",
     "touch",
     "tent",
     "two-poses",
-    "3-2"
+    "16-10",
+    "14-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1408,14 +1544,14 @@
     {
      "pose": "laptop",
      "id": "main",
-     "aspect": 1.5,
-     "aspectLabel": "3:2"
+     "aspect": 1.6,
+     "aspectLabel": "16:10"
     },
     {
      "pose": "tent",
      "id": "main",
-     "aspect": 1.5,
-     "aspectLabel": "3:2"
+     "aspect": 1.6,
+     "aspectLabel": "16:10"
     }
    ],
    "renderers": [
@@ -1429,9 +1565,9 @@
      "format": "svg",
      "pose": "laptop",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-convertible/1.0.0/mask-laptop.svg",
-     "bytes": 190,
-     "sha256": "b79900fd711ea871db4c5b4f1f2b1de2d6ef727d6b00f0c28d7b48d25e5de8c8"
+     "path": "assets/devices/laptop-convertible/2.0.0/mask-laptop.svg",
+     "bytes": 189,
+     "sha256": "51ce9af8bfc4c8a3717bc1868f85a4b1f5902e8b47c9fe5e516c11c471bc014b"
     },
     {
      "role": "frame",
@@ -1439,9 +1575,9 @@
      "pose": "laptop",
      "finish": "ink",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-convertible/1.0.0/frame-laptop-ink.svg",
-     "bytes": 3411,
-     "sha256": "f1b7e5cdbcbe4a3eafc6b7212d1f16a8fdc2c93411889055b0cccee4b88262f5"
+     "path": "assets/devices/laptop-convertible/2.0.0/frame-laptop-ink.svg",
+     "bytes": 4534,
+     "sha256": "d49f3e7ab839f4753bff729e23ecb116ac2044dfa0758a9fb6e30b4eee745612"
     },
     {
      "role": "frame",
@@ -1449,9 +1585,9 @@
      "pose": "laptop",
      "finish": "silver",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-convertible/1.0.0/frame-laptop-silver.svg",
-     "bytes": 3453,
-     "sha256": "a61da1e7c3e6805ad4af94f1c9cf9cd6a6a4e959977224036b65c91a33b097cb"
+     "path": "assets/devices/laptop-convertible/2.0.0/frame-laptop-silver.svg",
+     "bytes": 4576,
+     "sha256": "e6d5e0c17476908995ed2d29bf714cb4a8d1a6a9063b8011d0d4580b9d71fedb"
     },
     {
      "role": "frame",
@@ -1459,94 +1595,94 @@
      "pose": "laptop",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-convertible/1.0.0/frame-laptop-graphite.svg",
-     "bytes": 3481,
-     "sha256": "0a4c8b782c08bee8dcd563261ab805dfab21eaab4970d89425012c3dca831226"
+     "path": "assets/devices/laptop-convertible/2.0.0/frame-laptop-graphite.svg",
+     "bytes": 4604,
+     "sha256": "f021d4fdb2be7a0652dabf0af8b45f9468f66bc16c5b556524014db5f6c2018c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 17158,
+     "triangles": 17210,
      "materials": 8,
      "textures": 0,
      "pose": "laptop",
-     "path": "assets/devices/laptop-convertible/1.0.0/laptop.lod0.glb",
-     "bytes": 439376,
-     "sha256": "08156feec650a39916f1d1e61c4269b313f62fba955705639c5624e59877cae1"
+     "path": "assets/devices/laptop-convertible/2.0.0/laptop.lod0.glb",
+     "bytes": 450812,
+     "sha256": "0565ad79e7f6440eb80134bec18f53887d53357f57409d9aa40034f05c972bc9"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2802,
+     "triangles": 3066,
      "materials": 7,
      "textures": 0,
      "pose": "laptop",
-     "path": "assets/devices/laptop-convertible/1.0.0/laptop.lod1.glb",
-     "bytes": 121828,
-     "sha256": "aae35279a363cafabbd871aed971586574ed85e6dd51a9fc1c34484b01dae1c5"
+     "path": "assets/devices/laptop-convertible/2.0.0/laptop.lod1.glb",
+     "bytes": 130688,
+     "sha256": "c2d827dcb1ff7c3a2e551ab113af5e1e70cf13a3988d342fc4e54fd1fc725639"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 17158,
+     "triangles": 17210,
      "materials": 8,
      "textures": 0,
      "pose": "laptop",
-     "path": "assets/devices/laptop-convertible/1.0.0/laptop.lod0.web.glb",
-     "bytes": 125704,
-     "sha256": "c728710bb98df248aa40aeac655667081693b934536308fca254a55e5d6ae7a7"
+     "path": "assets/devices/laptop-convertible/2.0.0/laptop.lod0.web.glb",
+     "bytes": 125460,
+     "sha256": "d14c1c3174716fd3f68d936db5333abb6374bde1e9501503421f3de61dbfb71f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 17158,
+     "triangles": 17210,
      "materials": 8,
      "textures": 0,
      "pose": "tent",
-     "path": "assets/devices/laptop-convertible/1.0.0/tent.lod0.glb",
-     "bytes": 439364,
-     "sha256": "d3c648e079f1133f6959c1a85be7557e62a59e19a6753b741ebbbe8302efb0b1"
+     "path": "assets/devices/laptop-convertible/2.0.0/tent.lod0.glb",
+     "bytes": 451020,
+     "sha256": "d0c13bc61626d230f77cb3b24d730da01910e4f6f801e1112ee9e65b778be73a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2802,
+     "triangles": 3066,
      "materials": 7,
      "textures": 0,
      "pose": "tent",
-     "path": "assets/devices/laptop-convertible/1.0.0/tent.lod1.glb",
-     "bytes": 121816,
-     "sha256": "27d3c19d2511de31b128b6895a350770910545a81bfc68d1d06317912d142a08"
+     "path": "assets/devices/laptop-convertible/2.0.0/tent.lod1.glb",
+     "bytes": 130704,
+     "sha256": "72c4da8206b3f0ceffaaee47de1e2d0f514d871a5e6c472dacba148ba39e3187"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 17158,
+     "triangles": 17210,
      "materials": 8,
      "textures": 0,
      "pose": "tent",
-     "path": "assets/devices/laptop-convertible/1.0.0/tent.lod0.web.glb",
-     "bytes": 139632,
-     "sha256": "9b9792fb42a63fe311d544115b381980cef80eeaaa4ed3d6b9bd5dfb9396e36b"
+     "path": "assets/devices/laptop-convertible/2.0.0/tent.lod0.web.glb",
+     "bytes": 140404,
+     "sha256": "635dc248fc37518d0e63b48d08aceb9508c75c16a41c50f08e251b2124ebdbc1"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/laptop-convertible/1.0.0/thumb.webp",
-     "bytes": 19572,
-     "sha256": "b9140c93f02204c3144e5b87fde75b470a202b192b0fdcf4637d90234dcb2165"
+     "path": "assets/devices/laptop-convertible/2.0.0/thumb.webp",
+     "bytes": 19196,
+     "sha256": "02cdd823a3046de1cf8344db3535861a1b9257f80899d84d00fd3face4b6fc33"
     }
    ]
   },
@@ -1554,15 +1690,15 @@
    "id": "laptop-studio",
    "name": "16-inch laptop",
    "category": "laptop",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Large 16-inch 16:10 laptop with a deeper base and speakers beside the keys. For editors, analytics and other dense interfaces.",
+   "fidelity": "measured",
+   "summary": "Large 16.2-inch laptop with a deeper base, speakers beside the keys and more ports. For editors, analytics and other dense interfaces.",
    "tags": [
     "large",
     "aluminium",
-    "16-10",
-    "16-inch"
+    "speakers",
+    "16-2-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1581,8 +1717,8 @@
     {
      "pose": "open",
      "id": "main",
-     "aspect": 1.6,
-     "aspectLabel": "16:10"
+     "aspect": 1.547,
+     "aspectLabel": "1.55:1"
     }
    ],
    "renderers": [
@@ -1595,9 +1731,9 @@
      "format": "svg",
      "pose": "open",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-studio/1.1.0/mask.svg",
-     "bytes": 190,
-     "sha256": "8df1fa137d2eed095407668b8a56789b3b51ece1e31690f19c74bb8c55567093"
+     "path": "assets/devices/laptop-studio/2.0.0/mask.svg",
+     "bytes": 191,
+     "sha256": "f5c9f01160a451513060a0d04f0a53434f78b093596f6ff5e9b8986fbd2789d2"
     },
     {
      "role": "frame",
@@ -1605,9 +1741,9 @@
      "pose": "open",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-studio/1.1.0/frame-graphite.svg",
-     "bytes": 3408,
-     "sha256": "cd51986cf0470ba92e1b3b90383430473dacc38822c6cb68469531fc9c6b6f04"
+     "path": "assets/devices/laptop-studio/2.0.0/frame-graphite.svg",
+     "bytes": 4544,
+     "sha256": "97a2480d53f0b793a28913fc1d88dca57c2820b8433b60d4584565e2a41e1881"
     },
     {
      "role": "frame",
@@ -1615,52 +1751,52 @@
      "pose": "open",
      "finish": "silver",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-studio/1.1.0/frame-silver.svg",
-     "bytes": 3380,
-     "sha256": "e26ee62a67d4881c16894250af2888aaa3ac75e908f6ed89665657d0501d2fe3"
+     "path": "assets/devices/laptop-studio/2.0.0/frame-silver.svg",
+     "bytes": 4516,
+     "sha256": "0525d823234049c7341ffc997d518a1e077ec00dda6e2d49907c24a138e333db"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 18690,
+     "triangles": 18914,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/laptop-studio/1.1.0/lod0.glb",
-     "bytes": 504892,
-     "sha256": "92e052aa5f61314a5b0f9714b1ab25e3e0a7833f39c80d19b4798ae4235ea4dc"
+     "path": "assets/devices/laptop-studio/2.0.0/lod0.glb",
+     "bytes": 521964,
+     "sha256": "7a957155165cac041336ae5704e28030f0ef8c075d5cef51148b95675323eded"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2758,
+     "triangles": 3022,
      "materials": 6,
      "textures": 0,
-     "path": "assets/devices/laptop-studio/1.1.0/lod1.glb",
-     "bytes": 119676,
-     "sha256": "87e9c2e4da8e0f0953f864b9930a9e42790b5b9b6bd19a01f7a8a2f3574e02a2"
+     "path": "assets/devices/laptop-studio/2.0.0/lod1.glb",
+     "bytes": 128544,
+     "sha256": "63ceba08bacd3737e6d930c683681628a7d3f2025c6feb737b9afccb8f1e3ed7"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 18690,
+     "triangles": 18914,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/laptop-studio/1.1.0/lod0.web.glb",
-     "bytes": 132248,
-     "sha256": "af92d9d3911e58c881beb7980c886db3fc8b1c9a23c3e9e7786b9b6fb5a2a916"
+     "path": "assets/devices/laptop-studio/2.0.0/lod0.web.glb",
+     "bytes": 133188,
+     "sha256": "f680142fd268c5c9344742eb3ebc8af9a2b83d428995dc3e7d15105df66b489d"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/laptop-studio/1.1.0/thumb.webp",
-     "bytes": 11810,
-     "sha256": "7d500b318e86f6a4a30fdb02e9d95db4f288fe69deeba92c8d0898b42dc9fec4"
+     "path": "assets/devices/laptop-studio/2.0.0/thumb.webp",
+     "bytes": 11586,
+     "sha256": "f03af5b88fa66aaa8392a1dc8ef2d983f2cae84b88281e050b349646d5068f5b"
     }
    ]
   },
@@ -1668,15 +1804,15 @@
    "id": "laptop-thin",
    "name": "Thin laptop",
    "category": "laptop",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Slim 14-inch 16:10 laptop with an aluminium body and narrow bezels. Good for web apps and dashboards.",
+   "fidelity": "measured",
+   "summary": "Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow bezels. Good for web apps and dashboards.",
    "tags": [
     "modern",
+    "thin",
     "aluminium",
-    "16-10",
-    "14-inch"
+    "13-6-inch"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1695,8 +1831,8 @@
     {
      "pose": "open",
      "id": "main",
-     "aspect": 1.6,
-     "aspectLabel": "16:10"
+     "aspect": 1.5384,
+     "aspectLabel": "1.54:1"
     }
    ],
    "renderers": [
@@ -1710,9 +1846,9 @@
      "format": "svg",
      "pose": "open",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-thin/1.1.0/mask.svg",
-     "bytes": 189,
-     "sha256": "dcb702fba6a5771b02f4da2947331145249e0658fd5f81338cb9d989e0badd64"
+     "path": "assets/devices/laptop-thin/2.0.0/mask.svg",
+     "bytes": 194,
+     "sha256": "284948cfe26810ebc1eb6e83e9372750e52d6745ff08d45274b4223dc61ec9b3"
     },
     {
      "role": "frame",
@@ -1720,9 +1856,9 @@
      "pose": "open",
      "finish": "silver",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-thin/1.1.0/frame-silver.svg",
-     "bytes": 3315,
-     "sha256": "0807ddde6005241ff629aac51c026b37309f739372700f8d32056a350c714c1d"
+     "path": "assets/devices/laptop-thin/2.0.0/frame-silver.svg",
+     "bytes": 4502,
+     "sha256": "85660f7e1d82056d386ad9a64472977d7d9ae5ed8fea8a2b710f299163612142"
     },
     {
      "role": "frame",
@@ -1730,52 +1866,52 @@
      "pose": "open",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/laptop-thin/1.1.0/frame-graphite.svg",
-     "bytes": 3343,
-     "sha256": "985ebab133a342fe714028f5867e6d308d91fd0c5afe6c4bbdb6149c896ec823"
+     "path": "assets/devices/laptop-thin/2.0.0/frame-graphite.svg",
+     "bytes": 4530,
+     "sha256": "663dff9c03a7849d40aa3a7633cee54b2adbb5f4431f9680cd189c54b43e434c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 17050,
+     "triangles": 16362,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/laptop-thin/1.1.0/lod0.glb",
-     "bytes": 436000,
-     "sha256": "1c7a1d022eda590fa9ea34fd172561a362f56dceee00b6c315906b893fa1dbe6"
+     "path": "assets/devices/laptop-thin/2.0.0/lod0.glb",
+     "bytes": 424544,
+     "sha256": "f90ec4cf7a3117531da731e02c3f68db44db6835220b41245c54fe10a1f7dd76"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2758,
+     "triangles": 3022,
      "materials": 6,
      "textures": 0,
-     "path": "assets/devices/laptop-thin/1.1.0/lod1.glb",
-     "bytes": 119644,
-     "sha256": "9d47fbd17bc9af4d6fc7440beaff438ff6f34ae3ea1ec446aee92e6ced6e56ce"
+     "path": "assets/devices/laptop-thin/2.0.0/lod1.glb",
+     "bytes": 129288,
+     "sha256": "27b740dd4682629ecc579ab9700d6645f53d4c91283574f15d79ef86da09e74a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 17050,
+     "triangles": 16362,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/laptop-thin/1.1.0/lod0.web.glb",
-     "bytes": 124488,
-     "sha256": "3861c4b4095a03a95ba24a4e6ca012d78e13f372edf470714cd058a333109538"
+     "path": "assets/devices/laptop-thin/2.0.0/lod0.web.glb",
+     "bytes": 121404,
+     "sha256": "3ee9d033a579b9e3622cecce4856ac1eb7fd1500bc5e661e77fc6a22ea8b0dbb"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/laptop-thin/1.1.0/thumb.webp",
-     "bytes": 14286,
-     "sha256": "5edbf01b23622ee4fd66e4662ebdfe17d4bb162f238706cbcf983d35176d43b2"
+     "path": "assets/devices/laptop-thin/2.0.0/thumb.webp",
+     "bytes": 15568,
+     "sha256": "efeb671f2a66a2717fc94dd992e609cd159a4eb59bd71545fd482fd33f70abfa"
     }
    ]
   },
@@ -1783,15 +1919,16 @@
    "id": "desktop-aio",
    "name": "All-in-one desktop",
    "category": "desktop",
-   "version": "1.0.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "24-inch 16:9 desktop computer with a speaker bar under the screen and a round-bar stand. The 3D model includes a blank keyboard and mouse.",
+   "fidelity": "measured",
+   "summary": "24-inch 16:9 desktop computer, about 12 mm thin, with a speaker bar in a deep chin and a round-bar stand. The 3D model includes a blank keyboard and mouse.",
    "tags": [
     "all-in-one",
     "24-inch",
     "16-9",
     "speaker-bar",
+    "thin",
     "loop-stand"
    ],
    "license": "CC0-1.0",
@@ -1827,9 +1964,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "landscape",
-     "path": "assets/devices/desktop-aio/1.0.0/mask.svg",
+     "path": "assets/devices/desktop-aio/2.0.0/mask.svg",
      "bytes": 171,
-     "sha256": "72766a2c2a8fcc88d7acd6587876b54737d91028153fde1ef203eb97c42c924e"
+     "sha256": "4ca6bf2463a8582a31f3bd7417663d762947b4b476d38560b4d374a1801f3234"
     },
     {
      "role": "frame",
@@ -1837,9 +1974,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "landscape",
-     "path": "assets/devices/desktop-aio/1.0.0/frame-silver.svg",
-     "bytes": 3356,
-     "sha256": "267e6981fe1cf7320e187ffc4745a74e193559bf7de75f8ea642f2c010a3d336"
+     "path": "assets/devices/desktop-aio/2.0.0/frame-silver.svg",
+     "bytes": 4431,
+     "sha256": "69ba6549d64f4bf69c22dd3a7ce48d27959d5862474d7d5ed7a300daf870237c"
     },
     {
      "role": "frame",
@@ -1847,9 +1984,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/desktop-aio/1.0.0/frame-graphite.svg",
-     "bytes": 3386,
-     "sha256": "73c746b040ab49be2a4f5863a2c789c1c7fbb1c1b3431cdc1099e8299e453b52"
+     "path": "assets/devices/desktop-aio/2.0.0/frame-graphite.svg",
+     "bytes": 4461,
+     "sha256": "f486001027f14023640c45d0516f6de8a642e63b6d939c4e1945439e70c3b125"
     },
     {
      "role": "frame",
@@ -1857,52 +1994,52 @@
      "pose": "front",
      "finish": "sage",
      "orientation": "landscape",
-     "path": "assets/devices/desktop-aio/1.0.0/frame-sage.svg",
-     "bytes": 3326,
-     "sha256": "ed752981d088d330542727ead67c58e91ff492b57b73958591c3c75131484174"
+     "path": "assets/devices/desktop-aio/2.0.0/frame-sage.svg",
+     "bytes": 4401,
+     "sha256": "d9414fa857060242d24df9dd17fd8ad4335b75a8dcafaccc4e2ba030af2dfe4c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 23720,
+     "triangles": 21382,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/desktop-aio/1.0.0/lod0.glb",
-     "bytes": 619752,
-     "sha256": "5cc875772c892264055d0ff370167c11d65e90bc5b2396425fe05035ac108d74"
+     "path": "assets/devices/desktop-aio/2.0.0/lod0.glb",
+     "bytes": 569124,
+     "sha256": "3fbac122d95ff7c026433669e89cca3e338bdbee1697d57607b4447f8ce8b8a9"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 3724,
+     "triangles": 3232,
      "materials": 6,
      "textures": 0,
-     "path": "assets/devices/desktop-aio/1.0.0/lod1.glb",
-     "bytes": 138800,
-     "sha256": "48a77e194fd6b95ce4e6f7921178ca400c8922dd7fa2b271606ee6ca5ba2554c"
+     "path": "assets/devices/desktop-aio/2.0.0/lod1.glb",
+     "bytes": 127712,
+     "sha256": "b359de325c05da43027178ecfe37995784cbad013fbbc3de79703f8fe879db24"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 23720,
+     "triangles": 21382,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/desktop-aio/1.0.0/lod0.web.glb",
-     "bytes": 164336,
-     "sha256": "ee521e968db5a1b77c5db08f3fd3627784f2982e8823f711cee17dcf8d7a7207"
+     "path": "assets/devices/desktop-aio/2.0.0/lod0.web.glb",
+     "bytes": 150988,
+     "sha256": "20c1c71c9b856e733cbdce6bddb172798c109c46b9f8efc7c9fc1143a11ac31b"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/desktop-aio/1.0.0/thumb.webp",
-     "bytes": 16720,
-     "sha256": "f452dd56ba45b187aa60602019bbbfd36e42da68da2cd28e14655e7b4a44c5e3"
+     "path": "assets/devices/desktop-aio/2.0.0/thumb.webp",
+     "bytes": 16772,
+     "sha256": "724ba2cbc0823de1ca7b4921f4a7af0e70a0483ded92fed0f16c30240014cbe4"
     }
    ]
   },
@@ -1910,14 +2047,15 @@
    "id": "monitor-27",
    "name": "27-inch monitor",
    "category": "desktop",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "16:9 desktop monitor with thin even bezels on a single blade stand. For full-size desktop apps and sites.",
+   "fidelity": "measured",
+   "summary": "27-inch 16:9 monitor with thin bezels, a curved back with a mounting plate, and a height-adjustable column. For full-size desktop apps and sites.",
    "tags": [
     "16-9",
     "27-inch",
-    "blade-stand"
+    "column-stand",
+    "mounting-plate"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -1936,7 +2074,7 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 1.778,
+     "aspect": 1.7778,
      "aspectLabel": "16:9"
     }
    ],
@@ -1950,9 +2088,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "landscape",
-     "path": "assets/devices/monitor-27/1.1.0/mask.svg",
-     "bytes": 173,
-     "sha256": "b53ad0e2f4f3ce4af2111d16cbab134cecc064db71329bd9b7dfa8fe8429259d"
+     "path": "assets/devices/monitor-27/2.0.0/mask.svg",
+     "bytes": 183,
+     "sha256": "b60a54b3f19d43190e597c516a61d8a4df2c94556c66572dc6864f318ff47c86"
     },
     {
      "role": "frame",
@@ -1960,9 +2098,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "landscape",
-     "path": "assets/devices/monitor-27/1.1.0/frame-silver.svg",
-     "bytes": 2485,
-     "sha256": "74acf650ef97f3a5c687c085a1f8e4e627c9ca6f82feac9788da01b15bb3b7a4"
+     "path": "assets/devices/monitor-27/2.0.0/frame-silver.svg",
+     "bytes": 2511,
+     "sha256": "a85d8fa846dc65ff9139b0970a00e9864ad556920a85b41640ed9d114dacb110"
     },
     {
      "role": "frame",
@@ -1970,52 +2108,52 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/monitor-27/1.1.0/frame-graphite.svg",
-     "bytes": 2509,
-     "sha256": "41d169c334b71122d27f206b2beb64b9e819e041035f834b59df3ed3d4d3f983"
+     "path": "assets/devices/monitor-27/2.0.0/frame-graphite.svg",
+     "bytes": 2535,
+     "sha256": "b0a61e4635f92df606fd4dde994d201e9525b021d58d2156bcbf401daed58e11"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 8082,
-     "materials": 5,
+     "triangles": 10706,
+     "materials": 6,
      "textures": 0,
-     "path": "assets/devices/monitor-27/1.1.0/lod0.glb",
-     "bytes": 176844,
-     "sha256": "9095b4b10215a0089e0b106654b4ffdc3552c9d77ba5bcaf69590ef3d94ec534"
+     "path": "assets/devices/monitor-27/2.0.0/lod0.glb",
+     "bytes": 244276,
+     "sha256": "2fe8f2a48c2f3796bcab8e592f351e36df6bc6392d7bcc864ecbe758db62fba8"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1218,
-     "materials": 3,
+     "triangles": 1292,
+     "materials": 5,
      "textures": 0,
-     "path": "assets/devices/monitor-27/1.1.0/lod1.glb",
-     "bytes": 34500,
-     "sha256": "9badbec767f47f44c3651c309322a63ff45e2e93ffa3171173fcb85777610a80"
+     "path": "assets/devices/monitor-27/2.0.0/lod1.glb",
+     "bytes": 38600,
+     "sha256": "a4d7f9614956f5628e9a1ebe230f3e70fad75c80c0c243849dfa2c27a48fc21a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 8082,
-     "materials": 5,
+     "triangles": 10706,
+     "materials": 6,
      "textures": 0,
-     "path": "assets/devices/monitor-27/1.1.0/lod0.web.glb",
-     "bytes": 50132,
-     "sha256": "4c1a9eabdc2e9753af88a24e5a46d77053475952357922d38aff8dba88c62523"
+     "path": "assets/devices/monitor-27/2.0.0/lod0.web.glb",
+     "bytes": 63504,
+     "sha256": "008338f1cbaf94f5729271722ff19cb532c4e115fd33115e1824e81de43e446f"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/monitor-27/1.1.0/thumb.webp",
-     "bytes": 15374,
-     "sha256": "1a7184afa8281da4b658cbc51849cdc370bd401053236ce32216a1b55edc9b41"
+     "path": "assets/devices/monitor-27/2.0.0/thumb.webp",
+     "bytes": 15402,
+     "sha256": "a7a6442b695daf69f629faf9a316475ae9048494748c922994b591825f966961"
     }
    ]
   },
@@ -2023,14 +2161,16 @@
    "id": "monitor-ultrawide",
    "name": "Ultrawide monitor",
    "category": "desktop",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "34-inch 21.5:9 monitor for timelines, dashboards and side-by-side windows.",
+   "fidelity": "measured",
+   "summary": "34-inch 21:9 monitor with a truly curved screen (radius 1.9 m) for timelines, dashboards and side-by-side windows.",
    "tags": [
     "ultrawide",
+    "curved",
+    "21-9",
     "34-inch",
-    "blade-stand"
+    "column-stand"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -2049,7 +2189,7 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 2.389,
+     "aspect": 2.3889,
      "aspectLabel": "21.5:9"
     }
    ],
@@ -2063,9 +2203,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "landscape",
-     "path": "assets/devices/monitor-ultrawide/1.1.0/mask.svg",
-     "bytes": 165,
-     "sha256": "49642233d42a01bf2188b57f2eeccfdae6f2b4e700085e3c99c44eb620226c7a"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/mask.svg",
+     "bytes": 175,
+     "sha256": "cdd7fa1db190166878c8ff41267920a9bde606cda788a26840a0b9ddacbb8173"
     },
     {
      "role": "frame",
@@ -2073,9 +2213,9 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "landscape",
-     "path": "assets/devices/monitor-ultrawide/1.1.0/frame-silver.svg",
-     "bytes": 2548,
-     "sha256": "0ce2114c85dbc587010a565a06ceb7e67e89f8e47eed3bd4f7da9aadc8f5d65f"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/frame-silver.svg",
+     "bytes": 2580,
+     "sha256": "185a7ea704fd77488e2131567f145456817326fa3dad166c69f59bf7e7d24093"
     },
     {
      "role": "frame",
@@ -2083,52 +2223,52 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/monitor-ultrawide/1.1.0/frame-graphite.svg",
-     "bytes": 2572,
-     "sha256": "42e7fb980f65214a2dbdf2a70a78f3972a123cff61f2b3c5b85c0b67cb4bbd5f"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/frame-graphite.svg",
+     "bytes": 2604,
+     "sha256": "9ba49c6ac9360407068c4e6e7119e56e011740ae4bf7b7fe6784ba71ef16c86a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 8226,
-     "materials": 5,
+     "triangles": 14276,
+     "materials": 6,
      "textures": 0,
-     "path": "assets/devices/monitor-ultrawide/1.1.0/lod0.glb",
-     "bytes": 181556,
-     "sha256": "d7071ee6c58a956e1457e86da844c8e6441aaaebacf40159297f43596b9e60ea"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/lod0.glb",
+     "bytes": 315464,
+     "sha256": "2a648e02f05f452d968b6621f16f85c5bc8693da64b67719d9d2bd0402f43a49"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 1218,
-     "materials": 3,
+     "triangles": 2022,
+     "materials": 5,
      "textures": 0,
-     "path": "assets/devices/monitor-ultrawide/1.1.0/lod1.glb",
-     "bytes": 34516,
-     "sha256": "439ffbfe2431c2680048c19b813cb21c7f0fd12dc8bca85334f209972db72a8b"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/lod1.glb",
+     "bytes": 56168,
+     "sha256": "3616710a124414561253712e4fa54804a0dec1f4ca1654dd4beb21200d18cd7b"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 8226,
-     "materials": 5,
+     "triangles": 14276,
+     "materials": 6,
      "textures": 0,
-     "path": "assets/devices/monitor-ultrawide/1.1.0/lod0.web.glb",
-     "bytes": 50452,
-     "sha256": "1aada91abcc22db35d0735ee216487b82b3c5d9ab4b09b07e70c67645c502310"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/lod0.web.glb",
+     "bytes": 91284,
+     "sha256": "1a7c71c666c11fbeb25eb142461767a52d57f7c572946252ab8615c672863f61"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/monitor-ultrawide/1.1.0/thumb.webp",
-     "bytes": 11768,
-     "sha256": "de9ef3b0b69486351e45aa6e01c848cb72ead970de85853a7fbe6f4d348bfb5a"
+     "path": "assets/devices/monitor-ultrawide/2.0.0/thumb.webp",
+     "bytes": 10926,
+     "sha256": "ea5ef9827117f5bf6638ac097f31e24db21fc867a7b9fed4de5d4720c109bf8b"
     }
    ]
   },
@@ -2213,15 +2353,17 @@
    "id": "watch-round",
    "name": "Round watch",
    "category": "watch",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "44 mm round smartwatch with lugs, a crown and a stitched strap. Content must stay inside the circle.",
+   "fidelity": "measured",
+   "summary": "41 mm round smartwatch with domed glass, lugs, a crown and a stitched strap. Content must stay inside the circle.",
    "tags": [
     "round",
     "wearable",
     "crown",
-    "stitched-strap"
+    "domed-glass",
+    "stitched-strap",
+    "41-mm"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -2255,9 +2397,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/watch-round/1.1.0/mask.svg",
-     "bytes": 170,
-     "sha256": "12c37e41f149e4f14f854c45390d02595cc46e9600e630762f70a6aeea62bd39"
+     "path": "assets/devices/watch-round/2.0.0/mask.svg",
+     "bytes": 168,
+     "sha256": "1c8b0b33f28ffc99c5570c70e2a06a73bc0f64efb8e83f8bf27342f7cd7d1193"
     },
     {
      "role": "frame",
@@ -2265,9 +2407,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/watch-round/1.1.0/frame-graphite.svg",
-     "bytes": 4742,
-     "sha256": "37b57036f8684830ec0976d7b12b5f3699c7472f80d7f4e4d407e9ced4366983"
+     "path": "assets/devices/watch-round/2.0.0/frame-graphite.svg",
+     "bytes": 4766,
+     "sha256": "89202d98090b11a940dd94b0fbd19a950b406c3b51d4697590d00f562c6cbed0"
     },
     {
      "role": "frame",
@@ -2275,52 +2417,52 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/watch-round/1.1.0/frame-silver.svg",
-     "bytes": 4700,
-     "sha256": "52c7e0e0de35e515bf47e33918cff44db3c970183ded0dafc7ada21f80d989f3"
+     "path": "assets/devices/watch-round/2.0.0/frame-silver.svg",
+     "bytes": 4724,
+     "sha256": "6b5f36ab4cc12ab1a7f108aef20e407d942265e478b6ec942cda5ca27515da12"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14640,
+     "triangles": 15526,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/watch-round/1.1.0/lod0.glb",
-     "bytes": 328656,
-     "sha256": "ccfa2a27cfc285f7d1c0104279df906575959a625ad40680726b5bb86e01d60f"
+     "path": "assets/devices/watch-round/2.0.0/lod0.glb",
+     "bytes": 340044,
+     "sha256": "b415fa9e12dbadf5929bef5d6ef19a61e1169be6bda787214a53cf832ce408bc"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2624,
-     "materials": 6,
+     "triangles": 2320,
+     "materials": 7,
      "textures": 0,
-     "path": "assets/devices/watch-round/1.1.0/lod1.glb",
-     "bytes": 71968,
-     "sha256": "a7560084505f339ccc070244586d58cb8f6c86d40677e9d6b19fc506e7f537d2"
+     "path": "assets/devices/watch-round/2.0.0/lod1.glb",
+     "bytes": 62740,
+     "sha256": "005d95cbfd701817055001ee14c307efa070b74c55af5e92c2a9324c91ac878f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14640,
+     "triangles": 15526,
      "materials": 8,
      "textures": 0,
-     "path": "assets/devices/watch-round/1.1.0/lod0.web.glb",
-     "bytes": 95508,
-     "sha256": "b8a349133f98f19ec1a3bbfa8454f9b8c905865549293fd479fdfd794cae6e02"
+     "path": "assets/devices/watch-round/2.0.0/lod0.web.glb",
+     "bytes": 99388,
+     "sha256": "e2350588a747e062a972eb2fd97f932c7999b333687fada9ba95d80e61d627d7"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/watch-round/1.1.0/thumb.webp",
-     "bytes": 14170,
-     "sha256": "61041a85b701fcc37df7ed26c4ead024c02ae5144822b46ef55537a10ed97ad9"
+     "path": "assets/devices/watch-round/2.0.0/thumb.webp",
+     "bytes": 13862,
+     "sha256": "7de4f9fc4672759ad2d228fcc3749e58e23ecd5bda7ea1ede8b81bf531f9a505"
     }
    ]
   },
@@ -2328,15 +2470,16 @@
    "id": "watch-square",
    "name": "Square watch",
    "category": "watch",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Rounded-square smartwatch with a crown and a smooth sport strap. Shows more text than a round face.",
+   "fidelity": "measured",
+   "summary": "46 mm rounded-square smartwatch with a crown, glass that curves at the edge and a smooth sport strap. Shows more text than a round face.",
    "tags": [
     "square",
     "wearable",
     "crown",
-    "sport-strap"
+    "sport-strap",
+    "46-mm"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -2355,8 +2498,8 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.8187,
-     "aspectLabel": "1:1.22"
+     "aspect": 0.8387,
+     "aspectLabel": "5:6"
     }
    ],
    "renderers": [
@@ -2370,9 +2513,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/watch-square/1.1.0/mask.svg",
-     "bytes": 169,
-     "sha256": "bd1d791b57972379a5c606b9d112e267a390c6344f1d4f66b47cc8ba18afc679"
+     "path": "assets/devices/watch-square/2.0.0/mask.svg",
+     "bytes": 567,
+     "sha256": "478e72cf568281a1924083cd927f809dc400e1df53e4d4a8d407a73fec038145"
     },
     {
      "role": "frame",
@@ -2380,9 +2523,9 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "portrait",
-     "path": "assets/devices/watch-square/1.1.0/frame-graphite.svg",
-     "bytes": 3782,
-     "sha256": "884c6b92f0e358824d316ca3f3fe8513b7c1ccd8f5b75ef6cb40e88d9e90f6ef"
+     "path": "assets/devices/watch-square/2.0.0/frame-graphite.svg",
+     "bytes": 6153,
+     "sha256": "b3ff57a3ada13bf34b1295189a485670aac810bb000892101803ffb98c1e7074"
     },
     {
      "role": "frame",
@@ -2390,52 +2533,52 @@
      "pose": "front",
      "finish": "silver",
      "orientation": "portrait",
-     "path": "assets/devices/watch-square/1.1.0/frame-silver.svg",
-     "bytes": 3750,
-     "sha256": "0cd841db3a72aab38014d3b0cada67ab0c4921127764ed1fdccaf7bb7013f84c"
+     "path": "assets/devices/watch-square/2.0.0/frame-silver.svg",
+     "bytes": 6121,
+     "sha256": "b9c03aacb1174c6688c7995942286e9f02ececd9c78fe22d13d39e3aa8990952"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 14260,
+     "triangles": 15026,
      "materials": 7,
      "textures": 0,
-     "path": "assets/devices/watch-square/1.1.0/lod0.glb",
-     "bytes": 311536,
-     "sha256": "105711d145b044d46a99dc4d104b95edb1c457ee9cc19ed3c8a8f6a353e35dd0"
+     "path": "assets/devices/watch-square/2.0.0/lod0.glb",
+     "bytes": 323268,
+     "sha256": "f72d1a4f4895cf9ea87d3b53eb3133dc4f6e4edfd8aa4fa38f5c6db19d31b430"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 2416,
-     "materials": 6,
+     "triangles": 2056,
+     "materials": 7,
      "textures": 0,
-     "path": "assets/devices/watch-square/1.1.0/lod1.glb",
-     "bytes": 64388,
-     "sha256": "75f38ecc0b1d419f2db6be592b27db3b21996774a5446d479742f0792147d389"
+     "path": "assets/devices/watch-square/2.0.0/lod1.glb",
+     "bytes": 56080,
+     "sha256": "63c51644ff8967404df7182150627da1e63d0c785da1f189f2564a5fa7885068"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 14260,
+     "triangles": 15026,
      "materials": 7,
      "textures": 0,
-     "path": "assets/devices/watch-square/1.1.0/lod0.web.glb",
-     "bytes": 88576,
-     "sha256": "d32914f7e977b13170dbda30fc4c838b5e4a42b8ac291f2f23a20caf9f01bd15"
+     "path": "assets/devices/watch-square/2.0.0/lod0.web.glb",
+     "bytes": 99856,
+     "sha256": "ec7fc50906cfc5f887d85ac055abf49503dcfa776e3c6118c6f7408bb60466c6"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/watch-square/1.1.0/thumb.webp",
-     "bytes": 9582,
-     "sha256": "06440f67c5ce35a255fbf51d71bc0ddb400a1b1a549c2a759a06ced46eae3a84"
+     "path": "assets/devices/watch-square/2.0.0/thumb.webp",
+     "bytes": 9884,
+     "sha256": "d57ae1002bf4ae1892a9d2b8c1fd43c59bc45ff88f6e5731fc66ef14be01fd5d"
     }
    ]
   },
@@ -2443,14 +2586,16 @@
    "id": "ereader",
    "name": "E-reader",
    "category": "ereader",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "6.8-inch 4:3 reader with a matte frame and a deeper chin. Best with high-contrast, mostly white screens.",
+   "fidelity": "measured",
+   "summary": "7-inch reader with a wide grip on one side, two page keys and a matte frame. Best with high-contrast, mostly white screens.",
    "tags": [
     "e-paper",
     "matte",
-    "4-3",
+    "grip",
+    "page-keys",
+    "7-inch",
     "reading"
    ],
    "license": "CC0-1.0",
@@ -2471,7 +2616,7 @@
     {
      "pose": "front",
      "id": "main",
-     "aspect": 0.75,
+     "aspect": 0.7524,
      "aspectLabel": "3:4"
     }
    ],
@@ -2485,9 +2630,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "portrait",
-     "path": "assets/devices/ereader/1.1.0/mask.svg",
-     "bytes": 181,
-     "sha256": "1a76fe38506e2d78e7b242d1fac3a81e0b0382e30aee7fe0cd260def89ef2c68"
+     "path": "assets/devices/ereader/2.0.0/mask.svg",
+     "bytes": 174,
+     "sha256": "743698e6da427b1041d4a1f7e66fb69973e666f64b01561730e0c9838d0bc144"
     },
     {
      "role": "frame",
@@ -2495,9 +2640,9 @@
      "pose": "front",
      "finish": "charcoal",
      "orientation": "portrait",
-     "path": "assets/devices/ereader/1.1.0/frame-charcoal.svg",
-     "bytes": 2900,
-     "sha256": "a57105467bf39b381d16fdc9d5349298e6f75d56e2aa9fabb58b03249e1e5951"
+     "path": "assets/devices/ereader/2.0.0/frame-charcoal.svg",
+     "bytes": 4864,
+     "sha256": "5867a79888407aab676a1994cee39776baa276a37003542531234278df54bdb7"
     },
     {
      "role": "frame",
@@ -2505,52 +2650,52 @@
      "pose": "front",
      "finish": "chalk",
      "orientation": "portrait",
-     "path": "assets/devices/ereader/1.1.0/frame-chalk.svg",
-     "bytes": 2864,
-     "sha256": "fc84cb1bf51106db11cf2c7d29f14439a44f596bfa81b5cdd9ead14802375c7d"
+     "path": "assets/devices/ereader/2.0.0/frame-chalk.svg",
+     "bytes": 4831,
+     "sha256": "1d92f636423b64a58c8136145e14d4e65cb7239359180b25d01c9c3ddf43934a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 5944,
+     "triangles": 9748,
      "materials": 5,
      "textures": 0,
-     "path": "assets/devices/ereader/1.1.0/lod0.glb",
-     "bytes": 123476,
-     "sha256": "810dc141a05a7d295b7a6df7f84e7ff912cbedac5ec5434eefd368216c9962b6"
+     "path": "assets/devices/ereader/2.0.0/lod0.glb",
+     "bytes": 200996,
+     "sha256": "a8d7a6417393e607cdce24b98b2f7894d0e7a87e599b31ec02237c2803d8a34a"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 714,
-     "materials": 4,
+     "triangles": 1332,
+     "materials": 3,
      "textures": 0,
-     "path": "assets/devices/ereader/1.1.0/lod1.glb",
-     "bytes": 22252,
-     "sha256": "fb0cf53c1bbc40fea8cd565ee3dbcc8a854d0494e331f1a07bd6f6f65b3484f5"
+     "path": "assets/devices/ereader/2.0.0/lod1.glb",
+     "bytes": 31992,
+     "sha256": "83dce001958030bd5e79416875b1827960766c3ab5ff277b5fb44882fc07cff2"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 5944,
+     "triangles": 9748,
      "materials": 5,
      "textures": 0,
-     "path": "assets/devices/ereader/1.1.0/lod0.web.glb",
-     "bytes": 35180,
-     "sha256": "9b0eac3af035ca771bd23de33eea216bd2c8187bea0d98650aa2b4ceb5ee46e1"
+     "path": "assets/devices/ereader/2.0.0/lod0.web.glb",
+     "bytes": 57888,
+     "sha256": "6168f3590e013b38177130fc202df2fb3624854b0896a44ae465987a15db4e64"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/ereader/1.1.0/thumb.webp",
-     "bytes": 24730,
-     "sha256": "8210e95b75686c4047071cbbb50eeea9aff9a4d0049286b5a2d0fad3797f1128"
+     "path": "assets/devices/ereader/2.0.0/thumb.webp",
+     "bytes": 26344,
+     "sha256": "007dfa6644c952e8b857888fcf8ae95323403a85555aea1743220193f6bbf4ef"
     }
    ]
   },
@@ -2558,14 +2703,15 @@
    "id": "tv-55",
    "name": "55-inch television",
    "category": "tv",
-   "version": "1.1.0",
+   "version": "2.0.0",
    "status": "stable",
-   "fidelity": "generic",
-   "summary": "Large 16:9 television on two feet, with a very thin bezel. For streaming apps, signage and presentations.",
+   "fidelity": "measured",
+   "summary": "55-inch 16:9 television with a very thin upper panel on a wide central stand. For streaming apps, signage and presentations.",
    "tags": [
     "16-9",
     "55-inch",
-    "feet"
+    "central-stand",
+    "wall-mount"
    ],
    "license": "CC0-1.0",
    "attributionRequired": false,
@@ -2597,9 +2743,9 @@
      "format": "svg",
      "pose": "front",
      "orientation": "landscape",
-     "path": "assets/devices/tv-55/1.1.0/mask.svg",
-     "bytes": 176,
-     "sha256": "258af30b4dcbeeb54e89cdd00205ca14e2208b61d8eceaf4eace69b6d8ecf39d"
+     "path": "assets/devices/tv-55/2.0.0/mask.svg",
+     "bytes": 172,
+     "sha256": "3f520d591ee82301cd1ddbc215fe0b44a23cfd79c707d59603b72c626a18b7e4"
     },
     {
      "role": "frame",
@@ -2607,52 +2753,52 @@
      "pose": "front",
      "finish": "graphite",
      "orientation": "landscape",
-     "path": "assets/devices/tv-55/1.1.0/frame-graphite.svg",
-     "bytes": 2316,
-     "sha256": "21b01d9646a5e393f2e24431d65fb75497c2aeef57083f7037de1c3dbccd4611"
+     "path": "assets/devices/tv-55/2.0.0/frame-graphite.svg",
+     "bytes": 2510,
+     "sha256": "76a455a40176b249b36cf8de42f14f9553e2bb9379ba619dfb18e6e8da236ccf"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 5906,
-     "materials": 4,
+     "triangles": 9276,
+     "materials": 6,
      "textures": 0,
-     "path": "assets/devices/tv-55/1.1.0/lod0.glb",
-     "bytes": 131936,
-     "sha256": "8c63a90b32564f3a4ea50160857f60018488fb100a1b6a36966659f3e61ddc6f"
+     "path": "assets/devices/tv-55/2.0.0/lod0.glb",
+     "bytes": 219400,
+     "sha256": "8ef52440391233fb640f943b83618ef556116ef79b80fc5127a024676aa0a953"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 834,
-     "materials": 3,
+     "triangles": 874,
+     "materials": 4,
      "textures": 0,
-     "path": "assets/devices/tv-55/1.1.0/lod1.glb",
-     "bytes": 24856,
-     "sha256": "c44f0118179e764e8420b5e10c3de23b6f48800ea9d1f90addcbdad0763fb8c3"
+     "path": "assets/devices/tv-55/2.0.0/lod1.glb",
+     "bytes": 28896,
+     "sha256": "b843084149c1fafef2d815b8fa2969c6c3b787d88d3c51f50010ddea57444d6d"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 5906,
-     "materials": 4,
+     "triangles": 9276,
+     "materials": 6,
      "textures": 0,
-     "path": "assets/devices/tv-55/1.1.0/lod0.web.glb",
-     "bytes": 33936,
-     "sha256": "f4e90655f4a212f24b59d692797b6940d974d8cfd4334121c12bdcbb2457a6e0"
+     "path": "assets/devices/tv-55/2.0.0/lod0.web.glb",
+     "bytes": 53176,
+     "sha256": "be39b02f43dd34bfd23a8e0f435098595a1299ef77b1a8d1f3f54a72a4ace2e6"
     },
     {
      "role": "thumbnail",
      "format": "webp",
-     "path": "assets/devices/tv-55/1.1.0/thumb.webp",
-     "bytes": 15088,
-     "sha256": "cfcc28d1cc98335e418b9db95e52fe68c2382b6f8de2bf3d3e8eceb3915ee173"
+     "path": "assets/devices/tv-55/2.0.0/thumb.webp",
+     "bytes": 15182,
+     "sha256": "ce619997683ad9db3909eefee455f3a08c02e2b4aeb466616954f0fa0ded0c2a"
     }
    ]
   }
@@ -2748,7 +2894,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 527223
+   "bytes": 519743
   },
   {
    "id": "diagonal-pair",
@@ -2827,7 +2973,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 450550
+   "bytes": 479116
   },
   {
    "id": "flat-lay",
@@ -2910,7 +3056,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 697793
+   "bytes": 666453
   },
   {
    "id": "front",
@@ -3014,7 +3160,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 813708
+   "bytes": 835502
   },
   {
    "id": "isolated",
@@ -3082,7 +3228,50 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 343561
+   "bytes": 342851
+  },
+  {
+   "id": "laptop-phone",
+   "name": "Laptop and phone",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "flat",
+   "summary": "A laptop with a phone standing in front of it. The usual pair for a launch post or a landing page.",
+   "tags": [
+    "group",
+    "light",
+    "web"
+   ],
+   "slots": [
+    {
+     "id": "laptop",
+     "label": "Large screen",
+     "device": "laptop-thin",
+     "categories": [
+      "laptop",
+      "desktop",
+      "browser"
+     ],
+     "optional": false
+    },
+    {
+     "id": "phone",
+     "label": "Phone",
+     "device": "phone-slim",
+     "categories": [
+      "phone",
+      "foldable",
+      "tablet",
+      "ereader"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1920,
+    "height": 1200
+   },
+   "bytes": 1896
   },
   {
    "id": "overhead",
@@ -3120,7 +3309,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 816015
+   "bytes": 767745
   },
   {
    "id": "phone-row",
@@ -3284,7 +3473,7 @@
     "width": 1080,
     "height": 1920
    },
-   "bytes": 385021
+   "bytes": 408215
   },
   {
    "id": "tent",
@@ -3316,7 +3505,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 493406
+   "bytes": 501492
   },
   {
    "id": "trio",
@@ -3365,7 +3554,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 326850
+   "bytes": 332726
   },
   {
    "id": "watches",
@@ -3404,7 +3593,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 638405
+   "bytes": 646587
   },
   {
    "id": "workspace",
@@ -3453,7 +3642,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 504169
+   "bytes": 464653
   }
  ]
 }

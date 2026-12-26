@@ -26,7 +26,7 @@ describe('capture', { skip, concurrency: 2 }, () => {
     const p = await cleaned(t, project());
     const s = await cleaned(t, serve((_q, r) => r.setHeader('content-type', 'text/html').end('<style>body{margin:0;background:rgb(40,80,220)}</style>')));
     const r = await capture({ url: `http://127.0.0.1:${s.port}/`, out: 'a.png', root: p.dir, device: phone });
-    assert.deepEqual([r.width, r.height], [390 * 3, 845 * 3]);
+    assert.deepEqual([r.width, r.height], [420 * 3, 912 * 3]);
     assert.deepEqual((await raster(path.join(p.dir, 'a.png'))).at(500, 500).slice(0, 3), [40, 80, 220]);
   });
 

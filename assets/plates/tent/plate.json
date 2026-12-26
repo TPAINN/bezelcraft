@@ -2,55 +2,55 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "tent",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "width": 3200,
   "height": 2400,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "ink": {
       "file": "ink.webp",
-      "bytes": 235408,
-      "sha256": "1b9824b3e5143bca68c270153efa20a3c9bc5e2e46d6dcd8b9a3164fe2623fa3"
+      "bytes": 255070,
+      "sha256": "8558f2e4c20524e1588892d35b57a890af2c115663cdf6b60cabbaaff06a012a"
     },
     "silver": {
       "file": "silver.webp",
-      "bytes": 242350,
-      "sha256": "6e294b678c9b76f72964d5abc0f728205e2696abef204a8d441960c8ba6ef2b3"
+      "bytes": 230572,
+      "sha256": "1effda8d92dbcd462dec8b90c92d18ae5b091750dadcbb4abd1843b57623e451"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 14764,
-    "sha256": "cd7f680801fd87fb0b0fe35d14824b9c0b5dd16cee2ed3274c19534ea046645c"
+    "bytes": 14966,
+    "sha256": "f4f59c703cc5d684460d87e400011584a90ff4e0ecbda1efbbdd9671bfa3010d"
   },
   "screens": [
     {
       "slot": "laptop",
       "device": "laptop-convertible",
-      "deviceVersion": "1.0.0",
+      "deviceVersion": "2.0.0",
       "pose": "tent",
       "screen": "main",
       "orientation": "landscape",
       "channel": "r",
       "quad": [
         [
-          839.06,
-          755.842
+          802.893,
+          767.461
         ],
         [
-          2347.665,
-          643.356
+          2403.656,
+          647.321
         ],
         [
-          2569.075,
-          1672.081
+          2625.001,
+          1668.559
         ],
         [
-          1034.51,
-          1883.85
+          996.853,
+          1893.659
         ]
       ],
-      "aspect": 1.50003
+      "aspect": 1.6
     }
   ],
   "camera": {

@@ -54,6 +54,7 @@ const pages = {
   'watch-square': 'owl.html?view=watch',
   'tv-55': 'owl.html?view=tv',
   // Crate, a greengrocer.
+  'phone-standard': 'crate.html?bar=62',
   'phone-classic': 'crate.html?card=150',
   'phone-fold-open': ['crate.html?view=fold', { device: 'phone-fold', pose: 'open' }],
   'phone-fold-book': ['crate.html?view=fold', { device: 'phone-fold', pose: 'book' }],

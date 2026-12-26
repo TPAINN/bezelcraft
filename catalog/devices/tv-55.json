@@ -4,14 +4,15 @@
   "id": "tv-55",
   "name": "55-inch television",
   "category": "tv",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Large 16:9 television on two feet, with a very thin bezel. For streaming apps, signage and presentations.",
+  "fidelity": "measured",
+  "summary": "55-inch 16:9 television with a very thin upper panel on a wide central stand. For streaming apps, signage and presentations.",
   "tags": [
     "16-9",
     "55-inch",
-    "feet"
+    "central-stand",
+    "wall-mount"
   ],
   "orientations": [
     "landscape"
@@ -22,30 +23,77 @@
       "label": "Front",
       "body": {
         "kind": "display",
-        "width": 1226.6,
-        "height": 701.9,
-        "depth": 46,
-        "radius": 3,
-        "rim": 1.8,
+        "width": 1222,
+        "height": 703,
+        "depth": 45.1,
+        "radius": 2,
+        "rim": 1.4,
+        "panel": 7,
+        "housing": "lower",
+        "mount": [
+          300,
+          200
+        ],
         "stand": {
-          "type": "feet",
-          "neck": 24,
-          "drop": 58,
-          "footWidth": 830,
-          "footDepth": 250
-        }
+          "type": "plate",
+          "neck": 330,
+          "drop": 54,
+          "footWidth": 470,
+          "footDepth": 230,
+          "mountUp": 121
+        },
+        "openings": [
+          {
+            "side": "left",
+            "type": "hdmi",
+            "at": 430,
+            "count": 3,
+            "pitch": 24
+          },
+          {
+            "side": "left",
+            "type": "usb-a",
+            "at": 508
+          },
+          {
+            "side": "back",
+            "type": "usb-a",
+            "at": 330,
+            "up": 250,
+            "count": 2,
+            "pitch": 22
+          },
+          {
+            "side": "back",
+            "type": "network",
+            "at": 376,
+            "up": 250
+          },
+          {
+            "side": "back",
+            "type": "hdmi",
+            "at": 402,
+            "up": 250
+          },
+          {
+            "side": "back",
+            "type": "jack",
+            "at": 424,
+            "up": 250
+          }
+        ]
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 8.5,
-            "y": 8.5,
+            "x": 6.2,
+            "y": 6.2,
             "w": 1209.6,
             "h": 680.4
           },
-          "radius": 0.6,
+          "radius": 0.4,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -92,10 +140,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): rounded rear housing with vents."
+      "1.1.0 (2026-12-26): rounded rear housing with vents.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/tv-55.json in the source repository. It is not a model of that product."
   }
 }

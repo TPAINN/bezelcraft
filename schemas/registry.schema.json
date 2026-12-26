@@ -54,6 +54,7 @@
             "type": "string",
             "enum": [
               "generic",
+              "measured",
               "approximate",
               "licensed-exact"
             ]

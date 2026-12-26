@@ -66,6 +66,7 @@ for device_id in ids:
         source = os.path.join(repo, "assets", "sources", name + ".blend")
         os.makedirs(os.path.dirname(source), exist_ok=True)
         bpy.context.preferences.filepaths.save_version = 0
+        bz.forget_folders()
         bpy.ops.wm.save_as_mainfile(filepath=source, compress=True, relative_remap=False)
         for lod in (0, 1):
             bpy.ops.wm.read_factory_settings(use_empty=True)

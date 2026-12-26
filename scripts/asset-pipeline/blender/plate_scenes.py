@@ -105,42 +105,42 @@ def watches(scene):
 
 PLATES = {
     "hero-phone": {
-        "version": "1.1.0",
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": hero_phone, "finishes": ["graphite", "silver"],
         "note": "Phone floating above a surface, seen from the upper right.",
         "devices": [{"slot": "phone", "device": "phone-slim", "at": (0.012, -0.072, 0.045), "pitch": -84, "roll": -5, "turn": 0}],
         "camera": {"focal": 85, "at": (0.222, -0.352, 0.438), "look": (0.004, 0.0, 0.036), "roll": 0},
     },
     "trio": {
-        "version": "1.1.0",
+        "version": "2.0.0",
         "aspect": 16 / 9, "stage": trio, "finishes": ["silver", "graphite"],
         "note": "Laptop, tablet and phone standing on one surface, seen slightly from above.",
         "devices": [
             {"slot": "laptop", "device": "laptop-thin", "at": (-0.034, 0.05, 0), "turn": 0},
             {"slot": "tablet", "device": "tablet-11", "at": (0.166, -0.1, 0), "pitch": -11, "turn": -13},
-            {"slot": "phone", "device": "phone-slim", "at": (-0.19, -0.14, 0), "pitch": -10, "turn": 14},
+            {"slot": "phone", "device": "phone-slim", "at": (-0.202, -0.14, 0), "pitch": -10, "turn": 14},
         ],
         "camera": {"focal": 85, "at": (0.0, -1.6, 0.34), "look": (0.0, 0, 0.108)},
     },
     "desk": {
-        "version": "1.1.0",
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": desk, "finishes": ["silver", "graphite"],
         "note": "Laptop on a low round plinth, three-quarter view.",
         "devices": [{"slot": "laptop", "device": "laptop-thin", "at": (0, 0, 0.0345), "turn": 27}],
         "camera": {"focal": 85, "at": (0.0, -1.35, 0.52), "look": (0, 0, 0.115)},
     },
     "duo": {
-        "version": "1.1.0",
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": duo, "finishes": ["graphite", "silver"],
         "note": "Tablet with a phone in front of it, seen from the left.",
         "devices": [
             {"slot": "tablet", "device": "tablet-11", "at": (0.03, 0.03, 0), "pitch": -12, "turn": 20},
-            {"slot": "phone", "device": "phone-slim", "at": (-0.085, -0.1, 0), "pitch": -12, "turn": 20},
+            {"slot": "phone", "device": "phone-slim", "at": (-0.096, -0.1, 0), "pitch": -12, "turn": 20},
         ],
         "camera": {"focal": 85, "at": (0.0, -1.04, 0.29), "look": (-0.02, 0, 0.116)},
     },
     "overhead": {
-        "version": "1.1.0",
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": overhead, "finishes": ["graphite", "silver"],
         "note": "Tablet and phone lying flat, seen from directly above in low side light.",
         "devices": [
@@ -150,6 +150,7 @@ PLATES = {
         "camera": {"focal": 100, "at": (-0.012, -0.001, 1.36), "look": (-0.012, 0, 0), "roll": 14},
     },
     "foldables": {
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": foldables, "finishes": ["graphite", "silver"],
         "note": "Book-style foldable standing half open behind a half-open flip phone.",
         "devices": [
@@ -159,6 +160,7 @@ PLATES = {
         "camera": {"focal": 85, "at": (0.0, -0.86, 0.385), "look": (0.006, 0, 0.066)},
     },
     "workspace": {
+        "version": "2.0.0",
         "aspect": 16 / 9, "stage": workspace, "finishes": ["silver", "graphite"],
         "note": "All-in-one desktop with keyboard and mouse, a tablet and a phone on one table.",
         "devices": [
@@ -166,27 +168,31 @@ PLATES = {
             {"slot": "tablet", "device": "tablet-13", "at": (0.368, -0.03, 0), "pitch": -14, "turn": -17},
             {"slot": "phone", "device": "phone-max", "at": (-0.345, -0.12, 0), "pitch": -14, "turn": 17},
         ],
-        "camera": {"focal": 85, "at": (0.03, -2.55, 0.74), "look": (0.036, 0, 0.178)},
+        "camera": {"focal": 85, "at": (0.03, -2.55, 0.74), "look": (0.036, 0, 0.205)},
     },
     "landscape-phone": {
+        "version": "2.0.0",
         "aspect": 16 / 9, "stage": landscape_phone, "finishes": ["ink", "graphite"],
         "note": "Large phone in landscape, leaning back on a low round plinth.",
         "devices": [{"slot": "phone", "device": "phone-max", "landscape": True, "at": (0, -0.012, 0.0203), "pitch": -17, "turn": 21}],
         "camera": {"focal": 85, "at": (0.0, -0.74, 0.2), "look": (0, 0, 0.047)},
     },
     "story-phone": {
+        "version": "2.0.0",
         "aspect": 9 / 16, "width": 2160, "stage": story_phone, "finishes": ["sand", "graphite"],
         "note": "Phone standing on a small plinth in a tall frame, seen from slightly above.",
         "devices": [{"slot": "phone", "device": "phone-slim", "at": (0, 0.004, 0.0283), "pitch": -9, "turn": 24}],
         "camera": {"focal": 85, "at": (0.0, -0.66, 0.2), "look": (0, 0, 0.088)},
     },
     "tent": {
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": tent, "finishes": ["ink", "silver"],
         "note": "Convertible laptop standing like a tent, screen facing the viewer.",
         "devices": [{"slot": "laptop", "device": "laptop-convertible", "pose": "tent", "at": (0, 0, 0), "turn": 24}],
         "camera": {"focal": 85, "at": (0.0, -1.3, 0.4), "look": (0, 0, 0.09)},
     },
     "watches": {
+        "version": "2.0.0",
         "aspect": 4 / 3, "stage": watches, "finishes": ["silver", "graphite"],
         "note": "Round and square watch standing on their closed straps.",
         "devices": [

@@ -4,14 +4,15 @@
   "id": "monitor-27",
   "name": "27-inch monitor",
   "category": "desktop",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "16:9 desktop monitor with thin even bezels on a single blade stand. For full-size desktop apps and sites.",
+  "fidelity": "measured",
+  "summary": "27-inch 16:9 monitor with thin bezels, a curved back with a mounting plate, and a height-adjustable column. For full-size desktop apps and sites.",
   "tags": [
     "16-9",
     "27-inch",
-    "blade-stand"
+    "column-stand",
+    "mounting-plate"
   ],
   "orientations": [
     "landscape"
@@ -22,30 +23,79 @@
       "label": "Front",
       "body": {
         "kind": "display",
-        "width": 611.7,
-        "height": 352.6,
-        "depth": 34,
-        "radius": 5.5,
-        "rim": 1.4,
+        "width": 612.44,
+        "height": 353.51,
+        "depth": 55.6,
+        "radius": 3,
+        "rim": 1.2,
+        "panel": 9.5,
+        "housing": "shell",
+        "mount": [
+          100,
+          100
+        ],
         "stand": {
           "type": "blade",
-          "neck": 64,
-          "drop": 112,
-          "footWidth": 236,
-          "footDepth": 196
-        }
+          "neck": 78,
+          "drop": 125,
+          "footWidth": 272.8,
+          "footDepth": 189
+        },
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "power",
+            "at": 150
+          },
+          {
+            "side": "bottom",
+            "type": "hdmi",
+            "at": 188
+          },
+          {
+            "side": "bottom",
+            "type": "displayport",
+            "at": 214,
+            "count": 2,
+            "pitch": 22
+          },
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 262,
+            "count": 2,
+            "pitch": 15
+          },
+          {
+            "side": "bottom",
+            "type": "usb-a",
+            "at": 298,
+            "count": 4,
+            "pitch": 19
+          },
+          {
+            "side": "bottom",
+            "type": "network",
+            "at": 380
+          },
+          {
+            "side": "bottom",
+            "type": "jack",
+            "at": 398
+          }
+        ]
       },
       "screens": [
         {
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 7.5,
-            "y": 7.5,
-            "w": 596.7,
-            "h": 335.6
+            "x": 7.85,
+            "y": 7.85,
+            "w": 596.74,
+            "h": 335.66
           },
-          "radius": 0.6,
+          "radius": 0.4,
           "cutouts": [],
           "safeArea": {
             "top": 0,
@@ -102,10 +152,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): stand neck no longer passes through the housing; rounded foot, mounting collar, vents and cable opening."
+      "1.1.0 (2026-12-26): stand neck no longer passes through the housing; rounded foot, mounting collar, vents and cable opening.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-27.json in the source repository. It is not a model of that product."
   }
 }

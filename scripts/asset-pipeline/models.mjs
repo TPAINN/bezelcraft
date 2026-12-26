@@ -27,6 +27,14 @@ const all = (await readdir(path.join(root, 'catalog/devices'))).map((f) => f.rep
 const ids = args.length ? args : all;
 const LIMIT = 1024 * 1024;
 
+/** Positions to a thousandth of a millimetre and normals to 1/4096. More digits cannot be seen and make the package larger. */
+const tidy = (doc) => {
+  for (const [name, steps] of [['POSITION', 2 ** 20], ['NORMAL', 2 ** 12]]) {
+    const all = new Set(doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives()).map((p) => p.getAttribute(name)).filter(Boolean));
+    for (const a of all) a.setArray(a.getArray().map((v) => Math.round(v * steps) / steps));
+  }
+};
+
 const work = await mkdtemp(path.join(os.tmpdir(), 'bezelcraft-models-'));
 try {
   const run = spawnSync(blender, ['-b', '--factory-startup', '--python-exit-code', '3', '-P', path.join(root, 'scripts/asset-pipeline/blender/export_models.py'), '--', root, work, ...ids], { encoding: 'utf8', maxBuffer: 1 << 28 });
@@ -52,7 +60,7 @@ try {
         asset.generator = 'Bezelcraft asset pipeline';
         doc.getRoot().getDefaultScene()?.setName(name);
         // Keep attributes: the screen UVs look unused until someone adds a screenshot.
-        await doc.transform(dedup(), weld(), prune({ keepAttributes: true }));
+        await doc.transform(dedup(), tidy, weld(), prune({ keepAttributes: true }));
         if (web) await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14, quantizeTexcoord: 14 }));
         const file = `${many ? `${pose.id}.` : ''}lod${lod}${web ? '.web' : ''}.glb`;
         const out = path.join(dir, file);

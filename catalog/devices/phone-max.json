@@ -4,16 +4,16 @@
   "id": "phone-max",
   "name": "Large phone",
   "category": "phone",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Tall 6.9-inch 20:9 phone with squared corners and flat sides. Fits long screens and large text.",
+  "fidelity": "measured",
+  "summary": "Large 6.9-inch phone with rounded corners, a centred camera and three rear lenses. Fits long screens and large text.",
   "tags": [
     "large",
-    "flat-edge",
-    "square-corner",
+    "soft-edge",
     "punch-hole",
-    "20-9"
+    "three-cameras",
+    "6-9-inch"
   ],
   "orientations": [
     "portrait",
@@ -25,29 +25,111 @@
       "label": "Front",
       "body": {
         "kind": "slab",
-        "width": 76.3,
-        "height": 164.18,
-        "depth": 8.2,
-        "radius": 5.6,
-        "rim": 0.85,
+        "width": 77.98,
+        "height": 163.43,
+        "depth": 8.75,
+        "radius": 13.08,
+        "smoothing": 0.59,
+        "rim": 1.2,
         "edge": "flat",
+        "edgeCurve": {
+          "inset": 1.8,
+          "depth": 2.88,
+          "power": 2.7
+        },
         "buttons": [
           {
-            "side": "right",
-            "at": 38,
-            "length": 19
+            "side": "left",
+            "at": 30.83,
+            "length": 6.9,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 42.83,
+            "length": 11.2,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 57.03,
+            "length": 11.2,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "left",
+            "at": 119.55,
+            "length": 16.1,
+            "width": 2.56,
+            "proud": 0
           },
           {
             "side": "right",
-            "at": 65,
-            "length": 10.5
+            "at": 46.68,
+            "length": 17.7,
+            "width": 2.66,
+            "proud": 0.45
+          },
+          {
+            "side": "right",
+            "at": 103.27,
+            "length": 17.1,
+            "width": 3.13,
+            "proud": 0
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 38.99,
+            "size": 9,
+            "tall": 3.12
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 15.41,
+            "count": 6,
+            "pitch": 2.252,
+            "size": 1.53
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 51.3,
+            "count": 6,
+            "pitch": 2.254,
+            "size": 1.53
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 32.06,
+            "size": 1.5
+          },
+          {
+            "side": "bottom",
+            "type": "screw",
+            "at": 45.91,
+            "size": 1.5
           }
         ],
         "speaker": {
-          "w": 11,
-          "h": 0.4
+          "w": 27.38,
+          "h": 0.6,
+          "y": 1.6
         },
         "rearCamera": "stack",
+        "rearCameraSize": {
+          "lens": 8.1,
+          "housing": 2.55,
+          "rise": 1.88,
+          "inset": 5
+        },
         "front": "glass"
       },
       "screens": [
@@ -55,30 +137,31 @@
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 2.2,
-            "y": 2.2,
-            "w": 71.9,
-            "h": 159.78
+            "x": 2.56,
+            "y": 2.56,
+            "w": 72.86,
+            "h": 158.31
           },
-          "radius": 3.4,
+          "radius": 10.52,
+          "smoothing": 0.734,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 38.15,
-              "cy": 7.1,
-              "r": 1.6
+              "cx": 38.99,
+              "cy": 7.9,
+              "r": 1.8
             }
           ],
           "safeArea": {
-            "top": 9.6,
+            "top": 10.4,
             "right": 0,
-            "bottom": 5.4,
+            "bottom": 5.8,
             "left": 0
           },
           "capture": {
             "viewport": {
-              "width": 412,
-              "height": 916
+              "width": 440,
+              "height": 956
             },
             "deviceScaleFactor": 3,
             "isMobile": true,
@@ -134,10 +217,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): new three-lens rear housing."
+      "1.1.0 (2026-12-26): new three-lens rear housing.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-max.json in the source repository. It is not a model of that product."
   }
 }

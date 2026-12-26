@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "desktop",
-      "device": "desktop-aio@1.0.0",
+      "device": "desktop-aio@2.0.0",
       "pose": "front",
       "finish": "silver",
       "orientation": "landscape",
@@ -18,7 +18,7 @@
     },
     {
       "slot": "tablet",
-      "device": "tablet-13@1.1.0",
+      "device": "tablet-13@2.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",
@@ -31,7 +31,7 @@
     },
     {
       "slot": "phone",
-      "device": "phone-max@1.1.0",
+      "device": "phone-max@2.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",

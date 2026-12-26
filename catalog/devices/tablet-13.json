@@ -4,15 +4,17 @@
   "id": "tablet-13",
   "name": "13-inch tablet",
   "category": "tablet",
-  "version": "1.1.0",
+  "version": "2.0.0",
   "status": "stable",
-  "fidelity": "generic",
-  "summary": "Large 4:3 tablet with a thin flat body. Suited to drawing, documents and side-by-side layouts.",
+  "fidelity": "measured",
+  "summary": "Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side layouts.",
   "tags": [
     "large",
+    "thin",
     "flat-edge",
     "4-3",
-    "even-bezel"
+    "even-bezel",
+    "13-inch"
   ],
   "orientations": [
     "portrait",
@@ -24,30 +26,90 @@
       "label": "Front",
       "body": {
         "kind": "slab",
-        "width": 212.6,
-        "height": 278.13,
-        "depth": 5.6,
-        "radius": 15,
+        "width": 215.53,
+        "height": 281.58,
+        "depth": 5.08,
+        "radius": 14.43,
+        "smoothing": 0.43,
         "rim": 1.1,
         "edge": "flat",
+        "edgeCurve": {
+          "inset": 1.1,
+          "depth": 1.12,
+          "power": 3.5
+        },
+        "back": "metal",
         "buttons": [
           {
             "side": "top",
-            "at": 182,
-            "length": 16
+            "at": 195.52,
+            "length": 12.06,
+            "width": 2.26,
+            "proud": 0.45
           },
           {
             "side": "right",
-            "at": 26,
-            "length": 12
+            "at": 10.27,
+            "length": 10.06,
+            "width": 2.26,
+            "proud": 0.45
           },
           {
             "side": "right",
-            "at": 41,
-            "length": 12
+            "at": 26.37,
+            "length": 10.06,
+            "width": 2.26,
+            "proud": 0.45
+          }
+        ],
+        "openings": [
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 107.765,
+            "size": 8.54,
+            "tall": 2.6
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 44,
+            "count": 7,
+            "pitch": 5.07,
+            "size": 1.6
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 141.11,
+            "count": 7,
+            "pitch": 5.07,
+            "size": 1.6
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 44,
+            "count": 7,
+            "pitch": 5.07,
+            "size": 1.6
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 141.11,
+            "count": 7,
+            "pitch": 5.07,
+            "size": 1.6
           }
         ],
         "rearCamera": "pill",
+        "rearCameraSize": {
+          "lens": 5.415,
+          "housing": 1,
+          "rise": 0.95,
+          "inset": 6.4
+        },
         "front": "glass"
       },
       "screens": [
@@ -55,18 +117,19 @@
           "id": "main",
           "label": "Display",
           "rect": {
-            "x": 8,
-            "y": 8,
-            "w": 196.6,
-            "h": 262.13
+            "x": 8.195,
+            "y": 8.195,
+            "w": 199.14,
+            "h": 265.19
           },
-          "radius": 7.4,
+          "radius": 3.5,
+          "smoothing": 0.6,
           "cutouts": [
             {
               "type": "circle",
-              "cx": 208.4,
-              "cy": 139.06,
-              "r": 1.15
+              "cx": 211,
+              "cy": 132.14,
+              "r": 1.2
             }
           ],
           "safeArea": {
@@ -77,8 +140,8 @@
           },
           "capture": {
             "viewport": {
-              "width": 1024,
-              "height": 1365
+              "width": 1032,
+              "height": 1376
             },
             "deviceScaleFactor": 2,
             "isMobile": true,
@@ -124,10 +187,11 @@
     "method": "Original parametric design. The SVG frame and the Blender model are generated from this file.",
     "created": "2026-12-25",
     "modifications": [
-      "1.1.0 (2026-12-26): visible front camera on the long edge; two-part rear housing."
+      "1.1.0 (2026-12-26): visible front camera on the long edge; two-part rear housing.",
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original generic design. Proportions follow common industry formats and do not reproduce a specific product."
+    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/tablet-13.json in the source repository. It is not a model of that product."
   }
 }

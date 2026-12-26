@@ -5,7 +5,7 @@
   "devices": [
     {
       "slot": "laptop",
-      "device": "laptop-thin@1.1.0",
+      "device": "laptop-thin@2.0.0",
       "pose": "open",
       "finish": "silver",
       "orientation": "landscape",

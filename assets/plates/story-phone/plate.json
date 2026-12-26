@@ -2,55 +2,55 @@
   "$schema": "../../../schemas/plate.schema.json",
   "schemaVersion": 1,
   "id": "story-phone",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "width": 2160,
   "height": 3840,
   "engine": "Blender 5.3.1 Cycles",
   "beauty": {
     "sand": {
       "file": "sand.webp",
-      "bytes": 169740,
-      "sha256": "d9f70362d1426cf9aaf035f01c04c22b08650190bde3534de0e161a19a6dc4a0"
+      "bytes": 176684,
+      "sha256": "72901aa6b0b56939084a4f63f6d8c148cb2de5a84ef5d8bd5f9f9faa2287ae46"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 197336,
-      "sha256": "8c822c5fbbcafc04ffa7ebca1d3fc4245b47f3c00ac69af3a1b1fc5ae90e16cf"
+      "bytes": 213152,
+      "sha256": "62772948a28c0a4dd1059f3a218bb0c05ebf0dc904e8b588e6a8920e449d3543"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 17108,
-    "sha256": "7ccf27a05c3d053d6614927346380b86db5ce297a0501443aae198c3189b289b"
+    "bytes": 17542,
+    "sha256": "585fa5a046a5033cf27d79354577f2e1dc26370fe2b4615eb83012ce51582bf7"
   },
   "screens": [
     {
       "slot": "phone",
       "device": "phone-slim",
-      "deviceVersion": "1.1.0",
+      "deviceVersion": "2.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "r",
       "quad": [
         [
-          552.087,
-          741.051
+          527.479,
+          652.476
         ],
         [
-          1374.015,
-          727.097
+          1383.468,
+          641.535
         ],
         [
-          1492.848,
-          2619.86
+          1507.285,
+          2614.939
         ],
         [
-          680.034,
-          2709.743
+          661.196,
+          2708.363
         ]
       ],
-      "aspect": 0.46155
+      "aspect": 0.4605
     }
   ],
   "camera": {
