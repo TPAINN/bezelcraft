@@ -40,11 +40,12 @@ const DARK = (hex: string) => [1, 3, 5].reduce((n, i) => n + parseInt(hex.slice(
 /** A small light studio: broad overhead softbox, two strips and a dim room. */
 function studioEnvironment(renderer: WebGLRenderer): Texture {
   const room = new Scene();
-  // Darker towards the floor, so flat metal such as a laptop lid shows a falloff.
+  // Darkest just under eye level. The floor throws light back, as a table does, so the back of a dark device keeps its shape.
   const box = new BoxGeometry(20, 12, 20, 1, 6, 1);
   const y = box.getAttribute('position');
   const shades = new Float32Array(y.count * 3);
-  for (let i = 0; i < y.count; i++) shades.fill(0.3 + 0.3 * ((y.getY(i) + 6) / 12), i * 3, i * 3 + 3);
+  const shade = (t: number) => 0.3 + 0.3 * t + 0.75 * Math.max(0, 1 - t / 0.42) ** 1.5;
+  for (let i = 0; i < y.count; i++) shades.fill(shade((y.getY(i) + 6) / 12), i * 3, i * 3 + 3);
   box.setAttribute('color', new BufferAttribute(shades, 3));
   const walls = new Mesh(box, new MeshBasicMaterial({ vertexColors: true, side: BackSide }));
   room.add(walls);
@@ -261,7 +262,7 @@ export class Stage {
     const up = new Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1);
     const r = this.#radius;
     this.#sheen.position.copy(this.#center).addScaledVector(dir, 1.25 * r).addScaledVector(up, 0.95 * r).addScaledVector(right, 0.35 * r);
-    this.#sheen.intensity = 7 * r * r * Math.min(1, Math.max(0, -dir.z * 1.6));
+    this.#sheen.intensity = 10 * r * r * Math.min(1, Math.max(0, -dir.z * 1.6));
   }
 
   render(width: number, height: number, shadow = 0.5): void {

@@ -7,13 +7,13 @@
   "version": "2.0.0",
   "status": "stable",
   "fidelity": "measured",
-  "summary": "41 mm round smartwatch with domed glass, lugs, a crown and a stitched strap. Content must stay inside the circle.",
+  "summary": "41 mm round smartwatch with domed glass, a crown and a strap that runs straight into the case. Content must stay inside the circle.",
   "tags": [
     "round",
     "wearable",
     "crown",
     "domed-glass",
-    "stitched-strap",
+    "flared-strap",
     "41-mm"
   ],
   "orientations": [
@@ -38,7 +38,7 @@
         "strapWidth": 20,
         "strapLength": 34,
         "crown": true,
-        "strap": "stitched",
+        "strap": "flared",
         "controls": {
           "crownAt": 0,
           "crownRadius": 3.4,
@@ -124,7 +124,7 @@
     "created": "2026-12-25",
     "modifications": [
       "1.1.0 (2026-12-26): closed strap with lugs, stitching and buckle; sensor back; ridged crown.",
-      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height. The strap now widens into the case, without lugs."
     ],
     "upstream": [],
     "attributionRequired": false,

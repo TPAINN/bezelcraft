@@ -30,7 +30,7 @@ Repeat it with `npm run build` and then `npm run benchmark`. The 3D camera is no
 
 | What | Size |
 |---|---|
-| `bezelcraft` package | 10.8 MB packed, with every device and scene. 0.1 was 5.4 MB, with five studio scenes instead of eleven. About half of it is the pictures for the studio scenes, most of the rest the 3D models |
+| `bezelcraft` package | 11.5 MB packed, with every device and scene. 0.1 was 5.4 MB, with five studio scenes instead of eleven. About half of it is the pictures for the studio scenes, most of the rest the 3D models |
 | `bezelcraft-live` and `bezelcraft-mcp` | 14 KB and 6 KB, without their dependencies |
 | 3D model, full detail | 196 to 556 KB |
 | 3D model, low detail | 28 to 128 KB |

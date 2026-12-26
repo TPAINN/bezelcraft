@@ -31,7 +31,7 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Different on purpose: The front key is a flat capsule, not a round button. The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Compact phone
 
@@ -54,7 +54,7 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. The camera in the screen is a round hole in the corner, not a notch. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Large phone
 
@@ -77,7 +77,7 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. The back edge uses the same curve as the front edge. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No major fault, no mark or sign. It noted that the test picture's thin border is cut at the screen corners, which is the test picture and not the model.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Slim phone
 
@@ -100,7 +100,7 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. The camera in the screen is a round hole, not a pill. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Standard phone
 
@@ -123,7 +123,7 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Clamshell foldable
 
@@ -156,7 +156,7 @@ Unknown or estimated: Corner curve, button positions, lens diameters and hinge c
 
 Different on purpose: Hinge cover, camera rings and button shapes are our own. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No major fault, no mark or sign. It noted that the test picture's thin border stops at the rounded corners, which is the test picture and not the model.
 
 ## Book foldable
 
@@ -189,7 +189,7 @@ Unknown or estimated: Corner curve, button positions, lens diameters and hinge c
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. Two rear lenses instead of three. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## 11-inch tablet
 
@@ -212,7 +212,7 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. No contacts on the back. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## 13-inch tablet
 
@@ -237,7 +237,7 @@ Unknown or estimated: Only the size, the screen and the outline were read from t
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. No contacts on the back. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Small tablet
 
@@ -262,7 +262,7 @@ Unknown or estimated: The lit area in the drawing and the proportion of the pixe
 
 Different on purpose: The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Convertible laptop
 
@@ -365,7 +365,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (se
 
 ## 27-inch monitor
 
-`monitor-27@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side passed by a separate AI, no person yet; rights original design, no marks.
+`monitor-27@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
 
 Measured against: Dell UltraSharp 27 U2725QE, 2025. Sources: [U2725QE product page with specifications](https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr) (specification page, opened 2026-12-26); [Photos on the product page](https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr) (product photos, opened 2026-12-26).
 
@@ -389,11 +389,11 @@ Unknown or estimated: The split of the vertical bezel, the exact port positions 
 
 Different on purpose: The shape of the back shell, column and foot is our own. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class.
 
 ## Ultrawide monitor
 
-`monitor-ultrawide@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side passed by a separate AI, no person yet; rights original design, no marks.
+`monitor-ultrawide@2.0.0`. **Partial**: size within tolerance; screen size and shape; every side self-review only; rights original design, no marks.
 
 Measured against: Dell UltraSharp 34 U3425WE, 2024. Sources: [U3425WE product page with specifications](https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/) (specification page, opened 2026-12-26); [Photos on the product page](https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/) (product photos, opened 2026-12-26).
 
@@ -417,7 +417,7 @@ Unknown or estimated: The page gives one width, 813.46 mm. We take it as the wid
 
 Different on purpose: The shape of the back shell, column and foot is our own. No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class.
 
 ## Round watch
 
@@ -435,9 +435,9 @@ The Blender source, the light model and the compressed model were measured too: 
 
 Unknown or estimated: The diameter of the lit area is not published. 32.4 mm is our estimate from photos. Height of the glass dome, crown size and strap width are not published.
 
-Different on purpose: Lugs and a stitched strap instead of a hidden band connection. No logo, wordmark, regulatory text or colour name is reproduced.
+Different on purpose: No logo, wordmark, regulatory text or colour name is reproduced.
 
-Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review of both sheets; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
+Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the models (self-review): passed. Self-review beside photos of real devices of the same class; 2026-12-26, Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only (separate AI): passed. No fault reported, no mark or sign.
 
 ## Square watch
 

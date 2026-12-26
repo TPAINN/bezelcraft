@@ -15,6 +15,11 @@ Devices
 - A flat scene with a laptop and a phone, `laptop-phone`. In our tests one coding agent could not make that picture and another had to glue two together
 - The large phone has a pill-shaped camera area instead of a round hole, a metal back with a camera panel across its width, and an orange finish. It is now version 2.1.0
 - The scene `trio` uses the standard phone, which has the pill-shaped camera area too. It is now version 1.2.0
+- Camera lenses have a metal ring, a stepped barrel and a coated front lens instead of a flat black disc, and the flash is a clear cover over a yellow light
+- The round watch has a strap that widens and runs straight into the case, instead of separate lugs. New strap type `flared`
+- The backs of the monitors are matt and rise gently from a thin edge. Before, they looked like a shiny cushion
+- Buttons near a rounded corner bend with the edge. On the tablets one end of the top button stood in the air
+- The backs of dark tablets, phones and laptops keep their shape in the 3D camera instead of turning flat black
 - Silver and white devices keep their shading in the 3D camera instead of turning flat white
 
 Command line and library

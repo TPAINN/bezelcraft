@@ -237,7 +237,7 @@ export const bodySchema = z.discriminatedUnion('kind', [
     dome: z.strictObject({ radius: mmPos, height: mmPos }).optional(),
     /** Flat glass, or a glass dome of this height over the whole front. */
     crystal: z.number().min(0).max(8).optional(),
-    strap: z.enum(['sport', 'stitched']).default('sport'),
+    strap: z.enum(['sport', 'stitched', 'flared']).default('sport'),
   }),
   z.strictObject({
     kind: z.literal('browser'),

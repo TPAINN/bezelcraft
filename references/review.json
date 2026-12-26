@@ -158,16 +158,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "2fe8f2a48c2f3796bcab8e592f351e36df6bc6392d7bcc864ecbe758db62fba8"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "2fe8f2a48c2f3796bcab8e592f351e36df6bc6392d7bcc864ecbe758db62fba8"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "2bc9241640f0e0d0aa03efca5b20f5ae92f7df3b9000a8a4c4e59ed30de3a15c"
     }
    ]
   },
@@ -185,16 +177,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "2a648e02f05f452d968b6621f16f85c5bc8693da64b67719d9d2bd0402f43a49"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "2a648e02f05f452d968b6621f16f85c5bc8693da64b67719d9d2bd0402f43a49"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "31d4677801743bcdb3b7079c9e15cfd4f3b8ecf7ccb084a66d9fbd816738a125"
     }
    ]
   },
@@ -212,8 +196,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "f89997bd00f1e3fc63d72ec62f03220e319d14f9dccd7393d358ec23bd625947"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "40cfcdd299308774a184877d8ad64888de063134503fb12f40b700e38490ecec"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
@@ -221,7 +205,7 @@
      "result": "pass",
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
-     "sha256": "f89997bd00f1e3fc63d72ec62f03220e319d14f9dccd7393d358ec23bd625947"
+     "sha256": "40cfcdd299308774a184877d8ad64888de063134503fb12f40b700e38490ecec"
     }
    ]
   },
@@ -239,8 +223,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "d93958f44ca9f3439450defabacbbfdf93a8ec517ebf6596e27de40ad6a60897"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "19daa0a5c071160a8257c67a792ce5ef115833fa9ee9b64f45d821cb60f6c033"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
@@ -248,7 +232,7 @@
      "result": "pass",
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
-     "sha256": "d93958f44ca9f3439450defabacbbfdf93a8ec517ebf6596e27de40ad6a60897"
+     "sha256": "19daa0a5c071160a8257c67a792ce5ef115833fa9ee9b64f45d821cb60f6c033"
     }
    ]
   },
@@ -266,16 +250,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "0a59b19ac1512e268bd8a7a0ace69493812830ac9a611a2949a0693ea55a0e4a"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "1006047da0848b35e278d4497998f5f77c550312aed8e31ae619a77c68fe101e"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "0a59b19ac1512e268bd8a7a0ace69493812830ac9a611a2949a0693ea55a0e4a"
+     "note": "No major fault, no mark or sign. It noted that the test picture's thin border stops at the rounded corners, which is the test picture and not the model",
+     "sha256": "1006047da0848b35e278d4497998f5f77c550312aed8e31ae619a77c68fe101e"
     }
    ],
    "closed": [
@@ -283,16 +267,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "f1bcf297705e4ec139f821c0681110820314fc1f6d1254193ff2e70a44b816fb"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "c52d578ba0030c2cdc6e9eef3e1aa46f88aceb37b8b3adec75cf03697a4422c9"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "f1bcf297705e4ec139f821c0681110820314fc1f6d1254193ff2e70a44b816fb"
+     "note": "No major fault, no mark or sign. It noted that the test picture's thin border stops at the rounded corners, which is the test picture and not the model",
+     "sha256": "c52d578ba0030c2cdc6e9eef3e1aa46f88aceb37b8b3adec75cf03697a4422c9"
     }
    ],
    "half": [
@@ -300,16 +284,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "b56cd4961f16d5b8dfef940a047a20ae641c0c99cbc27560207436b84c457ccb"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "d839e227f1cb09214afdc62b6fcfeb50ae4f691fbeefa63b5e94435766fece13"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No fault reported, no mark or sign",
-     "sha256": "b56cd4961f16d5b8dfef940a047a20ae641c0c99cbc27560207436b84c457ccb"
+     "note": "No major fault, no mark or sign. It noted that the test picture's thin border stops at the rounded corners, which is the test picture and not the model",
+     "sha256": "d839e227f1cb09214afdc62b6fcfeb50ae4f691fbeefa63b5e94435766fece13"
     }
    ]
   },
@@ -327,42 +311,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "ffd0f781edbd73eb37cf8f0df109a4789bbcaa0a50369f63aab6eaa3dfc8c80e"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
-     "sha256": "ffd0f781edbd73eb37cf8f0df109a4789bbcaa0a50369f63aab6eaa3dfc8c80e"
-    }
-   ],
-   "closed": [
-    {
-     "by": "Claude Code with Opus 5.6, made the models",
-     "date": "2026-12-26",
-     "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "b3b23bdd6850a3c18d32540521b3251f66d80827ddffa1b1aba2582a1131c596"
-    },
-    {
-     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
-     "date": "2026-12-26",
-     "result": "pass",
-     "reviewer": "ai",
-     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
-     "sha256": "b3b23bdd6850a3c18d32540521b3251f66d80827ddffa1b1aba2582a1131c596"
-    }
-   ],
-   "book": [
-    {
-     "by": "Claude Code with Opus 5.6, made the models",
-     "date": "2026-12-26",
-     "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "3e9ae7ddf27421a00e830bba7ea7a48f44f1abbdc3283cdb2919a89a377106f0"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "cdb48bdf672f22bbc4dd8eb71cdfdb9d4543156a4ec678d59affb644cfa787e8"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
@@ -370,7 +320,41 @@
      "result": "pass",
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
-     "sha256": "3e9ae7ddf27421a00e830bba7ea7a48f44f1abbdc3283cdb2919a89a377106f0"
+     "sha256": "cdb48bdf672f22bbc4dd8eb71cdfdb9d4543156a4ec678d59affb644cfa787e8"
+    }
+   ],
+   "closed": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "4b7ff0c0272f47295d0931ecdefd5f42386bf957461aa3b3052b5e35eff69ae6"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "4b7ff0c0272f47295d0931ecdefd5f42386bf957461aa3b3052b5e35eff69ae6"
+    }
+   ],
+   "book": [
+    {
+     "by": "Claude Code with Opus 5.6, made the models",
+     "date": "2026-12-26",
+     "result": "pass",
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "e6b894ee9dafe3f12d5e5b06e4f6eaa87b72a1e7402ef8bc53f4d44081bd83b6"
+    },
+    {
+     "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
+     "date": "2026-12-26",
+     "result": "pass",
+     "reviewer": "ai",
+     "note": "No fault reported, no mark or sign",
+     "sha256": "e6b894ee9dafe3f12d5e5b06e4f6eaa87b72a1e7402ef8bc53f4d44081bd83b6"
     }
    ]
   },
@@ -388,16 +372,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "c2c96efd46437a79224997333b4525fe99880b5f83e39de4b5b5d5140dd49537"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "5809d11f3fc880e8b845d64d6561f93029e44f695c8287758d52d55b22616892"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No major fault, no mark or sign. It noted that the test picture's thin border is cut at the screen corners, which is the test picture and not the model",
-     "sha256": "c2c96efd46437a79224997333b4525fe99880b5f83e39de4b5b5d5140dd49537"
+     "note": "No fault reported, no mark or sign",
+     "sha256": "5809d11f3fc880e8b845d64d6561f93029e44f695c8287758d52d55b22616892"
     }
    ]
   },
@@ -415,8 +399,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "3fd0029b10243341538624bf5eb9a2dcc6abb42b9604df8e77326600858c541f"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "dee4285d9ce156924dbec95bf55057c09b860ce6c14998edb604692b07c8228c"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
@@ -424,7 +408,7 @@
      "result": "pass",
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
-     "sha256": "3fd0029b10243341538624bf5eb9a2dcc6abb42b9604df8e77326600858c541f"
+     "sha256": "dee4285d9ce156924dbec95bf55057c09b860ce6c14998edb604692b07c8228c"
     }
    ]
   },
@@ -442,8 +426,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "7be15b366a840097e4fbf98eff151bf09c6a4ce4ebc2278649632fb5331a28b5"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "9301eadbfd1f48f5effe07944035e406878cbdaff0e0ade0b328cebffcec104e"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
@@ -451,7 +435,7 @@
      "result": "pass",
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
-     "sha256": "7be15b366a840097e4fbf98eff151bf09c6a4ce4ebc2278649632fb5331a28b5"
+     "sha256": "9301eadbfd1f48f5effe07944035e406878cbdaff0e0ade0b328cebffcec104e"
     }
    ]
   },
@@ -469,16 +453,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "8ad8a09d7067dfee7b00b96be9ee7ec18cbfc85b92674b8a6e93d210e87d321c"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "5887c134d48181443615bd906e1e08ca38106e506dd2168052bcc8af350bc4c7"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
-     "sha256": "8ad8a09d7067dfee7b00b96be9ee7ec18cbfc85b92674b8a6e93d210e87d321c"
+     "note": "No fault reported, no mark or sign",
+     "sha256": "5887c134d48181443615bd906e1e08ca38106e506dd2168052bcc8af350bc4c7"
     }
    ]
   },
@@ -496,16 +480,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "c12787efd40d7000d84b2e9a547af94166c95561fb79f04a37bd3b0e931a07a3"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "f92229f2d55e410fe8726a60c189d73e9a02a565d81200819443499afa48e92d"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
-     "sha256": "c12787efd40d7000d84b2e9a547af94166c95561fb79f04a37bd3b0e931a07a3"
+     "note": "No fault reported, no mark or sign",
+     "sha256": "f92229f2d55e410fe8726a60c189d73e9a02a565d81200819443499afa48e92d"
     }
    ]
   },
@@ -523,16 +507,16 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "9398c0a11a49ff51d97351e25751eff465bdb949d8f4be3251934c10ded9c4d9"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "bbdd7e52c5c7a833dcb38955fea601f6459a49dcb3d4db345e7aaf79045e39b9"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
      "date": "2026-12-26",
      "result": "pass",
      "reviewer": "ai",
-     "note": "No mark or sign. Minor: the yellow line of the test picture is cut at the rounded screen corners",
-     "sha256": "9398c0a11a49ff51d97351e25751eff465bdb949d8f4be3251934c10ded9c4d9"
+     "note": "No fault reported, no mark or sign",
+     "sha256": "bbdd7e52c5c7a833dcb38955fea601f6459a49dcb3d4db345e7aaf79045e39b9"
     }
    ]
   },
@@ -577,8 +561,8 @@
      "by": "Claude Code with Opus 5.6, made the models",
      "date": "2026-12-26",
      "result": "pass",
-     "note": "Self-review of both sheets",
-     "sha256": "b415fa9e12dbadf5929bef5d6ef19a61e1169be6bda787214a53cf832ce408bc"
+     "note": "Self-review beside photos of real devices of the same class",
+     "sha256": "e6ff7c1674b0cd4147b648f4505239115feb5e45c6928b5c37a92ad79ea33367"
     },
     {
      "by": "Codex CLI 0.180.0 with gpt-6.3-astra, new session, pictures only",
@@ -586,7 +570,7 @@
      "result": "pass",
      "reviewer": "ai",
      "note": "No fault reported, no mark or sign",
-     "sha256": "b415fa9e12dbadf5929bef5d6ef19a61e1169be6bda787214a53cf832ce408bc"
+     "sha256": "e6ff7c1674b0cd4147b648f4505239115feb5e45c6928b5c37a92ad79ea33367"
     }
    ]
   },

@@ -353,11 +353,18 @@ function watch(body: Extract<Body, { kind: 'watch' }>, screens: Screen[], f: Fin
     (body.strap === 'stitched' ? `<linearGradient id="${uid}-lug">${stops([[0, f.shade], [0.3, f.light], [0.6, f.body], [1, f.shade]])}</linearGradient>` : '') +
     `<linearGradient id="${uid}-crown" x2="0" y2="1">${stops([[0, f.shade], [0.2, f.light], [0.5, f.body], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.34], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.16]])}</linearGradient>`;
+  // A flared strap widens into the case, without lugs. Same curve as the 3D model.
+  const flared = body.strap === 'flared';
   const strapPath = (up: boolean) => {
-    const y0 = up ? tuck : body.height - tuck;
+    const reach = (e: number) => body.height * (up ? 0.5 - e : 0.5 + e);
+    const y0 = flared ? reach(0.366) : up ? tuck : body.height - tuck;
+    const wide = flared ? sw * 0.71 : sw / 2;
+    const [into, outof] = flared
+      ? [`Q${n(cx - sw / 2)} ${n(reach(0.4755))} ${n(cx - sw / 2)} ${n(reach(0.585))}`, `L${n(cx + sw / 2)} ${n(reach(0.585))}Q${n(cx + sw / 2)} ${n(reach(0.4755))} ${n(cx + wide)} ${n(y0)}`]
+      : ['', `L${n(cx + sw / 2)} ${n(y0)}`];
     const y1 = up ? -L : body.height + L;
     const r = 2.2 * (up ? 1 : -1);
-    return `M${n(cx - sw / 2)} ${n(y0)}L${n(cx - sw / 2 + taper)} ${n(y1 + r)}Q${n(cx - sw / 2 + taper)} ${n(y1)} ${n(cx - sw / 2 + taper + 2.2)} ${n(y1)}H${n(cx + sw / 2 - taper - 2.2)}Q${n(cx + sw / 2 - taper)} ${n(y1)} ${n(cx + sw / 2 - taper)} ${n(y1 + r)}L${n(cx + sw / 2)} ${n(y0)}Z`;
+    return `M${n(cx - wide)} ${n(y0)}${into}L${n(cx - sw / 2 + taper)} ${n(y1 + r)}Q${n(cx - sw / 2 + taper)} ${n(y1)} ${n(cx - sw / 2 + taper + 2.2)} ${n(y1)}H${n(cx + sw / 2 - taper - 2.2)}Q${n(cx + sw / 2 - taper)} ${n(y1)} ${n(cx + sw / 2 - taper)} ${n(y1 + r)}${outof}Z`;
   };
   let detail = '';
   if (body.strap === 'stitched') {

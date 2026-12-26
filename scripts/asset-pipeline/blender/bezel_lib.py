@@ -69,6 +69,8 @@ def materials_for(finish, tag=""):
         "band": material("BZ_Band" + tag, srgb(mix(finish["body"], finish["shade"], 0.55)), 0.0, 0.5),
         "key": material("BZ_Key", srgb("#141416"), 0.0, 0.52),
         "lens": material("BZ_Lens", srgb("#07080c"), 0.0, 0.04, coat=1.0),
+        "barrel": material("BZ_Barrel", srgb("#131315"), 0.0, 0.4),
+        "coating": material("BZ_Coating", srgb("#0e101b"), 0.2, 0.08),
         "strap": material("BZ_Strap" + tag, srgb(finish.get("accent", "#1b1b1d")), 0.0, 0.62),
         "thread": material("BZ_Thread", srgb("#b9b2a4"), 0.0, 0.8),
         "grille": material("BZ_Grille", srgb("#2c2c30"), 0.0, 0.7),
@@ -408,10 +410,11 @@ def turned(mesh, cx, cy, profile, mats, seg, close=True):
         mesh.cap(prev, mats[-1])
 
 
-def bar(name, fr, w, h, r, height, mat, seg, steps, parent, edge=0.25, under=None):
-    """A raised rounded block: buttons, keys, feet. Its base sits at d = 0, its top at d = -height. `under` closes the base."""
-    m = Mesh(name, fr)
-    prev = ring(m, w, h, r, 0, seg)
+def bar(name, fr, w, h, r, height, mat, seg, steps, parent, edge=0.25, under=None, warp=None):
+    """A raised rounded block: buttons, keys, feet. Its base sits at d = 0, its top at d = -height. `under` closes the base. `warp` bends it along its length."""
+    m = Mesh(name, fr, warp)
+    cuts = [w * (i / 10 - 0.5) for i in range(1, 10)] if warp else ()
+    prev = ring(m, w, h, r, 0, seg, xcuts=cuts)
     if under:
         # A part of its own: recalculating normals on a closed, very flat plate can turn it inside out.
         u = Mesh(name + "_under", fr)
@@ -419,14 +422,24 @@ def bar(name, fr, w, h, r, height, mat, seg, steps, parent, edge=0.25, under=Non
         u.build(parent)
     if steps:
         for inset, down in reversed(bevel(edge, steps, 0, 90)):
-            cur = ring(m, w, h, r, -(height - down), seg, inset)
+            cur = ring(m, w, h, r, -(height - down), seg, inset, xcuts=cuts)
             m.strip(prev, cur, mat)
             prev = cur
     else:
-        cur = ring(m, w, h, r, -height, seg)
+        cur = ring(m, w, h, r, -height, seg, xcuts=cuts)
         m.strip(prev, cur, mat)
         prev = cur
-    m.cap(prev, mat)
+    if cuts:
+        # Crosswise strips, so the top bends with the edge below it.
+        k, n = seg + 1, len(cuts)
+        upper = prev[k - 1 : k + n + 1]
+        lower = [prev[3 * k + 2 * n], *reversed(prev[3 * k + n : 3 * k + 2 * n]), prev[3 * k + n - 1]]
+        for i in range(n + 1):
+            m.face((upper[i], upper[i + 1], lower[i + 1], lower[i]), mat)
+        m.cap(prev[3 * k + 2 * n :] + prev[:k], mat)
+        m.cap(prev[k + n : 3 * k + n], mat)
+    else:
+        m.cap(prev, mat)
     return m.build(parent)
 
 
@@ -486,9 +499,17 @@ def add_screen(screen, body_w, body_h, fr, d, q, parent, fold=FLAT, flip=False, 
 
 
 def lens(m, x, y, r, top, mats, q, lift=0.55):
-    """A raised lens: polished ring, dark barrel, curved front element."""
-    turned(m, x, y, [(r, top), (r, top - lift), (r * 0.95, top - lift - 0.1), (r * 0.82, top - lift - 0.1), (r * 0.78, top - lift + 0.22), (r * 0.44, top - lift + 0.18), (r * 0.4, top - lift + 0.05), (r * 0.2, top - lift - 0.02)],
-           [mats["edge"]] * 4 + [mats["dark"], mats["lens"], mats["lens"], mats["lens"]], q["disc"])
+    """A raised lens: thin polished ring, black cover glass, stepped barrel and a coated front element with a dark pupil."""
+    up, deep = top - lift - 0.1, min(lift * 0.8, 1.1)
+    if not q["small"]:
+        turned(m, x, y, [(r, top), (r, up), (r * 0.92, up), (r * 0.5, up + 0.1), (r * 0.42, up + deep * 0.5)], [mats["edge"]] * 3 + [mats["lens"], mats["coating"]], q["disc"])
+        return
+    steps = [
+        (r, top, "edge"), (r, up + 0.12, "edge"), (r - 0.1, up, "edge"), (r * 0.93, up, "edge"), (r * 0.92, up + 0.1, "edge"),
+        (r * 0.68, up + 0.1, "lens"), (r * 0.66, up + 0.1 + deep * 0.35, "dark"), (r * 0.57, up + 0.1 + deep * 0.4, "barrel"), (r * 0.55, up + 0.1 + deep * 0.75, "dark"),
+        (r * 0.47, up + 0.1 + deep * 0.78, "barrel"), (r * 0.36, up + 0.1 + deep * 0.6, "coating"), (r * 0.24, up + 0.1 + deep * 0.5, "coating"), (r * 0.18, up + 0.1 + deep * 0.47, "coating"), (r * 0.15, up + 0.1 + deep * 0.46, "lens"),
+    ]
+    turned(m, x, y, [(a, d) for a, d, _ in steps], [mats[n] for _, _, n in steps], q["disc"])
 
 
 def add_cutouts(screen, body_w, body_h, fr, d, mats, q, parent):
@@ -684,9 +705,11 @@ def rear_camera(kind, body, mats, q, fr, parent):
         m.cap(prev, mats["glass"] if kind == "stack" else mats["body"])
     for x, y, k in lenses:
         lens(m, *at(x, y), r * k, 0.02 - lift, mats, q, rise - 0.08)
-    lamp = material("BZ_Flash", srgb("#c9bd9f"), 0.0, 0.22)
-    f = min(r * 0.42, 3.4)
-    turned(m, *at(*flash), [(f, 0.02 - lift), (f, -lift - 0.1), (f * 0.8, -lift - 0.14), (f * 0.24, -lift - 0.14)], [mats["edge"], mats["edge"], lamp, lamp], max(12, q["disc"] // 2))
+    # A clear diffuser over a yellow light-emitting chip, in a thin ring.
+    clear, chip = material("BZ_Flash", srgb("#e6e4dd"), 0.0, 0.16), material("BZ_Led", srgb("#dcb556"), 0.0, 0.4)
+    f, base = min(r * 0.36, 3.0), 0.02 - lift
+    turned(m, *at(*flash), [(f, base), (f, base - 0.12), (f * 0.9, base - 0.12), (f * 0.87, base - 0.05), (f * 0.7, base - 0.14), (f * 0.46, base - 0.2), (f * 0.4, base - 0.2)],
+           [mats["edge"]] * 3 + [mats["dark"], clear, clear, chip], max(16, q["disc"] // 2))
     m.build(parent)
 
 
@@ -790,12 +813,19 @@ def side_parts(body, mats, q, fr, parent, fold=FLAT):
         at = fr @ half(b["side"], c) @ edge_frame(b["side"], c, W, H, b.get("depth", D / 2))
         width = b.get("width", min(2.7, D * 0.36))
         proud = b.get("proud", 0.5)
+        # Near a corner the edge already curves away. The button bends with it, or its end would stand in the air.
+        across, along = (W, H) if b["side"] in ("left", "right") else (H, W)
+        middle = along / 2 - c if b["side"] in ("left", "right") else c - along / 2
+        drop = lambda u, across=across, along=along, middle=middle: across / 2 - outline_reach(across, along, soft(body["radius"], body.get("smoothing")), middle + u)  # noqa: E731
+        bends = not fold.on and max(drop(-b["length"] / 2), drop(b["length"] / 2)) > 0.02
+        warp = (lambda u, v, d, drop=drop: (u, v, d + drop(u))) if bends else None
         if proud > 0:
             # A dark line shows where the button leaves the frame.
-            bar(f"button_{i}", at, b["length"], width, width / 2, proud, mats["edge"], max(2, q["corner"] // 2), min(3, q["bevel"]), parent, min(0.18, proud * 0.45))
+            bar(f"button_{i}", at, b["length"], width, width / 2, proud, mats["edge"], max(2, q["corner"] // 2), min(3, q["bevel"]), parent, min(0.18, proud * 0.45), warp=warp)
         if q["small"]:
-            m = Mesh(f"button_gap_{i}", at)
-            a, z = ring(m, b["length"] + 0.24, width + 0.24, width / 2 + 0.12, -0.012, 8), ring(m, b["length"] - 0.1, width - 0.1, width / 2 - 0.05, -0.012, 8)
+            m = Mesh(f"button_gap_{i}", at, warp)
+            cuts = [b["length"] * (k / 10 - 0.5) for k in range(1, 10)] if warp else ()
+            a, z = ring(m, b["length"] + 0.24, width + 0.24, width / 2 + 0.12, -0.012, 8, xcuts=cuts), ring(m, b["length"] - 0.1, width - 0.1, width / 2 - 0.05, -0.012, 8, xcuts=cuts)
             m.strip(a, z, mats["dark"])
             if proud <= 0:
                 m.cap(z, mats["edge"])
@@ -1193,18 +1223,22 @@ def build_display(device, pose, mats, q, parent):
     parent["bz_lift"] = 0.0
     back = back_frame(fr, 0)
     kind = body.get("housing", "box")
+    ease = lambda t: t * t * (3 - 2 * t)  # noqa: E731
     rear = thick
     if kind != "none":
         # What stands out behind the panel: (width, height, centre above the middle, corner radius, slope of the sides).
         w, h, up, r, slope = {
             "box": (W * 0.62, H * 0.56, 0.0, 16, 6),
-            "shell": (W - 6, H - 6, 0.0, max(3.0, body["radius"] - 1), min(H * 0.24, 84)),
+            "shell": (W - 6, H - 6, 0.0, max(3.0, body["radius"] - 1), min(H * 0.15, 50)),
             "lower": (W * 0.86, H * 0.64, -H / 2 + H * 0.32 + 9, 14, 9),
         }[kind]
         rear = D
         plate = 1.2 if kind == "shell" and body.get("mount") else 0.0
         top = D - plate
         soften = min(90.0, h * 0.32) if kind == "shell" else r
+
+        # A monitor back starts flat at a thin edge and ends flat, or the corners would show a crease. The other shapes have a rounded side.
+        rise = (lambda a: ease(1 - math.sin(a))) if kind == "shell" else math.cos
 
         def swell(a):
             i = slope * (1 - math.sin(a))
@@ -1213,7 +1247,7 @@ def build_display(device, pose, mats, q, parent):
             # On a curved back the straight edges are cut at equal shares, so the cuts of all rings line up.
             straight = (w - 2 * i) / 2 - (1 + rr.s) * rr - 0.5
             cuts = [straight * (2 * j / 20 - 1) for j in range(1, 20)] if curve.on else ()
-            return ring(m, w - 2 * i, h - 2 * i, rr, top - (top - thick) * (1 - math.cos(a)), seg, at=(0, up), xcuts=cuts)
+            return ring(m, w - 2 * i, h - 2 * i, rr, thick + (top - thick) * rise(a), seg, at=(0, up), xcuts=cuts)
 
         m = Mesh("housing", fr, warp)
         n = (12 if q["small"] else 5) if kind == "shell" else (5 if q["small"] else 2)
@@ -1260,9 +1294,9 @@ def build_display(device, pose, mats, q, parent):
         # A ledge at the foot of the bulge; the ports sit in its underside and face the table.
         ends = [o["at"] + k * o.get("pitch", 0) - W / 2 for o in low_ports for k in (0, o.get("count", 1) - 1)]
         x0, x1 = min(ends) - 22, max(ends) + 22
-        y0 = -H / 2 + 20
+        y0 = -H / 2 + 3 + slope * 0.22
         sine = 1 - (y0 + H / 2 - 3) / slope
-        start = top - (top - thick) * (1 - math.sqrt(1 - sine * sine))
+        start = thick + (top - thick) * ease(1 - sine)
         y1 = -H / 2 + 3 + slope * 0.92
         ledge = top - 0.6
         m = Mesh("port_ledge", fr, warp)
@@ -1491,10 +1525,18 @@ def build_watch(device, pose, mats, q, parent):
     # The strap is closed, as if worn: an oval behind the case.
     sw, t = body["strapWidth"], 2.5
     b, a = H / 2 + 9.5, H * 0.6
-    start = math.asin((H / 2 - 2.4) / b)
-    yc = 1.2 + a * math.cos(start)
-    n = 64 if q["small"] else 22
     style = body.get("strap", "sport")
+    # A flared strap starts deeper in the case and widens into it, without lugs.
+    flared = style == "flared"
+    start = math.asin((H * 0.35 if flared else H / 2 - 2.4) / b)
+    yc = (-0.6 if flared else 1.2) + a * math.cos(start)
+    n = 64 if q["small"] else 22
+    near_case = [0.055 * i / 9 for i in range(9)] if q["small"] else [0.055 * i / 3 for i in range(3)]
+
+    def flare(f):
+        """1 where a flared strap enters the case, 0 from a few millimetres outside it. Same curve as frame.ts."""
+        z = b * math.sin(start + (2 * math.pi - 2 * start) * min(f, 1 - f))
+        return max(0.0, min(1.0, (H * 0.585 - z) / (H * 0.219))) ** 2 if flared and min(f, 1 - f) < 0.2 else 0.0
 
     def at(f, off):
         """Point and outward normal on the oval; f runs 0..1 from the top of the case round to the bottom."""
@@ -1504,13 +1546,21 @@ def build_watch(device, pose, mats, q, parent):
         k = math.hypot(ny, nz)
         return y + ny / k * off, z + nz / k * off, (ny / k, nz / k)
 
-    def band(name, f0, f1, off, wide, count, mat, thick=t, tip=False):
+    def band(name, f0, f1, base, wide, count, mat, full=t, tip=False):
         g = Mesh(name)
         prev = None
         e = 0.7
-        for i in range(count + 1):
-            f = f0 + (f1 - f0) * i / count
+        places = [f0 + (f1 - f0) * i / count for i in range(count + 1)]
+        if flared and name == "strap":
+            places = near_case + [0.055 + 0.89 * i / count for i in range(count + 1)] + [1 - f for f in reversed(near_case)]
+        for f in places:
             half = wide(f) / 2
+            if flared and name == "strap" and min(f, 1 - f) < 0.2:
+                # The end of the strap stays hidden inside the round case.
+                z = b * math.sin(start + (2 * math.pi - 2 * start) * min(f, 1 - f))
+                half = min(half, math.sqrt(H * H / 4 - z * z) - 1.7) if z < H * 0.385 else half
+            thick = t + 1.7 * flare(f) if name == "strap" else full
+            off = -thick / 2 if name == "strap" else base
             if tip and f > f1 - 0.03:
                 half *= math.sqrt(max(0.05, 1 - ((f - (f1 - 0.03)) / 0.03) ** 2))
             sec = [(-half, off + e), (-half, off + thick - e), (-half + e, off + thick), (half - e, off + thick), (half, off + thick - e), (half, off + e), (half - e, off), (-half + e, off)]
@@ -1525,7 +1575,7 @@ def build_watch(device, pose, mats, q, parent):
 
     # Between the lugs the strap keeps its full width.
     held = 0.05 if style == "stitched" else 0.0
-    width = lambda f: sw * (1 - 0.18 * min(1.0, 2.2 * max(0.0, min(f, 1 - f) - held)))  # noqa: E731
+    width = lambda f: sw * (1 - 0.18 * min(1.0, 2.2 * max(0.0, min(f, 1 - f) - held))) + sw * 0.42 * flare(f)  # noqa: E731
     band("strap", 0.0, 1.0, -t / 2, width, n, mats["strap"])
     if q["small"]:
         # Overlapping tail with a buckle on the outside, near the bottom. A pin goes through a hole, and a loop holds the loose end.

@@ -130,7 +130,7 @@
       "light": "#f8f8f9",
       "bezel": "#08080a",
       "metallic": 1,
-      "roughness": 0.3
+      "roughness": 0.5
     },
     {
       "id": "graphite",
@@ -140,7 +140,7 @@
       "light": "#97979d",
       "bezel": "#08080a",
       "metallic": 1,
-      "roughness": 0.34
+      "roughness": 0.52
     }
   ],
   "warnings": [],

@@ -45,8 +45,8 @@ Measurements within tolerance: 465 of 465. Physical devices with all four checks
 | [16-inch laptop](../references/README.md#16-inch-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
 | [Thin laptop](../references/README.md#thin-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
 | [All-in-one desktop](../references/README.md#all-in-one-desktop) | 11 of 11 | 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
-| [27-inch monitor](../references/README.md#27-inch-monitor) | 15 of 15 | 0.02 mm | 0.5 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
-| [Ultrawide monitor](../references/README.md#ultrawide-monitor) | 15 of 15 | 0.20 mm | 0.5 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
+| [27-inch monitor](../references/README.md#27-inch-monitor) | 15 of 15 | 0.02 mm | 0.5 mm | Size and shape | Self-review only | Partial |
+| [Ultrawide monitor](../references/README.md#ultrawide-monitor) | 15 of 15 | 0.20 mm | 0.5 mm | Size and shape | Self-review only | Partial |
 | [Round watch](../references/README.md#round-watch) | 7 of 7 | 0 mm | 0.1 mm | Estimated from photos | Passed by a separate AI, no person yet | Partial |
 | [Square watch](../references/README.md#square-watch) | 25 of 25 | under 0.01 mm | 0.1 mm | Size and shape | Passed by a separate AI, no person yet | Partial |
 | [E-reader](../references/README.md#e-reader) | 10 of 10 | under 0.01 mm | 0.1 mm | Shape sure, size from a rounded diagonal | Passed by a separate AI, no person yet | Partial |
