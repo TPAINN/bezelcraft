@@ -50,51 +50,35 @@ To use it in your own project, see [Get started](docs/getting-started.md).
 
 **Phones and foldables**
 
-<table>
-<tr>
-<td align="center"><a href="catalog/README.md#classic-phone"><img src="media/readme/devices/phone-classic.webp" width="112" alt=""><br><sub>Classic phone</sub></a></td>
-<td align="center"><a href="catalog/README.md#compact-phone"><img src="media/readme/devices/phone-compact.webp" width="112" alt=""><br><sub>Compact phone</sub></a></td>
-<td align="center"><a href="catalog/README.md#large-phone"><img src="media/readme/devices/phone-max.webp" width="112" alt=""><br><sub>Large phone</sub></a></td>
-<td align="center"><a href="catalog/README.md#slim-phone"><img src="media/readme/devices/phone-slim.webp" width="112" alt=""><br><sub>Slim phone</sub></a></td>
-<td align="center"><a href="catalog/README.md#clamshell-foldable"><img src="media/readme/devices/phone-flip.webp" width="112" alt=""><br><sub>Clamshell foldable</sub></a></td>
-<td align="center"><a href="catalog/README.md#book-foldable"><img src="media/readme/devices/phone-fold.webp" width="112" alt=""><br><sub>Book foldable</sub></a></td>
-</tr>
-</table>
+<a href="catalog/README.md#classic-phone"><img src="media/readme/devices/phone-classic.webp" width="132" alt="Classic phone"></a>
+<a href="catalog/README.md#compact-phone"><img src="media/readme/devices/phone-compact.webp" width="132" alt="Compact phone"></a>
+<a href="catalog/README.md#large-phone"><img src="media/readme/devices/phone-max.webp" width="132" alt="Large phone"></a>
+<a href="catalog/README.md#slim-phone"><img src="media/readme/devices/phone-slim.webp" width="132" alt="Slim phone"></a>
+<a href="catalog/README.md#clamshell-foldable"><img src="media/readme/devices/phone-flip.webp" width="132" alt="Clamshell foldable"></a>
+<a href="catalog/README.md#book-foldable"><img src="media/readme/devices/phone-fold.webp" width="132" alt="Book foldable"></a>
 
 **Laptops and desktops**
 
-<table>
-<tr>
-<td align="center"><a href="catalog/README.md#convertible-laptop"><img src="media/readme/devices/laptop-convertible.webp" width="112" alt=""><br><sub>Convertible laptop</sub></a></td>
-<td align="center"><a href="catalog/README.md#16-inch-laptop"><img src="media/readme/devices/laptop-studio.webp" width="112" alt=""><br><sub>16-inch laptop</sub></a></td>
-<td align="center"><a href="catalog/README.md#thin-laptop"><img src="media/readme/devices/laptop-thin.webp" width="112" alt=""><br><sub>Thin laptop</sub></a></td>
-<td align="center"><a href="catalog/README.md#all-in-one-desktop"><img src="media/readme/devices/desktop-aio.webp" width="112" alt=""><br><sub>All-in-one desktop</sub></a></td>
-<td align="center"><a href="catalog/README.md#27-inch-monitor"><img src="media/readme/devices/monitor-27.webp" width="112" alt=""><br><sub>27-inch monitor</sub></a></td>
-<td align="center"><a href="catalog/README.md#ultrawide-monitor"><img src="media/readme/devices/monitor-ultrawide.webp" width="112" alt=""><br><sub>Ultrawide monitor</sub></a></td>
-</tr>
-</table>
+<a href="catalog/README.md#convertible-laptop"><img src="media/readme/devices/laptop-convertible.webp" width="132" alt="Convertible laptop"></a>
+<a href="catalog/README.md#16-inch-laptop"><img src="media/readme/devices/laptop-studio.webp" width="132" alt="16-inch laptop"></a>
+<a href="catalog/README.md#thin-laptop"><img src="media/readme/devices/laptop-thin.webp" width="132" alt="Thin laptop"></a>
+<a href="catalog/README.md#all-in-one-desktop"><img src="media/readme/devices/desktop-aio.webp" width="132" alt="All-in-one desktop"></a>
+<a href="catalog/README.md#27-inch-monitor"><img src="media/readme/devices/monitor-27.webp" width="132" alt="27-inch monitor"></a>
+<a href="catalog/README.md#ultrawide-monitor"><img src="media/readme/devices/monitor-ultrawide.webp" width="132" alt="Ultrawide monitor"></a>
 
 **Tablets and e-readers**
 
-<table>
-<tr>
-<td align="center"><a href="catalog/README.md#11-inch-tablet"><img src="media/readme/devices/tablet-11.webp" width="112" alt=""><br><sub>11-inch tablet</sub></a></td>
-<td align="center"><a href="catalog/README.md#13-inch-tablet"><img src="media/readme/devices/tablet-13.webp" width="112" alt=""><br><sub>13-inch tablet</sub></a></td>
-<td align="center"><a href="catalog/README.md#small-tablet"><img src="media/readme/devices/tablet-mini.webp" width="112" alt=""><br><sub>Small tablet</sub></a></td>
-<td align="center"><a href="catalog/README.md#e-reader"><img src="media/readme/devices/ereader.webp" width="112" alt=""><br><sub>E-reader</sub></a></td>
-</tr>
-</table>
+<a href="catalog/README.md#11-inch-tablet"><img src="media/readme/devices/tablet-11.webp" width="132" alt="11-inch tablet"></a>
+<a href="catalog/README.md#13-inch-tablet"><img src="media/readme/devices/tablet-13.webp" width="132" alt="13-inch tablet"></a>
+<a href="catalog/README.md#small-tablet"><img src="media/readme/devices/tablet-mini.webp" width="132" alt="Small tablet"></a>
+<a href="catalog/README.md#e-reader"><img src="media/readme/devices/ereader.webp" width="132" alt="E-reader"></a>
 
 **Watches, TVs and browser windows**
 
-<table>
-<tr>
-<td align="center"><a href="catalog/README.md#round-watch"><img src="media/readme/devices/watch-round.webp" width="112" alt=""><br><sub>Round watch</sub></a></td>
-<td align="center"><a href="catalog/README.md#square-watch"><img src="media/readme/devices/watch-square.webp" width="112" alt=""><br><sub>Square watch</sub></a></td>
-<td align="center"><a href="catalog/README.md#55-inch-television"><img src="media/readme/devices/tv-55.webp" width="112" alt=""><br><sub>55-inch television</sub></a></td>
-<td align="center"><a href="catalog/README.md#browser-window"><img src="media/readme/devices/browser-window.webp" width="112" alt=""><br><sub>Browser window</sub></a></td>
-</tr>
-</table>
+<a href="catalog/README.md#round-watch"><img src="media/readme/devices/watch-round.webp" width="132" alt="Round watch"></a>
+<a href="catalog/README.md#square-watch"><img src="media/readme/devices/watch-square.webp" width="132" alt="Square watch"></a>
+<a href="catalog/README.md#55-inch-television"><img src="media/readme/devices/tv-55.webp" width="132" alt="55-inch television"></a>
+<a href="catalog/README.md#browser-window"><img src="media/readme/devices/browser-window.webp" width="132" alt="Browser window"></a>
 
 <!-- devices:end -->
 

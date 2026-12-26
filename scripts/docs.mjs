@@ -55,14 +55,10 @@ if (groups.flatMap(([, l]) => l).length !== devices.length) throw new Error('A d
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
 const WALL = [['Phones and foldables', 'phone', 'foldable'], ['Laptops and desktops', 'laptop', 'desktop'], ['Tablets and e-readers', 'tablet', 'ereader'], ['Watches, TVs and browser windows', 'watch', 'tv', 'browser']];
 if (WALL.flatMap(([, ...cats]) => devices.filter((d) => cats.includes(d.category))).length !== devices.length) throw new Error('A device category is missing from WALL in scripts/docs.mjs');
-const PER_ROW = 6;
+// Plain linked pictures, because a table row cannot wrap on a phone. The name is drawn into each tile, and is its alternative text.
 const grid = WALL.map(([title, ...cats]) => {
   const list = cats.flatMap((c) => devices.filter((d) => d.category === c));
-  const rows = [];
-  for (let i = 0; i < list.length; i += PER_ROW) {
-    rows.push(`<tr>\n${list.slice(i, i + PER_ROW).map((d) => `<td align="center"><a href="catalog/README.md#${anchor(d)}"><img src="media/readme/devices/${d.id}.webp" width="112" alt=""><br><sub>${d.name}</sub></a></td>`).join('\n')}\n</tr>`);
-  }
-  return `**${title}**\n\n<table>\n${rows.join('\n')}\n</table>`;
+  return `**${title}**\n\n${list.map((d) => `<a href="catalog/README.md#${anchor(d)}"><img src="media/readme/devices/${d.id}.webp" width="132" alt="${d.name}"></a>`).join('\n')}`;
 }).join('\n\n');
 targets['catalog/README.md'] = `# Device catalogue
 

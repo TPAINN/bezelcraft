@@ -45,12 +45,18 @@ if (want('demo')) {
   await Promise.all([report('media/readme/before.webp'), report('media/readme/after.webp')]);
 }
 if (want('tiles')) {
-  // One tile per device, on its own pale ground, so they read on GitHub's dark theme too.
+  // One tile per device with its name, on its own pale ground, so they read on GitHub's dark theme too.
+  const browser = await launch();
+  const p = await page(browser, 180, 156, '', 2);
+  const css = await styles();
   for (const d of catalog.registry.devices) {
-    const inner = await sharp(at(`assets/devices/${d.id}/${d.version}/thumb.webp`)).resize(300, 210, { fit: 'inside' }).toBuffer();
-    const mask = Buffer.from('<svg width="360" height="270"><rect width="360" height="270" rx="14"/></svg>');
-    await sharp({ create: { width: 360, height: 270, channels: 4, background: '#f0f0ec' } }).composite([{ input: inner }, { input: mask, blend: 'dest-in' }]).webp({ quality: 84, alphaQuality: 90, effort: 6 }).toFile(at(`media/readme/devices/${d.id}.webp`));
+    await p.setContent(`<style>${css} body { background: none; } figure { width: 180px; height: 156px; border-radius: 8px; background: #f0f0ec; text-align: center; }
+      div { height: 122px; display: grid; place-items: center; } img { max-width: 150px; max-height: 98px; } figcaption { font: 550 14px/1 A; letter-spacing: -0.01em; }</style>
+      <figure><div><img src="${await data(`assets/devices/${d.id}/${d.version}/thumb.webp`, 'image/webp')}"></div><figcaption>${d.name}</figcaption></figure>`, { waitUntil: 'load' });
+    await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
+    await sharp(await p.screenshot({ omitBackground: true })).webp({ quality: 86, alphaQuality: 90, effort: 6 }).toFile(at(`media/readme/devices/${d.id}.webp`));
   }
+  await browser.close();
   console.log(`media/readme/devices  ${catalog.registry.devices.length} tiles`);
 }
 if (want('social')) {
