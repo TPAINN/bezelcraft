@@ -63,6 +63,53 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen up to the border, a pill-shaped camera area, and a receiver slot at the upper edge.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "Two cameras one above the other in a pill-shaped housing, with a microphone hole between them and the flash beside it.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "The arrangement is our own, without the microphone hole."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "An action button, two volume buttons, and a SIM tray lower down. Models sold in the USA have no tray.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "No SIM tray, as on the models sold in the USA."
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "The side button, and a camera control level with the edge lower down.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "top": {
+      "status": "estimated",
+      "shows": "The front and back views show nothing standing out of the upper edge.",
+      "sources": [
+        "drawing"
+      ],
+      "unknown": "No source used here shows the upper edge itself."
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A USB-C port in the middle, a screw on each side of it, three round holes on the left and five on the right.",
+      "sources": [
+        "drawing"
+      ]
+    }
+  },
   "unknown": [],
   "different": [
     "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",

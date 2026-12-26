@@ -6,6 +6,8 @@ const read = (root, file) => { const p = path.join(root, file); return existsSyn
 const EVIDENCE = ['published', 'drawing', 'chosen'];
 const SIZE = (c) => EVIDENCE.includes(c.status) && !c.id.startsWith('screen.');
 const SCREEN = (c) => c.id.startsWith('screen.');
+/** The sides a reference record must cover, as seen by someone who looks at the screen. */
+export const SIDES = ['front', 'back', 'left', 'right', 'top', 'bottom'];
 
 /** Only a person who did not make the model can close this check. A separate AI reviewer finds faults, but does not count as one. One open complaint keeps it open. */
 const sides = (looks) => {
@@ -42,6 +44,8 @@ export function accuracy(root) {
       checks: checks.length, passed,
       worst: Math.max(0, ...size.filter((c) => c.status === 'published').map((c) => c.off ?? 0)),
       measuredAgainst: { published: checks.filter((c) => c.status === 'published').length, drawing: checks.filter((c) => c.status === 'drawing').length },
+      // What the sources show of the real product. It says nothing about who looked at our model, so it does not change the verdict.
+      evidence: Object.fromEntries(SIDES.map((s) => [s, record.sides?.[s]?.status ?? 'unknown'])),
       status,
       complete: Object.values(status).every((s) => s === 'pass'),
       review: review[d.id],
@@ -54,5 +58,6 @@ export const WORDS = {
   size: { pass: 'Within tolerance', open: 'Not measured yet' },
   screen: { pass: 'Size and shape', shape: 'Shape sure, size from a rounded diagonal', estimate: 'Estimated from photos', open: 'Not measured yet' },
   sides: { pass: 'Passed by a person who did not make it', ai: 'Passed by a separate AI, no person yet', self: 'Self-review only', fail: 'A reviewer found a fault', open: 'Not reviewed yet' },
+  evidence: { confirmed: 'Confirmed', estimated: 'Estimated', unknown: 'Unknown' },
   rights: { pass: 'Original design, no marks', open: 'Not reviewed yet' },
 };

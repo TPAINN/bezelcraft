@@ -46,32 +46,32 @@
           {
             "side": "left",
             "type": "hdmi",
-            "at": 26
+            "at": 23
           },
           {
             "side": "left",
             "type": "usb-c",
-            "at": 47
+            "at": 43
           },
           {
             "side": "left",
-            "type": "usb-c",
-            "at": 62
+            "type": "jack",
+            "at": 60
           },
           {
             "side": "right",
             "type": "usb-a",
-            "at": 28
+            "at": 23
           },
           {
             "side": "right",
-            "type": "jack",
-            "at": 46
+            "type": "usb-c",
+            "at": 42
           },
           {
             "side": "right",
             "type": "card",
-            "at": 62,
+            "at": 61,
             "size": 12.5,
             "tall": 1.6
           }
@@ -139,32 +139,32 @@
           {
             "side": "left",
             "type": "hdmi",
-            "at": 26
+            "at": 23
           },
           {
             "side": "left",
             "type": "usb-c",
-            "at": 47
+            "at": 43
           },
           {
             "side": "left",
-            "type": "usb-c",
-            "at": 62
+            "type": "jack",
+            "at": 60
           },
           {
             "side": "right",
             "type": "usb-a",
-            "at": 28
+            "at": 23
           },
           {
             "side": "right",
-            "type": "jack",
-            "at": 46
+            "type": "usb-c",
+            "at": 42
           },
           {
             "side": "right",
             "type": "card",
-            "at": 62,
+            "at": 61,
             "size": 12.5,
             "tall": 1.6
           }

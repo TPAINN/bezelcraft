@@ -24,6 +24,20 @@
       "title": "Photos in the product reference",
       "url": "https://psref.lenovo.com/Detail/2608?M=83JQ00P5IX",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "sheet",
+      "kind": "specification sheet",
+      "title": "Yoga 7 2-in-1 14ILL10 product specifications with numbered side views (PDF)",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_7_2_in_1_14ILL10/Yoga_7_2_in_1_14ILL10_Spec.pdf",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "guide",
+      "kind": "user guide",
+      "title": "Yoga 7/7i 2-in-1 series user guide",
+      "url": "https://download.lenovo.com/pccbbs/pubs/yoga_7_2in1_x10/user_guide/en/index.html",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -96,8 +110,62 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "The open screen with narrow borders at the sides, a wider one below, and the camera above.",
+      "sources": [
+        "specs"
+      ]
+    },
+    "back": {
+      "status": "estimated",
+      "shows": "A plain lid held by two separate hinges.",
+      "sources": [
+        "specs"
+      ],
+      "unknown": "The picture is small and taken at an angle, so details of the hinge edge are not visible."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "From the hinge: HDMI, USB-C with a small charging light, then the headphone jack.",
+      "sources": [
+        "sheet",
+        "guide"
+      ],
+      "ours": "The light is left out.",
+      "unknown": "The distances along the edge were read from the picture, not from a published size."
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "From the hinge: USB-A, USB-C, the slot for microSD cards, then the power button with a light.",
+      "sources": [
+        "sheet",
+        "guide"
+      ],
+      "ours": "The power button and its light are left out.",
+      "unknown": "The distances along the edge were read from the picture, not from a published size."
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "The keyboard with a trackpad below it.",
+      "sources": [
+        "specs"
+      ],
+      "ours": "The keys and their division are our own."
+    },
+    "bottom": {
+      "status": "estimated",
+      "shows": "Seen from the side, small feet near the front and the back.",
+      "sources": [
+        "sheet"
+      ],
+      "ours": "Long feet and a row of air slots of our own.",
+      "unknown": "The underside itself, with its air slots and speaker openings, is not shown."
+    }
+  },
   "unknown": [
-    "The split of the thickness, the outer rim of the lid and the port positions are not published. They follow the photos."
+    "The split of the thickness, the outer rim of the lid and the port positions are not published. The ports follow the side views in the specification sheet, the rest follows the photos."
   ],
   "different": [
     "Hinge barrels, keys and vents are our own.",

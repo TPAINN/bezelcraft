@@ -25,6 +25,13 @@
       "title": "Accessory dimensional drawing, iphone-17-pro-max",
       "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/iphone-17-pro-max.pdf",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "title": "Review of the iPhone 17 Pro Max, Notebookcheck",
+      "url": "https://www.notebookcheck.net/Setting-new-battery-life-records-Apple-iPhone-17-Pro-Max-smartphone-review.1148795.0.html",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -61,6 +68,54 @@
         "source": "specs",
         "note": "2868 pixels at 460 per inch"
       }
+    }
+  },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen up to the border, a pill-shaped camera area, and a receiver slot at the upper edge.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A raised panel across the whole width with three cameras, a flash, a microphone hole and a sensor.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "The arrangement on the panel is our own."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "An action button, two volume buttons, and a SIM tray lower down. Models sold in the USA have no tray.",
+      "sources": [
+        "drawing",
+        "review"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "The side button, and a camera control level with the edge lower down.",
+      "sources": [
+        "drawing",
+        "review"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "A plain edge without buttons or openings.",
+      "sources": [
+        "review"
+      ]
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A USB-C port in the middle, a screw on each side of it, and a row of round holes at each end.",
+      "sources": [
+        "drawing",
+        "review"
+      ]
     }
   },
   "unknown": [],

@@ -100,8 +100,9 @@ const opening = z.strictObject({
   side: z.enum(['left', 'right', 'top', 'bottom', 'back']),
   type: z.enum(['usb-c', 'usb-a', 'hdmi', 'displayport', 'jack', 'card', 'magnetic', 'hole', 'slot', 'screw', 'power', 'network']),
   at: mm,
-  /** On the back of a display: height of the centre above the lower edge, and whether the opening stands upright. */
+  /** On the back of a display: height of the centre above the lower edge. */
   up: mmPos.optional(),
+  /** On the back or underside of a display: turned by a quarter, with its long side from front to back or top to bottom. */
   upright: z.boolean().optional(),
   count: z.int().min(1).max(40).default(1),
   pitch: mmPos.optional(),

@@ -25,6 +25,27 @@
       "title": "Photos on the same page",
       "url": "https://ereader.kobo.com/en-ww/collections/colour-ereaders/products/kobo-libra-colour",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "help",
+      "kind": "support page",
+      "title": "Identify your Kobo eReader or Kobo tablet",
+      "url": "https://help.kobo.com/hc/en-us/articles/360019676973-Identify-your-Kobo-eReader-or-Kobo-tablet",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "repair",
+      "kind": "repair guide",
+      "title": "Kobo Libra Colour, iFixit",
+      "url": "https://www.ifixit.com/Device/Kobo_Libra_Colour",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "title": "Review of the Kobo Libra Colour, Android Central",
+      "url": "https://androidcentral.com/tablets/kobo-libra-colour-review",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -63,8 +84,51 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen on the left and a wide grip on the right with two long page buttons.",
+      "sources": [
+        "photos",
+        "review"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A flat back with a thicker grip, and a round power button on the grip.",
+      "sources": [
+        "help",
+        "review"
+      ],
+      "ours": "The surface pattern is our own."
+    },
+    "left": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the thin edge clearly. Ours is plain."
+    },
+    "right": {
+      "status": "estimated",
+      "shows": "The review puts the USB-C port in the raised edge with the page buttons. A picture at an angle shows a dark opening near the upper end of that edge.",
+      "sources": [
+        "review",
+        "repair"
+      ],
+      "unknown": "The exact height of the port, and whether anything else is on this edge."
+    },
+    "top": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the upper edge clearly. Ours is plain."
+    },
+    "bottom": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the lower edge clearly. Ours is plain."
+    }
+  },
   "unknown": [
-    "Corner radius, bezel widths, thickness of the thin side and key positions are not published. They follow the photos."
+    "Corner radius, bezel widths, thickness of the thin side and the positions of keys and port are not published. They follow the photos."
   ],
   "different": [
     "Key shape and the pattern on the back are our own.",

@@ -24,6 +24,13 @@
       "title": "Photos on the product page",
       "url": "https://www.dell.com/en-gb/shop/u3425we-monitor/apd/210-bmdw/",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "guide",
+      "kind": "user guide",
+      "title": "U3425WE user guide (PDF), written by Dell and hosted by a distributor",
+      "url": "https://inquirecontent2.ingrammicro.com/User-Manual/1081754978.pdf",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -92,12 +99,84 @@
         "tolerance": 0.5,
         "status": "published",
         "source": "specs"
+      },
+      "stand.width": {
+        "mm": 363,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "guide"
+      },
+      "screen.top": {
+        "mm": 10.45,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "guide",
+        "note": "black border and rim above the picture"
+      },
+      "screen.bottom": {
+        "mm": 13.9,
+        "tolerance": 0.5,
+        "status": "published",
+        "source": "guide",
+        "note": "black border and rim below the picture"
       }
+    }
+  },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A curved screen with a narrow border, slightly wider below, on a stand with a flat foot.",
+      "sources": [
+        "guide",
+        "photos"
+      ],
+      "ours": "The three quick-access ports in the lower border are left out."
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A square with mounting holes behind the stand, an opening for cables in the column, and a power button with a small joystick low on the left.",
+      "sources": [
+        "guide",
+        "photos"
+      ],
+      "ours": "The button and the joystick are left out. The shape of the back is our own."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A thin edge with the deep back behind it, and no ports.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "A thin edge with the deep back behind it, and no ports.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "Air slots along the edge and a light sensor.",
+      "sources": [
+        "guide"
+      ],
+      "ours": "A shorter row of slots sits on the back. The sensor is left out."
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "Seen from behind, left to right: lock slot, power, HDMI, DisplayPort, three USB-C, three upright USB-A, audio, one USB-A, network. At the front edge there are one more USB-A and two USB-C ports, and a speaker at each end.",
+      "sources": [
+        "guide",
+        "photos"
+      ],
+      "ours": "The lock slot, the speakers and the three ports at the front edge are left out.",
+      "unknown": "The distances between the ports were read from pictures, not from a published size."
     }
   },
   "unknown": [
     "The page gives one width, 813.46 mm. We take it as the widest point of the curved head.",
-    "The split of the vertical bezel, the width of the foot, the exact port positions and the thickness of the panel edge are not published on the page used. They follow the photos."
+    "The exact port positions and the thickness of the panel edge are not published. The ports follow the user guide, the edge follows the photos."
   ],
   "different": [
     "The shape of the back shell, column and foot is our own.",

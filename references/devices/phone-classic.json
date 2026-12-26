@@ -63,6 +63,54 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen between two equal areas, with a round home button below, and a receiver slot, a camera and sensors above.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "The button is a flat capsule. The sensors are left out."
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "One camera in the upper corner, with a small microphone hole and a flash beside it.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "The microphone hole is left out."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A ring switch with two separate volume buttons below it.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "The side button, and a SIM tray below it.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "A plain edge without buttons or openings.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A Lightning port in the middle, a screw on each side of it, and a row of round holes at each end.",
+      "sources": [
+        "drawing",
+        "specs"
+      ],
+      "ours": "The port has the shape of USB-C."
+    }
+  },
   "unknown": [],
   "different": [
     "The front key is a flat capsule, not a round button.",

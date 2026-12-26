@@ -1319,7 +1319,8 @@ def build_display(device, pose, mats, q, parent):
             x = o["at"] + k * o.get("pitch", 0) - W / 2
             a = x / curve.R if curve.on else 0.0
             u, v, dd = curve.point(x, y0, (start + ledge) / 2) if curve.on else (x, y0, (start + ledge) / 2)
-            return fr @ Matrix(((math.cos(a), -math.sin(a), 0, u * MM), (0, 0, 1, v * MM), (-math.sin(a), -math.cos(a), 0, dd * MM), (0, 0, 0, 1)))
+            turned = Matrix.Rotation(math.pi / 2, 4, "Z") if o.get("upright") else Matrix.Identity(4)
+            return fr @ Matrix(((math.cos(a), -math.sin(a), 0, u * MM), (0, 0, 1, v * MM), (-math.sin(a), -math.cos(a), 0, dd * MM), (0, 0, 0, 1))) @ turned
 
         add_openings("port", low_ports, below, mats, q, parent)
     if side_ports:

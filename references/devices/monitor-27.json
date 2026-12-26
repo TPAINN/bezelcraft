@@ -24,6 +24,13 @@
       "title": "Photos on the product page",
       "url": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "service",
+      "kind": "service manual",
+      "title": "U2725QE service manual (PDF), written by Dell and hosted by a price comparison site",
+      "url": "https://gzhls.at/blob/ldb/1/6/d/2/ba35674ddda60f81fdcea3c6423505ef6fb1.pdf",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -93,8 +100,59 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A flat screen with a narrow, even border on a stand with a flat foot.",
+      "sources": [
+        "photos"
+      ],
+      "ours": "The three quick-access ports in the lower border are left out."
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A square with mounting holes behind the stand, an opening for cables in the column, and a power button with a small joystick low on the left.",
+      "sources": [
+        "service",
+        "photos"
+      ],
+      "ours": "The button and the joystick are left out. The shape of the back is our own."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A thin edge with the back rising behind it, and no ports.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "A thin edge with the back rising behind it, and no ports.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "Air slots along the edge and a light sensor.",
+      "sources": [
+        "service"
+      ],
+      "ours": "A shorter row of slots sits on the back. The sensor is left out."
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "Seen from behind, left to right: lock slot, power, HDMI, two DisplayPort, three USB-C, three upright USB-A, audio, one USB-A, network. At the front edge there are one more USB-A and two USB-C ports.",
+      "sources": [
+        "service",
+        "photos"
+      ],
+      "ours": "The lock slot and the three ports at the front edge are left out.",
+      "unknown": "The distances between the ports were read from pictures, not from a published size."
+    }
+  },
   "unknown": [
-    "The split of the vertical bezel, the exact port positions and the thickness of the panel edge are not published. They follow the photos."
+    "The split of the vertical bezel, the exact port positions and the thickness of the panel edge are not published. The ports follow the service manual, the rest follows the photos."
   ],
   "different": [
     "The shape of the back shell, column and foot is our own.",

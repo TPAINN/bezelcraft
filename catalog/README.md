@@ -297,7 +297,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | silver, graphite |
 | Poses | front |
 | Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-ultrawide/2.0.0). For the web: 89 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/monitor-ultrawide/2.0.0). For the web: 90 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/monitor-ultrawide.json) |
 

@@ -40,48 +40,55 @@
           "type": "blade",
           "neck": 84,
           "drop": 118,
-          "footWidth": 300,
+          "footWidth": 363,
           "footDepth": 240.43
         },
         "openings": [
           {
             "side": "bottom",
-            "type": "power",
-            "at": 250
-          },
-          {
-            "side": "bottom",
-            "type": "hdmi",
-            "at": 290
-          },
-          {
-            "side": "bottom",
-            "type": "displayport",
-            "at": 316
-          },
-          {
-            "side": "bottom",
-            "type": "usb-c",
-            "at": 340,
-            "count": 2,
-            "pitch": 15
+            "type": "network",
+            "at": 281
           },
           {
             "side": "bottom",
             "type": "usb-a",
-            "at": 376,
-            "count": 4,
-            "pitch": 19
-          },
-          {
-            "side": "bottom",
-            "type": "network",
-            "at": 458
+            "at": 298,
+            "upright": true
           },
           {
             "side": "bottom",
             "type": "jack",
-            "at": 476
+            "at": 310
+          },
+          {
+            "side": "bottom",
+            "type": "usb-a",
+            "at": 337,
+            "upright": true,
+            "count": 3,
+            "pitch": 11.5
+          },
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 373,
+            "count": 3,
+            "pitch": 20
+          },
+          {
+            "side": "bottom",
+            "type": "displayport",
+            "at": 431.5
+          },
+          {
+            "side": "bottom",
+            "type": "hdmi",
+            "at": 455
+          },
+          {
+            "side": "bottom",
+            "type": "power",
+            "at": 494
           }
         ]
       },
@@ -91,7 +98,7 @@
           "label": "Display",
           "rect": {
             "x": 7.95,
-            "y": 9,
+            "y": 10.45,
             "w": 799.8,
             "h": 334.8
           },

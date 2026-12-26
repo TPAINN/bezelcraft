@@ -21,6 +21,8 @@ Devices
 - Buttons near a rounded corner bend with the edge. On the tablets one end of the top button stood in the air
 - The backs of dark tablets, phones and laptops keep their shape in the 3D camera instead of turning flat black
 - Silver and white devices keep their shading in the 3D camera instead of turning flat white
+- Each of the six sides of every physical device now has a record of what official pages and reviews show, with links, and says whether that is confirmed, estimated or unknown. [Accuracy](docs/accuracy.md) lists what is not known
+- Parts that contradicted those sources moved. Small tablet: the buttons and speakers on the upper edge were mirrored. Convertible laptop: order and side of the ports. Both monitors: number, order and direction of the ports. Ultrawide monitor: a wider foot, and the borders above and below the screen. Book foldable: the speaker is on the other half. Clamshell foldable: both buttons sit higher. E-reader: the USB-C port is on the side with the page keys, not at the bottom
 
 Command line and library
 

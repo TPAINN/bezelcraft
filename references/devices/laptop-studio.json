@@ -25,6 +25,20 @@
       "title": "Photos on the specification page",
       "url": "https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "tour",
+      "kind": "support page",
+      "title": "Take a tour of MacBook Pro",
+      "url": "https://support.apple.com/guide/macbook-pro/take-a-tour-of-macbookpro-apd921215d6c/2026/mac/27",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "newer",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, macbook-pro-16-inch, of a newer revision than ours",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-16-inch.pdf",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -61,6 +75,56 @@
         "source": "specs",
         "note": "2234 pixels at 254 per inch"
       }
+    }
+  },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "The open screen with the camera at its upper edge, above the keyboard.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "The camera sits in the border, not in a notch."
+    },
+    "back": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the outside of the lid or the hinge edge of this revision. Ours is a plain lid with one long hinge."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "From the hinge: the magnetic power port, two USB-C ports, then the headphone jack.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "The air slot along the lower part of the edge is left out. It is in the drawing of the newer revision.",
+      "unknown": "The distances along the edge are not published."
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "From the hinge: HDMI, one USB-C port, then the slot for SD cards.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "The air slot along the lower part of the edge is left out. It is in the drawing of the newer revision.",
+      "unknown": "The distances along the edge are not published."
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "The keyboard between two speaker fields, with a fingerprint key in its upper corner and a large trackpad below.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "The fingerprint key looks like the other keys."
+    },
+    "bottom": {
+      "status": "estimated",
+      "shows": "On the newer revision, four round feet and screws near the corners.",
+      "sources": [
+        "newer"
+      ],
+      "ours": "Long feet and a row of air slots of our own, without screws.",
+      "unknown": "Whether the underside of this revision is the same."
     }
   },
   "unknown": [

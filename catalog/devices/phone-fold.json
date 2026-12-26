@@ -64,7 +64,7 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 120,
+            "at": 30.6,
             "count": 5,
             "pitch": 2.2,
             "size": 1.1
@@ -72,7 +72,7 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 95.5,
+            "at": 118,
             "count": 1,
             "size": 1
           }
@@ -180,10 +180,18 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 48.4,
+            "at": 32.2,
             "count": 5,
             "pitch": 2.2,
             "size": 1.1,
+            "depth": 2.1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 46.4,
+            "count": 1,
+            "size": 1,
             "depth": 6.8
           }
         ],
@@ -289,7 +297,7 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 120,
+            "at": 30.6,
             "count": 5,
             "pitch": 2.2,
             "size": 1.1
@@ -297,7 +305,7 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 95.5,
+            "at": 118,
             "count": 1,
             "size": 1
           }

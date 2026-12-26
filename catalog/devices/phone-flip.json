@@ -39,15 +39,15 @@
         "buttons": [
           {
             "side": "right",
-            "at": 31.5,
+            "at": 23.25,
             "length": 19,
             "width": 2.3,
             "proud": 0.45
           },
           {
             "side": "right",
-            "at": 56.25,
-            "length": 11.5,
+            "at": 50.7,
+            "length": 13,
             "width": 2.5,
             "proud": 0.45
           }
@@ -146,7 +146,7 @@
         "buttons": [
           {
             "side": "right",
-            "at": 32.85,
+            "at": 41.1,
             "length": 19,
             "width": 2.3,
             "proud": 0.45,
@@ -154,8 +154,8 @@
           },
           {
             "side": "right",
-            "at": 15.6,
-            "length": 11.5,
+            "at": 19.65,
+            "length": 13,
             "width": 2.5,
             "proud": 0.45,
             "depth": 3.25
@@ -272,15 +272,15 @@
         "buttons": [
           {
             "side": "right",
-            "at": 31.5,
+            "at": 23.25,
             "length": 19,
             "width": 2.3,
             "proud": 0.45
           },
           {
             "side": "right",
-            "at": 56.25,
-            "length": 11.5,
+            "at": 50.7,
+            "length": 13,
             "width": 2.5,
             "proud": 0.45
           }

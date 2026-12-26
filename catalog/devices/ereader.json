@@ -42,9 +42,9 @@
         "buttons": [],
         "openings": [
           {
-            "side": "bottom",
+            "side": "right",
             "type": "usb-c",
-            "at": 124,
+            "at": 18,
             "size": 8.9,
             "tall": 3.1
           }

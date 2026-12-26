@@ -44,44 +44,51 @@
         "openings": [
           {
             "side": "bottom",
-            "type": "power",
-            "at": 150
+            "type": "network",
+            "at": 158
           },
           {
             "side": "bottom",
-            "type": "hdmi",
-            "at": 188
+            "type": "usb-a",
+            "at": 175,
+            "upright": true
+          },
+          {
+            "side": "bottom",
+            "type": "jack",
+            "at": 186
+          },
+          {
+            "side": "bottom",
+            "type": "usb-a",
+            "at": 211,
+            "upright": true,
+            "count": 3,
+            "pitch": 10.5
+          },
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 245,
+            "count": 3,
+            "pitch": 16
           },
           {
             "side": "bottom",
             "type": "displayport",
-            "at": 214,
+            "at": 298.5,
             "count": 2,
             "pitch": 22
           },
           {
             "side": "bottom",
-            "type": "usb-c",
-            "at": 262,
-            "count": 2,
-            "pitch": 15
+            "type": "hdmi",
+            "at": 343
           },
           {
             "side": "bottom",
-            "type": "usb-a",
-            "at": 298,
-            "count": 4,
-            "pitch": 19
-          },
-          {
-            "side": "bottom",
-            "type": "network",
-            "at": 380
-          },
-          {
-            "side": "bottom",
-            "type": "jack",
-            "at": 398
+            "type": "power",
+            "at": 394
           }
         ]
       },
