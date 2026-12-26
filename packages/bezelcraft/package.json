@@ -1,7 +1,7 @@
 {
   "name": "bezelcraft",
-  "version": "0.1.0",
-  "description": "Beautiful device mockups for humans and AI agents. Open assets, local rendering, one command.",
+  "version": "0.2.0",
+  "description": "Puts screenshots into open, unbranded device mockups on your own computer. For people and coding agents.",
   "license": "MIT",
   "type": "module",
   "engines": {

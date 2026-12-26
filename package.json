@@ -23,7 +23,7 @@
     "media": "node --conditions=bezelcraft-source --no-warnings scripts/media.mjs",
     "media:readme": "node --conditions=bezelcraft-source --no-warnings scripts/readme-media.mjs",
     "gallery": "npm run dev -w apps/gallery",
-    "test:gallery": "npm run build -w apps/gallery && node --conditions=bezelcraft-source --no-warnings --test apps/gallery/test/gallery.test.ts",
+    "test:gallery": "npm run build -w apps/gallery && node --conditions=bezelcraft-source --no-warnings --test \"apps/gallery/test/*.test.ts\"",
     "test:pack": "node scripts/pack-test.mjs",
     "benchmark": "node scripts/benchmark.mjs"
   },
@@ -35,5 +35,12 @@
     "axe-core": "4.14.1",
     "meshoptimizer": "1.3.0",
     "typescript": "7.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0",
+      "domutils": "^4.1.2"
+    }
   }
 }

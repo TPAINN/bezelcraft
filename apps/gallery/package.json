@@ -1,6 +1,6 @@
 {
   "name": "bezelcraft-gallery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "astro": "7.5.3",
-    "bezelcraft": "0.1.0",
-    "bezelcraft-live": "0.1.0"
+    "bezelcraft": "0.2.0",
+    "bezelcraft-live": "0.2.0"
   }
 }

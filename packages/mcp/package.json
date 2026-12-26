@@ -1,6 +1,6 @@
 {
   "name": "bezelcraft-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Local MCP server for Bezelcraft device mockups: search, fetch, render and credit, without a cloud service.",
   "license": "MIT",
   "type": "module",
@@ -30,7 +30,7 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
-    "bezelcraft": "0.1.0",
+    "bezelcraft": "0.2.0",
     "sharp": "0.35.6",
     "zod": "4.6.7"
   },
