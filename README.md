@@ -122,9 +122,11 @@ claude plugin install bezelcraft --marketplace TPAINN/bezelcraft
 **Codex**
 
 ```text
-codex plugin marketplace add TPAINN/bezelcraft
+codex plugin marketplace add TPAINN/bezelcraft --sparse .agents --sparse .codex-plugin --sparse skills --sparse packages --sparse catalog --sparse assets/devices --sparse assets/plates
 codex plugin add bezelcraft@bezelcraft
 ```
+
+The long command leaves out films and source files. Codex stops a download after 30 seconds, and the whole repository can take longer.
 
 Other agents can use the [MCP server](docs/agents.md#the-mcp-server) or a [skill you can copy](docs/agents.md#the-skill-alone).
 

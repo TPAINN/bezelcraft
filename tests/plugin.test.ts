@@ -21,6 +21,21 @@ test('all manifests name the same plugin and version, and their files exist', as
   for (const file of [claude.icon, codex.skills, codex.interface.logo, codex.interface.composerIcon]) assert.ok(await stat(path.join(repo, file)), file);
 });
 
+test('the small download for Codex has every file the plugin names', async () => {
+  const command = /^codex plugin marketplace add TPAINN\/bezelcraft (--sparse .+)$/m;
+  const [readme, docs] = await Promise.all(['README.md', 'docs/agents.md'].map(async (f) => command.exec((await readFile(path.join(repo, f), 'utf8')).replaceAll('\r', ''))?.[1]));
+  assert.ok(readme);
+  assert.equal(readme, docs, 'README.md and docs/agents.md give the same command');
+  const folders = readme.split('--sparse').map((f) => f.trim()).filter(Boolean);
+  for (const folder of folders) assert.ok((await stat(path.join(repo, folder))).isDirectory(), folder);
+  // Git also brings the loose files of every folder above a listed one.
+  const loose = new Set(['.', ...folders.flatMap((f) => f.split('/').slice(0, -1).map((_, i, a) => a.slice(0, i + 1).join('/')))]);
+  const has = (file: string) => folders.some((f) => file === f || file.startsWith(`${f}/`)) || loose.has(path.posix.dirname(file));
+  const codex = await json('.codex-plugin/plugin.json');
+  const named = [codex.skills, codex.interface.logo, codex.interface.composerIcon].map((f: string) => path.posix.normalize(f).replace(/\/$/, ''));
+  for (const file of [...named, launcher, 'package-lock.json', '.agents/plugins/marketplace.json', 'catalog/registry.json', 'packages/bezelcraft/src/cli/main.ts', 'packages/live/src/index.ts']) assert.ok(has(file), `${file} is missing from the small download`);
+});
+
 test('the launcher runs the tool from another folder', async (t) => {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'bezelcraft-plugin-'));
   t.after(() => rm(dir, { recursive: true, force: true }));

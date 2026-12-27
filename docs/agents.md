@@ -19,11 +19,17 @@ claude plugin install bezelcraft --marketplace TPAINN/bezelcraft
 Codex, in a terminal:
 
 ```text
-codex plugin marketplace add TPAINN/bezelcraft
+codex plugin marketplace add TPAINN/bezelcraft --sparse .agents --sparse .codex-plugin --sparse skills --sparse packages --sparse catalog --sparse assets/devices --sparse assets/plates
 codex plugin add bezelcraft@bezelcraft
 ```
 
-To try a clone on your computer instead, give its folder in place of `TPAINN/bezelcraft`.
+The `--sparse` folders are the ones the tool needs. Without them Codex downloads the whole repository with its history, and it stops a download after 30 seconds. If you added Bezelcraft without them, run this once and then the two commands above:
+
+```text
+codex plugin marketplace remove bezelcraft
+```
+
+To try a clone on your computer instead, give its folder in place of `TPAINN/bezelcraft`, without `--sparse`.
 
 Then ask for what you want, for example: "Capture the home page on a phone and a laptop and make a hero image for the README."
 

@@ -4,7 +4,7 @@ description: Put screenshots of an app or website onto a realistic phone, laptop
 license: MIT
 compatibility: Needs Node.js 22.18 or newer. The optional 3D camera and page capture also need Chrome or Edge. Works offline once installed.
 metadata:
-  version: "0.2.1"
+  version: "0.2.2"
 ---
 
 # Bezelcraft
@@ -40,7 +40,7 @@ Read the plain output: it has every size, note, error and hint. `--json` is for 
 | A file for their own 3D scene | `bezelcraft fetch phone-slim --format glb --out assets` |
 | A folder of screenshots, one picture each | `bezelcraft batch --screens shots --device phone-slim --out-dir mockups` |
 
-`bezelcraft presets` lists all scenes, `bezelcraft list` all devices, `bezelcraft describe <id>` one of either.
+`bezelcraft presets` lists all scenes, `bezelcraft list` the devices, 20 at a time, `bezelcraft describe <id>` one of either.
 
 For a layout no scene offers, render each device with `--preset isolated` and join the pictures with a short Node.js script. The image library `sharp` is already there: `<skill>/../../node_modules/sharp` in the plugin, or `node_modules/sharp` in the project. Devices in a scene may overlap a little; that still counts as next to each other.
 

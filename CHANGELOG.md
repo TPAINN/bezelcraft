@@ -2,6 +2,11 @@
 
 This project follows [semantic versioning](https://semver.org). Devices and presets have their own versions, and a published version of either never changes.
 
+## 0.2.2
+
+- The install command for Codex downloads only the folders the tool needs. The whole repository could take longer than the 30 seconds Codex allows
+- The plugin's icon moved to `assets/icon.png`, so the small download includes it
+
 ## 0.2.1
 
 Not on npm yet. The plugin for Claude Code and Codex is installed from this repository.

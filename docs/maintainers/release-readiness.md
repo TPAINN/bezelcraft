@@ -1,4 +1,4 @@
-# Release readiness, 0.2.1
+# Release readiness, 0.2.2
 
 What was checked before a first public release, what was fixed, and what nobody has checked yet. Written on 26 December 2026. The measurements are in [Measurements](../benchmarks.md) and the steps for the owner in the [Publishing checklist](publishing.md).
 

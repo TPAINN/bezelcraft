@@ -1,6 +1,6 @@
 {
   "name": "bezelcraft",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Puts screenshots into open, unbranded device mockups on your own computer. For people and coding agents.",
   "license": "MIT",
   "type": "module",
