@@ -12,7 +12,7 @@ These need someone other than the author, or something outside this computer.
 | A person looking at the devices | The agent that made the models looked at every side, and so did a second AI model that saw only the pictures. No person has. Until one does, every device counts as partial in [Accuracy](../accuracy.md) | Someone who did not make them, with the pictures in `media/sides`. `scripts/review.mjs` notes the result |
 | Drawings used for measuring | Sizes of the phones, tablets and the square watch follow drawings that Apple publishes for makers of accessories. No drawing or reading is in this repository, and the drawings forbid republishing them. Whether using their sizes for other purposes needs permission was not checked | The owner, with a lawyer if it matters |
 | Trademarks | No official register was searched. See [Name](#name) | The owner, with a lawyer if it matters |
-| A folder name in old commits | The Blender files in the commits `04f916e` and `d87dc6c` contain `C:\Users\Administrator\Documents`. It names the default Windows account, not a person. The current files are clean. Taking it out of the old commits means rewriting them | The owner: publish the history as it is, or start the public repository with one new commit |
+| A folder name in old commits | The Blender files in the commits `d9bbdf5` and `1edfb21` contain `C:\Users\Administrator\Documents`. It names the default Windows account, not a person. The current files are clean. Taking it out of the old commits means rewriting them | The owner: publish the history as it is, or start the public repository with one new commit |
 | Real users | Nobody outside the project has installed it | The first release |
 
 ## What the audit of 0.1 found
@@ -96,4 +96,4 @@ If the owner prefers a clearer field, these were free on npm and as GitHub accou
 
 ## Going back
 
-Version 0.1 is the commit `0acc469` on `main`. The work on 0.2 is on the branch `release-0.2`, in small commits. To drop it, stay on `main`. Recipes saved with 0.1 pin the version of each device; 0.2 contains the new versions only, so an old recipe reports the missing version instead of quietly using another drawing.
+Version 0.1 is the commit `fc2f7a6` on `main`. The work on 0.2 is on the branch `release-0.2`, in small commits. To drop it, stay on `main`. Recipes saved with 0.1 pin the version of each device; 0.2 contains the new versions only, so an old recipe reports the missing version instead of quietly using another drawing.
