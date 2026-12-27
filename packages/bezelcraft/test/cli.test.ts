@@ -34,6 +34,18 @@ describe('command line', { concurrency: 3 }, () => {
     }
   });
 
+  test('the plain answer is a few short lines and says when the background is transparent', async (t) => {
+    const p = await cleaned(t, project());
+    await quadrants(path.join(p.dir, 'home.png'), 780, 1690);
+    for (const [out, bg, clear] of [['a.png', 'transparent', true], ['b.png', '#dfe6f2', false]] as const) {
+      const r = await cli(['render', '--screen', 'home.png', '--device', 'phone-slim', '--size', '480', '--bg', bg, '--out', out], p.dir);
+      assert.equal(r.code, 0, r.stderr);
+      assert.ok(r.stdout.length < 300, `the answer is ${r.stdout.length} characters long`);
+      assert.equal(r.stdout.includes('transparent background'), clear, out);
+      assert.equal((await raster(path.join(p.dir, out))).at(1, 1)[3] === 0, clear, `${out}: the corner pixel`);
+    }
+  });
+
   test('batch renders a folder on several devices, and one damaged file does not stop the rest', async (t) => {
     const p = await cleaned(t, project());
     const shots = path.join(p.dir, 'Οθόνες της εφαρμογής');

@@ -1,4 +1,4 @@
-# Release readiness, 0.2.0
+# Release readiness, 0.2.1
 
 What was checked before a first public release, what was fixed, and what nobody has checked yet. Written on 26 December 2026. The measurements are in [Measurements](../benchmarks.md) and the steps for the owner in the [Publishing checklist](publishing.md).
 
@@ -67,7 +67,21 @@ For the phone and for the pair, both agents ended with the same file, byte for b
 
 - As long as the skill was called `bezelcraft`, two of two runs missed it and drew or planned a phone frame of their own. Claude Code showed only its name, without the description.
 - Renamed to `device-mockups`, one run finished in 58 s with a studio picture, a recipe and an edited README. The other, without the dependencies, stopped after 31 s, showed the setup command and asked.
-- Codex 0.180.0 installs the plugin from a local folder and lists it. No task was tried with it there, and nothing was installed from GitHub yet.
+- On 27 December 2026 Claude Code and Codex 0.180.0 both installed the plugin from GitHub. After the setup command, the copy in each of them rendered a mockup. No request in ordinary words was tried with the plugin inside Codex.
+
+**What a request costs.** Measured on 27 December 2026 with Claude Code (Haiku 5.5), the skill of 0.2.0 against that of 0.2.1. Each run was a new session in its own copy of a sample folder. Figures are the median, with the range in brackets.
+
+| Request | Skill | Runs | Steps | Time | Cost |
+|---|---|---|---|---|---|
+| Laptop and phone, transparent | 0.2.0 | 4 | 19 (13 to 41) | 55 s (43 to 132) | $0.015 (0.012 to 0.040) |
+| Laptop and phone, transparent | 0.2.1 | 4 | 6 (5 to 7) | 15 s (13 to 16) | $0.005 (0.005 to 0.006) |
+| Phone in a README | 0.2.0 | 2 | 11 (9 to 13) | not compared | $0.008 (0.007 to 0.009) |
+| Phone in a README | 0.2.1 | 4 | 8 (7 to 9) | 23 s (18 to 24) | $0.006 (0.005 to 0.006) |
+
+- With 0.2.0 agents looked up scenes they did not need, read long JSON, and rendered again because the soft shadow looks dark in their image viewer. Two of the four runs glued two pictures together with a script.
+- With 0.2.1 all eight runs needed one render. A sentence was added to the skill afterwards; one more run with it took 5 steps.
+- An angle no scene has took 18 s with `bezelcraft live`. A layout no scene has, a laptop between two phones, took 50 and 74 s. It is still the expensive case, because the agent writes a script for it.
+- These are few runs with one model. Other models and longer sessions will give other figures.
 
 **What the trials changed**
 

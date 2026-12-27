@@ -2,7 +2,15 @@
 
 This project follows [semantic versioning](https://semver.org). Devices and presets have their own versions, and a published version of either never changes.
 
-## 0.2.0, not released yet
+## 0.2.1
+
+Not on npm yet. The plugin for Claude Code and Codex is installed from this repository.
+
+- The agent skill lists a complete command for every kind of picture, so most requests need one render and no lookups
+- The skill recommends the plain output instead of `--json`, which is up to 18 times longer
+- `render` says `transparent background` when the picture has one, and `--json` has `output.transparent`. Agents no longer need to test the file
+
+## 0.2.0, not on npm
 
 Devices
 
