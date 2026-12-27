@@ -1,6 +1,6 @@
 {
   "name": "bezelcraft",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Put screenshots of an app or website into realistic phone, tablet, laptop, monitor and watch mockups, rendered on your computer.",
   "author": {
     "name": "Bezelcraft contributors"
@@ -13,5 +13,5 @@
     "readme",
     "design"
   ],
-  "icon": "./media/brand/avatar.png"
+  "icon": "./assets/icon.png"
 }

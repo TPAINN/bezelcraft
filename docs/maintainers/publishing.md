@@ -13,7 +13,7 @@ Nothing here has been done. Each step needs the owner.
 
 1. Create the repository, push `main`, and wait for the checks on all three systems. Fix what fails before announcing anything.
 2. Update the platform line in `README.md` and `docs/limitations.md` with what really passed.
-3. Settings: turn on **private vulnerability reporting**, because `SECURITY.md` and `CODE_OF_CONDUCT.md` depend on it. Upload `media/brand/social-preview.jpg` as the social preview. `media/brand/avatar.png` is the picture for an organisation or account.
+3. Settings: turn on **private vulnerability reporting**, because `SECURITY.md` and `CODE_OF_CONDUCT.md` depend on it. Upload `media/brand/social-preview.jpg` as the social preview. `assets/icon.png` is the picture for an organisation or account.
 4. Description: `Open device mockups for people and coding agents. 21 CC0 devices, rendered on your own computer with one command.`
 5. Topics: `device-mockup`, `mockup-generator`, `device-frame`, `3d-assets`, `gltf`, `threejs`, `agent-skills`, `mcp`, `open-source`, `developer-tools`, `app-showcase`.
 6. Create the labels in `.github/labels.json`, then the [good first issues](good-first-issues.md).

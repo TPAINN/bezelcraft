@@ -18,12 +18,12 @@ const all = ['hero', 'camera', 'crown', 'keys', 'mark'];
 const named = args.filter((a) => !a.startsWith('--'));
 for (const n of named) if (!all.includes(n)) throw new Error(`Unknown photograph "${n}". Available: ${all.join(', ')}`);
 const raw = path.join(root, '.cache/brand');
-const out = path.join(root, 'media/brand');
 await mkdir(raw, { recursive: true });
 
-const save = async (file, image) => {
-  await image.toFile(path.join(out, file));
-  console.log(`media/brand/${file}  ${Math.round((await stat(path.join(out, file))).size / 1024)} KB`);
+const save = async (name, image) => {
+  const file = path.join(root, name);
+  await image.toFile(file);
+  console.log(`${name}  ${Math.round((await stat(file)).size / 1024)} KB`);
 };
 
 for (const shot of named.length ? named : all) {
@@ -35,6 +35,6 @@ for (const shot of named.length ? named : all) {
   }
   const file = path.join(raw, `${shot}.png`);
   // The mark fills the avatar, because GitHub shows it as small as 20 pixels.
-  if (shot === 'mark') await save('avatar.png', sharp(file).extract({ left: 144, top: 156, width: 880, height: 880 }).resize(512, 512).png({ palette: true, quality: 92, effort: 10 }));
-  else await save(`${shot}.webp`, sharp(file).webp({ quality: 86, smartSubsample: true, effort: 6 }));
+  if (shot === 'mark') await save('assets/icon.png', sharp(file).extract({ left: 144, top: 156, width: 880, height: 880 }).resize(512, 512).png({ palette: true, quality: 92, effort: 10 }));
+  else await save(`media/brand/${shot}.webp`, sharp(file).webp({ quality: 86, smartSubsample: true, effort: 6 }));
 }
