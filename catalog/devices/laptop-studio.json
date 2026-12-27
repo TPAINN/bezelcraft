@@ -75,8 +75,27 @@
             "side": "right",
             "type": "card",
             "at": 70
+          },
+          {
+            "side": "left",
+            "type": "slot",
+            "at": 150,
+            "size": 98,
+            "tall": 0.9,
+            "depth": 7.6
+          },
+          {
+            "side": "right",
+            "type": "slot",
+            "at": 150,
+            "size": 98,
+            "tall": 0.9,
+            "depth": 7.6
           }
-        ]
+        ],
+        "footShape": "round",
+        "functionRow": 0.92,
+        "fingerprint": true
       },
       "screens": [
         {
@@ -89,9 +108,19 @@
             "h": 223.4
           },
           "radius": 3.2,
-          "cutouts": [],
+          "cutouts": [
+            {
+              "type": "notch",
+              "cx": 177.85,
+              "cy": 10.5,
+              "w": 37,
+              "h": 6.6,
+              "r": 1.9,
+              "camera": 0
+            }
+          ],
           "safeArea": {
-            "top": 0,
+            "top": 7.4,
             "right": 0,
             "bottom": 0,
             "left": 0
@@ -150,6 +179,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-studio.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-studio.json in the source repository. It is not a model of that product."
   }
 }

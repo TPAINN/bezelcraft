@@ -105,12 +105,21 @@ function camera(cx: number, cy: number, r: number, uid: string): string {
 const lensDef = (uid: string) =>
   `<radialGradient id="${uid}-lens" cx=".4" cy=".36" r=".75">${stops([[0, '#27324a'], [0.45, '#10141f'], [1, '#050507']])}</radialGradient>`;
 
+/** The border reaches into the screen: small fillets where it leaves the edge, rounded corners below. */
+function notch(c: Extract<Screen['cutouts'][number], { type: 'notch' }>): string {
+  const [top, low, f] = [c.cy - c.h / 2 - 0.05, c.cy + c.h / 2, Math.min(1, c.h * 0.16)];
+  const [a, b] = [c.cx - c.w / 2, c.cx + c.w / 2];
+  return `<path d="M${n(a - f)} ${n(top)}H${n(b + f)}A${n(f)} ${n(f)} 0 0 0 ${n(b)} ${n(top + f)}V${n(low - c.r)}A${n(c.r)} ${n(c.r)} 0 0 1 ${n(b - c.r)} ${n(low)}H${n(a + c.r)}A${n(c.r)} ${n(c.r)} 0 0 1 ${n(a)} ${n(low - c.r)}V${n(top + f)}A${n(f)} ${n(f)} 0 0 0 ${n(a - f)} ${n(top)}Z" fill="#040405"/>`;
+}
+
 function cutouts(screen: Screen, uid: string): string {
   return screen.cutouts
     .map((c) =>
       c.type === 'circle'
         ? camera(c.cx, c.cy, c.r, uid)
-        : rr({ x: c.cx - c.w / 2, y: c.cy - c.h / 2, w: c.w, h: c.h, r: c.h / 2 }, 'fill="#040405"') + camera(c.cx + c.w / 2 - c.h / 2, c.cy, c.h * 0.36, uid),
+        : c.type === 'notch'
+          ? notch(c) + camera(c.cx + c.camera, c.cy, Math.min(1.5, c.h * 0.2), uid)
+          : rr({ x: c.cx - c.w / 2, y: c.cy - c.h / 2, w: c.w, h: c.h, r: c.h / 2 }, 'fill="#040405"') + camera(c.cx + c.w / 2 - c.h / 2, c.cy, c.h * 0.36, uid),
     )
     .join('');
 }
@@ -176,9 +185,11 @@ function slab(body: Extract<Body, { kind: 'slab' }>, screens: Screen[], f: Finis
   }
   if (body.key) {
     const top = screens[0]!.rect.y + screens[0]!.rect.h;
-    const box: Box = { x: (body.width - body.key.w) / 2, y: (top + body.height - body.key.h) / 2, w: body.key.w, h: body.key.h, r: body.key.h / 2 };
+    const box: Box = { x: (body.width - body.key.w) / 2, y: body.key.y === undefined ? (top + body.height - body.key.h) / 2 : body.key.y - body.key.h / 2, w: body.key.w, h: body.key.h, r: body.key.h / 2 };
     under += rr(box, `fill="${mix(f.bezel, '#ffffff', 0.05)}" stroke="${mix(f.body, f.bezel, 0.25)}" stroke-width=".3"`);
   }
+  // Sensors behind the glass are only just visible.
+  for (const d of body.frontDots) under += `<circle cx="${n(d.x)}" cy="${n(d.y)}" r="${n(d.r)}" fill="${mix(f.bezel, '#ffffff', 0.045)}"/>`;
   for (const k of body.grip?.keys ?? []) {
     under += rr({ x: k.x, y: k.y, w: k.w, h: k.h, r: Math.min(k.w, k.h) / 2 }, `fill="${mix(f.bezel, f.light, 0.16)}" stroke="${mix(f.bezel, '#000000', 0.45)}" stroke-width=".28"`);
   }
@@ -260,11 +271,11 @@ function display(body: Extract<Body, { kind: 'display' }>, screens: Screen[], f:
   const floor = body.height + stand.drop;
   const footH = Math.max(4, Math.min(9, body.width * 0.0085));
   const defs =
-    `<linearGradient id="${uid}-shell" x2="0" y2="1">${stops([[0, f.light], [0.012, f.body], [0.97, f.body], [1, f.shade]])}</linearGradient>` +
+    `<linearGradient id="${uid}-shell" x2="0" y2="1">${stops(body.blackFrame ? [[0, '#3a3c42'], [0.012, '#1b1c1f'], [1, '#141517']] : [[0, f.light], [0.012, f.body], [0.97, f.body], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-neck">${stops([[0, f.shade], [0.05, f.light], [0.14, f.body], [0.5, mix(f.body, f.light, 0.55)], [0.86, f.body], [0.95, f.light], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-neckv" x2="0" y2="1">${stops([[0, '#000000', 0.62], [0.32, '#000000', 0.16], [0.82, '#000000', 0], [1, '#000000', 0.3]])}</linearGradient>` +
     `<linearGradient id="${uid}-foot" x2="0" y2="1">${stops([[0, f.light], [0.22, f.body], [1, f.shade]])}</linearGradient>` +
-    (body.grille ? lensDef(uid) : '') +
+    (body.grille || body.camera ? lensDef(uid) : '') +
     `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.22], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.1]])}</linearGradient>`;
   let base = '';
   let front = '';
@@ -279,17 +290,35 @@ function display(body: Extract<Body, { kind: 'display' }>, screens: Screen[], f:
     const x = (body.width - w) / 2;
     front =
       `<pattern id="${uid}-holes" x="${n(x)}" y="${n(y)}" width="${n(pitch)}" height="${n(row * 2)}" patternUnits="userSpaceOnUse"><g fill="${mix(f.bezel, '#ffffff', 0.17)}"><circle cx="${n(pitch / 2)}" cy="${n(row / 2)}" r="1.2"/><circle cx="0" cy="${n(row * 1.5)}" r="1.2"/><circle cx="${n(pitch)}" cy="${n(row * 1.5)}" r="1.2"/></g></pattern>` +
-      `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(row * 5)}" fill="url(#${uid}-holes)"/>` +
+      `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(row * 5)}" fill="url(#${uid}-holes)"/>`;
+  }
+  if (body.chin) {
+    // The glass below the screen has the colour of the body behind it.
+    const s = screens[0]!.rect;
+    const y = s.y + s.h + s.x - body.rim;
+    const r = Math.max(1, body.radius - body.rim);
+    front += rr({ x: body.rim, y, w: body.width - 2 * body.rim, h: body.height - body.rim - y, r: 0, rb: r }, `fill="${mix(f.body, '#ffffff', 0.45)}"`);
+  }
+  if (body.grille || body.camera) {
+    const s = screens[0]!.rect;
+    front +=
       `<circle cx="${n(cx)}" cy="${n((body.rim + s.y) / 2)}" r="1.5" fill="#0c0e14"/><circle cx="${n(cx)}" cy="${n((body.rim + s.y) / 2)}" r=".8" fill="url(#${uid}-lens)"/>`;
   }
   const silhouette: Box[] = [shell];
-  if (stand.type === 'blade') {
+  if (stand.type === 'blade' || stand.type === 'column') {
     const nx = cx - stand.neck / 2;
     base =
       `<rect x="${n(nx)}" y="${n(body.height - 4)}" width="${n(stand.neck)}" height="${n(stand.drop + 4 - footH * 0.5)}" fill="url(#${uid}-neck)"/>` +
       `<rect x="${n(nx)}" y="${n(body.height - 4)}" width="${n(stand.neck)}" height="${n(stand.drop + 4 - footH * 0.5)}" fill="url(#${uid}-neckv)"/>` +
       rr({ x: cx - stand.footWidth / 2, y: floor - footH, w: stand.footWidth, h: footH, r: footH * 0.42 }, `fill="url(#${uid}-foot)"`);
     silhouette.push({ x: cx - stand.footWidth / 2, y: floor - footH, w: stand.footWidth, h: footH, r: footH * 0.4 });
+  } else if (stand.type === 'sheet') {
+    // One bent sheet of metal: an upright behind the panel and a foot of the same width.
+    const thick = Math.max(3, stand.neck * 0.5);
+    const leg: Box = { x: cx - stand.footWidth / 2, y: body.height - 3, w: stand.footWidth, h: stand.drop + 3 - thick * 0.5, r: 0 };
+    const foot: Box = { x: leg.x, y: floor - thick, w: leg.w, h: thick, r: thick * 0.42 };
+    base = rr(leg, `fill="url(#${uid}-neck)"`) + rr(leg, `fill="url(#${uid}-neckv)"`) + rr(foot, `fill="url(#${uid}-foot)"`);
+    silhouette.push(foot);
   } else if (stand.type === 'plate') {
     const [top, wide] = [stand.neck, stand.neck * 1.12];
     const y0 = body.height - 3;
@@ -353,11 +382,18 @@ function watch(body: Extract<Body, { kind: 'watch' }>, screens: Screen[], f: Fin
     (body.strap === 'stitched' ? `<linearGradient id="${uid}-lug">${stops([[0, f.shade], [0.3, f.light], [0.6, f.body], [1, f.shade]])}</linearGradient>` : '') +
     `<linearGradient id="${uid}-crown" x2="0" y2="1">${stops([[0, f.shade], [0.2, f.light], [0.5, f.body], [1, f.shade]])}</linearGradient>` +
     `<linearGradient id="${uid}-edge" x2="1" y2="1">${stops([[0, '#ffffff', 0.34], [0.35, '#ffffff', 0.04], [1, '#ffffff', 0.16]])}</linearGradient>`;
+  // A flared strap widens into the case, without lugs. Same curve as the 3D model.
+  const flared = body.strap === 'flared';
   const strapPath = (up: boolean) => {
-    const y0 = up ? tuck : body.height - tuck;
+    const reach = (e: number) => body.height * (up ? 0.5 - e : 0.5 + e);
+    const y0 = flared ? reach(0.366) : up ? tuck : body.height - tuck;
+    const wide = flared ? sw * 0.71 : sw / 2;
+    const [into, outof] = flared
+      ? [`Q${n(cx - sw / 2)} ${n(reach(0.4755))} ${n(cx - sw / 2)} ${n(reach(0.585))}`, `L${n(cx + sw / 2)} ${n(reach(0.585))}Q${n(cx + sw / 2)} ${n(reach(0.4755))} ${n(cx + wide)} ${n(y0)}`]
+      : ['', `L${n(cx + sw / 2)} ${n(y0)}`];
     const y1 = up ? -L : body.height + L;
     const r = 2.2 * (up ? 1 : -1);
-    return `M${n(cx - sw / 2)} ${n(y0)}L${n(cx - sw / 2 + taper)} ${n(y1 + r)}Q${n(cx - sw / 2 + taper)} ${n(y1)} ${n(cx - sw / 2 + taper + 2.2)} ${n(y1)}H${n(cx + sw / 2 - taper - 2.2)}Q${n(cx + sw / 2 - taper)} ${n(y1)} ${n(cx + sw / 2 - taper)} ${n(y1 + r)}L${n(cx + sw / 2)} ${n(y0)}Z`;
+    return `M${n(cx - wide)} ${n(y0)}${into}L${n(cx - sw / 2 + taper)} ${n(y1 + r)}Q${n(cx - sw / 2 + taper)} ${n(y1)} ${n(cx - sw / 2 + taper + 2.2)} ${n(y1)}H${n(cx + sw / 2 - taper - 2.2)}Q${n(cx + sw / 2 - taper)} ${n(y1)} ${n(cx + sw / 2 - taper)} ${n(y1 + r)}${outof}Z`;
   };
   let detail = '';
   if (body.strap === 'stitched') {

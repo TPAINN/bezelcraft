@@ -16,7 +16,7 @@ const fidelities = uniq(devices.map((d) => d.fidelity));
 <Base title="Devices | Bezelcraft" description={`${devices.length} open, unbranded device frames and 3D models: phones, foldables, tablets, laptops, monitors, watches and more.`}>
   <div class="wrap top">
     <h1>Devices</h1>
-    <p>All {devices.length} are original, unbranded designs{licenses.length === 1 && <>, released under {licenses[0]}</>}. Use them anywhere, no credit needed.</p>
+    <p>All {devices.length} are unbranded{licenses.length === 1 && <>, released under {licenses[0]}</>}. Use them anywhere, no credit needed.</p>
   </div>
   <div class="wrap layout" data-gallery>
     <form class="filters" id="filters" role="search" aria-label="Filter devices">

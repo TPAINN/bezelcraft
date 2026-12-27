@@ -34,13 +34,13 @@
         "panel": 11.5,
         "housing": "none",
         "stand": {
-          "type": "loop",
+          "type": "sheet",
           "neck": 10,
           "drop": 78,
           "footWidth": 130,
           "footDepth": 147
         },
-        "grille": true,
+        "grille": false,
         "deskSet": true,
         "openings": [
           {
@@ -54,12 +54,44 @@
           },
           {
             "side": "back",
+            "type": "button",
+            "at": 520,
+            "up": 28,
+            "size": 9
+          },
+          {
+            "side": "back",
             "type": "jack",
-            "at": 492,
-            "up": 30,
-            "size": 11
+            "at": 273.5,
+            "up": 27,
+            "size": 14
+          },
+          {
+            "side": "left",
+            "type": "jack",
+            "at": 356
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 40,
+            "count": 40,
+            "pitch": 4.2,
+            "size": 1.5,
+            "depth": 7
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 343.2,
+            "count": 40,
+            "pitch": 4.2,
+            "size": 1.5,
+            "depth": 7
           }
-        ]
+        ],
+        "chin": true,
+        "camera": true
       },
       "screens": [
         {
@@ -104,7 +136,7 @@
       "body": "#c6c7ca",
       "shade": "#85868b",
       "light": "#f8f8f9",
-      "bezel": "#08080a",
+      "bezel": "#e9eaec",
       "metallic": 1,
       "roughness": 0.3
     },
@@ -124,7 +156,7 @@
       "body": "#8f9b8c",
       "shade": "#59635a",
       "light": "#cfd8cb",
-      "bezel": "#08080a",
+      "bezel": "#e9eaec",
       "metallic": 1,
       "roughness": 0.36
     }
@@ -142,6 +174,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/desktop-aio.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/desktop-aio.json in the source repository. It is not a model of that product."
   }
 }

@@ -1,7 +1,7 @@
 {
   "generator": "bezelcraft 0.2.0",
   "recipeVersion": 1,
-  "preset": "trio@1.1.0",
+  "preset": "trio@1.2.0",
   "devices": [
     {
       "slot": "laptop",
@@ -31,12 +31,12 @@
     },
     {
       "slot": "phone",
-      "device": "phone-slim@2.0.0",
+      "device": "phone-standard@1.0.0",
       "pose": "front",
       "finish": "graphite",
       "orientation": "portrait",
       "screen": {
-        "src": "../screens/phone-slim.png",
+        "src": "../screens/phone-standard-tern.png",
         "fit": "cover",
         "focus": "top",
         "background": "#000000"

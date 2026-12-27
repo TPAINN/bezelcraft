@@ -105,3 +105,13 @@ bezelcraft live --device laptop-thin --screen shots/desktop.png --yaw -35 --pitc
 ```
 
 Folding devices have poses that exist only here, for example `--device phone-fold --pose book`. This uses the 3D model and your graphics driver, so two computers can produce slightly different pixels.
+
+## Browse the gallery
+
+The gallery shows every device from several sides, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. The command it copies makes the view you see. It is not online yet. To open it from the clone, with Node.js 22.23.4 or newer:
+
+```powershell
+npm run gallery
+```
+
+![The gallery's page for the slim phone, with buttons for the view, the finish, 3D and your own screenshot](../media/readme/gallery-device.webp)

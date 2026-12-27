@@ -29,14 +29,14 @@
         "radius": 3,
         "rim": 1.2,
         "panel": 9.5,
-        "housing": "shell",
+        "housing": "dome",
         "mount": [
           100,
           100
         ],
         "stand": {
-          "type": "blade",
-          "neck": 78,
+          "type": "column",
+          "neck": 37,
           "drop": 125,
           "footWidth": 272.8,
           "footDepth": 189
@@ -44,46 +44,87 @@
         "openings": [
           {
             "side": "bottom",
-            "type": "power",
-            "at": 150
+            "type": "network",
+            "at": 158
           },
           {
             "side": "bottom",
-            "type": "hdmi",
-            "at": 188
+            "type": "usb-a",
+            "at": 175,
+            "upright": true
+          },
+          {
+            "side": "bottom",
+            "type": "jack",
+            "at": 186
+          },
+          {
+            "side": "bottom",
+            "type": "usb-a",
+            "at": 211,
+            "upright": true,
+            "count": 3,
+            "pitch": 10.5
+          },
+          {
+            "side": "bottom",
+            "type": "usb-c",
+            "at": 245,
+            "count": 3,
+            "pitch": 16
           },
           {
             "side": "bottom",
             "type": "displayport",
-            "at": 214,
+            "at": 298.5,
             "count": 2,
             "pitch": 22
           },
           {
             "side": "bottom",
-            "type": "usb-c",
-            "at": 262,
-            "count": 2,
-            "pitch": 15
+            "type": "hdmi",
+            "at": 343
           },
           {
             "side": "bottom",
-            "type": "usb-a",
-            "at": 298,
-            "count": 4,
-            "pitch": 19
+            "type": "power",
+            "at": 394
+          },
+          {
+            "side": "back",
+            "type": "button",
+            "at": 42,
+            "up": 34,
+            "size": 11
+          },
+          {
+            "side": "back",
+            "type": "button",
+            "at": 66,
+            "up": 34,
+            "size": 10
           },
           {
             "side": "bottom",
-            "type": "network",
-            "at": 380
+            "type": "lock",
+            "at": 428
           },
           {
             "side": "bottom",
-            "type": "jack",
-            "at": 398
+            "type": "tray",
+            "at": 90,
+            "size": 56,
+            "tall": 5,
+            "depth": 5.4
           }
-        ]
+        ],
+        "bay": {
+          "x": 129,
+          "w": 353,
+          "h": 102,
+          "depth": 36
+        },
+        "blackFrame": true
       },
       "screens": [
         {
@@ -130,7 +171,7 @@
       "light": "#f8f8f9",
       "bezel": "#08080a",
       "metallic": 1,
-      "roughness": 0.3
+      "roughness": 0.5
     },
     {
       "id": "graphite",
@@ -140,7 +181,7 @@
       "light": "#97979d",
       "bezel": "#08080a",
       "metallic": 1,
-      "roughness": 0.34
+      "roughness": 0.52
     }
   ],
   "warnings": [],
@@ -157,6 +198,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-27.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/monitor-27.json in the source repository. It is not a model of that product."
   }
 }

@@ -26,7 +26,8 @@ await Promise.all([
   cp(path.join(root, 'assets/devices'), path.join(data, 'assets/devices'), { recursive: true }),
   cp(path.join(root, 'assets/plates'), path.join(data, 'assets/plates'), { recursive: true }),
   ...['bezelcraft', 'live', 'mcp'].map((n) => copyFile(path.join(root, 'LICENSE'), pkg(n, 'LICENSE'))),
-  ...['ASSET-LICENSES.md', 'THIRD-PARTY-NOTICES.md'].map((f) => copyFile(path.join(root, f), pkg('bezelcraft', f))),
+  copyFile(path.join(root, 'assets/LICENSE.md'), pkg('bezelcraft', 'ASSET-LICENSES.md')),
+  copyFile(path.join(root, 'THIRD-PARTY-NOTICES.md'), pkg('bezelcraft', 'THIRD-PARTY-NOTICES.md')),
 ]);
 let bytes = 0;
 for (const f of await readdir(data, { recursive: true, withFileTypes: true })) if (f.isFile()) bytes += (await stat(path.join(f.parentPath, f.name))).size;

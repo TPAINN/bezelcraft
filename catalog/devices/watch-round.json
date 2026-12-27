@@ -7,13 +7,13 @@
   "version": "2.0.0",
   "status": "stable",
   "fidelity": "measured",
-  "summary": "41 mm round smartwatch with domed glass, lugs, a crown and a stitched strap. Content must stay inside the circle.",
+  "summary": "41 mm round smartwatch with domed glass, a crown and a strap that runs straight into the case. Content must stay inside the circle.",
   "tags": [
     "round",
     "wearable",
     "crown",
     "domed-glass",
-    "stitched-strap",
+    "flared-strap",
     "41-mm"
   ],
   "orientations": [
@@ -38,7 +38,7 @@
         "strapWidth": 20,
         "strapLength": 34,
         "crown": true,
-        "strap": "stitched",
+        "strap": "flared",
         "controls": {
           "crownAt": 0,
           "crownRadius": 3.4,
@@ -48,9 +48,34 @@
           "buttonWidth": 2.4
         },
         "dome": {
-          "radius": 13,
+          "radius": 15.6,
           "height": 0.9
-        }
+        },
+        "sensors": "lights",
+        "openings": [
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 27.2,
+            "size": 1
+          },
+          {
+            "side": "left",
+            "type": "contact",
+            "at": 17.6,
+            "count": 2,
+            "pitch": 5.8,
+            "size": 1.6
+          },
+          {
+            "side": "left",
+            "type": "slot",
+            "at": 28.4,
+            "count": 1,
+            "size": 4.2,
+            "tall": 0.8
+          }
+        ]
       },
       "screens": [
         {
@@ -124,10 +149,10 @@
     "created": "2026-12-25",
     "modifications": [
       "1.1.0 (2026-12-26): closed strap with lugs, stitching and buckle; sensor back; ridged crown.",
-      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height."
+      "2.0.0 (2026-12-26): reshaped to measured size, screen proportions, corner and edge curves, buttons, ports and camera height. The strap now widens into the case, without lugs."
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-round.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-round.json in the source repository. It is not a model of that product."
   }
 }

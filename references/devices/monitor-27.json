@@ -24,6 +24,13 @@
       "title": "Photos on the product page",
       "url": "https://www.dell.com/en-us/shop/dell-ultrasharp-27-4k-thunderbolt-hub-monitor-u2725qe/apd/210-bqhr",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "service",
+      "kind": "service manual",
+      "title": "U2725QE service manual (PDF), written by Dell and hosted by a price comparison site",
+      "url": "https://gzhls.at/blob/ldb/1/6/d/2/ba35674ddda60f81fdcea3c6423505ef6fb1.pdf",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -93,11 +100,62 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A flat screen with a narrow, even border on a stand with a flat foot.",
+      "sources": [
+        "photos"
+      ],
+      "ours": "The part of the lower border that holds three ports is closed."
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A square with mounting holes behind the stand, an opening for cables in the column, and a power button with a small joystick low on the left.",
+      "sources": [
+        "service",
+        "photos"
+      ],
+      "ours": "A plain cover hides the mounting holes."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A thin edge with the back rising behind it, and no ports.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "A thin edge with the back rising behind it, and no ports.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "Air slots along the edge and a light sensor.",
+      "sources": [
+        "service"
+      ],
+      "ours": "The light sensor is left out."
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "Seen from behind, left to right: lock slot, power, HDMI, two DisplayPort, three USB-C, three upright USB-A, audio, one USB-A, network. At the front edge there are one more USB-A and two USB-C ports.",
+      "sources": [
+        "service",
+        "photos"
+      ],
+      "ours": "The part with the three ports at the front edge is closed, so they are not visible.",
+      "unknown": "The distances between the ports were read from pictures, not from a published size."
+    }
+  },
   "unknown": [
-    "The split of the vertical bezel, the exact port positions and the thickness of the panel edge are not published. They follow the photos."
+    "The split of the vertical bezel, the exact port positions and the thickness of the panel edge are not published. The ports follow the service manual, the rest follows the photos."
   ],
   "different": [
-    "The shape of the back shell, column and foot is our own.",
+    "The curve of the back, the column and the foot follow photos, not a drawing.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

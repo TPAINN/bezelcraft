@@ -31,6 +31,20 @@
       "title": "Press photos in the same announcement",
       "url": "https://news.samsung.com/global/samsung-galaxy-z-flip7-a-pocket-sized-ai-powerhouse-with-a-new-edge-to-edge-flexwindow",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "manual",
+      "kind": "user guide",
+      "title": "Galaxy Z Flip7 online manual, names of the parts (in Japanese), au",
+      "url": "https://www.au.com/online-manual/galaxy_z_flip7/galaxy_z_flip7_01/m_02_00_00.html",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "guide",
+      "kind": "user guide",
+      "title": "Galaxy Z Fold7 and Z Flip7 user guide, AT&T edition (PDF)",
+      "url": "https://lsreg.att.com/scmsassets/support/wireless/sam-f996-f766-en-ug-os16-071625-final-updated-revised.pdf",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -132,11 +146,62 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "The folding screen with a round camera hole near the upper edge.",
+      "sources": [
+        "manual",
+        "guide"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "The cover screen over the upper half, with two cameras and a small flash in a row in its upper left corner when the phone is open. The lower half is plain.",
+      "sources": [
+        "manual",
+        "guide"
+      ]
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A SIM tray with a pin hole on the upper half.",
+      "sources": [
+        "manual",
+        "guide"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "On the upper half, the volume button with the side button below it, and a small microphone hole between them.",
+      "sources": [
+        "manual",
+        "guide"
+      ],
+      "unknown": "The heights of both buttons were read from pictures, not from a published size."
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "Two small holes on one side of the middle, one of them a microphone.",
+      "sources": [
+        "manual",
+        "guide"
+      ]
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A USB-C port in the middle, two small holes on one side and one long speaker slot on the other.",
+      "sources": [
+        "manual",
+        "guide"
+      ]
+    }
+  },
   "unknown": [
-    "Corner curve, button positions, lens diameters and hinge cover size are not published. They follow the photos."
+    "Corner curve, button positions, lens diameters and hinge cover size are not published. The buttons follow the pictures in the user guides, the rest follows the photos."
   ],
   "different": [
-    "Hinge cover, camera rings and button shapes are our own.",
+    "The hinge cover and the camera rings follow photos, not a drawing.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

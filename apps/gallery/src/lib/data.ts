@@ -71,7 +71,9 @@ export function traits(p: Device['poses'][number]): [string, string][] {
   out.push(['Body', `${mm(b.width)} × ${mm(b.height)} mm, ${mm(thick + feet)} mm ${b.kind === 'laptop' ? 'thick when closed' : b.kind === 'display' ? 'deep without the stand' : 'thick'}`]);
   // A cover screen can stop above its cameras; those are not holes in it.
   const cut = s.cutouts.find((c) => c.cx > s.rect.x && c.cx < s.rect.x + s.rect.w && c.cy > s.rect.y && c.cy < s.rect.y + s.rect.h);
-  if (cut) out.push(['Front camera', cut.type === 'circle' ? `A ${Math.round(cut.r * 20) / 10} mm hole in the screen` : `A ${cut.w} × ${cut.h} mm pill in the screen`]);
-  if (b.kind === 'slab' && b.rearCamera !== 'none') out.push(['Rear cameras', { single: 'One', pair: 'Two, one above the other', bar: 'Two in an upright bar', row: 'Two side by side in a raised strip', pill: 'One in a raised strip', stack: 'Three in a raised block' }[b.rearCamera]]);
+  if (cut) out.push(['Front camera', cut.type === 'circle' ? `A ${Math.round(cut.r * 20) / 10} mm hole in the screen` : `A ${mm(cut.w)} × ${mm(cut.h)} mm ${cut.type} in the screen`]);
+  const [one, two] = b.kind === 'slab' ? (b.rearLayout?.lenses ?? []) : [];
+  const diagonal = one && two && Math.abs(one.x - two.x) > one.r;
+  if (b.kind === 'slab' && b.rearCamera !== 'none') out.push(['Rear cameras', { single: 'One', pair: diagonal ? 'Two, set diagonally in a raised square' : 'Two, one above the other', bar: 'Two in an upright bar', row: 'Two side by side in a raised strip', pill: 'One in a raised strip', stack: 'Three in a raised block', panel: 'Three in a panel across the back' }[b.rearCamera]]);
   return out;
 }

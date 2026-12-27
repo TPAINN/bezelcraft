@@ -5,198 +5,136 @@
   </picture>
 </p>
 
-<p align="center">Put your screenshots into open, unbranded phones, tablets, laptops and more.<br>One command, on your own computer. Made for people and coding agents.</p>
+<h3 align="center">Your screenshot, on a realistic device, from one command.</h3>
 
 <p align="center">
-  <a href="catalog/README.md">Devices</a> ·
-  <a href="docs/getting-started.md">Get started</a> ·
-  <a href="skills/bezelcraft/SKILL.md">Agent Skill</a> ·
-  <a href="docs/commands.md">CLI</a> ·
-  <a href="docs/agents.md#the-mcp-server">MCP</a> ·
-  <a href="docs/device-schema.md">Asset schema</a> ·
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="https://github.com/user-attachments/assets/2cf8d742-5ba6-4146-8fe4-3c9c3f83902b">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="media/brand/film-still.webp">
+      <img src="media/brand/film-preview.webp" width="100%" alt="The Bezelcraft film without sound: a screenshot becomes a phone, followed by a watch, a laptop, a foldable, a tablet and a desktop computer">
+    </picture>
+  </a>
 </p>
 
-![A laptop, a tablet and a phone showing a greengrocer's website, standing in a pale photo studio](media/readme/banner.webp)
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/2cf8d742-5ba6-4146-8fe4-3c9c3f83902b"><img src="media/readme/button-watch.webp" height="44" alt="Watch with sound"></a>&nbsp;
+  <a href="#try-it"><img src="media/readme/button-try.webp" height="44" alt="Try it"></a>&nbsp;
+  <a href="#give-it-to-your-agent"><img src="media/readme/button-agents.webp" height="44" alt="Give it to your agent"></a>
+</p>
 
-<p align="center"><sub>Made with <code>bezelcraft render --preset trio</code> and three screenshots.</sub></p>
+<p align="center">Runs on your computer. Nothing is uploaded. Free for any use.</p>
 
 ## Try it
 
-You need Node.js 22.18 or newer. Bezelcraft is not on npm yet.
+![A plain screenshot of a tide app on the left, and the same screenshot on a floating phone on the right](media/readme/demo.webp)
 
-1. Clone this repository and open a terminal in it.
-2. Install what it needs:
+With [Node.js](https://nodejs.org) 22.18 or newer, in a clone of this repository:
 
-   ```sh
-   npm install
-   ```
+```sh
+npm install
+npm run demo
+```
 
-3. Make a picture:
+That makes `mockup.png`, the picture on the right, in about three seconds. Now use your own screenshot:
 
-   ```sh
-   npm run bezelcraft -- render --preset hero-phone --screen examples/screens/phone-slim.png --out mockup.png
-   ```
+```sh
+npm run bezelcraft -- render --preset hero-phone --screen shots/home.png --out hero.png
+```
 
-`mockup.png` is ready in about three seconds. No account, no browser and no upload. See the [measurements](docs/benchmarks.md).
+## 21 devices
 
-| Screenshot | Mockup |
-|:---:|:---:|
-| <img src="media/readme/before.webp" width="190" alt="Plain screenshot of a tide app"> | <img src="media/readme/after.webp" width="540" alt="The same screenshot on a phone that floats at an angle above a pale surface"> |
+<p><a href="catalog/README.md#phones"><img src="media/readme/cards/phones.webp" width="33.3%" alt="Phones: the back of an orange phone with three cameras"></a><a href="catalog/README.md#foldables"><img src="media/readme/cards/foldables.webp" width="33.3%" alt="Foldables: a book-style phone standing half open"></a><a href="catalog/README.md#laptops"><img src="media/readme/cards/laptops.webp" width="33.3%" alt="Laptops: a silver laptop seen from its keyboard"></a><br>
+<a href="catalog/README.md#tablets-and-e-readers"><img src="media/readme/cards/tablets.webp" width="33.3%" alt="Tablets: a tablet with a tide map"></a><a href="catalog/README.md#watches"><img src="media/readme/cards/watches.webp" width="33.3%" alt="Watches: a round watch with a brown strap"></a><a href="catalog/README.md#desktops-monitors-and-tvs"><img src="media/readme/cards/desktops.webp" width="33.3%" alt="Desktops: an all-in-one computer with keyboard and mouse"></a></p>
 
-To use it in your own project, see [Get started](docs/getting-started.md).
+![Five phones side by side at one scale: the back and the front of the large phone in orange, the standard phone in silver, the slim phone in graphite and the compact phone in sage](media/readme/phones.webp)
+
+Each comes as an SVG frame, a screen mask and, except for the browser window, a 3D model. Looking for one you know? `bezelcraft search iphone`, `android` or `ipad` finds the closest unbranded device.
 
 <details>
-<summary>Watch it run (8 seconds, no sound)</summary>
-<br>
-<img src="media/readme/demo.gif" width="720" alt="A screenshot is shown, the render command is typed below it, and the finished mockup replaces the screenshot">
-</details>
-
-## Devices
+<summary><b>See all 21, one by one</b></summary>
 
 <!-- devices:start -->
 
 **Phones and foldables**
 
-<a href="catalog/README.md#classic-phone"><img src="media/readme/devices/phone-classic.webp" width="132" alt="Classic phone"></a>
-<a href="catalog/README.md#compact-phone"><img src="media/readme/devices/phone-compact.webp" width="132" alt="Compact phone"></a>
-<a href="catalog/README.md#large-phone"><img src="media/readme/devices/phone-max.webp" width="132" alt="Large phone"></a>
-<a href="catalog/README.md#slim-phone"><img src="media/readme/devices/phone-slim.webp" width="132" alt="Slim phone"></a>
-<a href="catalog/README.md#standard-phone"><img src="media/readme/devices/phone-standard.webp" width="132" alt="Standard phone"></a>
-<a href="catalog/README.md#clamshell-foldable"><img src="media/readme/devices/phone-flip.webp" width="132" alt="Clamshell foldable"></a>
-<a href="catalog/README.md#book-foldable"><img src="media/readme/devices/phone-fold.webp" width="132" alt="Book foldable"></a>
+<a href="catalog/README.md#classic-phone"><img src="media/readme/devices/phone-classic.webp" width="112" alt="Classic phone"></a>
+<a href="catalog/README.md#compact-phone"><img src="media/readme/devices/phone-compact.webp" width="112" alt="Compact phone"></a>
+<a href="catalog/README.md#large-phone"><img src="media/readme/devices/phone-max.webp" width="112" alt="Large phone"></a>
+<a href="catalog/README.md#slim-phone"><img src="media/readme/devices/phone-slim.webp" width="112" alt="Slim phone"></a>
+<a href="catalog/README.md#standard-phone"><img src="media/readme/devices/phone-standard.webp" width="112" alt="Standard phone"></a>
+<a href="catalog/README.md#clamshell-foldable"><img src="media/readme/devices/phone-flip.webp" width="112" alt="Clamshell foldable"></a>
+<a href="catalog/README.md#book-foldable"><img src="media/readme/devices/phone-fold.webp" width="112" alt="Book foldable"></a>
 
 **Laptops and desktops**
 
-<a href="catalog/README.md#convertible-laptop"><img src="media/readme/devices/laptop-convertible.webp" width="132" alt="Convertible laptop"></a>
-<a href="catalog/README.md#16-inch-laptop"><img src="media/readme/devices/laptop-studio.webp" width="132" alt="16-inch laptop"></a>
-<a href="catalog/README.md#thin-laptop"><img src="media/readme/devices/laptop-thin.webp" width="132" alt="Thin laptop"></a>
-<a href="catalog/README.md#all-in-one-desktop"><img src="media/readme/devices/desktop-aio.webp" width="132" alt="All-in-one desktop"></a>
-<a href="catalog/README.md#27-inch-monitor"><img src="media/readme/devices/monitor-27.webp" width="132" alt="27-inch monitor"></a>
-<a href="catalog/README.md#ultrawide-monitor"><img src="media/readme/devices/monitor-ultrawide.webp" width="132" alt="Ultrawide monitor"></a>
+<a href="catalog/README.md#convertible-laptop"><img src="media/readme/devices/laptop-convertible.webp" width="112" alt="Convertible laptop"></a>
+<a href="catalog/README.md#16-inch-laptop"><img src="media/readme/devices/laptop-studio.webp" width="112" alt="16-inch laptop"></a>
+<a href="catalog/README.md#thin-laptop"><img src="media/readme/devices/laptop-thin.webp" width="112" alt="Thin laptop"></a>
+<a href="catalog/README.md#all-in-one-desktop"><img src="media/readme/devices/desktop-aio.webp" width="112" alt="All-in-one desktop"></a>
+<a href="catalog/README.md#27-inch-monitor"><img src="media/readme/devices/monitor-27.webp" width="112" alt="27-inch monitor"></a>
+<a href="catalog/README.md#ultrawide-monitor"><img src="media/readme/devices/monitor-ultrawide.webp" width="112" alt="Ultrawide monitor"></a>
 
 **Tablets and e-readers**
 
-<a href="catalog/README.md#11-inch-tablet"><img src="media/readme/devices/tablet-11.webp" width="132" alt="11-inch tablet"></a>
-<a href="catalog/README.md#13-inch-tablet"><img src="media/readme/devices/tablet-13.webp" width="132" alt="13-inch tablet"></a>
-<a href="catalog/README.md#small-tablet"><img src="media/readme/devices/tablet-mini.webp" width="132" alt="Small tablet"></a>
-<a href="catalog/README.md#e-reader"><img src="media/readme/devices/ereader.webp" width="132" alt="E-reader"></a>
+<a href="catalog/README.md#11-inch-tablet"><img src="media/readme/devices/tablet-11.webp" width="112" alt="11-inch tablet"></a>
+<a href="catalog/README.md#13-inch-tablet"><img src="media/readme/devices/tablet-13.webp" width="112" alt="13-inch tablet"></a>
+<a href="catalog/README.md#small-tablet"><img src="media/readme/devices/tablet-mini.webp" width="112" alt="Small tablet"></a>
+<a href="catalog/README.md#e-reader"><img src="media/readme/devices/ereader.webp" width="112" alt="E-reader"></a>
 
 **Watches, TVs and browser windows**
 
-<a href="catalog/README.md#round-watch"><img src="media/readme/devices/watch-round.webp" width="132" alt="Round watch"></a>
-<a href="catalog/README.md#square-watch"><img src="media/readme/devices/watch-square.webp" width="132" alt="Square watch"></a>
-<a href="catalog/README.md#55-inch-television"><img src="media/readme/devices/tv-55.webp" width="132" alt="55-inch television"></a>
-<a href="catalog/README.md#browser-window"><img src="media/readme/devices/browser-window.webp" width="132" alt="Browser window"></a>
+<a href="catalog/README.md#round-watch"><img src="media/readme/devices/watch-round.webp" width="112" alt="Round watch"></a>
+<a href="catalog/README.md#square-watch"><img src="media/readme/devices/watch-square.webp" width="112" alt="Square watch"></a>
+<a href="catalog/README.md#55-inch-television"><img src="media/readme/devices/tv-55.webp" width="112" alt="55-inch television"></a>
+<a href="catalog/README.md#browser-window"><img src="media/readme/devices/browser-window.webp" width="112" alt="Browser window"></a>
 
 <!-- devices:end -->
 
-Every device is one JSON file in millimetres. Its SVG frame, screen mask and 3D model are generated from that file, so they always agree. All are CC0: use them in client work, change them, sell what you make, no credit needed.
+</details>
 
-### Drawn to real size
+## Made to be looked at closely
 
-The devices are our own designs, but their size is not made up. Each one except the browser window is measured against a published product of its class: phones, tablets, watches and the e-reader to 0.1 mm, laptops, monitors and the television to 0.5 mm. A script measures the finished 3D files again in every test run.
+<p><img src="media/readme/camera.webp" width="33.3%" alt="Close-up of the three camera lenses, the flash and the side buttons of an orange phone"><img src="media/readme/crown.webp" width="33.3%" alt="Close-up of a round watch with a ridged crown and a brown strap"><img src="media/readme/keys.webp" width="33.3%" alt="Close-up of a laptop keyboard, its speaker holes and the trackpad"></p>
 
-![The standard phone from the front, back, left, right, top and bottom at one scale with a ruler, two angled views and four close-ups](media/sides/phone-standard.webp)
+Every device is measured against a published product of its class: phones, tablets, watches and the e-reader to 0.1 mm, larger devices to 0.5 mm. [See the measurements, and what is still unknown](docs/accuracy.md).
 
-That does not make them models of those products. Cameras, housings and stands are ours, and some details are only known from photos. [Accuracy](docs/accuracy.md) shows what was checked for each device, and what is still open.
+<sub>These are Blender renders of the 3D models in this repository, not photographs of products.</sub>
 
-## What you can make
+## 23 scenes
 
-**A clean cut-out** for a web page or a slide, with a transparent background:
+<p><img src="media/readme/scenes/tent.webp" width="33.3%" alt="A convertible laptop standing like a tent on coral"><img src="media/readme/scenes/foldables.webp" width="33.3%" alt="A clamshell phone standing half open next to a book-style foldable"><img src="media/readme/scenes/flat-lay.webp" width="33.3%" alt="A tablet and a phone lying on a green surface"><br>
+<img src="media/readme/scenes/desk.webp" width="33.3%" alt="A laptop with a greengrocer's website on a round pale stand"><img src="media/readme/scenes/watches.webp" width="33.3%" alt="A round and a square watch side by side"><img src="media/readme/scenes/sunlit.webp" width="33.3%" alt="A laptop in low sunlight with one long shadow"></p>
 
-```sh
-bezelcraft render --device phone-slim --screen shots/home.png --preset isolated --out mockups/home.png
+[See every scene](catalog/README.md#presets), or [turn a 3D model to any angle, render a whole folder and browse the gallery](docs/getting-started.md).
+
+## Give it to your agent
+
+![A request to an agent, "Capture our home page on a phone and a laptop, and make a hero image for the README", next to the scene with a laptop and a phone](media/readme/agents.webp)
+
+Install the plugin once, then ask in your own words.
+
+**Claude Code**
+
+```text
+claude plugin install bezelcraft --marketplace TPAINN/bezelcraft
 ```
 
-**A laptop and a phone** side by side:
+**Codex**
 
-```sh
-bezelcraft render --preset laptop-phone --screen laptop=shots/desktop.png --screen phone=shots/phone.png --out mockups/pair.png
+```text
+codex plugin marketplace add TPAINN/bezelcraft
+codex plugin add bezelcraft@bezelcraft
 ```
 
-**A whole folder**, one picture for each screenshot and device:
+Other agents can use the [MCP server](docs/agents.md#the-mcp-server) or a [skill you can copy](docs/agents.md#the-skill-alone).
 
-```sh
-bezelcraft batch --screens shots --device phone-slim --device tablet-11 --out-dir mockups/all
-```
+## Good to know
 
-**Any angle**, from the 3D model:
+- **Private.** Rendering makes no connections. There is no account and no telemetry.
+- **Free.** Code is [MIT](LICENSE). Devices, scenes and example pictures are [CC0](assets/LICENSE.md): use them in client work, no credit needed. Fonts have [their own licences](THIRD-PARTY-NOTICES.md).
+- **Light.** Everything needs only Node.js, except free 3D angles and page capture, which use Chrome or Edge.
+- **Early.** Tested on Windows 11; the checks for macOS and Linux have not run yet. It is not on npm, so you need a clone or the plugin. See the [known limits](docs/limitations.md) and the [roadmap](ROADMAP.md).
 
-```sh
-bezelcraft live --device laptop-thin --screen shots/desktop.png --yaw -35 --pitch 15 --out mockups/angle.png
-```
+Want a device that is missing? [Add it](docs/add-a-device.md), or read [how to contribute](.github/CONTRIBUTING.md).
 
-**Just the file**, for your own page or scene:
-
-```sh
-bezelcraft fetch phone-slim --format glb --out assets
-```
-
-<table>
-<tr>
-<td width="33%"><img src="media/scenes/foldables.webp" alt="A clamshell phone standing half open next to a book-style foldable"></td>
-<td width="33%"><img src="media/scenes/workspace.webp" alt="A desktop computer, a tablet and a phone showing a dark dashboard"></td>
-<td width="33%"><img src="media/scenes/desk.webp" alt="A laptop on a round plinth showing a greengrocer's website"></td>
-</tr>
-<tr>
-<td><img src="media/scenes/overhead.webp" alt="A tablet and a phone lying on a warm surface, seen from above"></td>
-<td><img src="media/scenes/watches.webp" alt="A round and a square watch side by side"></td>
-<td><img src="media/scenes/duo.webp" alt="A phone and a tablet with dark screens standing side by side"></td>
-</tr>
-<tr>
-<td><img src="media/scenes/landscape-phone.webp" alt="A phone standing on its long edge showing a music app"></td>
-<td><img src="media/scenes/tent.webp" alt="A convertible laptop standing like a tent"></td>
-<td><img src="media/scenes/browser-hero.webp" alt="A browser window below a headline"></td>
-</tr>
-</table>
-
-All 22 scenes, with a recipe for each, are in [`examples/recipes`](examples/recipes).
-
-## Look around first
-
-The gallery filters the devices by kind and features, shows each one from several sides on light, dark or no background, turns the 3D models, and puts your own screenshot into a device without sending it anywhere. The command it copies makes the view you see. It is not online yet. To open it on your computer, with Node.js 22.23.4 or newer:
-
-```sh
-npm run gallery
-```
-
-![The gallery's page for the slim phone, with buttons for the view, the finish, 3D and your own screenshot](media/readme/gallery-device.webp)
-
-## With a coding agent
-
-Copy the [skill](skills/bezelcraft) into your project, to `.claude/skills/bezelcraft` for Claude Code or `.agents/skills/bezelcraft` for Codex, and ask:
-
-> Capture our home page on a phone and a laptop, and make a hero image for the README.
-
-The skill teaches the agent to pick a device, capture at the right size, render, look at the result and save a recipe so the picture can be made again. If your agent works through MCP, there is a [local server](docs/agents.md#the-mcp-server) with the same abilities, limited to one folder. Every command has a `--json` mode with stable error codes and never asks a question. We [tried it](docs/maintainers/release-readiness.md#agents) with Claude Code and Codex on Windows.
-
-## What works today
-
-| | Flat scenes | Studio scenes | Free 3D camera |
-|---|---|---|---|
-| Devices | All 21 | Set by the scene | 20, all but the browser window |
-| Folded and tent poses | No | Yes | Yes |
-| Output | PNG, WebP, JPEG, SVG | PNG, WebP, JPEG | PNG, WebP, JPEG |
-| Transparent background | Yes | Yes | Yes |
-| Same file from the same recipe | Yes | Yes | Close, but depends on the graphics driver |
-| Needs | Node.js | Node.js | Node.js, and Chrome or Edge |
-| Works offline | Yes | Yes | Yes |
-
-Tested on Windows 11. The automated checks are written for Windows, macOS and Linux but have not run on macOS or Linux yet.
-
-Planned, not working yet: npm packages, a hosted gallery and short animations. See the [roadmap](ROADMAP.md) and the [known limits](docs/limitations.md).
-
-## Why another mockup tool
-
-Good ones exist, and [we compared them](COMPETITIVE-ANALYSIS.md). Most are apps with a fixed set of devices, and many of those devices come from a manufacturer's design files, which may not be redistributed. Bezelcraft starts from the devices instead: an open, versioned library with a licence, a checksum and a source for every file. The renderer is one way to use it.
-
-## Contribute
-
-A new device starts with one JSON file. [Add a device](docs/add-a-device.md) takes you from measurements to a 3D model, and [CONTRIBUTING.md](CONTRIBUTING.md) covers everything else. If you need a device but cannot draw it, open an asset request.
-
-## Licences
-
-Code is [MIT](LICENSE). Devices, scenes and example pictures are [CC0 1.0](ASSET-LICENSES.md). Bundled fonts are under the SIL Open Font License; see [third-party notices](THIRD-PARTY-NOTICES.md).
-
-The devices are original designs, not copies of products. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer.
+<sub>The devices carry no brand. Bezelcraft is not affiliated with, sponsored by or approved by any device manufacturer.</sub>

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/preset.schema.json",
+  "schemaVersion": 1,
+  "id": "sunlit",
+  "name": "Laptop in the sun",
+  "version": "1.0.0",
+  "status": "stable",
+  "renderer": "studio",
+  "summary": "A 16-inch laptop on a bright surface in low, hard sunlight, with one long shadow.",
+  "tags": [
+    "single",
+    "3d",
+    "sunlight",
+    "shadow",
+    "web"
+  ],
+  "size": {
+    "width": 1600,
+    "height": 1200
+  },
+  "background": {
+    "type": "studio",
+    "center": "#f6f3ed",
+    "edge": "#ddd6ca",
+    "x": 0.5,
+    "y": 0.35,
+    "spread": 0.9
+  },
+  "slots": [
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "categories": [
+        "laptop"
+      ],
+      "device": "laptop-studio"
+    }
+  ],
+  "plate": "sunlit",
+  "text": {
+    "x": 0.5,
+    "y": 0.1,
+    "align": "center",
+    "color": "#17191b"
+  }
+}

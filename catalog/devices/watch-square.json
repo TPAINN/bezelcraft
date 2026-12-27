@@ -49,7 +49,35 @@
         "dome": {
           "radius": 13.3,
           "height": 2.44
-        }
+        },
+        "sensors": "windows",
+        "release": true,
+        "openings": [
+          {
+            "side": "right",
+            "type": "hole",
+            "at": 20.54,
+            "size": 1
+          },
+          {
+            "side": "left",
+            "type": "slot",
+            "at": 14.6,
+            "count": 6,
+            "pitch": 1.15,
+            "size": 0.55,
+            "tall": 2.2
+          },
+          {
+            "side": "left",
+            "type": "slot",
+            "at": 25.6,
+            "count": 6,
+            "pitch": 1.15,
+            "size": 0.55,
+            "tall": 2.2
+          }
+        ]
       },
       "screens": [
         {
@@ -126,6 +154,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-square.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/watch-square.json in the source repository. It is not a model of that product."
   }
 }

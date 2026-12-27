@@ -24,6 +24,13 @@
       "title": "Photos on the product page",
       "url": "https://www.lg.com/uk/small-medium-business/tvs-soundbars/oled-evo/oled55c54la/",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "title": "Review of the LG C5, RTINGS (65-inch model)",
+      "url": "https://www.rtings.com/tv/reviews/lg/c5-oled",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -92,8 +99,54 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen with a very thin, even border on one wide foot in the middle.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "back": {
+      "status": "estimated",
+      "shows": "A stone-like finish with channels for cables on the back and on the stand.",
+      "sources": [
+        "review"
+      ],
+      "ours": "Smooth back without channels. The number and order of the ports on it are our guess, and the aerial and optical sockets are not told apart.",
+      "unknown": "The 55-inch model was not the one tested, and we could not see which ports sit on the back."
+    },
+    "left": {
+      "status": "estimated",
+      "shows": "The review puts the inputs at the far left. The specifications list four HDMI and three USB ports without their places.",
+      "sources": [
+        "review",
+        "specs"
+      ],
+      "ours": "Three HDMI and one USB port, by eye.",
+      "unknown": "Which ports face the side, in which order and how high."
+    },
+    "right": {
+      "status": "estimated",
+      "shows": "One small side view: a thin panel above a deeper lower part, and no visible port.",
+      "sources": [
+        "photos"
+      ],
+      "unknown": "The picture is too small to rule out small openings."
+    },
+    "top": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the upper edge. Ours is plain."
+    },
+    "bottom": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the lower edge, where the speakers may be. Ours is plain."
+    }
+  },
   "unknown": [
-    "The lit area, the thickness of the upper panel and the port positions are not published. They follow the photos."
+    "The lit area, the thickness of the upper panel and the port positions are not published. They follow the photos, and the ports on the back are a guess."
   ],
   "different": [
     "The shape of the rear housing and the stand is our own.",

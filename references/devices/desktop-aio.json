@@ -25,6 +25,13 @@
       "title": "Product photo on the specification page",
       "url": "https://support.apple.com/en-ca/148299",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "tour",
+      "kind": "support page",
+      "title": "Take a tour of iMac",
+      "url": "https://support.apple.com/guide/imac/apd2e7352054/mac",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -69,11 +76,54 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen with a wide area below it, and a camera in the upper border.",
+      "sources": [
+        "tour"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "Four upright USB-C ports low on the left, a power inlet in the middle behind the stand, and a round power button low on the right.",
+      "sources": [
+        "tour"
+      ],
+      "unknown": "The distances are not published."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A headphone jack near the lower end.",
+      "sources": [
+        "tour"
+      ]
+    },
+    "right": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the right edge. Ours is plain."
+    },
+    "top": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the upper edge. Ours is plain."
+    },
+    "bottom": {
+      "status": "estimated",
+      "shows": "The text says that the speakers are along the lower edge.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "Two rows of small holes for the speakers. Their number is our own.",
+      "unknown": "The lower edge is not pictured, so number and shape of the openings are open."
+    }
+  },
   "unknown": [
     "Height and thickness of the housing, the bezel widths and the depth of the chin are not published. 383 mm and 11.5 mm are our estimates from the side view."
   ],
   "different": [
-    "A round-bar stand, a speaker bar in the chin, and our own keyboard and mouse.",
+    "Our own keyboard and mouse.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

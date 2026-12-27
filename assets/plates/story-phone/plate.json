@@ -9,19 +9,19 @@
   "beauty": {
     "sand": {
       "file": "sand.webp",
-      "bytes": 176684,
-      "sha256": "72901aa6b0b56939084a4f63f6d8c148cb2de5a84ef5d8bd5f9f9faa2287ae46"
+      "bytes": 164766,
+      "sha256": "bc087e557905abd1b656bf62d85979310da0eb28b09b2617a06292df95c82b9e"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 213152,
-      "sha256": "62772948a28c0a4dd1059f3a218bb0c05ebf0dc904e8b588e6a8920e449d3543"
+      "bytes": 210400,
+      "sha256": "767d7406967d275a334b255731e5daee3bb4b938f774f541835a347fde24365a"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 17542,
-    "sha256": "585fa5a046a5033cf27d79354577f2e1dc26370fe2b4615eb83012ce51582bf7"
+    "bytes": 17530,
+    "sha256": "2c56a16c1a9147894bd1683f78fb9a9f6057927c9adcf2548afb1644ffce61f6"
   },
   "screens": [
     {

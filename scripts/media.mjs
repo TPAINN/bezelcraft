@@ -72,6 +72,7 @@ if (task === 'thumbs') {
     'phone-row': { devices: { left: 'phone-classic', center: 'phone-max', right: 'phone-compact' } },
     'flat-lay': { screens: { phone: '-dark' } },
     desk: { screens: { laptop: '-crate' } },
+    trio: { screens: { phone: '-tern' } },
     duo: { screens: { phone: '-dark', tablet: '-dark' } },
     overhead: { screens: { phone: '-crate', tablet: '-crate' } },
   };
@@ -92,7 +93,7 @@ if (task === 'thumbs') {
   });
 } else if (task === 'site') {
   // The home page hero stands on the page itself, so it is rendered without a background.
-  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin-crate.png', 'tablet=examples/screens/tablet-11-crate.png', 'phone=examples/screens/phone-slim-crate.png'], background: 'transparent', size: '3200x1800' });
+  const recipe = await recipeFromFlags(catalog, { preset: 'trio', screens: ['laptop=examples/screens/laptop-thin-crate.png', 'tablet=examples/screens/tablet-11-crate.png', 'phone=examples/screens/phone-standard.png'], background: 'transparent', size: '3200x1800' });
   await render({ recipe, out: '.cache/media/hero.png', root, catalog, overwrite: true });
   const hero = sharp(path.join(scratch, 'hero.png')).extract({ left: 320, top: 240, width: 2720, height: 1420 });
   const cut = await hero.png().toBuffer();

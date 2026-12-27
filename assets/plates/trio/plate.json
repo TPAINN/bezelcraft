@@ -9,19 +9,19 @@
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 153628,
-      "sha256": "195805a394979c2166b6a52ea0e9a856490a4b1fc2abc8df5f8d6d29b36b19cb"
+      "bytes": 164836,
+      "sha256": "19b8a8394637e7cb07813e47750f609e748712b07b7337b0238a9519206ac2b9"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 155854,
-      "sha256": "063aad9e6c32cf0ac465148c020e9b5bf7eca7e0cdeb1d1824b4eea3e7b52c12"
+      "bytes": 164188,
+      "sha256": "18997666921ccc6c234b0ddd8a1ab140eed764acff89834a0bfedc779e1c3004"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 22140,
-    "sha256": "c0b4cecb596e658db9a5a8b3f4241ff21491b4263593779a1c5cd097f941c20f"
+    "bytes": 22240,
+    "sha256": "c84c608d5d3217166ac1eb7194880ab9dc4854e19895ec2230d0db89b1cb7858"
   },
   "screens": [
     {
@@ -34,20 +34,20 @@
       "channel": "r",
       "quad": [
         [
-          854.054,
-          396.388
+          856.89,
+          412.456
         ],
         [
-          2062.799,
-          396.388
+          2061.04,
+          412.456
         ],
         [
-          2071.095,
-          1175.584
+          2069.272,
+          1188.924
         ],
         [
-          840.682,
-          1175.584
+          843.621,
+          1188.924
         ]
       ],
       "aspect": 1.53845
@@ -82,31 +82,31 @@
     },
     {
       "slot": "phone",
-      "device": "phone-slim",
-      "deviceVersion": "2.0.0",
+      "device": "phone-standard",
+      "deviceVersion": "1.0.0",
       "pose": "front",
       "screen": "main",
       "orientation": "portrait",
       "channel": "b",
       "quad": [
         [
-          372.409,
-          771.213
+          381.764,
+          803.202
         ],
         [
-          725.21,
-          760.504
+          719.718,
+          792.6
         ],
         [
-          754.942,
-          1520.31
+          748.236,
+          1521.814
         ],
         [
-          401.561,
-          1539.58
+          409.75,
+          1540.284
         ]
       ],
-      "aspect": 0.4605
+      "aspect": 0.45977
     }
   ],
   "camera": {

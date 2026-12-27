@@ -59,13 +59,6 @@
             "proud": 0.45
           },
           {
-            "side": "left",
-            "at": 89.815,
-            "length": 16.03,
-            "width": 2.36,
-            "proud": 0
-          },
-          {
             "side": "right",
             "at": 34.61,
             "length": 18.14,
@@ -76,7 +69,7 @@
         "openings": [
           {
             "side": "bottom",
-            "type": "usb-c",
+            "type": "lightning",
             "at": 32.105,
             "size": 8.05,
             "tall": 2.3
@@ -108,6 +101,13 @@
             "type": "screw",
             "at": 38.5,
             "size": 1.5
+          },
+          {
+            "side": "left",
+            "type": "tray",
+            "at": 97.83,
+            "size": 16.03,
+            "tall": 2.36
           }
         ],
         "speaker": {
@@ -122,7 +122,55 @@
           "rise": 2.51,
           "inset": 2.6
         },
-        "front": "glass"
+        "front": "glass",
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 2.85,
+              "y": 2.9,
+              "w": 28.32,
+              "h": 28.32,
+              "r": 8,
+              "rise": 1.48,
+              "base": {
+                "x": 1.1,
+                "y": 1.1,
+                "w": 32.07,
+                "h": 31.97,
+                "r": 9.5
+              },
+              "side": "glass",
+              "top": "glass"
+            }
+          ],
+          "lenses": [
+            {
+              "x": 10.85,
+              "y": 10.85,
+              "r": 6.845,
+              "rise": 2.51
+            },
+            {
+              "x": 23.21,
+              "y": 23.21,
+              "r": 6.845,
+              "rise": 2.51
+            }
+          ],
+          "flash": {
+            "x": 25.1,
+            "y": 8.98,
+            "r": 3.14
+          },
+          "dots": [
+            {
+              "x": 9.4,
+              "y": 24.66,
+              "r": 1.2,
+              "type": "mic"
+            }
+          ]
+        }
       },
       "screens": [
         {
@@ -138,10 +186,13 @@
           "smoothing": 0.902,
           "cutouts": [
             {
-              "type": "circle",
-              "cx": 10.4,
-              "cy": 10.4,
-              "r": 2
+              "type": "notch",
+              "cx": 32.105,
+              "cy": 6.155,
+              "w": 26.78,
+              "h": 5.77,
+              "r": 3.57,
+              "camera": -8.6
             }
           ],
           "safeArea": {
@@ -214,6 +265,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-compact.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-compact.json in the source repository. It is not a model of that product."
   }
 }

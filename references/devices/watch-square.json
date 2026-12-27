@@ -58,10 +58,58 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A rounded rectangular screen under curved glass, with an even border.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A round sensor dome with four windows and metal areas around it, and a strap release above and below.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "Sizes and places in the dome are our estimate."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "Two groups of small speaker openings, one above the other.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "A crown on the upper half, a long flat button on the lower half, and a microphone hole between them.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "A curved slot that takes the strap.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "The strap covers the slot."
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A curved slot that takes the strap.",
+      "sources": [
+        "drawing"
+      ],
+      "ours": "The strap covers the slot."
+    }
+  },
   "unknown": [],
   "different": [
     "Strap, buckle and crown texture are our own.",
     "The published width of 39 mm is rounded; the drawing gives the exact case width used here.",
+    "The parts in the sensor dome follow photos, not a drawing.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

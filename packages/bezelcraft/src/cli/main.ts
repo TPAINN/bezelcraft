@@ -192,7 +192,7 @@ const commands: Record<string, Command> = {
       });
       const items = result.items.map(deviceSummary);
       const text = items.length
-        ? table([['ID', 'SCREEN', 'RENDERERS', 'LICENCE', 'NAME'], ...items.map((i) => [i.id, i.screens.join(' + '), i.renderers.join(' '), i.license, i.name])]) + (result.next ? `\n\n${result.total} in total. More: --offset ${result.next}` : '')
+        ? table([['ID', 'SCREEN', 'RENDERERS', 'LICENCE', 'NAME'], ...items.map((i) => [i.id, i.screens.join(' + '), i.renderers.join(' '), i.license, i.name])]) + (result.next ? `\n\n${result.total} in total. More: --offset ${result.next}` : '') + (result.note ? `\n\n${result.note}` : '')
         : 'No device matches. Try fewer filters.';
       return { json: { ...result, items }, text };
     },

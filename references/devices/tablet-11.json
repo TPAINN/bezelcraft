@@ -63,10 +63,52 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen with an even border. The camera and its sensors sit in the middle of the right long side.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A square housing in the upper corner with a camera, a flash and sensors, and three round contacts near the lower edge.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A plain edge.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "Two volume buttons near the top, a charging area for a pencil in the middle, and a microphone hole lower down.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "A row of speaker holes on each side, a microphone hole in the middle, and the top button at the right end.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A USB-C port in the middle and a row of speaker holes on each side.",
+      "sources": [
+        "drawing"
+      ]
+    }
+  },
   "unknown": [],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
-    "No contacts on the back.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

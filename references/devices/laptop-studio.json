@@ -25,6 +25,20 @@
       "title": "Photos on the specification page",
       "url": "https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "tour",
+      "kind": "support page",
+      "title": "Take a tour of MacBook Pro",
+      "url": "https://support.apple.com/guide/macbook-pro/take-a-tour-of-macbookpro-apd921215d6c/2026/mac/27",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "newer",
+      "kind": "dimensional drawing",
+      "title": "Accessory dimensional drawing, macbook-pro-16-inch, of a newer revision than ours",
+      "url": "https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-16-inch.pdf",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -63,12 +77,59 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "The open screen with the camera at its upper edge, above the keyboard.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "The size of the notch is our estimate."
+    },
+    "back": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the outside of the lid or the hinge edge of this revision. Ours is a plain lid with one long hinge."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "From the hinge: the magnetic power port, two USB-C ports, then the headphone jack.",
+      "sources": [
+        "tour"
+      ],
+      "unknown": "The distances along the edge are not published."
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "From the hinge: HDMI, one USB-C port, then the slot for SD cards.",
+      "sources": [
+        "tour"
+      ],
+      "unknown": "The distances along the edge are not published."
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "The keyboard between two speaker fields, with a fingerprint key in its upper corner and a large trackpad below.",
+      "sources": [
+        "tour"
+      ]
+    },
+    "bottom": {
+      "status": "estimated",
+      "shows": "On the newer revision, four round feet and screws near the corners.",
+      "sources": [
+        "newer"
+      ],
+      "ours": "Four round feet, and a row of air slots of our own. The screws are left out.",
+      "unknown": "Whether the underside of this revision is the same."
+    }
+  },
   "unknown": [
     "The split of the thickness between lid, base and feet, the bezel widths and the port positions are not published for this revision. They follow the photos."
   ],
   "different": [
-    "No notch: the camera sits in the bezel.",
-    "The hinge, keys and speaker openings are our own.",
+    "The hinge and the lettering of the keys are our own.",
+    "The size of the notch is estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

@@ -9,19 +9,19 @@
   "beauty": {
     "silver": {
       "file": "silver.webp",
-      "bytes": 242750,
-      "sha256": "482f339ffabd44728f2e5f876e2377ca04e20432bf313dab1dc7cecadd19027a"
+      "bytes": 226204,
+      "sha256": "914541acd28809b31ac275edb5a7cdaace120cf08a3ea0aa9c2e91d18f30e20f"
     },
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 262974,
-      "sha256": "ab202d6b3d2d448128060a98d4c0501dfac9d7f291daced9dd01cbae35d7f037"
+      "bytes": 277356,
+      "sha256": "8defc4f7e5a6e429026dc7648f6e84383dcff7777a0607f75d68e25be325322d"
     }
   },
   "mask": {
     "file": "mask.webp",
-    "bytes": 13208,
-    "sha256": "107574cb17f1fde4471356ce01e6612329de7b97cdb4746303c9b1b4a6917ede"
+    "bytes": 13218,
+    "sha256": "60dde8a1e6e49fa4c71809a8b6a0f04323744a808bc14674efdc12398ec53e96"
   },
   "screens": [
     {
@@ -34,20 +34,20 @@
       "channel": "r",
       "quad": [
         [
-          541.291,
-          488.763
+          531.174,
+          505.274
         ],
         [
-          1864.738,
-          364.307
+          1849.841,
+          380.028
         ],
         [
-          1991.069,
-          1258.941
+          1975.656,
+          1270.872
         ],
         [
-          680.238,
-          1460.954
+          669.497,
+          1472.991
         ]
       ],
       "aspect": 1.53845

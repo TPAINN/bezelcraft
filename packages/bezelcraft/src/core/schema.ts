@@ -37,8 +37,8 @@ export const projectPath = z
 
 export const CATEGORIES = ['phone', 'foldable', 'tablet', 'laptop', 'desktop', 'browser', 'watch', 'ereader', 'tv'] as const;
 /**
- * measured = an original, unbranded design whose size, screen and edges were checked
- * against a published product. It is still not a model of that product.
+ * measured = an unbranded device whose size, screen and edges were checked against a
+ * published product. It is still not an official or exact model of that product.
  */
 export const FIDELITY = ['generic', 'measured', 'approximate', 'licensed-exact'] as const;
 export const STATUS = ['stable', 'beta', 'deprecated'] as const;
@@ -51,6 +51,8 @@ const smoothing = z.number().min(0).max(1).optional();
 export const cutoutSchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('circle'), cx: mm, cy: mm, r: mmPos }),
   z.strictObject({ type: z.literal('pill'), cx: mm, cy: mm, w: mmPos, h: mmPos }),
+  /** Grows out of the upper border. `r` rounds its lower corners; `camera` is how far the camera sits right of the middle. */
+  z.strictObject({ type: z.literal('notch'), cx: mm, cy: mm, w: mmPos, h: mmPos, r: mmPos, camera: mm.default(0) }),
 ]);
 
 export const screenSchema = z.strictObject({
@@ -98,10 +100,11 @@ const button = z.strictObject({
 /** Openings along one edge. `at` is the centre of the first one, from the left or top; for a laptop base, from the hinge. */
 const opening = z.strictObject({
   side: z.enum(['left', 'right', 'top', 'bottom', 'back']),
-  type: z.enum(['usb-c', 'usb-a', 'hdmi', 'displayport', 'jack', 'card', 'magnetic', 'hole', 'slot', 'screw', 'power', 'network']),
+  type: z.enum(['usb-c', 'usb-a', 'hdmi', 'displayport', 'jack', 'card', 'magnetic', 'hole', 'slot', 'screw', 'power', 'network', 'lightning', 'tray', 'pad', 'button', 'light', 'contact', 'lock']),
   at: mm,
-  /** On the back of a display: height of the centre above the lower edge, and whether the opening stands upright. */
+  /** On the back of a display: height of the centre above the lower edge. */
   up: mmPos.optional(),
+  /** On the back or underside of a display: turned by a quarter, with its long side from front to back or top to bottom. */
   upright: z.boolean().optional(),
   count: z.int().min(1).max(40).default(1),
   pitch: mmPos.optional(),
@@ -111,6 +114,27 @@ const opening = z.strictObject({
   tall: mmPos.optional(),
   /** Distance of the centre from the front, when it is not in the middle of the edge. */
   depth: mmPos.optional(),
+});
+
+/** A part on a flat face: x and y are its centre, from the left and top edge of the face as someone looking at it sees it. */
+const spot = { x: mm, y: mm, r: mmPos };
+/** A raised camera housing. `base` is the wider outline from which its sides rise. */
+const island = z.strictObject({
+  x: mm, y: mm, w: mmPos, h: mmPos, r: mmPos,
+  /** Height above the back. */
+  rise: mmPos,
+  base: z.strictObject({ x: mm, y: mm, w: mmPos, h: mmPos, r: mmPos }).optional(),
+  /** Metal like the frame, or glass like the back. */
+  side: z.enum(['metal', 'glass']).default('metal'),
+  top: z.enum(['metal', 'glass']).default('metal'),
+});
+/** Exact places of everything on the back, for devices whose arrangement is known. */
+const rearLayout = z.strictObject({
+  islands: z.array(island).max(3).default([]),
+  /** `rise` is the height of the cover glass above the back. */
+  lenses: z.array(z.strictObject({ ...spot, rise: mmPos })).max(5).default([]),
+  flash: z.strictObject(spot).optional(),
+  dots: z.array(z.strictObject({ ...spot, type: z.enum(['mic', 'sensor', 'contact']) })).max(8).default([]),
 });
 
 /** Shape parameters by construction family. Each kind has one SVG and one Blender builder. */
@@ -134,13 +158,19 @@ export const bodySchema = z.discriminatedUnion('kind', [
     /** Material of the back. */
     back: z.enum(['glass', 'metal', 'grained']).default('glass'),
     buttons: z.array(button).max(8).default([]),
-    openings: z.array(opening).max(12).default([]),
+    openings: z.array(opening).max(24).default([]),
     /** Earpiece. `y` is its centre, from the top; without it the slot sits just inside the rim. */
     speaker: z.strictObject({ w: mmPos, h: mmPos, y: mmPos.optional() }).optional(),
     /** Arrangement of the rear cameras. The arrangements are our own. */
-    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'row', 'pill', 'stack']).default('none'),
+    rearCamera: z.enum(['none', 'single', 'pair', 'bar', 'row', 'pill', 'stack', 'panel']).default('none'),
     /** Their size: radius of the main lens ring, height of the housing and of the lens above it, distance from the edges. */
     rearCameraSize: z.strictObject({ lens: mmPos, housing: z.number().min(0).max(10), rise: z.number().min(0).max(10), inset: mmPos }).optional(),
+    /** Replaces the arrangement named by `rearCamera` with exact places. */
+    rearLayout: rearLayout.optional(),
+    /** Sensors behind the front glass, beside the camera. */
+    frontDots: z.array(z.strictObject(spot)).max(8).default([]),
+    /** A sheet of glass set into a metal back. */
+    backPanel: z.strictObject({ x: mm, y: mm, w: mmPos, h: mmPos, r: mmPos }).optional(),
     /** Matte plastic front (e-readers) instead of glass. */
     front: z.enum(['glass', 'matte']).default('glass'),
     /**
@@ -153,8 +183,8 @@ export const bodySchema = z.discriminatedUnion('kind', [
     seam: z.boolean().default(false),
     /** Closed foldables: hinge cover on one side, where the two corners are squarer. */
     spine: z.strictObject({ side: z.enum(['left', 'top']), radius: z.number().min(0.5).max(20), out: mmPos.optional() }).optional(),
-    /** Capsule key below the screen of a classic phone. */
-    key: z.strictObject({ w: mmPos, h: mmPos }).optional(),
+    /** Round or capsule key below the screen of a classic phone. `y` is its centre, when it is not in the middle of the area. */
+    key: z.strictObject({ w: mmPos, h: mmPos, y: mmPos.optional() }).optional(),
     /** A thicker strip along the right side of an e-reader, with page keys on it. `depth` is the thickness of the rest. */
     grip: z.strictObject({ width: mmPos, depth: mmPos, keys: z.array(z.strictObject({ x: mm, y: mm, w: mmPos, h: mmPos })).max(4).default([]) }).optional(),
   }),
@@ -176,12 +206,18 @@ export const bodySchema = z.discriminatedUnion('kind', [
     /** One long barrel, or two exposed ones that let the lid turn all the way round. */
     hinges: z.enum(['bar', 'pair']).default('bar'),
     smoothing,
-    openings: z.array(opening).max(12).default([]),
+    openings: z.array(opening).max(24).default([]),
     trackpad: z.strictObject({ w: mmPos, h: mmPos }).optional(),
     /** Width of the block of keys. */
     keys: mmPos.optional(),
     /** Air slots under the base. */
     vents: z.boolean().default(false),
+    /** Four round feet with a screw near each corner, or four long ones. */
+    footShape: z.enum(['long', 'round']).default('long'),
+    /** Height of the row of function keys next to the other rows, from 0.5 to 1. */
+    functionRow: z.number().min(0.5).max(1).default(0.62),
+    /** The last key of the upper row is a fingerprint sensor. */
+    fingerprint: z.boolean().default(false),
     /** Height of the rubber feet. The closed computer is as thick as base, lid and feet together. */
     feet: z.number().min(0).max(10).optional(),
   }),
@@ -201,12 +237,20 @@ export const bodySchema = z.discriminatedUnion('kind', [
     /** Thickness of the panel at its edge. The housing behind it takes up the rest of `depth`. */
     panel: mmPos.optional(),
     /** What is behind the panel: a shallow shell over the whole back, or a box over its lower part. */
-    housing: z.enum(['box', 'shell', 'lower', 'none']).default('box'),
+    housing: z.enum(['box', 'shell', 'dome', 'lower', 'none']).default('box'),
+    /** A bay in the lower part of a domed back. Its ceiling holds the ports, which face the table. `x` is its left edge seen from behind. */
+    bay: z.strictObject({ x: mm, w: mmPos, h: mmPos, depth: mmPos }).optional(),
+    /** The panel sits in a black frame, whatever the colour of the housing. */
+    blackFrame: z.boolean().default(false),
+    /** The area below the screen has the colour of the body, not of the border. */
+    chin: z.boolean().default(false),
+    /** A camera in the upper border. */
+    camera: z.boolean().default(false),
     /** Side of the square of mounting holes, or its width and height. */
     mount: z.tuple([mmPos, mmPos]).optional(),
-    openings: z.array(opening).max(12).default([]),
+    openings: z.array(opening).max(24).default([]),
     stand: z.strictObject({
-      type: z.enum(['blade', 'feet', 'loop', 'plate']),
+      type: z.enum(['blade', 'column', 'feet', 'loop', 'plate', 'sheet']),
       neck: mmPos,
       drop: mmPos,
       footWidth: mmPos,
@@ -235,9 +279,14 @@ export const bodySchema = z.discriminatedUnion('kind', [
     edgeCurve: z.strictObject({ inset: mmPos, depth: mmPos, power: z.number().min(1.5).max(5).default(2) }).optional(),
     /** Sensor dome on the back. */
     dome: z.strictObject({ radius: mmPos, height: mmPos }).optional(),
+    /** What shows in the dome: four windows inside a ring, or five lights between two polished plates. */
+    sensors: z.enum(['none', 'windows', 'lights']).default('none'),
+    /** Pill-shaped keys above and below the dome that let go of the strap. */
+    release: z.boolean().default(false),
+    openings: z.array(opening).max(24).default([]),
     /** Flat glass, or a glass dome of this height over the whole front. */
     crystal: z.number().min(0).max(8).optional(),
-    strap: z.enum(['sport', 'stitched']).default('sport'),
+    strap: z.enum(['sport', 'stitched', 'flared']).default('sport'),
   }),
   z.strictObject({
     kind: z.literal('browser'),
@@ -262,6 +311,8 @@ export const finishSchema = z.strictObject({
   roughness: z.number().min(0).max(1),
   /** Accent used for straps, keycaps or toolbar controls. */
   accent: hex.optional(),
+  /** Glass on the back when its colour differs from the metal around it. 3D only. */
+  back: hex.optional(),
 });
 
 export const provenanceSchema = z.strictObject({

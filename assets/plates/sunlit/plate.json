@@ -1,0 +1,61 @@
+{
+  "$schema": "../../../schemas/plate.schema.json",
+  "schemaVersion": 1,
+  "id": "sunlit",
+  "version": "1.0.0",
+  "width": 3200,
+  "height": 2400,
+  "engine": "Blender 5.3.1 Cycles",
+  "beauty": {
+    "silver": {
+      "file": "silver.webp",
+      "bytes": 313984,
+      "sha256": "948256f61699525bb039f5d6f8153dffc38e93d86dfd2cfc4c8a72de69741936"
+    },
+    "graphite": {
+      "file": "graphite.webp",
+      "bytes": 370846,
+      "sha256": "89eb8d6840f4cb655d8a87e3fec5b1c2d9280d16dd94b8e91ff4cb86878a46bd"
+    }
+  },
+  "mask": {
+    "file": "mask.webp",
+    "bytes": 12788,
+    "sha256": "9e1d2b09bbdc8565acf0b0d7fc3360ca67f64b86f9396da79a3cfc74817b6acf"
+  },
+  "screens": [
+    {
+      "slot": "laptop",
+      "device": "laptop-studio",
+      "deviceVersion": "2.0.0",
+      "pose": "open",
+      "screen": "main",
+      "orientation": "landscape",
+      "channel": "r",
+      "quad": [
+        [
+          1195.024,
+          363.286
+        ],
+        [
+          2361.34,
+          573.311
+        ],
+        [
+          2206.608,
+          1446.455
+        ],
+        [
+          1067.78,
+          1172.619
+        ]
+      ],
+      "aspect": 1.547
+    }
+  ],
+  "camera": {
+    "focalLength": 85,
+    "sensorWidth": 36,
+    "note": "Large laptop in low sun that throws one long, crisp shadow, three-quarter view from the right."
+  }
+}

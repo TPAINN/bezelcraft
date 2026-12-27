@@ -50,12 +50,43 @@ export function parseRatio(text: string): number {
   return ratio;
 }
 
+/** People ask for a product by name. The devices are unbranded, so a name finds the ones with the same kind of screen. */
+const MEANT: [RegExp, string, string?][] = [
+  [/\bdynamic[ -]?island\b/g, 'pill-cutout'],
+  [/\b(?:apple[ -]?watch)\b/g, 'watch-square', 'an Apple Watch'],
+  [/\b(?:pixel|galaxy)[ -]?watch\b/g, 'watch-round', 'one of those watches'],
+  [/\bmac ?books?\b/g, 'laptop', 'a MacBook'],
+  [/\bimacs?\b/g, 'all-in-one', 'an iMac'],
+  [/\bipads?\b/g, 'tablet', 'an iPad'],
+  [/\biphone[ -]?se\b/g, 'phone front-key', 'an iPhone'],
+  [/\biphones?\b/g, 'phone pill-cutout', 'an iPhone'],
+  [/\bkindles?\b/g, 'ereader', 'a Kindle'],
+  [/\b(?:android|samsung|galaxy|pixel)\b/g, 'phone punch-hole', 'one of those phones'],
+];
+
+/** `words` must all be there. `model` is the rest of a product name, such as "17 pro max": it only picks the closest of several. */
+function meant(query: string): { words: string[]; model: string[]; note?: string } {
+  let note: string | undefined;
+  const kinds: string[] = [];
+  let text = query.toLowerCase();
+  for (const [name, kind, product] of MEANT) {
+    const next = text.replace(name, ' ');
+    if (next === text) continue;
+    kinds.push(...kind.split(' '));
+    if (product) note ??= `No device here is ${product}. These are unbranded designs with the same kind of screen.`;
+    text = next;
+  }
+  const rest = text.split(/\s+/).filter(Boolean);
+  return note ? { words: kinds, model: rest.flatMap((w) => w.split('-')), note } : { words: [...kinds, ...rest], model: [] };
+}
+
 export interface Page<T> {
   total: number;
   offset: number;
   limit: number;
   items: T[];
   next?: number;
+  note?: string;
 }
 
 export class Catalog {
@@ -80,8 +111,9 @@ export class Catalog {
   }
 
   list(filter: DeviceFilter = {}): Page<RegistryDevice> {
-    const words = (filter.query ?? '').toLowerCase().split(/\s+/).filter(Boolean);
-    const matches = this.registry.devices.filter((d) => {
+    const { words, model, note } = meant(filter.query ?? '');
+    const about = (d: RegistryDevice) => `${d.id} ${d.name} ${d.category} ${d.summary} ${d.tags.join(' ')}`.toLowerCase();
+    let matches = this.registry.devices.filter((d) => {
       if (filter.category && d.category !== filter.category) return false;
       if (filter.license && d.license.toLowerCase() !== filter.license.toLowerCase() && !(filter.license.toLowerCase() === 'cc0' && d.license === 'CC0-1.0')) return false;
       if (filter.renderer && !d.renderers.includes(filter.renderer as never)) return false;
@@ -92,10 +124,14 @@ export class Catalog {
       const files = d.files.filter((f) => (filter.format ? f.format === filter.format : f.role === 'model'));
       if (filter.format && files.length === 0) return false;
       if (filter.maxBytes !== undefined && files.length > 0 && !files.some((f) => f.bytes <= filter.maxBytes!)) return false;
-      const text = `${d.id} ${d.name} ${d.category} ${d.summary} ${d.tags.join(' ')}`.toLowerCase();
+      const text = about(d);
       return words.every((w) => text.includes(w));
     });
-    return page(matches, filter.offset, filter.limit);
+    if (model.length > 0) {
+      const near = matches.map((d) => model.filter((w) => `${d.id} ${d.name} ${d.summary}`.toLowerCase().split(/[^a-z0-9.:]+/).includes(w)).length);
+      matches = matches.filter((_, i) => near[i] === Math.max(...near));
+    }
+    return { ...page(matches, filter.offset, filter.limit), ...(note && matches.length > 0 ? { note } : {}) };
   }
 
   entry(ref: string): RegistryDevice {

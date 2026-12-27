@@ -8,7 +8,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { WORDS, accuracy } from './measure/status.mjs';
+import { SIDES, WORDS, accuracy } from './measure/status.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const run = promisify(execFile);
@@ -44,12 +44,13 @@ ${names.map((n, i) => `## ${n}\n\n${fence}text\n${pages[i]}\n${fence}`).join('\n
 | 130 | Cancelled (\`E_CANCELLED\`) |
 `;
 const front = '---\ntitle: Commands\ndescription: Every command, option and exit status.\norder: 4\n---\n\n';
-const targets = { 'skills/bezelcraft/references/commands.md': body, 'docs/commands.md': front + body };
+const targets = { 'skills/device-mockups/references/commands.md': body, 'docs/commands.md': front + body };
 
 // The catalogue page and the README's device grid come from the registry.
 const { devices, presets } = JSON.parse(await readFile(path.join(root, 'catalog/registry.json'), 'utf8'));
 const GROUPS = [['Phones', 'phone'], ['Foldables', 'foldable'], ['Tablets and e-readers', 'tablet', 'ereader'], ['Laptops', 'laptop'], ['Desktops, monitors and TVs', 'desktop', 'tv'], ['Watches', 'watch'], ['Browser windows', 'browser']];
 const small = (s) => s[0].toLowerCase() + s.slice(1);
+const big = (s) => s[0].toUpperCase() + s.slice(1);
 const anchor = (d) => d.name.toLowerCase().replace(/[^a-z0-9 -]/g, '').replaceAll(' ', '-');
 const size = (b) => (b < 1024 ? `${b} B` : `${Math.round(b / 1024)} KB`);
 const groups = GROUPS.map(([title, ...cats]) => [title, devices.filter((d) => cats.includes(d.category))]).filter(([, list]) => list.length);
@@ -60,11 +61,11 @@ if (WALL.flatMap(([, ...cats]) => devices.filter((d) => cats.includes(d.category
 // Plain linked pictures, because a table row cannot wrap on a phone. The name is drawn into each tile, and is its alternative text.
 const grid = WALL.map(([title, ...cats]) => {
   const list = cats.flatMap((c) => devices.filter((d) => d.category === c));
-  return `**${title}**\n\n${list.map((d) => `<a href="catalog/README.md#${anchor(d)}"><img src="media/readme/devices/${d.id}.webp" width="132" alt="${d.name}"></a>`).join('\n')}`;
+  return `**${title}**\n\n${list.map((d) => `<a href="catalog/README.md#${anchor(d)}"><img src="media/readme/devices/${d.id}.webp" width="112" alt="${d.name}"></a>`).join('\n')}`;
 }).join('\n\n');
 targets['catalog/README.md'] = `# Device catalogue
 
-Generated from [\`registry.json\`](registry.json) by \`npm run docs\`. ${count(devices.length, 'device')} and ${count(presets.length, 'preset')}, all original and unbranded.
+Generated from [\`registry.json\`](registry.json) by \`npm run docs\`. ${count(devices.length, 'device')} and ${count(presets.length, 'preset')}, all unbranded.
 
 ${groups.map(([title, list]) => `## ${title}
 
@@ -111,20 +112,42 @@ Measurements within tolerance: ${status.reduce((n, d) => n + d.passed, 0)} of ${
 |---|---|---|---|---|---|---|
 ${status.map((d) => `| [${d.name}](../references/README.md#${anchor(d)}) | ${d.passed} of ${d.checks} | ${mm(d.worst)} mm | ${d.limit} mm | ${WORDS.screen[d.status.screen]} | ${WORDS.sides[d.status.sides]} | ${d.complete ? 'Passed' : 'Partial'} |`).join('\n')}
 
+$2`).replace(/(<!-- sides:start -->)[\s\S]*(<!-- sides:end -->)/, `$1
+
+${['confirmed', 'estimated', 'unknown'].map((k) => `${WORDS.evidence[k]}: ${status.reduce((n, d) => n + SIDES.filter((s) => d.evidence[s] === k).length, 0)}`).join('. ')}. Sides in total: ${status.length * SIDES.length}.
+
+| Device | ${SIDES.map(big).join(' | ')} |
+|---|${SIDES.map(() => '---|').join('')}
+${status.map((d) => `| [${d.name}](../references/README.md#${anchor(d)}) | ${SIDES.map((s) => WORDS.evidence[d.evidence[s]]).join(' | ')} |`).join('\n')}
+
+Not known yet:
+
+${status.flatMap((d) => SIDES.filter((s) => d.evidence[s] === 'unknown').map((s) => `- ${d.name}, ${s}: ${small(d.record.sides[s].unknown)}`)).join('\n')}
+
+Estimated, with what is still open:
+
+${status.flatMap((d) => SIDES.filter((s) => d.evidence[s] === 'estimated').map((s) => `- ${d.name}, ${s}: ${small(d.record.sides[s].unknown)}`)).join('\n')}
+
 $2`);
-const NAMES = { 'body.width': 'Body width', 'body.height': 'Body height', 'body.depth': 'Body thickness', 'overall.width': 'Overall width', 'overall.height': 'Overall height', 'overall.depth': 'Overall depth', 'head.depth': 'Depth without the stand', 'stand.width': 'Stand width', 'stand.depth': 'Stand depth', 'mount.width': 'Mounting holes, across', 'mount.height': 'Mounting holes, down', 'screen.width': 'Screen width', 'screen.height': 'Screen height', 'screen.length': 'Screen, along the bend', 'screen.curve': 'Screen curve radius', 'base.width': 'Base width', 'base.depth': 'Base depth', 'closed.thickness': 'Thickness when closed', 'half.depth': 'Thickness of one half', 'hinge.angle': 'Hinge angle', 'screen.aspect': 'Screen proportion', 'screen.picture': 'Picture fills the screen, upright' };
+const NAMES = { 'body.width': 'Body width', 'body.height': 'Body height', 'body.depth': 'Body thickness', 'overall.width': 'Overall width', 'overall.height': 'Overall height', 'overall.depth': 'Overall depth', 'head.depth': 'Depth without the stand', 'stand.width': 'Stand width', 'stand.depth': 'Stand depth', 'mount.width': 'Mounting holes, across', 'mount.height': 'Mounting holes, down', 'screen.width': 'Screen width', 'screen.height': 'Screen height', 'screen.length': 'Screen, along the bend', 'screen.curve': 'Screen curve radius', 'screen.top': 'Border above the screen', 'screen.bottom': 'Border below the screen', 'base.width': 'Base width', 'base.depth': 'Base depth', 'closed.thickness': 'Thickness when closed', 'half.depth': 'Thickness of one half', 'hinge.angle': 'Hinge angle', 'screen.aspect': 'Screen proportion', 'screen.picture': 'Picture fills the screen, upright' };
 const evidence = { published: 'published', derived: 'worked out', chosen: 'our choice', percent: 'pixels', orientation: 'own check' };
 targets['references/README.md'] = `# Reference records
 
 Generated by \`npm run docs\`. What each device was measured against, how close it is, and what nobody knows.
 
-**The devices are original, unbranded designs. None is a model of the product it was measured against**, and no manufacturer had a part in this or approved it. The products are named here only to say where a number comes from. The numbers are facts about size. They do not come under the CC0 licence of the devices, and this folder is not part of the npm packages.
+**The devices are unbranded and drawn from scratch. They follow the size and layout of the products named here, but none is an official or exact model**, and no manufacturer had a part in this or approved it. The products are named here only to say where a number comes from. The numbers are facts about size. They do not come under the CC0 licence of the devices, and this folder is not part of the npm packages.
 
-- \`devices/<id>.json\`: the product, its published numbers with source and date, what is unknown, and what we made differently on purpose
+- \`devices/<id>.json\`: the product, its published numbers with source and date, what a source shows of each side, what is unknown, and where ours differs
 - \`measured.json\`: the size of the finished 3D model, measured from its triangles by \`scripts/measure.mjs\`
 - \`review.json\`: who looked at every side, and when. A review counts only for the exact file that was looked at
 
 No drawing or photo of a manufacturer is stored here. Some drawings carry a notice that forbids republishing them. For numbers read from those, \`measured.json\` says only whether the model is within tolerance.
+
+Each device has a record for its six sides, named as seen by someone who looks at the screen. A laptop is described open: front is the screen, top is the keyboard, back is the outside of the lid. Foldables are described open too.
+
+- **Confirmed**: a source shows this side. Kind, number and order of the parts were compared with ours, and every difference is listed. It does not mean that every distance or shape was measured
+- **Estimated**: a source shows only a part of this side, shows it too small, or shows a close relative of the product. The rest follows by eye
+- **Unknown**: no source used here shows this side. Ours is a guess
 
 ${status.map((d) => {
   const r = d.record;
@@ -147,7 +170,11 @@ ${rows.filter((c) => c.id !== 'screen.picture').map((c) => `| ${NAMES[c.id]}${d.
 ${drawn.length ? `\nFrom the drawing: ${drawn.filter((c) => c.pass).length} of ${drawn.length} readings within tolerance (${[...new Set(drawn.map((c) => c.id.split('.')[0].replace(/\d+$/, '')))].map((x) => ({ body: 'body', screen: 'screen', camera: 'camera', usb: 'port', button: 'buttons', corner: 'corner curve', edge: 'edge curve', overall: 'overall size', dome: 'sensor dome', crown: 'crown', sidebutton: 'side button' })[x] ?? x).join(', ')}).\n` : ''}
 The Blender source, the light model and the compressed model were measured too: ${own.filter((c) => c.pass).length} of ${own.length} agree.
 
-${r.unknown.length ? `Unknown or estimated: ${r.unknown.join(' ')}\n\n` : ''}Different on purpose: ${r.different.join(' ')}
+| Side | Evidence | What the sources show | Ours leaves out or changes | Still open | Sources |
+|---|---|---|---|---|---|
+${SIDES.map((s) => [s, r.sides[s]]).map(([s, v]) => `| ${big(s)} | ${WORDS.evidence[v.status]} | ${v.shows ?? ''} | ${v.ours ?? ''} | ${v.unknown ?? ''} | ${v.sources.map((id) => r.sources.find((x) => x.id === id)).map((x) => `[${x.kind}](${x.url})`).join(', ')} |`).join('\n')}
+
+${r.unknown.length ? `Unknown or estimated: ${r.unknown.join(' ')}\n\n` : ''}Ours: ${r.different.join(' ')}
 
 Every side looked at: ${seen.length ? seen.join('; ') : 'not yet'}.`;
 }).join('\n\n')}

@@ -12,7 +12,7 @@ Each device is `catalog/devices/<id>.json`, checked against [`schemas/device.sch
 |---|---|
 | `id`, `version` | Stable name and semantic version. A published version never changes; a fix gets a new number |
 | `status` | `stable`, `beta` or `deprecated` |
-| `fidelity` | `generic`: common proportions, no specific product. `measured`: an original design with the size of a published product of its class, checked against a [reference record](accuracy.md). `approximate`: resembles a class of product, not measured. `licensed-exact`: a specific product, from a source whose licence allows it. None of the last two ship today |
+| `fidelity` | `generic`: common proportions, no specific product. `measured`: an unbranded device with the size and layout of a published product of its class, checked against a [reference record](accuracy.md). `approximate`: resembles a class of product, not measured. `licensed-exact`: a specific product, from a source whose licence allows it. None of the last two ship today |
 | `poses[]` | Ways the device can stand, such as open and closed. The first is the default |
 | `poses[].body` | Shape and size of the hardware |
 | `poses[].screens[].rect`, `radius` | The lit area and its corner radius |

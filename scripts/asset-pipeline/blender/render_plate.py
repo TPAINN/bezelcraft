@@ -18,6 +18,7 @@ from mathutils import Matrix, Vector
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bezel_lib as bz  # noqa: E402
+import realism  # noqa: E402
 import studio  # noqa: E402
 from plate_scenes import PLATES  # noqa: E402
 
@@ -112,6 +113,7 @@ finishes = a.finish or spec["finishes"]
 info = None
 for finish in finishes:
     devices = build(finish)
+    realism.enrich()
     if info is None:
         screens = []
         for i, (d, device, pose, screen, corners, root) in enumerate(devices):

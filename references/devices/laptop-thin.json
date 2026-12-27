@@ -25,6 +25,13 @@
       "title": "Photo on the specification page",
       "url": "https://support.apple.com/en-us/126320",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "tour",
+      "kind": "support page",
+      "title": "Take a tour of MacBook Air",
+      "url": "https://support.apple.com/guide/macbook-air/take-a-tour-of-macbookair-apd7e765329d/2026/mac/27",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -63,12 +70,56 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "The open screen with the camera at its upper edge, above the keyboard.",
+      "sources": [
+        "tour"
+      ],
+      "ours": "The size of the notch is our estimate."
+    },
+    "back": {
+      "status": "unknown",
+      "sources": [],
+      "unknown": "No source used here shows the outside of the lid or the hinge edge. Ours is a plain lid with one long hinge."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "From the hinge: the magnetic power port, then two USB-C ports.",
+      "sources": [
+        "tour"
+      ],
+      "unknown": "The distances along the edge are not published."
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "A headphone jack near the hinge.",
+      "sources": [
+        "tour"
+      ],
+      "unknown": "The distance from the hinge is not published."
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "The keyboard, with a fingerprint key in its upper corner and a large trackpad below.",
+      "sources": [
+        "tour"
+      ]
+    },
+    "bottom": {
+      "status": "unknown",
+      "sources": [],
+      "ours": "Four round feet, as on the 16-inch model of the same maker.",
+      "unknown": "The pictures show only that there are feet. Their number and shape, and any openings, are not visible."
+    }
+  },
   "unknown": [
     "The split of the thickness between lid, base and feet, the bezel widths and the port positions are not published. They follow the photos."
   ],
   "different": [
-    "No notch: the camera sits in the bezel.",
-    "The hinge, keys and speaker openings are our own.",
+    "The hinge and the lettering of the keys are our own.",
+    "The size of the notch is estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

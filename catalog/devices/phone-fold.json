@@ -64,7 +64,7 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 120,
+            "at": 30.6,
             "count": 5,
             "pitch": 2.2,
             "size": 1.1
@@ -72,9 +72,42 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 95.5,
+            "at": 118,
             "count": 1,
             "size": 1
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 23.4,
+            "count": 5,
+            "pitch": 2.2,
+            "size": 1.1
+          },
+          {
+            "side": "top",
+            "type": "tray",
+            "at": 55.1,
+            "size": 15.5,
+            "tall": 1.9
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 88.2,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 117.6,
+            "size": 1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 10.3,
+            "size": 0.8
           }
         ],
         "rearCamera": "bar",
@@ -88,6 +121,50 @@
         "crease": {
           "axis": "vertical",
           "at": 71.6
+        },
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 7,
+              "y": 5.6,
+              "w": 21,
+              "h": 51,
+              "r": 10.5,
+              "rise": 1.7,
+              "base": {
+                "x": 6.5,
+                "y": 5.1,
+                "w": 22,
+                "h": 52,
+                "r": 11
+              }
+            }
+          ],
+          "lenses": [
+            {
+              "x": 17.5,
+              "y": 16.1,
+              "r": 6.9,
+              "rise": 2.9
+            },
+            {
+              "x": 17.5,
+              "y": 31.1,
+              "r": 6.9,
+              "rise": 2.9
+            },
+            {
+              "x": 17.5,
+              "y": 46.1,
+              "r": 6.9,
+              "rise": 2.9
+            }
+          ],
+          "flash": {
+            "x": 33,
+            "y": 23.4,
+            "r": 1.9
+          }
         }
       },
       "screens": [
@@ -180,11 +257,57 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 48.4,
+            "at": 32.2,
             "count": 5,
             "pitch": 2.2,
             "size": 1.1,
+            "depth": 2.1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 46.4,
+            "count": 1,
+            "size": 1,
             "depth": 6.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 39.4,
+            "count": 5,
+            "pitch": 2.2,
+            "size": 1.1,
+            "depth": 2.1
+          },
+          {
+            "side": "top",
+            "type": "tray",
+            "at": 16.5,
+            "size": 15.5,
+            "tall": 1.9,
+            "depth": 2.1
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 16.6,
+            "size": 0.8,
+            "depth": 6.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 46,
+            "size": 1,
+            "depth": 6.8
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 28,
+            "size": 0.8,
+            "depth": 2.1
           }
         ],
         "rearCamera": "bar",
@@ -200,6 +323,50 @@
           "side": "left",
           "radius": 1.6,
           "out": 1.2
+        },
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 7,
+              "y": 5.6,
+              "w": 21,
+              "h": 51,
+              "r": 10.5,
+              "rise": 1.7,
+              "base": {
+                "x": 6.5,
+                "y": 5.1,
+                "w": 22,
+                "h": 52,
+                "r": 11
+              }
+            }
+          ],
+          "lenses": [
+            {
+              "x": 17.5,
+              "y": 16.1,
+              "r": 6.9,
+              "rise": 2.9
+            },
+            {
+              "x": 17.5,
+              "y": 31.1,
+              "r": 6.9,
+              "rise": 2.9
+            },
+            {
+              "x": 17.5,
+              "y": 46.1,
+              "r": 6.9,
+              "rise": 2.9
+            }
+          ],
+          "flash": {
+            "x": 33,
+            "y": 23.4,
+            "r": 1.9
+          }
         }
       },
       "screens": [
@@ -289,7 +456,7 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 120,
+            "at": 30.6,
             "count": 5,
             "pitch": 2.2,
             "size": 1.1
@@ -297,9 +464,42 @@
           {
             "side": "bottom",
             "type": "hole",
-            "at": 95.5,
+            "at": 118,
             "count": 1,
             "size": 1
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 23.4,
+            "count": 5,
+            "pitch": 2.2,
+            "size": 1.1
+          },
+          {
+            "side": "top",
+            "type": "tray",
+            "at": 55.1,
+            "size": 15.5,
+            "tall": 1.9
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 88.2,
+            "size": 0.8
+          },
+          {
+            "side": "top",
+            "type": "hole",
+            "at": 117.6,
+            "size": 1
+          },
+          {
+            "side": "bottom",
+            "type": "hole",
+            "at": 10.3,
+            "size": 0.8
           }
         ],
         "rearCamera": "bar",
@@ -314,6 +514,50 @@
           "axis": "vertical",
           "at": 71.6,
           "angle": 128
+        },
+        "rearLayout": {
+          "islands": [
+            {
+              "x": 7,
+              "y": 5.6,
+              "w": 21,
+              "h": 51,
+              "r": 10.5,
+              "rise": 1.7,
+              "base": {
+                "x": 6.5,
+                "y": 5.1,
+                "w": 22,
+                "h": 52,
+                "r": 11
+              }
+            }
+          ],
+          "lenses": [
+            {
+              "x": 17.5,
+              "y": 16.1,
+              "r": 6.9,
+              "rise": 2.9
+            },
+            {
+              "x": 17.5,
+              "y": 31.1,
+              "r": 6.9,
+              "rise": 2.9
+            },
+            {
+              "x": 17.5,
+              "y": 46.1,
+              "r": 6.9,
+              "rise": 2.9
+            }
+          ],
+          "flash": {
+            "x": 33,
+            "y": 23.4,
+            "r": 1.9
+          }
         }
       },
       "screens": [
@@ -396,6 +640,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-fold.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/phone-fold.json in the source repository. It is not a model of that product."
   }
 }

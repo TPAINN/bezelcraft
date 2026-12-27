@@ -1,0 +1,20 @@
+{
+  "name": "bezelcraft",
+  "version": "0.2.0",
+  "description": "Put screenshots of an app or website into realistic phone, tablet, laptop, monitor and watch mockups, rendered on your computer.",
+  "author": { "name": "Bezelcraft contributors" },
+  "license": "MIT",
+  "keywords": ["mockup", "device-frame", "screenshot", "readme", "design"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bezelcraft",
+    "shortDescription": "Device mockups from screenshots",
+    "longDescription": "Put screenshots of an app or website into realistic phone, tablet, laptop, monitor and watch mockups, rendered on your computer.",
+    "developerName": "Bezelcraft contributors",
+    "category": "Design",
+    "brandColor": "#2B3A9B",
+    "composerIcon": "./media/brand/avatar.png",
+    "logo": "./media/brand/avatar.png",
+    "defaultPrompt": ["Capture my home page and make a hero image for the README"]
+  }
+}

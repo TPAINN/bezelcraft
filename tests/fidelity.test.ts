@@ -10,7 +10,7 @@ import { describe, test } from 'node:test';
 import { Document, NodeIO, type Accessor, type Node } from '@gltf-transform/core';
 import { compareDevice, difference, limitFor } from '../scripts/measure/compare.mjs';
 import { extent, load } from '../scripts/measure/model.mjs';
-import { accuracy } from '../scripts/measure/status.mjs';
+import { SIDES, accuracy } from '../scripts/measure/status.mjs';
 import { cleaned, repo } from './helpers.ts';
 
 type Check = { id: string; status: string; tolerance: number; pass: boolean; got?: number; want?: number | string; off?: number };
@@ -63,6 +63,32 @@ describe('reference records', () => {
         if (v.status === 'published' && v.min === undefined) assert.ok(v.tolerance! <= limitFor(d), `${name}: ${v.tolerance} mm is too generous`);
         if (key !== 'hinge.angle' && v.status !== 'published' && v.tolerance! > limitFor(d)) assert.ok(v.note, `${name}: a wide tolerance needs its reason`);
       }
+    }
+  });
+
+  test('every side of every device says what a source shows, or that nobody knows', async () => {
+    type Side = { status: string; sources: string[]; shows?: string; ours?: string; unknown?: string };
+    assert.deepEqual(SIDES, ['front', 'back', 'left', 'right', 'top', 'bottom']);
+    for (const d of physical) {
+      const r = await json(`references/devices/${d.id}.json`);
+      assert.deepEqual(Object.keys(r.sides ?? {}).sort(), [...SIDES].sort(), `${d.id}: needs exactly the six sides`);
+      const known = new Set(r.sources.map((s: { id: string }) => s.id));
+      assert.equal(known.size, r.sources.length, `${d.id}: two sources share an id`);
+      for (const [side, v] of Object.entries<Side>(r.sides)) {
+        const name = `${d.id} ${side}`;
+        assert.ok(['confirmed', 'estimated', 'unknown'].includes(v.status), `${name}: status ${v.status}`);
+        assert.deepEqual(Object.keys(v).filter((k) => !['status', 'sources', 'shows', 'ours', 'unknown'].includes(k)), [], name);
+        for (const k of ['shows', 'ours', 'unknown'] as const) if (k in v) assert.match(v[k]!, /^[A-Z][^|\n]+\.$/, `${name}: ${k} must be one line of plain sentences`);
+        assert.deepEqual(v.sources.filter((s) => !known.has(s)), [], `${name}: source is not in the list`);
+        // A side may only be called known with a source, and an open one must say what is missing.
+        if (v.status === 'unknown') assert.ok(!v.shows && !v.sources.length, `${name}: unknown, but it names a source`);
+        else assert.ok(v.shows && v.sources.length, `${name}: ${v.status} without a source or without what it shows`);
+        if (v.status !== 'confirmed') assert.ok(v.unknown, `${name}: say what is still open`);
+        // Drawings may not be republished, so no size from them may slip into the text.
+        assert.doesNotMatch([v.shows, v.ours, v.unknown].join(' '), /\d\s?mm\b/, `${name}: sizes belong under poses, with a source`);
+      }
+      const { evidence } = accuracy(repo).find((x) => x.id === d.id)!;
+      assert.deepEqual(evidence, Object.fromEntries(SIDES.map((s) => [s, r.sides[s].status])), d.id);
     }
   });
 

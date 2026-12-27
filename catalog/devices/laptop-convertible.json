@@ -46,34 +46,53 @@
           {
             "side": "left",
             "type": "hdmi",
-            "at": 26
+            "at": 23
           },
           {
             "side": "left",
             "type": "usb-c",
-            "at": 47
+            "at": 43
           },
           {
             "side": "left",
-            "type": "usb-c",
-            "at": 62
+            "type": "jack",
+            "at": 60
           },
           {
             "side": "right",
             "type": "usb-a",
-            "at": 28
+            "at": 23
           },
           {
             "side": "right",
-            "type": "jack",
-            "at": 46
+            "type": "usb-c",
+            "at": 42
           },
           {
             "side": "right",
             "type": "card",
-            "at": 62,
+            "at": 61,
             "size": 12.5,
             "tall": 1.6
+          },
+          {
+            "side": "left",
+            "type": "light",
+            "at": 50,
+            "size": 0.9
+          },
+          {
+            "side": "right",
+            "type": "button",
+            "at": 82,
+            "size": 9,
+            "tall": 2.2
+          },
+          {
+            "side": "right",
+            "type": "light",
+            "at": 89,
+            "size": 0.9
           }
         ],
         "hinge": 112
@@ -139,34 +158,53 @@
           {
             "side": "left",
             "type": "hdmi",
-            "at": 26
+            "at": 23
           },
           {
             "side": "left",
             "type": "usb-c",
-            "at": 47
+            "at": 43
           },
           {
             "side": "left",
-            "type": "usb-c",
-            "at": 62
+            "type": "jack",
+            "at": 60
           },
           {
             "side": "right",
             "type": "usb-a",
-            "at": 28
+            "at": 23
           },
           {
             "side": "right",
-            "type": "jack",
-            "at": 46
+            "type": "usb-c",
+            "at": 42
           },
           {
             "side": "right",
             "type": "card",
-            "at": 62,
+            "at": 61,
             "size": 12.5,
             "tall": 1.6
+          },
+          {
+            "side": "left",
+            "type": "light",
+            "at": 50,
+            "size": 0.9
+          },
+          {
+            "side": "right",
+            "type": "button",
+            "at": 82,
+            "size": 9,
+            "tall": 2.2
+          },
+          {
+            "side": "right",
+            "type": "light",
+            "at": 89,
+            "size": 0.9
           }
         ],
         "hinge": 306
@@ -252,6 +290,6 @@
     ],
     "upstream": [],
     "attributionRequired": false,
-    "dimensionBasis": "Original, unbranded design. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-convertible.json in the source repository. It is not a model of that product."
+    "dimensionBasis": "Unbranded, drawn from scratch. Size, screen and edges are measured against a published product of the same class; the sources, the tolerances and what is only estimated are listed in references/devices/laptop-convertible.json in the source repository. It is not a model of that product."
   }
 }

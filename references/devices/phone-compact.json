@@ -63,10 +63,53 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A screen up to the border, a notch with the camera and sensors, and a receiver slot at the upper edge.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "Two cameras set diagonally in a square housing, with a flash and a microphone hole.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "A ring switch, two volume buttons, and a SIM tray lower down.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "One long side button.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "top": {
+      "status": "confirmed",
+      "shows": "A plain edge without buttons or openings.",
+      "sources": [
+        "drawing"
+      ]
+    },
+    "bottom": {
+      "status": "confirmed",
+      "shows": "A Lightning port in the middle, a screw on each side of it, two round holes on the left and four on the right.",
+      "sources": [
+        "drawing",
+        "specs"
+      ]
+    }
+  },
   "unknown": [],
   "different": [
-    "The arrangement and housing of the rear cameras are our own design. Only lens size and total height follow the benchmark.",
-    "The camera in the screen is a round hole in the corner, not a notch.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

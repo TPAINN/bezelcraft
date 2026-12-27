@@ -21,6 +21,20 @@
       "title": "Photos on the product pages",
       "url": "https://store.google.com/us/product/pixel_watch_4_specs?hl=en-US",
       "opened": "2026-12-26"
+    },
+    {
+      "id": "handson",
+      "kind": "review",
+      "title": "Hands-on with the Pixel Watch 4, GSMArena",
+      "url": "https://www.gsmarena.com/google_pixel_watch_4_handson_review-news-70601.php",
+      "opened": "2026-12-26"
+    },
+    {
+      "id": "review",
+      "kind": "review",
+      "title": "Review of the Pixel Watch 4, Android Central",
+      "url": "https://www.androidcentral.com/wearables/google-pixel-watch-4",
+      "opened": "2026-12-26"
     }
   ],
   "poses": {
@@ -46,12 +60,65 @@
       }
     }
   },
+  "sides": {
+    "front": {
+      "status": "confirmed",
+      "shows": "A round, domed screen that runs into the case, with a black ring around the lit area.",
+      "sources": [
+        "photos"
+      ]
+    },
+    "back": {
+      "status": "confirmed",
+      "shows": "A glass dome with a round sensor in the middle and metal contacts around it.",
+      "sources": [
+        "handson"
+      ],
+      "ours": "Sizes and places in the dome are our estimate."
+    },
+    "left": {
+      "status": "confirmed",
+      "shows": "Two small gold charging contacts and openings in the case.",
+      "sources": [
+        "handson",
+        "review"
+      ],
+      "ours": "Sizes and places are our estimate.",
+      "unknown": "What each opening is for."
+    },
+    "right": {
+      "status": "confirmed",
+      "shows": "A crown in the middle, one button above it, and a small hole near them.",
+      "sources": [
+        "handson"
+      ],
+      "unknown": "The sizes and distances are not published."
+    },
+    "top": {
+      "status": "estimated",
+      "shows": "The strap runs straight into the case.",
+      "sources": [
+        "handson"
+      ],
+      "ours": "Strap and joint are our own.",
+      "unknown": "The joint without a strap is not shown."
+    },
+    "bottom": {
+      "status": "estimated",
+      "shows": "The strap runs straight into the case.",
+      "sources": [
+        "handson"
+      ],
+      "ours": "Strap and joint are our own.",
+      "unknown": "The joint without a strap is not shown."
+    }
+  },
   "unknown": [
     "The diameter of the lit area is not published. 32.4 mm is our estimate from photos.",
     "Height of the glass dome, crown size and strap width are not published."
   ],
   "different": [
-    "Lugs and a stitched strap instead of a hidden band connection.",
+    "Sizes and places of the parts in the sensor dome are estimated from photos.",
     "No logo, wordmark, regulatory text or colour name is reproduced."
   ]
 }

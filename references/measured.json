@@ -4,7 +4,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "3fbac122d95ff7c026433669e89cca3e338bdbee1697d57607b4447f8ce8b8a9",
+    "sha256": "9950b34bd075a730d8fbe4d616e57917aaba71d5e1032e3492f866968d14a70a",
     "checks": [
      {
       "id": "body.width",
@@ -27,18 +27,18 @@
      {
       "id": "stand.depth",
       "status": "published",
-      "got": 146.987,
+      "got": 147,
       "want": 147,
-      "off": 0.013,
+      "off": 0,
       "tolerance": 0.5,
       "pass": true
      },
      {
       "id": "stand.width",
       "status": "published",
-      "got": 129.999,
+      "got": 130.501,
       "want": 130,
-      "off": 0.001,
+      "off": 0.501,
       "tolerance": 0.5,
       "pass": true
      },
@@ -80,9 +80,9 @@
      {
       "id": "same.lod1",
       "status": "own files",
-      "got": 0.063,
+      "got": 0,
       "want": 0,
-      "off": 0.063,
+      "off": 0,
       "tolerance": 0.5,
       "pass": true
      },
@@ -107,8 +107,8 @@
     ],
     "alsoMeasured": {
      "body.height": 383,
-     "head.depth": 22.72,
-     "overall.depth": 146.99,
+     "head.depth": 14.82,
+     "overall.depth": 147,
      "screen.left": 12.5,
      "screen.top": 12.5,
      "screen.bottom": 76.87
@@ -121,7 +121,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "a8d7a6417393e607cdce24b98b2f7894d0e7a87e599b31ec02237c2803d8a34a",
+    "sha256": "7e78ad37217733498afbca8793fa0aabba5f3cbc24878117de1e961ece8c2181",
     "checks": [
      {
       "id": "body.width",
@@ -221,9 +221,7 @@
      "overall.depth": 9.45,
      "overall.width": 144.6,
      "overall.height": 161,
-     "camera.height": 0.45,
-     "usb.width": 8.9,
-     "usb.height": 3.1
+     "camera.height": 0.45
     }
    }
   }
@@ -233,7 +231,7 @@
   "poses": {
    "laptop": {
     "model": "laptop.lod0.glb",
-    "sha256": "0565ad79e7f6440eb80134bec18f53887d53357f57409d9aa40034f05c972bc9",
+    "sha256": "651c77065e1e10f7740fed0eca670d016ccd6569bedb8ee78b822ce20a581908",
     "checks": [
      {
       "id": "base.width",
@@ -309,9 +307,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.028,
+      "got": 0.036,
       "want": 0,
-      "off": 0.028,
+      "off": 0.036,
       "tolerance": 0.5,
       "pass": true
      },
@@ -340,7 +338,7 @@
    },
    "tent": {
     "model": "tent.lod0.glb",
-    "sha256": "d0c13bc61626d230f77cb3b24d730da01910e4f6f801e1112ee9e65b778be73a",
+    "sha256": "870755a930f20e07ba5d238adf2b4fe1b54ff9705bb9f496d0ed2169af242564",
     "checks": [
      {
       "id": "base.width",
@@ -416,9 +414,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.102,
+      "got": 0.091,
       "want": 0,
-      "off": 0.102,
+      "off": 0.091,
       "tolerance": 0.5,
       "pass": true
      },
@@ -452,7 +450,7 @@
   "poses": {
    "open": {
     "model": "lod0.glb",
-    "sha256": "7a957155165cac041336ae5704e28030f0ef8c075d5cef51148b95675323eded",
+    "sha256": "1a3e2421e0bd6e4904fb5a12ae0428a6ae13e392f507bcc9dec47f31f88fa228",
     "checks": [
      {
       "id": "base.width",
@@ -528,9 +526,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.026,
+      "got": 0.042,
       "want": 0,
-      "off": 0.026,
+      "off": 0.042,
       "tolerance": 0.5,
       "pass": true
      },
@@ -564,7 +562,7 @@
   "poses": {
    "open": {
     "model": "lod0.glb",
-    "sha256": "f90ec4cf7a3117531da731e02c3f68db44db6835220b41245c54fe10a1f7dd76",
+    "sha256": "c60c51049997768b5bf347865d6706fba09f58af311828a94740d98a96c83915",
     "checks": [
      {
       "id": "base.width",
@@ -640,9 +638,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.047,
+      "got": 0.046,
       "want": 0,
-      "off": 0.047,
+      "off": 0.046,
       "tolerance": 0.5,
       "pass": true
      },
@@ -676,7 +674,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "2fe8f2a48c2f3796bcab8e592f351e36df6bc6392d7bcc864ecbe758db62fba8",
+    "sha256": "b307430024b7a44c2770f4af5aea1900aa407a64430e4b0591553e6427d66273",
     "checks": [
      {
       "id": "body.width",
@@ -699,9 +697,9 @@
      {
       "id": "head.depth",
       "status": "published",
-      "got": 55.619,
+      "got": 55.599,
       "want": 55.6,
-      "off": 0.019,
+      "off": 0.001,
       "tolerance": 0.5,
       "pass": true
      },
@@ -726,7 +724,7 @@
      {
       "id": "overall.height",
       "status": "published",
-      "got": 478.51,
+      "got": 478.54,
       "want": "385.68-535.68",
       "off": 0,
       "tolerance": 0,
@@ -788,18 +786,18 @@
      {
       "id": "same.lod1",
       "status": "own files",
-      "got": 0,
+      "got": 0.031,
       "want": 0,
-      "off": 0,
+      "off": 0.031,
       "tolerance": 0.5,
       "pass": true
      },
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.03,
+      "got": 0.029,
       "want": 0,
-      "off": 0.03,
+      "off": 0.029,
       "tolerance": 0.5,
       "pass": true
      },
@@ -827,7 +825,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "2a648e02f05f452d968b6621f16f85c5bc8693da64b67719d9d2bd0402f43a49",
+    "sha256": "52a433b50fd278833330d1afc8bfb4603a65b8fbb772a7ed7918300a60403d9a",
     "checks": [
      {
       "id": "body.width",
@@ -850,9 +848,9 @@
      {
       "id": "head.depth",
       "status": "published",
-      "got": 104.988,
+      "got": 104.968,
       "want": 105.08,
-      "off": 0.092,
+      "off": 0.112,
       "tolerance": 0.5,
       "pass": true
      },
@@ -868,7 +866,7 @@
      {
       "id": "overall.height",
       "status": "published",
-      "got": 477.15,
+      "got": 477.18,
       "want": "392.83-542.83",
       "off": 0,
       "tolerance": 0,
@@ -920,6 +918,33 @@
       "pass": true
      },
      {
+      "id": "stand.width",
+      "status": "published",
+      "got": 363.001,
+      "want": 363,
+      "off": 0.001,
+      "tolerance": 0.5,
+      "pass": true
+     },
+     {
+      "id": "screen.top",
+      "status": "published",
+      "got": 10.45,
+      "want": 10.45,
+      "off": 0,
+      "tolerance": 0.5,
+      "pass": true
+     },
+     {
+      "id": "screen.bottom",
+      "status": "published",
+      "got": 13.9,
+      "want": 13.9,
+      "off": 0,
+      "tolerance": 0.5,
+      "pass": true
+     },
+     {
       "id": "screen.aspect",
       "status": "percent",
       "got": 2.389,
@@ -939,9 +964,9 @@
      {
       "id": "same.lod1",
       "status": "own files",
-      "got": 0.029,
+      "got": 0.031,
       "want": 0,
-      "off": 0.029,
+      "off": 0.031,
       "tolerance": 0.5,
       "pass": true
      },
@@ -966,11 +991,8 @@
     ],
     "alsoMeasured": {
      "screen.width": 799.8,
-     "stand.width": 300,
      "stand.depth": 240.43,
-     "screen.left": 9.68,
-     "screen.top": 9,
-     "screen.bottom": 15.35
+     "screen.left": 9.68
     }
    }
   }
@@ -980,7 +1002,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "f89997bd00f1e3fc63d72ec62f03220e319d14f9dccd7393d358ec23bd625947",
+    "sha256": "f2323b0cdf7ac2883e681c17698f0de9698e21cd40d24f2cb3f0eb38a22e31bc",
     "checks": [
      {
       "id": "body.width",
@@ -1262,7 +1284,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "d93958f44ca9f3439450defabacbbfdf93a8ec517ebf6596e27de40ad6a60897",
+    "sha256": "30b2435f15ab016cb198c7f6c2e53c9551fff8aab27d764408e49691c05b25cc",
     "checks": [
      {
       "id": "body.width",
@@ -1503,18 +1525,18 @@
      {
       "id": "same.lod1",
       "status": "own files",
-      "got": 0,
+      "got": 0.002,
       "want": 0,
-      "off": 0,
+      "off": 0.002,
       "tolerance": 0.1,
       "pass": true
      },
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.008,
+      "got": 0.007,
       "want": 0,
-      "off": 0.008,
+      "off": 0.007,
       "tolerance": 0.1,
       "pass": true
      },
@@ -1544,7 +1566,7 @@
   "poses": {
    "open": {
     "model": "open.lod0.glb",
-    "sha256": "0a59b19ac1512e268bd8a7a0ace69493812830ac9a611a2949a0693ea55a0e4a",
+    "sha256": "5fc893d72d14892941b90af184542f8894025f6fce6e6f18c053672bc488e403",
     "checks": [
      {
       "id": "body.width",
@@ -1653,7 +1675,7 @@
    },
    "closed": {
     "model": "closed.lod0.glb",
-    "sha256": "f1bcf297705e4ec139f821c0681110820314fc1f6d1254193ff2e70a44b816fb",
+    "sha256": "8a8608fe631f43aff50e47fead5ea7aa170f4e4853c64afa8b0aae35b42fb311",
     "checks": [
      {
       "id": "overall.width",
@@ -1752,7 +1774,7 @@
    },
    "half": {
     "model": "half.lod0.glb",
-    "sha256": "b56cd4961f16d5b8dfef940a047a20ae641c0c99cbc27560207436b84c457ccb",
+    "sha256": "4fdf8dac823402440560c65fd5b28536bd0c339935603b7b6b875bd5831032d1",
     "checks": [
      {
       "id": "body.width",
@@ -1847,7 +1869,7 @@
   "poses": {
    "open": {
     "model": "open.lod0.glb",
-    "sha256": "ffd0f781edbd73eb37cf8f0df109a4789bbcaa0a50369f63aab6eaa3dfc8c80e",
+    "sha256": "26d0cc06e09a771d253f43ebcc110e3973f533d4c9eb9caca870796899667020",
     "checks": [
      {
       "id": "body.width",
@@ -1923,9 +1945,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.005,
+      "got": 0.006,
       "want": 0,
-      "off": 0.005,
+      "off": 0.006,
       "tolerance": 0.1,
       "pass": true
      },
@@ -1949,14 +1971,14 @@
      "overall.height": 158.4,
      "button.depth": 2.1,
      "camera.height": 2.9,
-     "camera.lens": 11.2,
+     "camera.lens": 13.8,
      "usb.width": 8.9,
      "usb.height": 2.6
     }
    },
    "closed": {
     "model": "closed.lod0.glb",
-    "sha256": "b3b23bdd6850a3c18d32540521b3251f66d80827ddffa1b1aba2582a1131c596",
+    "sha256": "d4c96641f53ad484c75fab27900440f3f1f2a3dd40f7a670919c8396f22154d4",
     "checks": [
      {
       "id": "overall.width",
@@ -2049,14 +2071,14 @@
      "overall.depth": 11.81,
      "button.depth": 6.8,
      "camera.height": 2.9,
-     "camera.lens": 11.2,
+     "camera.lens": 13.8,
      "usb.width": 8.9,
      "usb.height": 2.6
     }
    },
    "book": {
     "model": "book.lod0.glb",
-    "sha256": "3e9ae7ddf27421a00e830bba7ea7a48f44f1abbdc3283cdb2919a89a377106f0",
+    "sha256": "86d6bd5710c26e2a6d6e6aef9c681ad1eabaf8550cb124f93551b6021c345a21",
     "checks": [
      {
       "id": "body.height",
@@ -2123,9 +2145,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.013,
+      "got": 0.011,
       "want": 0,
-      "off": 0.013,
+      "off": 0.011,
       "tolerance": 0.1,
       "pass": true
      },
@@ -2147,11 +2169,11 @@
   }
  },
  "phone-max": {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "6290813ce9f2dd0b752df813b83a067def2534d46c2c178a443d21bf64320461",
+    "sha256": "f13e0b2bb0ce51602afd25c5e1921d53886ae115a2b128579f9e911786626c28",
     "checks": [
      {
       "id": "body.width",
@@ -2433,7 +2455,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "3fd0029b10243341538624bf5eb9a2dcc6abb42b9604df8e77326600858c541f",
+    "sha256": "d2c504876b5ab3f81813d9ec3c0b670d007bc33799d531531340ef57e163daa1",
     "checks": [
      {
       "id": "body.width",
@@ -2715,7 +2737,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "7be15b366a840097e4fbf98eff151bf09c6a4ce4ebc2278649632fb5331a28b5",
+    "sha256": "03fecdfde78f0a1052ed22c67d2079846dce8db22d81b1f85f4b30a63f65b303",
     "checks": [
      {
       "id": "body.width",
@@ -2997,7 +3019,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "8ad8a09d7067dfee7b00b96be9ee7ec18cbfc85b92674b8a6e93d210e87d321c",
+    "sha256": "b7ef3b1abab8de8fe82b15f31d7432360b0d1d49715629ebb057ba7424b4c940",
     "checks": [
      {
       "id": "body.width",
@@ -3227,7 +3249,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "c12787efd40d7000d84b2e9a547af94166c95561fb79f04a37bd3b0e931a07a3",
+    "sha256": "dc64c52161c8eb3ee508091973178905b55d2d74dd5e81f8c63d5a42d40a639e",
     "checks": [
      {
       "id": "body.width",
@@ -3382,7 +3404,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "9398c0a11a49ff51d97351e25751eff465bdb949d8f4be3251934c10ded9c4d9",
+    "sha256": "79bc7ba9270584148f07daca278826092fd90973c29cc3d301675bf8d89a4a2d",
     "checks": [
      {
       "id": "body.width",
@@ -3758,7 +3780,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "b415fa9e12dbadf5929bef5d6ef19a61e1169be6bda787214a53cf832ce408bc",
+    "sha256": "6144810895f8f4c3252a86a0751d64f70dbff6552d700402c40e3fcc669d49ed",
     "checks": [
      {
       "id": "body.width",
@@ -3829,7 +3851,7 @@
      "body.depth": 11.4,
      "screen.left": 4.3,
      "screen.top": 4.3,
-     "dome.width": 26,
+     "dome.width": 31.2,
      "crown.diameter": 6.8,
      "crown.above": 0,
      "crown.proud": 2
@@ -3842,7 +3864,7 @@
   "poses": {
    "front": {
     "model": "lod0.glb",
-    "sha256": "f72d1a4f4895cf9ea87d3b53eb3133dc4f6e4edfd8aa4fa38f5c6db19d31b430",
+    "sha256": "e8395143e44b84cb92ab561054e9197be960015f597855411f62a6a6aa7587e3",
     "checks": [
      {
       "id": "body.height",

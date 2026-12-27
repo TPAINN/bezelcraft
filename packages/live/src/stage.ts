@@ -20,6 +20,8 @@ export interface FinishColors {
   metallic: number;
   roughness: number;
   accent?: string | undefined;
+  /** Glass on the back when its colour differs from the metal around it. */
+  back?: string | undefined;
 }
 export interface View {
   yaw: number;
@@ -40,11 +42,12 @@ const DARK = (hex: string) => [1, 3, 5].reduce((n, i) => n + parseInt(hex.slice(
 /** A small light studio: broad overhead softbox, two strips and a dim room. */
 function studioEnvironment(renderer: WebGLRenderer): Texture {
   const room = new Scene();
-  // Darker towards the floor, so flat metal such as a laptop lid shows a falloff.
+  // Darkest just under eye level. The floor throws light back, as a table does, so the back of a dark device keeps its shape.
   const box = new BoxGeometry(20, 12, 20, 1, 6, 1);
   const y = box.getAttribute('position');
   const shades = new Float32Array(y.count * 3);
-  for (let i = 0; i < y.count; i++) shades.fill(0.3 + 0.3 * ((y.getY(i) + 6) / 12), i * 3, i * 3 + 3);
+  const shade = (t: number) => 0.3 + 0.3 * t + 0.75 * Math.max(0, 1 - t / 0.42) ** 1.5;
+  for (let i = 0; i < y.count; i++) shades.fill(shade((y.getY(i) + 6) / 12), i * 3, i * 3 + 3);
   box.setAttribute('color', new BufferAttribute(shades, 3));
   const walls = new Mesh(box, new MeshBasicMaterial({ vertexColors: true, side: BackSide }));
   room.add(walls);
@@ -147,7 +150,7 @@ export class Stage {
       } else if (m.name === 'BZ_Edge') {
         m.color.copy(DARK(f.body) ? mix(f.body, f.light, 0.55) : new Color(f.light));
         m.metalness = f.metallic;
-      } else if (m.name === 'BZ_Back') m.color.copy(mix(f.body, f.shade, 0.28));
+      } else if (m.name === 'BZ_Back') m.color.copy(f.back ? new Color(f.back) : mix(f.body, f.shade, 0.28));
       else if (m.name === 'BZ_Band') m.color.copy(mix(f.body, f.shade, 0.55));
       else if (m.name === 'BZ_Glass') {
         m.color.set(f.bezel);
@@ -156,6 +159,9 @@ export class Stage {
         m.envMapIntensity = 0.42;
         m.needsUpdate = true;
       }
+      // White parts would lose their rings in this bright room.
+      else if (m.name === 'BZ_Flash') { m.color.set('#8f9196'); m.envMapIntensity = 0.5; }
+      else if (m.name === 'BZ_Led') { m.color.set('#b3a77f'); m.envMapIntensity = 0.5; }
       else if (m.name === 'BZ_Strap' && f.accent) m.color.set(f.accent);
       else if (m.name.startsWith('BZ_Trackpad')) m.color.set(f.body);
     });
@@ -261,7 +267,7 @@ export class Stage {
     const up = new Vector3().setFromMatrixColumn(this.camera.matrixWorld, 1);
     const r = this.#radius;
     this.#sheen.position.copy(this.#center).addScaledVector(dir, 1.25 * r).addScaledVector(up, 0.95 * r).addScaledVector(right, 0.35 * r);
-    this.#sheen.intensity = 7 * r * r * Math.min(1, Math.max(0, -dir.z * 1.6));
+    this.#sheen.intensity = 10 * r * r * Math.min(1, Math.max(0, -dir.z * 1.6));
   }
 
   render(width: number, height: number, shadow = 0.5): void {

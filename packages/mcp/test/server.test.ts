@@ -116,6 +116,7 @@ describe('MCP server over stdio', () => {
     const [a, b] = [await ask('list', 'fold', '--pose', 'book', '--aspect', '1968x2184', '--limit', '10'), (await call('search_assets', { query: 'fold', pose: 'book', aspect: '1968x2184' })).structuredContent];
     assert.deepEqual(a, { ok: true, ...b });
     assert.equal(a.items.length, 1);
+    assert.deepEqual(await ask('list', 'iphone', '--limit', '10'), { ok: true, ...(await call('search_assets', { query: 'iphone' })).structuredContent });
     assert.deepEqual(await ask('describe', 'phone-fold'), { ok: true, ...(await call('inspect_asset', { id: 'phone-fold' })).structuredContent });
     const { items: credits, required } = (await call('get_credits', { devices: ['phone-slim'] })).structuredContent;
     assert.deepEqual([credits.length, credits[0].license, required], [1, 'CC0-1.0', false]);
