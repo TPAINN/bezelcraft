@@ -1,87 +1,73 @@
 ---
 name: device-mockups
-description: Put screenshots of an app or website into realistic device mockups (phone, foldable, tablet, laptop, monitor, browser window, watch, e-reader, TV) and save them as PNG, WebP, JPEG, SVG or GLB, rendered on this computer. Use when someone asks for a device mockup, device frame, README hero, app store style shot, social card, or a product image made from a screenshot or a local page.
+description: Put screenshots of an app or website onto a realistic phone, laptop, tablet, foldable, monitor, browser window, watch, e-reader or TV. Use whenever a picture should show a screenshot on one device or several together, such as a mockup, device frame, README hero, app store shot, social card or product image.
 license: MIT
 compatibility: Needs Node.js 22.18 or newer. The optional 3D camera and page capture also need Chrome or Edge. Works offline once installed.
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ---
 
 # Bezelcraft
 
-Bezelcraft is a command-line tool. It works on local files and uploads nothing.
-
-## Before you start
-
-This skill has a launcher that finds the tool in the user's project or in the plugin. Run it from the user's project folder. `<skill>` is the folder of this file:
+A command-line tool that works on local files and uploads nothing. `bezelcraft` below stands for this launcher, run from the user's project folder. `<skill>` is the folder of this file:
 
 ```
-node "<skill>/scripts/bezelcraft.mjs" --version
+node "<skill>/scripts/bezelcraft.mjs" render --preset hero-phone --screen shot.png --out mockups/home.webp --save-recipe mockups/home.recipe.json
 ```
 
-Every command below is written as `bezelcraft ...`. Run each one through the launcher.
+That is a complete render. Pick the scene from the table, run it, look at the picture once, and report. Most requests need nothing else.
 
-If it answers `E_SETUP`, the dependencies are missing. The hint holds the one command that fetches them. Show it to the user and ask before you run it. Do not make a stand-in picture some other way.
+If the tool is not set up yet, it names the one command that fetches the dependencies. Show that to the user and ask before you run it. Do not make a stand-in picture some other way.
 
-Add `--json` to any command for one JSON object on stdout. On failure `ok` is `false` and `error` has `code`, `message` and usually `hint`. Follow the hint.
+Read the plain output: it has every size, note, error and hint. `--json` is for scripts and up to 18 times longer.
 
-## Workflow
+## Scenes
 
-1. **Get a screenshot at the right size.** Ask which device the user wants, or pick one that fits the product. See its viewport:
-
-   ```
-   bezelcraft describe phone-slim --json
-   ```
-
-   Use `poses[].screens[].capture`. If the user already has a screenshot, use that, and find a device it fits: `bezelcraft search --aspect 1170x2532`. Search also takes words (`iphone`, `android` and `dynamic island` find the closest unbranded design), `--category` and `--pose`. For a page running on this computer (needs `bezelcraft-live`):
-
-   ```
-   bezelcraft capture --url http://localhost:3000 --device phone-slim --out shots/home.png
-   ```
-
-2. **Choose a scene.** `bezelcraft presets` lists them. `bezelcraft describe <scene>` shows its screens, the size each one wants and the exact command.
-   - `flat` scenes are vector drawings. They take many devices, any size, and can export SVG.
-   - `studio` scenes are 3D models rendered in advance with real light and shadow. Camera and devices are fixed.
-
-3. **Render, and save a recipe** so the image can be made again after the app changes:
-
-   ```
-   bezelcraft render --preset graphite --device phone-slim --screen shots/home.png --out mockups/home.webp --save-recipe mockups/home.recipe.json --json
-   ```
-
-   Use `.webp` for a README or a web page: a studio picture is about 50 KB, and 1 MB as `.png`.
-
-   For several screens, name each slot: `--screen laptop=a.png --screen tablet=b.png --screen phone=c.png`.
-
-   For a folder of screenshots, one picture each: `bezelcraft batch --screens shots --device phone-slim --out-dir mockups`. Repeat `--device` to get every screenshot on each device.
-
-4. **Look at the image.** Open the file and check it. Read `warnings` in the result: they report heavy cropping and enlarged screenshots.
-
-5. **Report** the output path, its size, and any warning. If `credits.required` is true, give the user the credits file. Devices that ship with Bezelcraft are CC0 and need no credit.
-
-## Choosing well
-
-| The user wants | Use |
+| The user wants | Arguments |
 |---|---|
-| One phone on a plain page | `--preset front` or `isolated` (transparent) |
-| A README or landing page hero | `--preset trio` (laptop, tablet, phone), `workspace` (desktop computer, tablet, phone) or `browser-hero --text "..."` |
-| A laptop and a phone together | `--preset laptop-phone` |
-| A phone at an angle | `--preset hero-phone`, or `landscape-phone` on its side |
-| Folding phones | `--preset foldables`, or `live --device phone-fold --pose book` |
-| A watch app | `--preset watches` |
-| A dark interface | `--preset graphite`, or `--finish silver` on a dark background |
-| A social post | `--preset story-phone`, `social-card --text "..."` or `--size story` |
-| A diagram-ready or editable file | `--out file.svg` with a flat scene |
-| An angle no preset has | `bezelcraft live --yaw -30 --pitch 12` |
+| A phone, for a README or a page | `--preset hero-phone --screen a.png` |
+| Any one device, straight on | `--preset front --device phone-slim --screen a.png`, or `--preset isolated` for a transparent background |
+| A laptop and a phone next to each other | `--preset laptop-phone --screen laptop=a.png --screen phone=b.png` |
+| A README or landing page hero | `--preset trio --screen laptop=a.png --screen tablet=b.png --screen phone=c.png` |
+| Every screen size | `--preset workspace --screen desktop=a.png --screen tablet=b.png --screen phone=c.png` |
+| A website in a browser | `--preset browser-hero --screen a.png --text "Headline"` |
+| A phone on its side | `--preset landscape-phone --screen a.png` |
+| Folding phones | `--preset foldables --screen book=a.png --screen flip=b.png` |
+| A watch app | `--preset watches --screen round=a.png --screen square=b.png` |
+| A dark interface | `--preset graphite --device phone-slim --screen a.png` |
+| A social post | `--preset story-phone --screen a.png`, or `--preset social-card --screen a.png --text "Headline"` |
+| An angle no scene has | `bezelcraft live --device phone-slim --screen a.png --yaw -30 --pitch 12 --out b.png` |
 | A file for their own 3D scene | `bezelcraft fetch phone-slim --format glb --out assets` |
+| A folder of screenshots, one picture each | `bezelcraft batch --screens shots --device phone-slim --out-dir mockups` |
 
-More detail: [commands and options](references/commands.md), [recipes](references/recipes.md).
+`bezelcraft presets` lists all scenes, `bezelcraft list` all devices, `bezelcraft describe <id>` one of either.
+
+For a layout no scene offers, render each device with `--preset isolated` and join the pictures with a short Node.js script. The image library `sharp` is already there: `<skill>/../../node_modules/sharp` in the plugin, or `node_modules/sharp` in the project. Devices in a scene may overlap a little; that still counts as next to each other.
+
+## Options
+
+- `--bg transparent` or `--bg "#dfe6f2"`, `--finish silver`, `--size 1600x900`. All others: `bezelcraft render --help`.
+- `.webp` for a README or a web page: a 3D picture is about 50 KB, and 1 MB as `.png`. Scenes drawn flat can also be saved as `.svg`.
+- The output says `transparent background` when it is, so there is no need to test the file. The soft see-through shadow can look like a dark smudge in an image viewer and is right as it is. `--shadow 0` leaves it out.
+- To compare scenes, render with `--size 800`: small pictures cost fewer tokens to look at.
+- `--save-recipe` lets the image be made again after the app changes: [recipes](references/recipes.md).
+
+## Screenshots
+
+A `Note:` in the output means heavy cropping or an enlarged screenshot. Then find a device that fits, `bezelcraft search --aspect 1170x2532`, or capture again. Search also takes words: `iphone`, `android` and `dynamic island` find the closest unbranded design.
+
+With no screenshot yet, capture a page that runs on this computer at the size of the device (needs `bezelcraft-live`):
+
+```
+bezelcraft capture --url http://localhost:3000 --device phone-slim --out shots/home.png
+```
 
 ## Rules
 
-- Never stretch a screenshot. If the ratio is wrong, capture again at the right viewport, or use `--fit contain`. `--fit exact` fails instead of cropping.
-- Do not put real customer data, names, email addresses or keys in a mockup. If a screenshot shows any, tell the user and suggest demo data.
-- Devices are unbranded. Their size, layout and ports follow real hardware closely, and they are not official models of any product. Do not call one an iPhone, Galaxy or MacBook, and do not add a logo to it.
-- Keep every path inside the project. The tool refuses paths outside it; do not widen `--root` to get around that without asking.
-- Existing files are kept. Use `--overwrite` only when replacing the user's earlier output is what they asked for.
+- Report the path, the size and any note. If the output says `Credit required`, pass on the credits file.
+- Never stretch a screenshot. `--fit contain` adds a margin, `--fit exact` fails instead of cropping.
+- Keep real customer data, names, email addresses and keys out of mockups. If a screenshot shows any, tell the user and suggest demo data.
+- Devices are unbranded and not official models of any product. Do not call one an iPhone, Galaxy or MacBook, and do not add a logo.
+- Keep every path inside the project. Ask before widening `--root`.
+- Use `--overwrite` for your own drafts. Ask before replacing a picture the user already had.
 - Capturing a site that is not on this computer needs `--allow-origin <origin>`. Ask first.

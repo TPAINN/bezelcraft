@@ -41,9 +41,9 @@ Repeat it with `npm run build` and then `npm run benchmark`. The 3D camera is no
 
 | What | Size |
 |---|---|
-| The skill's main file | 5,145 characters |
+| The skill's main file | 5,152 characters |
 | All eight MCP tool descriptions | 12,216 characters of formatted JSON |
-| The answer to one render | About 800 characters for one screen, 1,800 for three |
+| The answer to one render | Under 100 characters as text. With `--json`, about 800 for one screen and 1,800 for three |
 
 ## The gallery
 

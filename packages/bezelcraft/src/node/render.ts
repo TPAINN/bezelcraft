@@ -29,7 +29,7 @@ export interface RenderOptions {
 }
 
 export interface RenderResult {
-  output: { path: string; width: number; height: number; format: Format; bytes: number; sha256: string };
+  output: { path: string; width: number; height: number; format: Format; bytes: number; sha256: string; transparent: boolean };
   renderer: 'flat' | 'studio';
   preset: string;
   devices: { slot: string; device: string; pose: string; finish: string; orientation: string }[];
@@ -163,7 +163,7 @@ export async function render(options: RenderOptions): Promise<RenderResult> {
   if (recipeTarget) await writeOutput(recipeTarget, `${JSON.stringify(await lockRecipe(recipe, preset, uses, size, base, path.dirname(recipeTarget)), null, 2)}\n`, overwrite);
 
   return {
-    output: { path: display(root, target), ...size, format, bytes: data.length, sha256: sha256(data) },
+    output: { path: display(root, target), ...size, format, bytes: data.length, sha256: sha256(data), transparent: !opaque },
     renderer: preset.renderer,
     preset: `${preset.id}@${preset.version}`,
     devices: uses.map((u) => ({ slot: u.slot, device: `${u.device.id}@${u.device.version}`, pose: u.pose, finish: u.finish, orientation: u.orientation })),

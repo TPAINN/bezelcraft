@@ -121,7 +121,7 @@ const commands: Record<string, Command> = {
       const save = str(v, 'save-recipe');
       const result = await render({ recipe, out, root: io.root, ...(loaded ? { base: loaded.base } : {}), overwrite: Boolean(v.overwrite), allowBlank: Boolean(v.blank), ...(save ? { saveRecipe: save } : {}), catalog, signal: io.signal });
       const text = [
-        `${result.output.path}  ${result.output.width}x${result.output.height}  ${kb(result.output.bytes)}  ${result.ms} ms`,
+        `${result.output.path}  ${result.output.width}x${result.output.height}  ${kb(result.output.bytes)}  ${result.output.transparent ? 'transparent background  ' : ''}${result.ms} ms`,
         ...(result.recipe ? [`Recipe: ${result.recipe}`] : []),
         ...(result.credits.required ? [`Credit required: see ${result.credits.file}`] : []),
         ...result.warnings.map((w) => `Note: ${w}`),

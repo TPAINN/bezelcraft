@@ -19,7 +19,7 @@ Nothing here has been done. Each step needs the owner.
 6. Create the labels in `.github/labels.json`, then the [good first issues](good-first-issues.md).
 7. Add the CI badge to the README once the workflow has run on `main`.
 
-8. Install the plugin from the public repository in Claude Code and in Codex, with the commands in `docs/agents.md`. So far it was tested from a local folder only.
+8. Update the plugin from the public repository in Claude Code and in Codex, with the commands in `docs/agents.md`, and make one mockup with each. An update reaches installed plugins only when the version in both `plugin.json` files is higher.
 
 ## The film in the README
 

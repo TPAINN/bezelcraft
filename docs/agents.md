@@ -29,6 +29,18 @@ Then ask for what you want, for example: "Capture the home page on a phone and a
 
 The first time, the agent asks to download the tool's dependencies into the plugin's own folder. Nothing is added to your project. An update of the plugin starts with a fresh folder, so it asks once more.
 
+To update, in Claude Code and in Codex:
+
+```text
+claude plugin marketplace update bezelcraft
+claude plugin update bezelcraft@bezelcraft
+```
+
+```text
+codex plugin marketplace upgrade bezelcraft
+codex plugin add bezelcraft@bezelcraft
+```
+
 ## The skill alone
 
 [`skills/device-mockups`](../skills/device-mockups/SKILL.md) follows the open [Agent Skills](https://agentskills.io) format. Run this in your own project, and adjust the path if the clone is not next to it. Claude Code reads `.claude/skills`:
