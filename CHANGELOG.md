@@ -63,6 +63,8 @@ Build
 
 - `scripts/film.mjs` makes the 15-second film: Blender renders the frames, Chrome draws the titles and the sound is made in code. `--tall` makes an upright version for phones
 - `scripts/ads.mjs` makes the adverts for Instagram stories and posts
+- The README opens with a moving preview of the film, and shows each kind of device on a coloured card. `npm run demo` makes a first mockup without typing a long command
+- Fewer files at the top level: the guides for contributors are in `.github`, the comparison with other tools is in `docs/maintainers`, and the licence for devices and pictures is `assets/LICENSE.md`
 - `scripts/measure.mjs` measures the finished 3D models and the Blender sources, and `scripts/views.mjs` draws them from every side
 - The tests run on Node.js 22.18, the oldest version the packages support
 - Fixed versions of `css-what`, `css-select` and `domutils` for the site build. `npm audit` reports no known problem

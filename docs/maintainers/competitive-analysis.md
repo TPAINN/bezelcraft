@@ -61,4 +61,4 @@ Apple's design resources are the usual source of accurate frames. Their licence 
 
 ## The name
 
-Bezelcraft is a working title. The name is free on npm and GitHub, but "Bezel" is crowded in exactly this field. The findings, the open questions and the alternatives are in [Release readiness](docs/maintainers/release-readiness.md#name). Nothing has been reserved.
+Bezelcraft is a working title. The name is free on npm and GitHub, but "Bezel" is crowded in exactly this field. The findings, the open questions and the alternatives are in [Release readiness](release-readiness.md#name). Nothing has been reserved.

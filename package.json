@@ -16,6 +16,7 @@
     "catalog": "node scripts/catalog.mjs",
     "catalog:check": "node scripts/catalog.mjs --check",
     "bezelcraft": "node --conditions=bezelcraft-source --no-warnings packages/bezelcraft/src/cli/main.ts",
+    "demo": "npm run -s bezelcraft -- render --preset hero-phone --screen examples/screens/phone-slim.png --out mockup.png --overwrite",
     "typecheck": "tsc -p packages/bezelcraft --noEmit && tsc -p packages/live --noEmit && tsc -p packages/mcp --noEmit",
     "test": "node --conditions=bezelcraft-source --test --test-concurrency=4 \"packages/*/test/*.test.ts\" \"tests/*.test.ts\"",
     "docs": "node scripts/docs.mjs",

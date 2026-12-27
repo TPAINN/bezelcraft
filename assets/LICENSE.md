@@ -1,6 +1,6 @@
 # Asset licences
 
-The MIT licence in [LICENSE](LICENSE) covers the code. This file covers everything you can put in a picture.
+The MIT licence in [LICENSE](../LICENSE) covers the code. This file covers everything you can put in a picture.
 
 | Assets | Where | Licence | Credit |
 |---|---|---|---|
@@ -16,7 +16,7 @@ To the extent possible under law, the contributors have waived all copyright and
 
 Every device file has a `provenance` section with its author, method, date, licence and the basis for its dimensions. All 21 devices in this release were drawn for this project. No artwork, model or CAD file of anyone else was imported or traced.
 
-The physical devices have the size of published products of their class. Those sizes come from data sheets, and for nine devices also from dimensional drawings: body, screen, outline, edge, buttons, port and lens diameter. The drawings are not in this repository. [`references`](references/README.md) names the source of every published number. Those records are facts about products of others and are not covered by CC0. `bezelcraft credits <device>` prints the record.
+The physical devices have the size of published products of their class. Those sizes come from data sheets, and for nine devices also from dimensional drawings: body, screen, outline, edge, buttons, port and lens diameter. The drawings are not in this repository. [`references`](../references/README.md) names the source of every published number. Those records are facts about products of others and are not covered by CC0. `bezelcraft credits <device>` prints the record.
 
 An asset that requires credit must state the exact credit line, and a render that uses it writes a credit file next to the picture. No asset in this release needs one.
 
@@ -30,4 +30,4 @@ The devices are drawn from scratch and carry no brand. They follow the size and 
 
 ## Report a problem
 
-If you believe an asset uses your work, see "If something here is yours" in [docs/licensing.md](docs/licensing.md).
+If you believe an asset uses your work, see "If something here is yours" in [docs/licensing.md](../docs/licensing.md).

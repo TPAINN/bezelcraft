@@ -14,7 +14,7 @@ const flags = ['--conditions=bezelcraft-source', '--no-warnings'];
 const run = (args: string[], cwd: string) => new Promise<{ code: number; stdout: string; stderr: string }>((ok) => execFile(process.execPath, args, { cwd, maxBuffer: 1 << 26 }, (error, stdout, stderr) => ok({ code: error ? Number(error.code) || 1 : 0, stdout, stderr })));
 const listed = async (dir: string) => (await readdir(path.join(repo, dir), { recursive: true })).filter((f) => f.endsWith('.md')).map((f) => `${dir}/${f.replaceAll('\\', '/')}`);
 const root = (await readdir(repo)).filter((f) => f.endsWith('.md'));
-const files = [...root, 'catalog/README.md', ...['bezelcraft', 'live', 'mcp'].map((p) => `packages/${p}/README.md`), ...(await listed('docs')), ...(await listed('skills')), '.github/PULL_REQUEST_TEMPLATE.md'];
+const files = [...root, 'catalog/README.md', ...['bezelcraft', 'live', 'mcp'].map((p) => `packages/${p}/README.md`), ...(await listed('docs')), ...(await listed('skills')), ...(await listed('.github')), 'assets/LICENSE.md'];
 const text = new Map(await Promise.all(files.map(async (f) => [f, await readFile(path.join(repo, f), 'utf8')] as const)));
 const hasBrowser = await launch().then(async (b) => (await b.close(), true), () => false);
 

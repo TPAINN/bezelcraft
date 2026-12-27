@@ -1,8 +1,8 @@
 /**
  * Makes the README pictures, the demo GIF, the social preview and the launch picture.
- * `gallery` needs a built site.
+ * `gallery` needs a built site. `film` and `cards` need the frames that scripts/film.mjs leaves in .cache/film.
  * Every device in them is a file the toolkit rendered; Chrome only sets the type around it.
- *   npm run media:readme -- [demo] [tiles] [social] [launch] [phones] [gallery] [gif]
+ *   npm run media:readme -- [demo] [film] [cards] [rounded] [agents] [buttons] [tiles] [social] [launch] [phones] [gallery] [gif]
  */
 import { execFile } from 'node:child_process';
 import { copyFile, mkdir, readFile, rm, stat } from 'node:fs/promises';
@@ -54,10 +54,89 @@ const cutout = async (id, MM, { finish, back } = {}) => {
   return { w: box.w * MM, h: box.h * MM, src: `data:image/png;base64,${png.toString('base64')}` };
 };
 
+/** GitHub draws a grey table around pictures in columns and cannot round them, so the corners are cut into the files. */
+const rounded = async (input, width, height, r, options = {}) =>
+  sharp(await sharp(input).resize(width, height, { fit: 'cover', ...options }).ensureAlpha().png().toBuffer())
+    .composite([{ input: Buffer.from(`<svg width="${width}" height="${height}"><rect width="${width}" height="${height}" rx="${r}"/></svg>`), blend: 'dest-in' }]);
+const webp = async (image, rel, quality = 86) => {
+  await image.webp({ quality, alphaQuality: 90, effort: 6, smartSubsample: true }).toFile(at(rel));
+  await report(rel);
+};
+/** Three pictures in a row, with the gap inside the files: without a space between them they fill the width exactly, and their outer edges line up with a wide picture. */
+const [CELL, GAP] = [834, 30];
+const inRow = async (input, column, height, rel) => {
+  const [left, right] = [[0, 20], [10, 10], [20, 0]][column];
+  const picture = await (await rounded(input, CELL - GAP + 10, height, 40)).png().toBuffer();
+  await webp(sharp(picture).extend({ left, right, bottom: 12, background: '#0000' }), rel);
+};
+
 if (want('demo')) {
-  await sharp(at('examples/screens/phone-slim.png')).resize({ height: 900 }).webp({ quality: 88 }).toFile(at('media/readme/before.webp'));
-  await sharp(at('media/scenes/hero-phone.webp')).resize({ height: 900 }).webp({ quality: 86 }).toFile(at('media/readme/after.webp'));
-  await Promise.all([report('media/readme/before.webp'), report('media/readme/after.webp')]);
+  // One picture instead of two columns: the plain screenshot, and what the command made of it.
+  const browser = await launch();
+  const p = await page(browser, 1600, 800, `<style>${await styles()}
+    body { background: none; } main { display: grid; grid-template-columns: 500px 1fr; gap: 20px; width: 1600px; height: 800px; }
+    section { position: relative; overflow: hidden; border-radius: 28px; } .in { background: #a7b2f5; } .out { background: #e6e5e0; }
+    .in img { position: absolute; left: 50%; top: 112px; height: 610px; transform: translateX(-50%); border-radius: 10px; box-shadow: 0 18px 40px rgb(30 40 120 / .28); }
+    .out img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    b { position: absolute; left: 34px; top: 30px; z-index: 1; font: 650 34px/1.2 A; font-stretch: 112%; letter-spacing: -0.03em; color: #141c4d; } .out b { color: #232629; }
+  </style><main><section class="in"><b>Your screenshot</b><img src="${await data('examples/screens/phone-slim.png', 'image/png')}"></section><section class="out"><b>Your mockup</b><img src="${await data('media/scenes/hero-phone.webp', 'image/webp')}"></section></main>`);
+  await webp(sharp(await p.screenshot({ omitBackground: true })), 'media/readme/demo.webp');
+  await browser.close();
+}
+if (want('film')) {
+  // GitHub removes video players from a README. This plays there by itself, and links to the film with sound.
+  // Below quality 90, WebP leaves blocks of older frames on slow gradients.
+  // It starts once the phone is in view, so a slow connection never shows an empty picture.
+  const [W, H, START, TOTAL] = [1000, 562, 12, 360];
+  const frame = (i) => at(`.cache/film/titled/${String(i).padStart(4, '0')}.png`);
+  const order = Array.from({ length: TOTAL / 2 }, (_, i) => (START + i * 2) % TOTAL);
+  const frames = await Promise.all(order.map(async (i) => (await rounded(frame(i), W, H, 18)).png({ compressionLevel: 1 }).toBuffer()));
+  await sharp(frames, { join: { animated: true } }).webp({ quality: 90, alphaQuality: 60, effort: 4, smartSubsample: true, delay: frames.map(() => 83), loop: 0 }).toFile(at('media/brand/film-preview.webp'));
+  await report('media/brand/film-preview.webp');
+  await webp(await rounded(frame(TOTAL - 1), W * 2, H * 2, 36), 'media/brand/film-still.webp');
+}
+if (want('cards')) {
+  // A card for each kind of device, in the colours of the film. Numbers: the frame, and where its square begins.
+  const browser = await launch();
+  const p = await page(browser, 814, 720, '');
+  const css = await styles();
+  let n = 0;
+  await mkdir(at('media/readme/cards'), { recursive: true });
+  for (const [id, name, frame, left] of [['phones', 'Phones', 189, 720], ['foldables', 'Foldables', 225, 560], ['laptops', 'Laptops', 213, 430], ['tablets', 'Tablets', 237, 560], ['watches', 'Watches', 201, 690], ['desktops', 'Desktops', 261, 620]]) {
+    const photo = await sharp(at(`.cache/film/frames/${String(frame).padStart(4, '0')}.png`)).extract({ left, top: 0, width: 1200, height: 1080 }).resize(814, 720).png().toBuffer();
+    await p.setContent(`<style>${css} body { background: none; } figure { position: relative; width: 814px; height: 720px; } img { display: block; width: 100%; }
+      figcaption { position: absolute; left: 28px; bottom: 28px; padding: 17px 28px 19px; border-radius: 99px; background: #fff; color: #141c4d; font: 650 38px/1 A; font-stretch: 112%; letter-spacing: -0.03em; }</style>
+      <figure><img src="data:image/png;base64,${photo.toString('base64')}"><figcaption>${name}</figcaption></figure>`, { waitUntil: 'load' });
+    await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map((i) => i.decode())]));
+    await inRow(await p.screenshot(), n++ % 3, 720, `media/readme/cards/${id}.webp`);
+  }
+  await browser.close();
+}
+if (want('rounded')) {
+  await mkdir(at('media/readme/scenes'), { recursive: true });
+  for (const [i, name] of ['camera', 'crown', 'keys'].entries()) await inRow(at(`media/brand/${name}.webp`), i, 720, `media/readme/${name}.webp`);
+  for (const [i, name] of ['tent', 'foldables', 'flat-lay', 'desk', 'watches', 'sunlit'].entries()) await inRow(at(`media/scenes/${name}.webp`), i % 3, 610, `media/readme/scenes/${name}.webp`);
+}
+if (want('agents')) {
+  const browser = await launch();
+  const p = await page(browser, 1600, 720, `<style>${await styles()}
+    body { background: none; } main { position: relative; width: 1600px; height: 720px; border-radius: 28px; overflow: hidden; background: #2b3a9b; }
+    p { position: absolute; left: 64px; top: 50%; width: 560px; transform: translateY(-50%); padding: 34px 38px 38px; border-radius: 30px 30px 30px 6px; background: #fff; color: #141c4d; font: 600 38px/1.28 A; letter-spacing: -0.02em; }
+    img { position: absolute; right: 56px; top: 50%; width: 850px; transform: translateY(-50%); border-radius: 20px; box-shadow: 0 30px 60px rgb(8 12 48 / .4); }
+  </style><main><p>Capture our home page on a phone and a laptop, and make a hero image for the README.</p><img src="${await data('media/scenes/laptop-phone.webp', 'image/webp')}"></main>`);
+  await webp(sharp(await p.screenshot({ omitBackground: true })), 'media/readme/agents.webp');
+  await browser.close();
+}
+if (want('buttons')) {
+  const browser = await launch();
+  const p = await page(browser, 700, 200, '', 3);
+  const css = await styles();
+  for (const [id, text, look] of [['watch', '<i></i>Watch with sound', 'background: #2f45d8; color: #fff'], ['try', 'Try it', 'background: #dfe3fb; color: #141c4d'], ['agents', 'Give it to your agent', 'background: #dfe3fb; color: #141c4d']]) {
+    await p.setContent(`<style>${css} body { background: none; } span { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 22px 1px; border-radius: 22px; font: 600 17px/1 A; letter-spacing: -0.01em; ${look}; } i { border: solid transparent; border-width: 7px 0 7px 11px; border-left-color: #fff; }</style><span>${text}</span>`, { waitUntil: 'load' });
+    await p.evaluate(() => document.fonts.ready);
+    await webp(sharp(await p.locator('span').screenshot({ omitBackground: true })), `media/readme/button-${id}.webp`, 92);
+  }
+  await browser.close();
 }
 if (want('tiles')) {
   // One tile per device with its name, on its own pale ground, so they read on GitHub's dark theme too.
@@ -141,8 +220,7 @@ if (want('phones')) {
     .row { position: absolute; inset: auto 72px 42px; display: flex; justify-content: space-between; align-items: flex-end; }
     figure img { display: block; filter: drop-shadow(0 14px 22px rgb(8 12 48 / .45)); } figcaption { margin-top: 22px; font-size: 20px; line-height: 1.35; color: #dfe3f3; } b { font-weight: 600; color: #fff; }
   </style><main><h1>Today’s phones, at one true scale</h1><img class="mark" src="${await data('media/brand/wordmark-dark.svg', 'image/svg+xml')}"><div class="row">${row.join('')}</div></main>`, 1.5);
-  await sharp(await p.screenshot()).resize(2000).webp({ quality: 86, effort: 6 }).toFile(at('media/readme/phones.webp'));
-  await report('media/readme/phones.webp');
+  await webp(await rounded(await p.screenshot(), 2000, 1075, 36), 'media/readme/phones.webp');
   await browser.close();
 }
 if (want('gallery')) {

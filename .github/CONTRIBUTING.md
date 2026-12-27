@@ -41,7 +41,7 @@ Tests that use a browser need Chrome or Edge and are skipped without one. Blende
 
 ## Add a device or preset
 
-Follow [Add a device](docs/add-a-device.md). A preset is one file in `catalog/presets`; copy the closest one.
+Follow [Add a device](../docs/add-a-device.md). A preset is one file in `catalog/presets`; copy the closest one.
 
 ## Rights
 
@@ -56,4 +56,4 @@ If any part comes from elsewhere, name the source and its licence in the pull re
 - Do not loosen a test to make it pass. If a reference picture has to change, include the old and new picture and say why.
 - Never add screenshots of real people, clients or private data. Use the demo app in `examples`.
 
-If you want a first task, see [good first issues](docs/maintainers/good-first-issues.md).
+If you want a first task, see [good first issues](../docs/maintainers/good-first-issues.md).

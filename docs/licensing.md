@@ -32,4 +32,4 @@ Copyright is not the only right that can apply to the look of a product. CC0 cov
 
 ## If something here is yours
 
-Open an issue with the asset's id, or use the private contact in [SECURITY.md](../SECURITY.md) if you prefer. Say what the work is and where it was first published. The asset is removed from the registry while the question is open, and its history is recorded in the changelog.
+Open an issue with the asset's id, or use the private contact in [SECURITY.md](../.github/SECURITY.md) if you prefer. Say what the work is and where it was first published. The asset is removed from the registry while the question is open, and its history is recorded in the changelog.
