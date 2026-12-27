@@ -17,14 +17,20 @@ def ground(size=6.0):
     return p
 
 
+# White paper has to come out white: with less light every metal looks like grey plastic.
+GAIN = 1.9
+# A smaller key draws the edge of a shadow. One is as soft as an overcast sky.
+CRISP = 0.6
+
+
 def lights(scene, key=14.0, fill=0.2, side=11.0, scale=1.0, target=(0, 0, 0.1), key_at=(-0.9, -0.55, 1.25), side_at=(1.25, 0.15, 0.5), back_at=(0.1, 1.2, 0.8), key_size=(0.95, 0.75)):
-    """Large overhead key, tall strip from the right, soft return from behind."""
-    studio.world(scene, fill)
+    """Overhead key, tall strip from the right, soft return from behind."""
+    studio.world(scene, fill * GAIN)
     t = Vector(target)
     at = lambda v: t + Vector(v) * scale  # noqa: E731
-    studio.softbox("key", at(key_at), t, key_size[0] * scale, key_size[1] * scale, key)
-    studio.softbox("side", at(side_at), t, 0.22 * scale, 1.2 * scale, side)
-    studio.softbox("back", at(back_at), t, 1.1 * scale, 0.4 * scale, side * 0.7)
+    studio.softbox("key", at(key_at), t, key_size[0] * scale * CRISP, key_size[1] * scale * CRISP, key * GAIN / CRISP**2)
+    studio.softbox("side", at(side_at), t, 0.22 * scale, 1.2 * scale, side * GAIN)
+    studio.softbox("back", at(back_at), t, 1.1 * scale, 0.4 * scale, side * 0.7 * GAIN)
 
 
 def plinth(radius, height, z=0.0, colour="#d9d6cf"):
@@ -103,7 +109,24 @@ def watches(scene):
     lights(scene, key=12, fill=0.24, side=15, scale=0.24, target=(0, 0, 0.03), key_at=(-1.1, -0.3, 1.4), side_at=(1.3, -0.2, 0.6))
 
 
+def sunlit(scene):
+    """Low sun through a window: one small, strong source, blue sky from the other side, white cards for the metal."""
+    ground()
+    studio.world(scene, 0.46, (0.88, 0.94, 1.0))
+    t = Vector((0, 0, 0.08))
+    studio.softbox("sun", (-1.4, 0.5, 1.75), t, 0.075, 0.075, 5600, (1.0, 0.95, 0.88))
+    studio.softbox("deck", (0.1, 1.5, 1.15), t, 1.5, 0.7, 7)
+    studio.softbox("side", (1.5, -0.5, 0.6), t, 0.3, 1.4, 5)
+
+
 PLATES = {
+    "sunlit": {
+        "version": "1.0.0",
+        "aspect": 4 / 3, "stage": sunlit, "finishes": ["silver", "graphite"],
+        "note": "Large laptop in low sun that throws one long, crisp shadow, three-quarter view from the right.",
+        "devices": [{"slot": "laptop", "device": "laptop-studio", "at": (-0.03, 0, 0), "turn": -31}],
+        "camera": {"focal": 85, "at": (0.0, -1.7, 0.85), "look": (0.03, 0, 0.098)},
+    },
     "hero-phone": {
         "version": "2.0.0",
         "aspect": 4 / 3, "stage": hero_phone, "finishes": ["graphite", "silver"],

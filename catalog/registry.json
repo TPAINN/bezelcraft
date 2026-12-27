@@ -1622,7 +1622,7 @@
      "pose": "laptop",
      "path": "assets/devices/laptop-convertible/2.0.0/laptop.lod0.glb",
      "bytes": 543452,
-     "sha256": "9bc5403dd1280709ed90f2e063aaa0f1f0ebf0ce0bc1b7ad23e10705e6a4a63c"
+     "sha256": "651c77065e1e10f7740fed0eca670d016ccd6569bedb8ee78b822ce20a581908"
     },
     {
      "role": "model",
@@ -1635,7 +1635,7 @@
      "pose": "laptop",
      "path": "assets/devices/laptop-convertible/2.0.0/laptop.lod1.glb",
      "bytes": 130688,
-     "sha256": "b7b6c0d7c4d516e76e6dc3e0ddfe2f9cf1203db6319bd065cd01b6044a06aba1"
+     "sha256": "2517dcd6e8648e48e02056f343b899917f204d6a782ef9b80a9b0805e1999526"
     },
     {
      "role": "model",
@@ -1647,8 +1647,8 @@
      "textures": 0,
      "pose": "laptop",
      "path": "assets/devices/laptop-convertible/2.0.0/laptop.lod0.web.glb",
-     "bytes": 139928,
-     "sha256": "3cf40c5241b78fd0fbf590ef5a6a9cb15c2bbc5871f6a2b9ff7770497c36954e"
+     "bytes": 141052,
+     "sha256": "65ba7a9722b3a18c225a664ae260aba9f6706ed14a8ee72b7c1dae8c2593f091"
     },
     {
      "role": "model",
@@ -1735,6 +1735,7 @@
    ],
    "renderers": [
     "flat",
+    "studio",
     "live"
    ],
    "files": [
@@ -1772,36 +1773,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 23416,
+     "triangles": 23524,
      "materials": 9,
      "textures": 0,
      "path": "assets/devices/laptop-studio/2.0.0/lod0.glb",
-     "bytes": 653860,
-     "sha256": "147a1c2c53fbc32770dad8cfe1b955c04da4660fa97f4127000b056ee93cc826"
+     "bytes": 657196,
+     "sha256": "1a3e2421e0bd6e4904fb5a12ae0428a6ae13e392f507bcc9dec47f31f88fa228"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 3054,
+     "triangles": 3098,
      "materials": 6,
      "textures": 0,
      "path": "assets/devices/laptop-studio/2.0.0/lod1.glb",
-     "bytes": 129696,
-     "sha256": "68ef44bc695f39d4ff0c66a7b245229f7587f09a9c236f10630ea0f320a825fe"
+     "bytes": 131116,
+     "sha256": "ba92c62feae64aad80dd4359233c0615dd951219da7577aed7a7cf8c5fdbfe6c"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 23416,
+     "triangles": 23524,
      "materials": 9,
      "textures": 0,
      "path": "assets/devices/laptop-studio/2.0.0/lod0.web.glb",
-     "bytes": 158180,
-     "sha256": "22ad6d9d9bb0f46cc089d8368347ed046cacc59ec3bbf36b66f4ba2d5ccb9951"
+     "bytes": 160028,
+     "sha256": "5d612683080a6e5d42363d2ece987223da55b030f037be534505f337457525c7"
     },
     {
      "role": "thumbnail",
@@ -1887,36 +1888,36 @@
      "format": "glb",
      "lod": 0,
      "compression": "none",
-     "triangles": 20732,
+     "triangles": 20840,
      "materials": 9,
      "textures": 0,
      "path": "assets/devices/laptop-thin/2.0.0/lod0.glb",
-     "bytes": 551540,
-     "sha256": "8da3695020257e62ccc48c2fc9ca19df5d6c7977873ae2a2c53e48e6bfaab499"
+     "bytes": 554876,
+     "sha256": "c60c51049997768b5bf347865d6706fba09f58af311828a94740d98a96c83915"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 1,
      "compression": "none",
-     "triangles": 3054,
+     "triangles": 3098,
      "materials": 6,
      "textures": 0,
      "path": "assets/devices/laptop-thin/2.0.0/lod1.glb",
-     "bytes": 130452,
-     "sha256": "ffea60c022aebd209f72ab302f0299d8ee0ed481f46449ac62a7010c5a906b07"
+     "bytes": 131872,
+     "sha256": "290b8cc3e2834e32ec8fddf0021dab13a019a569899f38e7859640810afc575f"
     },
     {
      "role": "model",
      "format": "glb",
      "lod": 0,
      "compression": "meshopt",
-     "triangles": 20732,
+     "triangles": 20840,
      "materials": 9,
      "textures": 0,
      "path": "assets/devices/laptop-thin/2.0.0/lod0.web.glb",
-     "bytes": 146008,
-     "sha256": "aa0ef09e6b89bc025ea4c48bee8ec9378673048228cc071f8f2e90cb2e673ff2"
+     "bytes": 147100,
+     "sha256": "2ab4eec2e734dad1f2b062204316123c0724af2015d11a101d1eb8c30968ea27"
     },
     {
      "role": "thumbnail",
@@ -2906,7 +2907,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 539253
+   "bytes": 517589
   },
   {
    "id": "diagonal-pair",
@@ -2985,7 +2986,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 478030
+   "bytes": 454454
   },
   {
    "id": "flat-lay",
@@ -3068,7 +3069,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 675609
+   "bytes": 666417
   },
   {
    "id": "front",
@@ -3172,7 +3173,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 812238
+   "bytes": 821544
   },
   {
    "id": "isolated",
@@ -3240,7 +3241,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 337105
+   "bytes": 350261
   },
   {
    "id": "laptop-phone",
@@ -3321,7 +3322,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 766823
+   "bytes": 786219
   },
   {
    "id": "phone-row",
@@ -3485,7 +3486,38 @@
     "width": 1080,
     "height": 1920
    },
-   "bytes": 387065
+   "bytes": 393533
+  },
+  {
+   "id": "sunlit",
+   "name": "Laptop in the sun",
+   "version": "1.0.0",
+   "status": "stable",
+   "renderer": "studio",
+   "summary": "A 16-inch laptop on a bright surface in low, hard sunlight, with one long shadow.",
+   "tags": [
+    "single",
+    "3d",
+    "sunlight",
+    "shadow",
+    "web"
+   ],
+   "slots": [
+    {
+     "id": "laptop",
+     "label": "Laptop",
+     "device": "laptop-studio",
+     "categories": [
+      "laptop"
+     ],
+     "optional": false
+    }
+   ],
+   "size": {
+    "width": 1600,
+    "height": 1200
+   },
+   "bytes": 698452
   },
   {
    "id": "tent",
@@ -3517,7 +3549,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 484184
+   "bytes": 485504
   },
   {
    "id": "trio",
@@ -3566,7 +3598,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 352620
+   "bytes": 352372
   },
   {
    "id": "watches",
@@ -3605,7 +3637,7 @@
     "width": 1600,
     "height": 1200
    },
-   "bytes": 634793
+   "bytes": 647961
   },
   {
    "id": "workspace",
@@ -3654,7 +3686,7 @@
     "width": 1920,
     "height": 1080
    },
-   "bytes": 476113
+   "bytes": 470503
   }
  ]
 }

@@ -9,7 +9,7 @@
 
 ![A laptop, a folding phone, an orange phone, a watch and a book-style foldable around a large blue metal letter b](media/brand/hero.webp)
 
-<p align="center"><a href="media/brand/film.mp4">Watch the 15-second film</a></p>
+<p align="center"><a href="media/brand/film.mp4">Watch the 15-second film</a> or <a href="media/brand/film-story.mp4">its upright version for phones</a></p>
 
 ## Try it
 
@@ -106,13 +106,13 @@ codex plugin add bezelcraft@bezelcraft
 
 There is also an [MCP server](docs/agents.md#the-mcp-server) and a [skill you can copy](docs/agents.md#the-skill-alone).
 
-## 22 scenes
+## 23 scenes
 
 <table>
 <tr>
 <td width="33%"><img src="media/scenes/foldables.webp" alt="A clamshell phone standing half open next to a book-style foldable"></td>
 <td width="33%"><img src="media/scenes/workspace.webp" alt="A desktop computer, a tablet and a phone showing a dark dashboard"></td>
-<td width="33%"><img src="media/scenes/desk.webp" alt="A laptop on a round plinth showing a greengrocer's website"></td>
+<td width="33%"><img src="media/scenes/sunlit.webp" alt="A laptop in low sunlight with one long shadow, showing a dark dashboard"></td>
 </tr>
 <tr>
 <td><img src="media/scenes/overhead.webp" alt="A tablet and a phone lying on a warm surface, seen from above"></td>

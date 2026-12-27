@@ -1,7 +1,8 @@
 /**
  * The 15-second film: 3D frames from Blender, titles from Chrome, sound from code.
- *   node --conditions=bezelcraft-source scripts/film.mjs [--blender <path>] [--titles-only] [--sheet 0,60,120]
+ *   node --conditions=bezelcraft-source scripts/film.mjs [--tall] [--blender <path>] [--titles-only] [--sheet 0,60,120]
  *
+ * --tall makes the upright film for stories, 1080 x 1920. Its words stay clear of the bars that apps lay over the top and the bottom.
  * Rendered frames stay in .cache/film/frames, and a stopped run goes on where it ended.
  * --titles-only leaves the 3D frames as they are; --sheet writes a few finished frames to .cache/film/sheet.jpg and stops.
  */
@@ -17,7 +18,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const value = (flag) => (args.includes(flag) ? args[args.indexOf(flag) + 1] : undefined);
 const blender = value('--blender') ?? process.env.BLENDER ?? 'blender';
-const cache = path.join(root, '.cache/film');
+const tall = args.includes('--tall');
+const [W, H] = tall ? [1080, 1920] : [1920, 1080];
+const cache = path.join(root, tall ? '.cache/film-story' : '.cache/film');
 const [raw, done] = [path.join(cache, 'frames'), path.join(cache, 'titled')];
 const [FRAMES, FPS] = [360, 24];
 const takes = ['snap', 'lenses', 'watch', 'keys', 'fold', 'tablet', 'flip', 'monitor', 'finale'];
@@ -30,22 +33,31 @@ const run = (script, ...rest) => {
 
 /** Each title: first and last frame, lines, and where it stands. Text never says more than the pictures can prove. */
 const INK = '#171d3d';
-const titles = [
+const words = ['Watches.', 'Laptops.', 'Foldables.', 'Tablets.', 'Flip phones.', 'Desktops.'];
+const card = (i) => ({ from: 192 + i * 12, to: 203 + i * 12, color: INK, lines: [words[i]], quick: true, cut: true });
+/** `y` is the middle of a title in the wide film and its upper edge in the upright one. */
+const titles = tall ? [
+  { from: 6, to: 66, x: 84, y: 280, size: 146, color: INK, lines: ['Your', 'screenshot.'] },
+  { from: 72, to: 119, x: 84, y: 280, size: 146, color: INK, lines: ['Your', 'mockup.'], cut: true },
+  { from: 124, to: 191, x: 84, y: 270, size: 134, color: '#ffffff', lines: ['Made to be', 'looked at', 'closely.'], cut: true },
+  ...words.map((_, i) => ({ ...card(i), x: 84, y: 330, size: 140 })),
+  { from: 282, to: 359, x: 540, y: 290, size: 176, color: INK, lines: ['Bezelcraft'], small: 'Free and open source.<br>github.com/TPAINN/bezelcraft', smallFrom: 294, center: true, cut: true },
+] : [
   { from: 6, to: 66, x: 130, y: 540, size: 128, color: INK, lines: ['Your', 'screenshot.'] },
   { from: 72, to: 119, x: 130, y: 540, size: 128, color: INK, lines: ['Your', 'mockup.'], small: 'One command. Nothing is uploaded.', smallFrom: 84, cut: true },
   { from: 124, to: 191, x: 130, y: 540, size: 112, color: '#ffffff', lines: ['Made to be', 'looked at', 'closely.'], cut: true },
-  ...['Watches.', 'Laptops.', 'Foldables.', 'Tablets.', 'Flip phones.', 'Desktops.'].map((word, i) => ({ from: 192 + i * 12, to: 203 + i * 12, x: 90, y: i === 1 ? 160 : 540, size: 96, color: INK, lines: [word], quick: true, cut: true })),
+  ...words.map((_, i) => ({ ...card(i), x: 90, y: i === 1 ? 160 : 540, size: 96 })),
   { from: 282, to: 359, x: 960, y: 172, size: 138, color: INK, lines: ['Bezelcraft'], small: 'Free and open source.  github.com/TPAINN/bezelcraft', smallFrom: 294, center: true, cut: true },
 ];
 
 if (!args.includes('--titles-only')) {
   await mkdir(raw, { recursive: true });
-  for (const take of takes) run('film.py', root, raw, take);
+  for (const take of takes) run('film.py', root, raw, take, ...(tall ? ['--tall'] : []));
 }
 
 const font = `data:font/woff2;base64,${(await readFile(path.join(root, 'apps/gallery/src/assets/fonts/archivo.woff2'))).toString('base64')}`;
 const browser = await launch();
-const page = await (await browser.newContext({ viewport: { width: 1920, height: 1080 } })).newPage();
+const page = await (await browser.newContext({ viewport: { width: W, height: H } })).newPage();
 await page.setContent(`<style>
   @font-face { font-family: A; src: url(${font}); font-weight: 400 700; font-stretch: 100% 112%; }
   * { margin: 0; box-sizing: border-box; } html, body { background: transparent; overflow: hidden; }
@@ -53,7 +65,7 @@ await page.setContent(`<style>
   .t.center { text-align: center; }
   .line { display: block; overflow: hidden; padding: 0.06em 0.06em 0.16em; margin: 0 -0.06em -0.16em; }
   .line span { display: inline-block; }
-  .small { font: 500 38px/1.4 A; letter-spacing: -0.01em; margin-top: 26px; }
+  .small { font: 500 ${tall ? 48 : 38}px/1.4 A; letter-spacing: -0.01em; margin-top: 26px; }
 </style><body></body>`);
 await page.evaluate(() => document.fonts.load('700 100px A').then(() => document.fonts.load('500 38px A')));
 
@@ -65,7 +77,7 @@ const draw = (f) => {
     const leave = t.cut ? 0 : Math.max(0, (f - (t.to - 7)) / 7) ** 3;
     const line = (text, i) => `<span class="line"><span style="transform:translateY(${(1 - out((f - t.from + 1 - i * (t.quick ? 0 : 3)) / length)) * 118 - leave * 118}%)">${text}</span></span>`;
     const s = t.small ? out((f - t.smallFrom) / 14) : 0;
-    return `<div class="t${t.center ? ' center' : ''}" style="left:${t.x}px;top:${t.y}px;color:${t.color};font-size:${t.size}px;transform:translate(${t.center ? '-50%' : '0'},-50%)">${t.lines.map(line).join('')}${t.small ? `<div class="small" style="opacity:${s};transform:translateY(${(1 - s) * 16}px)">${t.small}</div>` : ''}</div>`;
+    return `<div class="t${t.center ? ' center' : ''}" style="left:${t.x}px;top:${t.y}px;color:${t.color};font-size:${t.size}px;transform:translate(${t.center ? '-50%' : '0'},${tall ? '0' : '-50%'})">${t.lines.map(line).join('')}${t.small ? `<div class="small" style="opacity:${s};transform:translateY(${(1 - s) * 16}px)">${t.small}</div>` : ''}</div>`;
   }).join('');
 };
 
@@ -89,17 +101,17 @@ for (const f of list) {
 await browser.close();
 
 if (sheet) {
-  const [w, h, cols] = [640, 360, 3];
+  const [w, h, cols] = tall ? [324, 576, 6] : [640, 360, 3];
   const tiles = await Promise.all(shots.map(async (s, i) => ({ input: await sharp(s).resize(w, h).toBuffer(), left: (i % cols) * w, top: Math.floor(i / cols) * h })));
   await sharp({ create: { width: w * cols, height: h * Math.ceil(shots.length / cols), channels: 3, background: '#fff' } }).composite(tiles).jpeg({ quality: 90 }).toFile(path.join(cache, 'sheet.jpg'));
-  console.log('.cache/film/sheet.jpg');
+  console.log(path.relative(root, path.join(cache, 'sheet.jpg')));
 } else {
   const files = (await readdir(done)).filter((n) => n.endsWith('.png'));
   if (files.length !== FRAMES) throw new Error(`${files.length} frames instead of ${FRAMES}`);
   const sound = soundtrack(FRAMES / FPS);
   await writeFile(path.join(cache, 'sound.wav'), wav(sound.channels));
-  const film = path.join(root, 'media/brand/film.mp4');
+  const film = path.join(root, `media/brand/${tall ? 'film-story' : 'film'}.mp4`);
   await rm(film, { force: true });
   run('encode.py', done, path.join(cache, 'sound.wav'), film, String(FPS));
-  console.log(`media/brand/film.mp4  ${((await stat(film)).size / 1048576).toFixed(1)} MB, sound ${sound.loudness.toFixed(1)} LUFS, peak ${sound.peak.toFixed(1)} dB`);
+  console.log(`${path.relative(root, film)}  ${((await stat(film)).size / 1048576).toFixed(1)} MB, sound ${sound.loudness.toFixed(1)} LUFS, peak ${sound.peak.toFixed(1)} dB`);
 }

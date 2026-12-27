@@ -1,0 +1,28 @@
+{
+  "generator": "bezelcraft 0.2.0",
+  "recipeVersion": 1,
+  "preset": "sunlit@1.0.0",
+  "devices": [
+    {
+      "slot": "laptop",
+      "device": "laptop-studio@2.0.0",
+      "pose": "open",
+      "finish": "graphite",
+      "orientation": "landscape",
+      "screen": {
+        "src": "../screens/laptop-studio.png",
+        "fit": "cover",
+        "focus": "top",
+        "background": "#000000"
+      }
+    }
+  ],
+  "glare": 1,
+  "text": [],
+  "output": {
+    "quality": 90,
+    "width": 1600,
+    "height": 1200
+  },
+  "renderer": "studio"
+}

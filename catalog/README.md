@@ -1,6 +1,6 @@
 # Device catalogue
 
-Generated from [`registry.json`](registry.json) by `npm run docs`. 21 devices and 22 presets, all unbranded.
+Generated from [`registry.json`](registry.json) by `npm run docs`. 21 devices and 23 presets, all unbranded.
 
 ## Phones
 
@@ -210,7 +210,7 @@ Large 4:3 tablet, only 5 mm thin. Suited to drawing, documents and side-by-side 
 | Finishes | ink, silver, graphite |
 | Poses | laptop, tent (3D camera only) |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-convertible/2.0.0). For the web: 137 KB and 156 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-convertible/2.0.0). For the web: 138 KB and 156 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-convertible.json) |
 
@@ -226,8 +226,8 @@ Large 16.2-inch laptop with a deeper base, speakers beside the keys and more por
 | Screen | 1.55:1 |
 | Finishes | graphite, silver |
 | Poses | open |
-| Works with | flat scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-studio/2.0.0). For the web: 154 KB |
+| Works with | flat scenes, studio scenes, 3D camera |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-studio/2.0.0). For the web: 156 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-studio.json) |
 
@@ -244,7 +244,7 @@ Slim 13.6-inch laptop, 11 mm thin when closed, with an aluminium body and narrow
 | Finishes | silver, graphite |
 | Poses | open |
 | Works with | flat scenes, studio scenes, 3D camera |
-| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-thin/2.0.0). For the web: 143 KB |
+| Files | [SVG frames and masks, GLB models](../assets/devices/laptop-thin/2.0.0). For the web: 144 KB |
 | Licence | CC0-1.0, no credit needed |
 | Source | [Device file](devices/laptop-thin.json) |
 
@@ -395,6 +395,7 @@ Plain browser window with neutral controls and an empty address field. Light and
 | [`responsive`](../examples/recipes/responsive.recipe.json) | flat | laptop, tablet, phone | Laptop, tablet and phone in one line-up, for showing the same product at three sizes. |
 | [`social-card`](../examples/recipes/social-card.recipe.json) | flat | phone | Portrait card with a headline at the top and a large phone running off the bottom edge. |
 | [`story-phone`](../examples/recipes/story-phone.recipe.json) | studio | phone | One phone on a small plinth in a 9:16 frame, sized for stories and short video covers. |
+| [`sunlit`](../examples/recipes/sunlit.recipe.json) | studio | laptop | A 16-inch laptop on a bright surface in low, hard sunlight, with one long shadow. |
 | [`tent`](../examples/recipes/tent.recipe.json) | studio | laptop | A convertible laptop standing like a tent with its screen towards the viewer. For kiosks, players and second screens. |
 | [`trio`](../examples/recipes/trio.recipe.json) | studio | laptop, tablet, phone | Laptop, tablet and phone standing together on one surface. Made for README heroes and landing pages. |
 | [`watches`](../examples/recipes/watches.recipe.json) | studio | round, square | A round and a square watch side by side, close enough to read a small interface. |

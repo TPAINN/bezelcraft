@@ -8,7 +8,8 @@ frames, sound, out, fps = sys.argv[sys.argv.index("--") + 1 :]
 names = sorted(f for f in os.listdir(frames) if f.endswith((".png", ".jpg")))
 scene = bpy.context.scene
 r = scene.render
-r.fps, r.resolution_x, r.resolution_y, r.resolution_percentage = int(fps), 1920, 1080, 100
+width, height = bpy.data.images.load(os.path.join(frames, names[0])).size
+r.fps, r.resolution_x, r.resolution_y, r.resolution_percentage = int(fps), width, height, 100
 # The frames already have their final colours.
 scene.view_settings.view_transform, scene.view_settings.look = "Standard", "None"
 scene.sequencer_colorspace_settings.name = "sRGB"

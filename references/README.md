@@ -362,7 +362,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Convertible laptop
 
-`laptop-convertible@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side self-review only; rights original design, no marks.
+`laptop-convertible@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Lenovo Yoga 7 2-in-1 14ILL10, 2025. Sources: [Yoga 7 2-in-1 14ILL10 datasheet](https://psrefstuff.lenovo.com/syspool/Sys/PDF/datasheet/Yoga%207%202-in-1%2014ILL10_Datasheet.pdf) (specification page, opened 2026-12-26); [Photos in the product reference](https://psref.lenovo.com/Detail/2608?M=83JQ00P5IX) (product photos, opened 2026-12-26); [Yoga 7 2-in-1 14ILL10 product specifications with numbered side views (PDF)](https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_7_2_in_1_14ILL10/Yoga_7_2_in_1_14ILL10_Spec.pdf) (specification sheet, opened 2026-12-26); [Yoga 7/7i 2-in-1 series user guide](https://download.lenovo.com/pccbbs/pubs/yoga_7_2in1_x10/user_guide/en/index.html) (user guide, opened 2026-12-26).
 
@@ -400,7 +400,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## 16-inch laptop
 
-`laptop-studio@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side self-review only; rights original design, no marks.
+`laptop-studio@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple MacBook Pro 16-inch, 2026. Sources: [MacBook Pro technical specifications](https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/) (specification page, opened 2026-12-26); [Photos on the specification page](https://www.apple.com/macbook-pro/liquid-retina-xdr-display/specs/) (product photos, opened 2026-12-26); [Take a tour of MacBook Pro](https://support.apple.com/guide/macbook-pro/take-a-tour-of-macbookpro-apd921215d6c/2026/mac/27) (support page, opened 2026-12-26); [Accessory dimensional drawing, macbook-pro-16-inch, of a newer revision than ours](https://developer.apple.com/download/files/accessories/dimensional-drawings/macbook-pro-16-inch.pdf) (dimensional drawing, opened 2026-12-26).
 
@@ -432,7 +432,7 @@ Every side looked at: 2026-12-26, Claude Code with Opus 5.6, made the changes (s
 
 ## Thin laptop
 
-`laptop-thin@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side self-review only; rights original design, no marks.
+`laptop-thin@2.0.0`. **Partial**: size within tolerance; screen shape sure, size from a rounded diagonal; every side not reviewed yet; rights original design, no marks.
 
 Measured against: Apple MacBook Air 13-inch (M5), 2026. Sources: [MacBook Air 13-inch (M5) technical specifications](https://support.apple.com/en-us/126320) (specification page, opened 2026-12-26); [Photo on the specification page](https://support.apple.com/en-us/126320) (product photos, opened 2026-12-26); [Take a tour of MacBook Air](https://support.apple.com/guide/macbook-air/take-a-tour-of-macbookair-apd7e765329d/2026/mac/27) (support page, opened 2026-12-26).
 

@@ -535,7 +535,7 @@ def cover_glass():
     clear.inputs["Color"].default_value = (0.82, 0.84, 0.88, 1)
     shine.inputs["Color"].default_value = (0.8, 0.86, 1.0, 1)
     shine.inputs["Roughness"].default_value = 0.0
-    angle.inputs["IOR"].default_value = 1.38
+    angle.inputs["IOR"].default_value = 1.18
     for a, b in ((angle.outputs[0], mix.inputs[0]), (clear.outputs[0], mix.inputs[1]), (shine.outputs[0], mix.inputs[2]), (mix.outputs[0], out.inputs[0])):
         link.new(a, b)
     return mat
@@ -1348,8 +1348,9 @@ def build_laptop(device, pose, mats, q, parent):
         fr = frame((0, 0, base + lift), (1, 0, 0), (0, 1, 0))
         t = math.radians(body["hinge"] - 90)
         v = Vector((0, math.sin(t), math.cos(t)))
-        hinge = Vector((0, deck / 2 - 6.2, base + lift + 1.4))
-        lid = frame(hinge + v * (H / 2 + 0.6), (1, 0, 0), v)
+        # The lid swings down behind the keyboard half: its lower edge ends below the deck, just past the rear edge.
+        hinge = Vector((0, deck / 2 + 0.35, base + lift - 2.4))
+        lid = frame(hinge + v * (H / 2), (1, 0, 0), v)
     build_base(device, body, fr, mats, q, parent)
     lid_body = {"kind": "lid", "width": W, "height": H, "depth": thick, "radius": R, "smoothing": body.get("smoothing"), "rim": body["rim"], "edge": "flat"}
     d = slab_shell("lid", lid_body, pose["screens"], dict(mats, back=mats["body"]), q, lid, parent)
@@ -1368,8 +1369,10 @@ def build_laptop(device, pose, mats, q, parent):
         for x in (-1, 1):
             rod(f"hinge_{x}", frame(axis + Vector((x * W * 0.31, 0, 0)), (1, 0, 0), (0, 0, 1)), 3.4 if not tent else 4.6, 38, mats["edge"], seg, parent)
     else:
+        # One dark bar fills the gap. From above it is a thin line, from behind a band under the lid.
+        rod("hinge", frame(Vector((0, deck / 2 + 0.7, base + lift - 1.75)), (1, 0, 0), (0, 0, 1)), 2.3, W * 0.84, mats["dark"], seg, parent)
         back = Vector((0, math.cos(t), -math.sin(t)))
-        rod("hinge", frame(hinge + back * 1.6, (1, 0, 0), (0, 0, 1)), 3.1, W * 0.84, mats["dark"], seg, parent)
+        rod("hinge_back", frame(hinge + back * (thick / 2) - v * 0.2, (1, 0, 0), (0, 0, 1)), thick * 0.4, W * 0.84, mats["dark"], seg, parent)
     parent["bz_lift"] = 0.0
     return corners
 

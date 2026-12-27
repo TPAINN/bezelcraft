@@ -41,9 +41,9 @@ Measurements within tolerance: 468 of 468. Physical devices with all four checks
 | [11-inch tablet](../references/README.md#11-inch-tablet) | 30 of 30 | 0.01 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
 | [13-inch tablet](../references/README.md#13-inch-tablet) | 17 of 17 | 0.03 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
 | [Small tablet](../references/README.md#small-tablet) | 29 of 29 | 0.05 mm | 0.1 mm | Size and shape | Not reviewed yet | Partial |
-| [Convertible laptop](../references/README.md#convertible-laptop) | 20 of 20 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
-| [16-inch laptop](../references/README.md#16-inch-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
-| [Thin laptop](../references/README.md#thin-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
+| [Convertible laptop](../references/README.md#convertible-laptop) | 20 of 20 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Not reviewed yet | Partial |
+| [16-inch laptop](../references/README.md#16-inch-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Not reviewed yet | Partial |
+| [Thin laptop](../references/README.md#thin-laptop) | 10 of 10 | under 0.01 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Not reviewed yet | Partial |
 | [All-in-one desktop](../references/README.md#all-in-one-desktop) | 11 of 11 | 0.50 mm | 0.5 mm | Shape sure, size from a rounded diagonal | Self-review only | Partial |
 | [27-inch monitor](../references/README.md#27-inch-monitor) | 15 of 15 | under 0.01 mm | 0.5 mm | Size and shape | Self-review only | Partial |
 | [Ultrawide monitor](../references/README.md#ultrawide-monitor) | 18 of 18 | 0.20 mm | 0.5 mm | Size and shape | Self-review only | Partial |

@@ -9,13 +9,13 @@
   "beauty": {
     "graphite": {
       "file": "graphite.webp",
-      "bytes": 251482,
-      "sha256": "1a832a9caf9d4c0a7be7ded42191515ace28b0c29fa6f0e4787256da67382edd"
+      "bytes": 225686,
+      "sha256": "2fcd8075f1d00bf913fb45fe5585f3f18b282a9456f28ab919c87b421744dd37"
     },
     "silver": {
       "file": "silver.webp",
-      "bytes": 201758,
-      "sha256": "361d299b8713d96145bcba633f71186f7d4c2b8ab4dc79ad0b8d2a7c7ee59a0c"
+      "bytes": 203978,
+      "sha256": "b34747005c144b4d6c5d2b234d37c30fc41083ebd922159f596e631105801bb1"
     }
   },
   "mask": {

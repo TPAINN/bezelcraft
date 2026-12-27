@@ -231,7 +231,7 @@
   "poses": {
    "laptop": {
     "model": "laptop.lod0.glb",
-    "sha256": "9bc5403dd1280709ed90f2e063aaa0f1f0ebf0ce0bc1b7ad23e10705e6a4a63c",
+    "sha256": "651c77065e1e10f7740fed0eca670d016ccd6569bedb8ee78b822ce20a581908",
     "checks": [
      {
       "id": "base.width",
@@ -307,9 +307,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.025,
+      "got": 0.036,
       "want": 0,
-      "off": 0.025,
+      "off": 0.036,
       "tolerance": 0.5,
       "pass": true
      },
@@ -450,7 +450,7 @@
   "poses": {
    "open": {
     "model": "lod0.glb",
-    "sha256": "147a1c2c53fbc32770dad8cfe1b955c04da4660fa97f4127000b056ee93cc826",
+    "sha256": "1a3e2421e0bd6e4904fb5a12ae0428a6ae13e392f507bcc9dec47f31f88fa228",
     "checks": [
      {
       "id": "base.width",
@@ -526,9 +526,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.026,
+      "got": 0.042,
       "want": 0,
-      "off": 0.026,
+      "off": 0.042,
       "tolerance": 0.5,
       "pass": true
      },
@@ -562,7 +562,7 @@
   "poses": {
    "open": {
     "model": "lod0.glb",
-    "sha256": "8da3695020257e62ccc48c2fc9ca19df5d6c7977873ae2a2c53e48e6bfaab499",
+    "sha256": "c60c51049997768b5bf347865d6706fba09f58af311828a94740d98a96c83915",
     "checks": [
      {
       "id": "base.width",
@@ -638,9 +638,9 @@
      {
       "id": "same.web",
       "status": "own files",
-      "got": 0.047,
+      "got": 0.046,
       "want": 0,
-      "off": 0.047,
+      "off": 0.046,
       "tolerance": 0.5,
       "pass": true
      },

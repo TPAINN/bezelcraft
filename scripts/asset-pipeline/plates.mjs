@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const at = args.indexOf('--blender');
 const blender = at >= 0 ? args.splice(at, 2)[1] : (process.env.BLENDER ?? 'blender');
 const packOnly = args.includes('--pack-only');
-const all = ['hero-phone', 'trio', 'desk', 'duo', 'overhead', 'foldables', 'workspace', 'landscape-phone', 'story-phone', 'tent', 'watches'];
+const all = ['sunlit', 'hero-phone', 'trio', 'desk', 'duo', 'overhead', 'foldables', 'workspace', 'landscape-phone', 'story-phone', 'tent', 'watches'];
 const wanted = args.filter((a) => !a.startsWith('--'));
 for (const w of wanted) if (!all.includes(w)) throw new Error(`Unknown plate "${w}". Available: ${all.join(', ')}`);
 const work = path.join(root, '.cache/plates');

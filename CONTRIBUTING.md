@@ -36,7 +36,8 @@ Tests that use a browser need Chrome or Edge and are skipped without one. Blende
 | `skills/device-mockups` | The agent skill |
 | `apps/gallery` | The website |
 | `scripts/asset-pipeline` | Blender models and studio scenes |
-| `scripts/film.mjs` | The 15-second film: Blender frames, titles and a soundtrack made in code |
+| `scripts/film.mjs` | The 15-second film: Blender frames, titles and a soundtrack made in code. `--tall` makes the upright version |
+| `scripts/ads.mjs` | The adverts for Instagram stories and posts: Blender photographs and titles |
 
 ## Add a device or preset
 

@@ -40,13 +40,18 @@ def _grain(mat, size_mm, bump, rough=0.0, stretch=None):
 
 def enrich():
     """Refine every device material in the scene by its name."""
+    # The two halves of a laptop are blasted with fine beads: the metal scatters light instead of mirroring the screen.
+    blasted = {s.material for o in bpy.data.objects if o.name.split(".")[0] in ("base", "lid") for s in o.material_slots}
     for mat in bpy.data.materials:
         if not mat.use_nodes or "Principled BSDF" not in mat.node_tree.nodes or mat.get("bz_rich"):
             continue
         p = mat.node_tree.nodes["Principled BSDF"].inputs
         kind = mat.name.split("_")[1] if mat.name.startswith("BZ_") else None
         if kind in ("Body", "Chassis", "Trackpad"):
-            _grain(mat, 0.12, 0.22, 0.03)
+            if kind == "Trackpad" or (kind == "Body" and mat in blasted):
+                p["Metallic"].default_value = 0.62
+                p["Roughness"].default_value = 0.4 if kind == "Trackpad" else 0.48
+            _grain(mat, 0.12, 0.22, 0.006)
         elif kind == "Edge":
             _grain(mat, 0.2, 0.05, 0.02)
         elif kind == "Back":
@@ -62,8 +67,10 @@ def enrich():
             p["Specular Tint"].default_value = (0.78, 0.76, 1.0, 1) if kind == "Lens" else (0.5, 0.72, 0.85, 1)
             p["Specular IOR Level"].default_value = 0.25 if kind == "Lens" else 0.6
             p["Coat Weight"].default_value = 0.0
-        elif kind == "Cut" or kind == "Glass":
-            p["Coat Weight"].default_value, p["Coat Roughness"].default_value = 0.4, 0.02
+        elif mat.name.startswith("plate_screen") or kind in ("Glass", "Cut"):
+            # Display glass is coated against reflections; the screenshot has to stay clear under it.
+            p["Specular IOR Level"].default_value = 0.22
+            p["Coat Weight"].default_value = 0.0
         else:
             continue
         mat["bz_rich"] = True

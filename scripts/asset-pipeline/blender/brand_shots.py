@@ -178,15 +178,30 @@ def hero(scene):
     daylight((0, 0, 0.08), key=30, fill=0.7)
     logo(0.25, 0.055, (0.0, 0.03, 0), turn=-11, colour=ANODISED, rough=0.24)
     put("laptop-thin", "silver", (-0.272, 0.08, 0), turn=18, shot="laptop-thin-crate")
-    put("phone-max", "orange", (0.126, -0.062, 0), turn=180 - 17, pitch=15)
+    phone = put("phone-max", "orange", (0.126, -0.062, 0), turn=180 - 17, pitch=15)
     put("phone-fold", "graphite", (0.312, 0.06, 0), turn=-18, pose="book", shot="phone-fold-book")
     put("watch-round", "silver", (0.218, -0.12, 0), turn=-22, pitch=-12, shot="watch-round")
     put("phone-flip", "silver", (-0.082, -0.125, 0), turn=16, pose="half", shot="phone-flip-half")
+    glint(phone, (0.0, -2.0, 0.38))
     shoot(scene, 85, (0.0, -2.0, 0.38), (-0.026, 0, 0.1), focus=(0.1, -0.05, 0.1), stop=11)
+
+
+def glint(phone, eye):
+    """A small lamp just beside the mirror angle: the flat cover glass stays black and every front lens gets a bright point."""
+    bpy.context.view_layer.update()
+    at = find(phone, "BZ_Lens")
+    out = (phone.matrix_world.to_3x3() @ Vector((0, 1, 0))).normalized()
+    to_eye = (Vector(eye) - at).normalized()
+    out = out if out.dot(to_eye) > 0 else -out
+    mirror = (2 * out.dot(to_eye) * out - to_eye).normalized()
+    up = mirror.cross(Vector((0, 0, 1))).normalized().cross(mirror)
+    return studio.softbox("glint", at + (mirror + up * 0.12).normalized() * 0.8, at, 0.034, 0.034, 520)
 
 
 def lens_light(at):
     """Light for cameras that face the viewer: soft on the metal, with something bright for every lens to mirror."""
+    # This close, the glass may show more of the room.
+    next(n for n in bz.cover_glass().node_tree.nodes if n.type == "FRESNEL").inputs["IOR"].default_value = 1.38
     studio.world(bpy.context.scene, 0.5, (0.92, 0.95, 1.0))
     studio.softbox("wall", (0.0, 0.2, 0.9), (0.1, 1.2, 0.35), 1.2, 0.3, 16)
     key = studio.softbox("key", (-0.5, -0.42, 0.45), at, 0.34, 0.4, 30)

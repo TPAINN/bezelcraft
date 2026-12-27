@@ -1,6 +1,6 @@
 # bezelcraft
 
-Puts your screenshots into open, unbranded device frames, on your own computer. 21 devices and 22 scenes are included, and rendering needs no browser, graphics card or network.
+Puts your screenshots into open, unbranded device frames, on your own computer. 21 devices and 23 scenes are included, and rendering needs no browser, graphics card or network.
 
 ```sh
 npx bezelcraft render --preset hero-phone --screen shots/home.png --out mockups/home.png
