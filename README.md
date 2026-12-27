@@ -8,7 +8,7 @@
 <h3 align="center">Your screenshot, on a realistic device, from one command.</h3>
 
 <p align="center">
-  <a href="media/brand/film.mp4">
+  <a href="https://github.com/user-attachments/assets/2cf8d742-5ba6-4146-8fe4-3c9c3f83902b">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="media/brand/film-still.webp">
       <img src="media/brand/film-preview.webp" width="100%" alt="The Bezelcraft film without sound: a screenshot becomes a phone, followed by a watch, a laptop, a foldable, a tablet and a desktop computer">
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <a href="media/brand/film.mp4"><img src="media/readme/button-watch.webp" height="44" alt="Watch with sound"></a>&nbsp;
+  <a href="https://github.com/user-attachments/assets/2cf8d742-5ba6-4146-8fe4-3c9c3f83902b"><img src="media/readme/button-watch.webp" height="44" alt="Watch with sound"></a>&nbsp;
   <a href="#try-it"><img src="media/readme/button-try.webp" height="44" alt="Try it"></a>&nbsp;
   <a href="#give-it-to-your-agent"><img src="media/readme/button-agents.webp" height="44" alt="Give it to your agent"></a>
 </p>

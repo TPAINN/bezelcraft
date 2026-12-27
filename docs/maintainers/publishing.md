@@ -21,6 +21,12 @@ Nothing here has been done. Each step needs the owner.
 
 8. Install the plugin from the public repository in Claude Code and in Codex, with the commands in `docs/agents.md`. So far it was tested from a local folder only.
 
+## The film in the README
+
+GitHub does not play a video file from the repository; its page only offers a download. The README therefore links to a copy uploaded in a comment on [the first pull request](https://github.com/TPAINN/bezelcraft/pull/1). Keep that comment.
+
+After a remake of `media/brand/film.mp4`, attach the new file to a GitHub comment, post it, and put the new `user-attachments` address in both film links in `README.md`. The address answers 404 to visitors until the comment is posted.
+
 ## The gallery
 
 Run the **Gallery** workflow by hand. It builds with the repository's address and deploys to GitHub Pages. Then link the site from the README.

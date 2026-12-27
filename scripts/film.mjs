@@ -4,6 +4,7 @@
  *
  * --tall makes the upright film for stories, 1080 x 1920. Its words stay clear of the bars that apps lay over the top and the bottom.
  * Rendered frames stay in .cache/film/frames, and a stopped run goes on where it ended.
+ * GitHub does not play a video from the repository, so the README links to an upload of the wide film. After a remake, upload it again: docs/maintainers/publishing.md.
  * --titles-only leaves the 3D frames as they are; --sheet writes a few finished frames to .cache/film/sheet.jpg and stops.
  */
 import { spawnSync } from 'node:child_process';
